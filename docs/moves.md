@@ -9,7 +9,7 @@ The Moves system is the core gameplay mechanic of Iron Ledger. Players browse, f
 1. **API**: `GET /api/v1/catalogue/moves` serves 48 moves across 10 categories from static JSON files in `apps/api/data/moves/`.
 2. **BFF Proxy**: `apps/web/src/routes/api/catalogue/moves/+server.ts` forwards requests with ETag caching.
 3. **Store**: `moveStore.svelte.ts` fetches, caches, and provides reactive accessors for the move catalogue.
-4. **Dialog**: `MovesDialog.svelte` presents a two-view interface (picker grid + detail view).
+4. **Dialog**: `MovesDialog.svelte` presents a two-view interface (picker grid + detail view). The views have their own components under `components/moves/`: `MovePicker` (the list), and one per kind of roll for the detail view — `ActionRoll`, `ProgressRoll`, `SpellRoll`, `OracleRoll`, `TableRoll`, `NoRollMove` — each holding its inputs (stat, adds, mana, odds) with its Roll button, and sharing `MoveOutcomes` and `AddsStepper`. The dialog keeps what every kind shows (the trigger, the vow or companion chooser, Endure Harm's amount, the notes, the relevant assets and debilities, handed in as snippets), the rolls and their log entries, and the styles the kinds share.
 5. **Log**: Roll results are appended to the session log with styled HTML including outcome text.
 
 ### Move Categories (Display Order)
@@ -156,6 +156,7 @@ Moves that fail preconditions appear dimmed in the picker with a tooltip showing
 | `apps/web/src/routes/api/catalogue/moves/+server.ts`   | BFF proxy with ETag caching                                                                                                                   |
 | `apps/web/src/lib/moveStore.svelte.ts`                 | Reactive data store                                                                                                                           |
 | `apps/web/src/lib/components/MovesDialog.svelte`       | Two-view dialog (picker + detail); `resolveTitle(move, stat?)` resolves `logTitle` templates at roll time                                     |
+| `apps/web/src/lib/components/moves/*.svelte`           | The list view (`MovePicker`) and a component per kind of roll, with the outcome preview and the Adds stepper                                  |
 | `apps/web/src/routes/+layout.svelte`                   | Move button in the `.app-nav` toolbar; builds the dialog's condition and progress-track context from the active character, foe and expedition |
 | `apps/web/src/lib/components/LogPanel.svelte`          | Move outcome CSS + click delegation for all link types                                                                                        |
 | `apps/web/src/lib/components/OraclesDialog.svelte`     | Oracle dialog (supports open with key)                                                                                                        |

@@ -13,10 +13,8 @@
 	 */
 
 	import type { MoveDefinition } from '@ironledger/shared';
-	import LoadingSpinner from '#lib/components/LoadingSpinner.svelte';
 	import type { DiceCtx } from '#lib/diceContext.svelte.js';
 	import type { PreconditionContext } from '#lib/preconditions.js';
-	import { headingText } from '#lib/fontStore.svelte.js';
 	import { moveCategoryIcon } from '#lib/iconRegistry.js';
 	import { moveCategoryMeta } from '#lib/extensionCategories.svelte.js';
 	import { matchNoteHtml } from '#lib/rollMatch.js';
@@ -44,7 +42,6 @@
 		getVisibleMoveCategories,
 		findMove,
 		isProgressMove,
-		isNoRollMove,
 		isSpellRollMove,
 		isTableRollMove,
 		hasRollableStats,
@@ -67,14 +64,10 @@
 	import { rollDie, animateDice, DIE_BLACK, DIE_WHITE } from '#lib/dice.js';
 	import { playMissScream, preloadMissScream } from '#lib/diceSound.js';
 
-	import diceD6RawSvg from '#icons/dice-d6-light.svg?raw';
-	import diceD10RawSvg from '#icons/dice-d10-light.svg?raw';
 	import { Dialog } from 'bits-ui';
 	import { pushDialog, popDialog, overlayZ, contentZ } from '#lib/dialogStack.svelte.js';
 	import DialogHeader from '#lib/components/DialogHeader.svelte';
-	import FilterBar from '#lib/components/FilterBar.svelte';
 	import { tooltip } from '#lib/actions/tooltip.js';
-	import { escHtml } from '#lib/markdown.js';
 	import { loadAssets, findAsset } from '#lib/assetStore.svelte.js';
 	import Select from '#lib/components/Select.svelte';
 	import { vowStatus } from '#lib/commands/values.js';
@@ -84,6 +77,13 @@
 	import { getRelevantAbilities } from '#lib/assetMatcherStore.svelte.js';
 	import { getActiveDebilityWarnings } from '#lib/debilityWarnings.js';
 	import { isSourceEnabled } from '#lib/expansionStore.svelte.js';
+	import MovePicker from './moves/MovePicker.svelte';
+	import ActionRoll from './moves/ActionRoll.svelte';
+	import SpellRoll from './moves/SpellRoll.svelte';
+	import ProgressRoll from './moves/ProgressRoll.svelte';
+	import OracleRoll from './moves/OracleRoll.svelte';
+	import TableRoll from './moves/TableRoll.svelte';
+	import NoRollMove from './moves/NoRollMove.svelte';
 
 	// ---------------------------------------------------------------------------
 	// Props
@@ -118,15 +118,18 @@
 	let searchInputEl = $state<HTMLInputElement | null>(null);
 	let view = $state<'picker' | 'detail'>('picker');
 	let selectedId = $state<string | null>(null);
+	// The list view's search and filters: here, so they outlast a visit to a
+	// move and back (MovePicker binds them).
 	let search = $state('');
 	let activeCategories = $state(new Set<string>());
 	let rolling = $state(false);
 	let hideDisabled = $state(false);
 	let filtersOpen = $state(false);
 
-	// Detail view state
-	let selectedStat = $state('');
-	let adds = $state(0);
+	// Detail view state. Each kind of roll keeps its own inputs (the stat,
+	// adds, mana, odds; moves/*.svelte); `detailKey` remounts it, so they
+	// start afresh, whenever a move is opened.
+	let detailKey = $state(0);
 	// Endure Harm/Stress: the amount of harm/stress suffered. Defaults to the
 	// active foe's rank when a move is opened, but is editable so the player can
 	// set it "as appropriate to the situation" (a fall, a trap, no foe at all).
@@ -145,7 +148,7 @@
 	// (locks the amount and the button to prevent a double-apply). Reset when the
 	// move is (re)opened.
 	let harmApplied = $state(false);
-	// Declared here (before progressValue, rollStatusHtml, isOracleRollMove, oracleTable)
+	// Declared here (before progressValue, isOracleRollMove, oracleTable)
 	// so all derived values that reference it are in TDZ-safe order.
 	const selectedMove = $derived(selectedId ? (findMove(selectedId) ?? null) : null);
 	const isEndureMove = $derived(!!selectedMove && ENDURE_MOVES.has(selectedMove.id));
@@ -221,36 +224,6 @@
 		return Math.floor(ticks / 4);
 	});
 
-	// Prepare inline die icons (currentColor so they match the muted text)
-	const d6Icon = diceD6RawSvg.replace('<svg ', '<svg fill="currentColor" class="rs-die" ');
-	const d10Icon = diceD10RawSvg.replace('<svg ', '<svg fill="currentColor" class="rs-die" ');
-
-	// Roll formula shown in the status area between spinners and roll button
-	const rollStatusHtml = $derived.by(() => {
-		if (!selectedMove) return '';
-		const addsStr = (n: number) => (n !== 0 ? ` + adds[${n >= 0 ? '+' : ''}${n}]` : '');
-		if (selectedMove.progressTrack) {
-			return `progress[${progressValue}]${addsStr(adds)} vs ${d10Icon} &amp; ${d10Icon}`;
-		}
-		if (selectedMove.spellRoll) {
-			return `${d6Icon} + mana[${manaCommit}] + adds[${adds >= 0 ? '+' : ''}${adds}] vs difficulty[${spellDifficulty}] &amp; ${d10Icon}`;
-		}
-		if (selectedStat && ctx) {
-			// Number(): a character's data can come from a shared backup, and
-			// this string is rendered as HTML.
-			const val = Number((ctx.data as unknown as Record<string, unknown>)[selectedStat]) || 0;
-			return `${d6Icon} + ${escHtml(selectedStat)}[${val}]${addsStr(adds)} vs ${d10Icon} &amp; ${d10Icon}`;
-		}
-		if (isOracleRollMove && oracleTable.length) {
-			const threshold = oracleTable[selectedOddsIdx]?.value?.threshold ?? '?';
-			return `${d10Icon} &amp; ${d10Icon} &ge; odds[${threshold}]`;
-		}
-		if (selectedMove && isTableRollMove(selectedMove)) {
-			return `${d10Icon} &amp; ${d10Icon}`;
-		}
-		return '';
-	});
-
 	// Oracle roll move detection
 	type OracleOddsEntry = { topRange: number; value: { odds: string; threshold: number } };
 	const isOracleRollMove = $derived(
@@ -261,12 +234,6 @@
 			? (((selectedMove as Record<string, unknown>)['table'] as OracleOddsEntry[]) ?? [])
 			: ([] as OracleOddsEntry[]),
 	);
-
-	let spellDifficulty = $state(1);
-	let manaCommit = $state(0);
-	let selectedOddsIdx = $state(2); // default 50/50
-	let factorLevels = $state<Record<string, number>>({});
-	let factorsManuallySet = $state(false);
 
 	// ---------------------------------------------------------------------------
 	// Derived
@@ -288,16 +255,6 @@
 		return getActiveDebilityWarnings(selectedMove.id, ctx.data);
 	});
 
-	const filteredMoves = $derived(() => {
-		const q = search.trim().toLowerCase();
-		return moves.filter((m) => {
-			const catMatch = activeCategories.size === 0 || activeCategories.has(m.category);
-			const textMatch =
-				!q || m.name.toLowerCase().includes(q) || m.triggerShort.toLowerCase().includes(q);
-			return catMatch && textMatch;
-		});
-	});
-
 	// ---------------------------------------------------------------------------
 	// Category colour — from the extension manifest (each extension declares
 	// its own tint on its moveCategories entry). Falls back to --text-accent
@@ -305,30 +262,6 @@
 	// ---------------------------------------------------------------------------
 	function catColor(cat: string): string {
 		return moveCategoryMeta(cat)?.color ?? 'var(--text-accent)';
-	}
-
-	// ---------------------------------------------------------------------------
-	// Stat definitions (for display)
-	// ---------------------------------------------------------------------------
-	const STAT_COLORS: Record<string, string> = {
-		edge: 'var(--color-edge)',
-		heart: 'var(--color-heart)',
-		iron: 'var(--color-iron)',
-		shadow: 'var(--color-shadow)',
-		wits: 'var(--color-wits)',
-		health: 'var(--color-health)',
-		spirit: 'var(--color-spirit)',
-		supply: 'var(--color-supply)',
-		mana: 'var(--color-touched)',
-	};
-
-	function statColor(stat: string): string {
-		return STAT_COLORS[stat] ?? 'var(--text-accent)';
-	}
-
-	function statValue(stat: string): number | string {
-		if (!ctx) return '—';
-		return ((ctx.data as unknown as Record<string, unknown>)[stat] as number) ?? 0;
 	}
 
 	/** Current numeric value of a character resource, or undefined if no ctx. */
@@ -447,12 +380,7 @@
 		}
 		search = '';
 		activeCategories = new Set();
-		adds = 0;
-		spellDifficulty = 1;
-		manaCommit = 0;
-		selectedOddsIdx = 2;
-		factorLevels = {};
-		factorsManuallySet = false;
+		detailKey++;
 		loadMoves();
 		loadAssets();
 		dialogOpen = true;
@@ -469,21 +397,10 @@
 		selectedId = m.id;
 		picked = '';
 		view = 'detail';
-		adds = 0;
-		spellDifficulty = 1;
-		manaCommit = 0;
-		selectedOddsIdx = 2;
-		factorLevels = {};
-		factorsManuallySet = false;
+		detailKey++;
 		if (ENDURE_MOVES.has(m.id)) {
 			harmValue = harm ?? pctx.foeHarm ?? 1;
 			harmApplied = false;
-		}
-		// Auto-select first stat
-		if (m.stats && m.stats.length > 0) {
-			selectedStat = m.stats[0].stat;
-		} else {
-			selectedStat = '';
 		}
 	}
 
@@ -528,25 +445,12 @@
 	}
 
 	// ---------------------------------------------------------------------------
-	// Helpers
-	// ---------------------------------------------------------------------------
-	/** Group filtered moves by category, optionally hiding disabled ones. */
-	function movesByCategory(cat: string): MoveDefinition[] {
-		return filteredMoves().filter((m) => {
-			if (m.category !== cat) return false;
-			if (hideDisabled && moveFailReason(m)) return false;
-			return true;
-		});
-	}
-
-	// ---------------------------------------------------------------------------
 	// Action Roll (1d6 + stat + adds vs 2d10)
 	// ---------------------------------------------------------------------------
-	async function doActionRoll() {
+	async function doActionRoll(stat: string, adds: number) {
 		if (rolling || !ctx || !selectedMove) return;
 		rolling = true;
 
-		const stat = selectedStat;
 		// Number(): imported data is untrusted, and both values go into log HTML.
 		const sVal = Number((ctx.data as unknown as Record<string, unknown>)[stat]) || 0;
 		const aDie = rollDie(6);
@@ -653,7 +557,7 @@
 	// ---------------------------------------------------------------------------
 	// Progress Roll (progress score vs 2d10)
 	// ---------------------------------------------------------------------------
-	async function doProgressRoll() {
+	async function doProgressRoll(adds: number) {
 		if (rolling || !selectedMove) return;
 		rolling = true;
 
@@ -716,14 +620,20 @@
 	// ---------------------------------------------------------------------------
 	// Spell Roll (1d6 + adds vs difficulty + 1d10) — Cast Conclave Ritual
 	// ---------------------------------------------------------------------------
-	async function doSpellRoll() {
+	async function doSpellRoll({
+		adds,
+		mana,
+		difficulty: diff,
+	}: {
+		adds: number;
+		mana: number;
+		difficulty: number;
+	}) {
 		if (rolling || !ctx || !selectedMove) return;
 		rolling = true;
 
 		const aDie = rollDie(6);
 		const c1 = rollDie(10);
-		const diff = spellDifficulty;
-		const mana = manaCommit;
 		const total = aDie + adds + mana;
 
 		const hitsDiff = total > diff;
@@ -763,10 +673,8 @@
 		rolling = false;
 	}
 
-	async function doAskOracle() {
+	async function doAskOracle(entry: OracleOddsEntry) {
 		if (rolling || !oracleTable.length) return;
-		const entry = oracleTable[selectedOddsIdx];
-		if (!entry) return;
 		rolling = true;
 		const { odds, threshold } = entry.value;
 		const roll = rollDie(100);
@@ -857,75 +765,116 @@
 		close();
 		appendLog(resolveTitle(selectedMove), enriched, entryId);
 	}
-
-	// When factor levels change (user explicitly set), sync sum → spellDifficulty.
-	$effect(() => {
-		if (!factorsManuallySet) return;
-		spellDifficulty = Math.max(
-			1,
-			Object.values(factorLevels).reduce((s, v) => s + v, 0),
-		);
-	});
-
-	function setFactorLevel(ritualId: string, factorKey: string, level: number) {
-		factorsManuallySet = true;
-		factorLevels = { ...factorLevels, [`${ritualId}|${factorKey}`]: level };
-	}
-
-	// Auto-select first stat when move changes
-	$effect(() => {
-		if (selectedMove?.stats?.length) {
-			selectedStat = selectedMove.stats[0].stat;
-		}
-	});
 </script>
 
-<!-- A move's three outcomes as the detail view previews them. `tour` marks
-     the first view's block for the tutorials. -->
-{#snippet outcomesPreview(m: MoveDefinition, tour?: string)}
-	{#if m.strong || m.weak || m.miss}
-		<div class="md-outcomes" data-tour={tour}>
-			{#if m.strong}
-				<div class="md-outcome-section" style:--outcome-color="var(--color-success, #34d399)">
-					<div class="md-outcome-label md-outcome-strong">Strong Hit</div>
-					<div class="md-outcome-text">{@html displayHtml(m.strong)}</div>
-				</div>
-			{/if}
-			{#if m.weak}
-				<div class="md-outcome-section" style:--outcome-color="var(--color-momentum, #60a5fa)">
-					<div class="md-outcome-label md-outcome-weak">Weak Hit</div>
-					<div class="md-outcome-text">{@html displayHtml(m.weak)}</div>
-				</div>
-			{/if}
-			{#if m.miss}
-				<div class="md-outcome-section" style:--outcome-color="var(--color-danger, #ef4444)">
-					<div class="md-outcome-label md-outcome-miss">Miss</div>
-					<div class="md-outcome-text">{@html displayHtml(m.miss)}</div>
-				</div>
-			{/if}
+<!-- What every kind of move shows, handed to its roll component
+     (moves/*.svelte): above its inputs, the trigger, the vow or companion
+     chooser and Endure Harm's amount; below them, the notes; and in the
+     footer, the relevant assets and debilities. -->
+{#snippet detailLead()}
+	{#if selectedMove}
+		<!-- Trigger text -->
+		<div class="md-trigger" class:applied={isEndureMove && harmApplied}>
+			{@html resolvedTriggerHtml}
+		</div>
+
+		<!-- A move that acts on a vow or a companion asks which. -->
+		{#if chooseKind && ctx}
+			<div class="md-choose-row" data-tour="move-choose">
+				<span class="md-harm-label">{chooseKind === 'vow' ? 'Vow' : 'Companion'}</span>
+				{#if chooseOptions.length}
+					<Select
+						value={chosenId}
+						options={chooseOptions}
+						ariaLabel={chooseKind === 'vow' ? 'Vow' : 'Companion'}
+						class="md-choose-select"
+						onchange={(v) => (picked = String(v))}
+					/>
+				{:else}
+					<span class="md-harm-hint"
+						>{chooseKind === 'vow' ? 'No active vow.' : 'No companion.'}</span
+					>
+				{/if}
+			</div>
+		{/if}
+
+		<!-- Endure Harm/Stress: how much harm/stress this blow deals. Defaults to
+     the foe's rank; editable for "as appropriate to the situation". The
+     Apply button commits it to the character; then roll. -->
+		{#if isEndureMove}
+			<div class="md-harm-row" data-tour="move-harm">
+				<span class="md-harm-label">{harmWord}</span>
+				<button
+					class="md-adj"
+					onclick={() => (harmValue = Math.max(1, harmValue - 1))}
+					disabled={harmValue <= 1 || harmApplied}
+					aria-label="Decrease {harmWord.toLowerCase()}">−</button
+				>
+				<span class="md-harm-val">{harmValue}</span>
+				<button
+					class="md-adj"
+					onclick={() => (harmValue = Math.min(10, harmValue + 1))}
+					disabled={harmValue >= 10 || harmApplied}
+					aria-label="Increase {harmWord.toLowerCase()}">+</button
+				>
+				<button
+					class="md-harm-apply"
+					class:applied={harmApplied}
+					onclick={applyHarm}
+					disabled={harmApplied || !ctx}
+					use:tooltip={harmApplied
+						? 'Harm applied'
+						: `Apply ${harmValue} ${harmWord.toLowerCase()} to ${isCompanionHarm ? (companionOptions.find((o) => o.value === chosenCompanionId)?.label ?? 'the companion') : 'the character'}`}
+				>
+					{harmApplied ? 'Applied ✓' : 'Apply'}
+				</button>
+				<span class="md-harm-hint">foe's rank, or as appropriate</span>
+			</div>
+		{/if}
+	{/if}
+{/snippet}
+
+{#snippet detailNotes()}
+	<!-- Notes -->
+	{#if selectedMove?.notes}
+		<div class="md-notes">
+			<div class="md-notes-text">{@html moveMd(selectedMove, selectedMove.notes)}</div>
 		</div>
 	{/if}
 {/snippet}
 
-<!-- The Adds stepper, −5 to +5. `needsChar`: off without a character (an
-     action or spell roll); a progress roll needs none. -->
-{#snippet addsStepper(needsChar: boolean)}
-	<span class="md-adds-label">Adds</span>
-	<button
-		class="md-adj"
-		onclick={() => (adds = Math.max(-5, adds - 1))}
-		disabled={rolling || (needsChar && !ctx) || adds <= -5}
-		aria-label="Decrease adds">−</button
-	>
-	<span class="md-adds-val" class:positive={adds > 0} class:negative={adds < 0}
-		>{adds >= 0 ? '+' : ''}{adds}</span
-	>
-	<button
-		class="md-adj"
-		onclick={() => (adds = Math.min(5, adds + 1))}
-		disabled={rolling || (needsChar && !ctx) || adds >= 5}
-		aria-label="Increase adds">+</button
-	>
+{#snippet detailAside()}
+	<!-- Relevant Assets -->
+	{#if ctx && relevantAbilities.length > 0}
+		<div class="md-relevant-assets">
+			<span class="md-relevant-label">Relevant Assets</span>
+			<div class="md-relevant-tags">
+				{#each relevantAbilities as ra (`${ra.assetId}-${ra.abilityIndex}`)}
+					<div
+						class="md-relevant-tag"
+						use:tooltip={{ text: stripHtml(ra.abilityText), placement: 'above' }}
+					>
+						<span class="md-relevant-check">✓</span>
+						{ra.assetName} #{ra.abilityIndex + 1}
+					</div>
+				{/each}
+			</div>
+		</div>
+	{/if}
+
+	<!-- Debility Warnings -->
+	{#if ctx && debilityWarnings.length > 0}
+		<div class="md-debility-bar">
+			<span class="md-debility-label">Debilities</span>
+			<div class="md-debility-tags">
+				{#each debilityWarnings as w (w.key)}
+					<div class="md-debility-tag" use:tooltip={{ text: w.penalty, placement: 'above' }}>
+						{w.label}
+					</div>
+				{/each}
+			</div>
+		</div>
+	{/if}
 {/snippet}
 
 <!-- =========================================================================
@@ -951,117 +900,20 @@
 			}}
 		>
 			{#if view === 'picker'}
-				<!-- ── Picker view ────────────────────────────────────────────────────── -->
-
-				<DialogHeader title={headingText('Moves')} onclose={close} />
-
-				<!-- Controls -->
-				<div class="md-controls" data-tour="moves-search">
-					<FilterBar
-						bind:search
-						bind:active={activeCategories}
-						bind:filtersOpen
-						bind:inputEl={searchInputEl}
-						placeholder="Search moves…"
-						categories={categories.map((c) => ({ key: c, label: c, color: catColor(c) }))}
-					>
-						{#snippet trailing()}
-							<button
-								class="md-hide-disabled-btn"
-								class:md-hide-disabled-btn--active={hideDisabled}
-								use:tooltip={hideDisabled ? 'Show all moves' : 'Hide unavailable moves'}
-								onclick={() => (hideDisabled = !hideDisabled)}
-								aria-label={hideDisabled ? 'Show all moves' : 'Hide unavailable moves'}
-							>
-								{#if hideDisabled}
-									<svg
-										xmlns="http://www.w3.org/2000/svg"
-										width="16"
-										height="16"
-										viewBox="0 0 24 24"
-										fill="none"
-										stroke="currentColor"
-										stroke-width="2"
-										stroke-linecap="round"
-										stroke-linejoin="round"
-										><path
-											d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"
-										/><path
-											d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"
-										/><line x1="1" y1="1" x2="23" y2="23" /><path
-											d="M14.12 14.12a3 3 0 1 1-4.24-4.24"
-										/></svg
-									>
-								{:else}
-									<svg
-										xmlns="http://www.w3.org/2000/svg"
-										width="16"
-										height="16"
-										viewBox="0 0 24 24"
-										fill="none"
-										stroke="currentColor"
-										stroke-width="2"
-										stroke-linecap="round"
-										stroke-linejoin="round"
-										><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle
-											cx="12"
-											cy="12"
-											r="3"
-										/></svg
-									>
-								{/if}
-							</button>
-						{/snippet}
-					</FilterBar>
-				</div>
-
-				<!-- Tile grid grouped by category -->
-				<div class="md-body">
-					{#if moves.length === 0}
-						<div class="md-loading"><LoadingSpinner label="Loading moves…" /></div>
-					{:else}
-						{@const list = filteredMoves()}
-						{#if list.length === 0}
-							<div class="md-empty">No moves match.</div>
-						{:else}
-							{#each categories as cat (cat)}
-								{@const catMoves = movesByCategory(cat)}
-								{#if catMoves.length > 0}
-									<div class="md-category-header" style:--ccolor={catColor(cat)}>{cat}</div>
-									<div class="md-grid">
-										{#each catMoves as move (move.id)}
-											{@const fail = moveFailReason(move)}
-											<button
-												class="md-tile"
-												class:md-tile--dimmed={!!fail}
-												data-tour={`move-${move.id.split('/').pop()}`}
-												style:--tcolor={catColor(move.category)}
-												use:tooltip={{ text: fail ?? move.triggerShort }}
-												onclick={() => {
-													if (!fail) selectMove(move);
-												}}
-											>
-												<div class="md-tile-stripe"></div>
-												<div class="md-tile-body">
-													<div class="md-tile-name-row">
-														<span class="md-tile-icon" aria-hidden="true">
-															{@html moveCategoryIcon(move.category)}
-														</span>
-														<div class="md-tile-name">{move.name}</div>
-													</div>
-													<div class="md-tile-desc">{move.triggerShort}</div>
-												</div>
-											</button>
-										{/each}
-									</div>
-								{/if}
-							{/each}
-						{/if}
-					{/if}
-				</div>
+				<MovePicker
+					{moves}
+					{categories}
+					bind:search
+					bind:active={activeCategories}
+					bind:filtersOpen
+					bind:hideDisabled
+					bind:inputEl={searchInputEl}
+					failReason={moveFailReason}
+					{catColor}
+					onselect={selectMove}
+					onclose={close}
+				/>
 			{:else if view === 'detail' && selectedMove}
-				<!-- ── Detail view ───────────────────────────────────────────────────── -->
-
 				<DialogHeader title={selectedMove.name} detail>
 					{#snippet leading()}
 						<span
@@ -1082,373 +934,88 @@
 				<!-- svelte-ignore a11y_click_events_have_key_events -->
 				<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 				<div class="md-body md-body--detail" role="region" onclick={handleDetailClick}>
-					<!-- ── Scrollable read area ── -->
-					<div class="md-detail-scroll">
-						<!-- Trigger text -->
-						<div class="md-trigger" class:applied={isEndureMove && harmApplied}>
-							{@html resolvedTriggerHtml}
-						</div>
-
-						<!-- A move that acts on a vow or a companion asks which. -->
-						{#if chooseKind && ctx}
-							<div class="md-choose-row" data-tour="move-choose">
-								<span class="md-harm-label">{chooseKind === 'vow' ? 'Vow' : 'Companion'}</span>
-								{#if chooseOptions.length}
-									<Select
-										value={chosenId}
-										options={chooseOptions}
-										ariaLabel={chooseKind === 'vow' ? 'Vow' : 'Companion'}
-										class="md-choose-select"
-										onchange={(v) => (picked = String(v))}
-									/>
-								{:else}
-									<span class="md-harm-hint"
-										>{chooseKind === 'vow' ? 'No active vow.' : 'No companion.'}</span
-									>
-								{/if}
-							</div>
-						{/if}
-
-						<!-- Endure Harm/Stress: how much harm/stress this blow deals. Defaults to
-				     the foe's rank; editable for "as appropriate to the situation". The
-				     Apply button commits it to the character; then roll. -->
-						{#if isEndureMove}
-							<div class="md-harm-row" data-tour="move-harm">
-								<span class="md-harm-label">{harmWord}</span>
-								<button
-									class="md-adj"
-									onclick={() => (harmValue = Math.max(1, harmValue - 1))}
-									disabled={harmValue <= 1 || harmApplied}
-									aria-label="Decrease {harmWord.toLowerCase()}">−</button
-								>
-								<span class="md-harm-val">{harmValue}</span>
-								<button
-									class="md-adj"
-									onclick={() => (harmValue = Math.min(10, harmValue + 1))}
-									disabled={harmValue >= 10 || harmApplied}
-									aria-label="Increase {harmWord.toLowerCase()}">+</button
-								>
-								<button
-									class="md-harm-apply"
-									class:applied={harmApplied}
-									onclick={applyHarm}
-									disabled={harmApplied || !ctx}
-									use:tooltip={harmApplied
-										? 'Harm applied'
-										: `Apply ${harmValue} ${harmWord.toLowerCase()} to ${isCompanionHarm ? (companionOptions.find((o) => o.value === chosenCompanionId)?.label ?? 'the companion') : 'the character'}`}
-								>
-									{harmApplied ? 'Applied ✓' : 'Apply'}
-								</button>
-								<span class="md-harm-hint">foe's rank, or as appropriate</span>
-							</div>
-						{/if}
-
-						<!-- ── Standard action move ── -->
+					{#key detailKey}
 						{#if hasRollableStats(selectedMove)}
-							<!-- Stat picker -->
-							{#if selectedMove.stats && selectedMove.stats.length > 0}
-								<div class="md-stat-list" data-tour="move-stats">
-									{#each selectedMove.stats as s (s.stat)}
-										<button
-											class="md-stat-row-btn"
-											class:selected={selectedStat === s.stat}
-											style:--scolor={statColor(s.stat)}
-											onclick={() => (selectedStat = s.stat)}
-											disabled={rolling || !ctx}
-										>
-											<span class="md-stat-check" aria-hidden="true"
-												>{selectedStat === s.stat ? '✔' : ''}</span
-											>
-											<span class="md-sdesc">{s.desc}</span>
-											<span class="md-stat-chip" style:--scolor={statColor(s.stat)}>
-												<span class="md-sname">{s.stat}</span>
-												<span class="md-sval">+{statValue(s.stat)}</span>
-											</span>
-										</button>
-									{/each}
-								</div>
-							{/if}
-							<!-- Outcomes -->
-							{@render outcomesPreview(selectedMove, 'move-outcomes')}
-
-							<!-- ── Spell roll move ── -->
+							<ActionRoll
+								move={selectedMove}
+								{ctx}
+								{rolling}
+								fail={moveFailReason(selectedMove)}
+								display={displayHtml}
+								lead={detailLead}
+								notes={detailNotes}
+								aside={detailAside}
+								onroll={doActionRoll}
+								onback={backToPicker}
+								onclose={close}
+							/>
 						{:else if isSpellRollMove(selectedMove)}
-							{@render outcomesPreview(selectedMove)}
-							<!-- Difficulty factors collapsible -->
-							{#if pctx.ritualAssets && pctx.ritualAssets.length > 0}
-								<details class="md-factors">
-									<summary class="md-factors-summary">
-										Difficulty Factors
-										{#if factorsManuallySet}
-											<span class="md-factors-total">= {spellDifficulty}</span>
-										{/if}
-									</summary>
-									{#each pctx.ritualAssets as ritual (ritual.id)}
-										{#if pctx.ritualAssets.length > 1}
-											<div class="md-factors-ritual-name">{ritual.name}</div>
-										{/if}
-										{#each ritual.inspectionFactors as factor (factor.key)}
-											{@const levelKey = `${ritual.id}|${factor.key}`}
-											{@const currentLevel = factorLevels[levelKey] ?? 0}
-											<div class="md-factor">
-												<div class="md-factor-header">
-													<span class="md-factor-name">{factor.name}</span>
-													<div class="md-factor-levels">
-														{#each [0, 1, 2] as lvl}
-															<button
-																class="md-factor-lvl"
-																class:active={currentLevel === lvl}
-																onclick={() => setFactorLevel(ritual.id, factor.key, lvl)}
-																>{lvl}</button
-															>
-														{/each}
-													</div>
-												</div>
-												<div class="md-factor-desc">{factor.levels[currentLevel]}</div>
-											</div>
-										{/each}
-									{/each}
-								</details>
-							{/if}
-
-							<!-- ── Progress move ── -->
+							<SpellRoll
+								move={selectedMove}
+								{ctx}
+								{rolling}
+								ritualAssets={pctx.ritualAssets ?? []}
+								display={displayHtml}
+								lead={detailLead}
+								notes={detailNotes}
+								aside={detailAside}
+								onroll={doSpellRoll}
+								onback={backToPicker}
+								onclose={close}
+							/>
 						{:else if isProgressMove(selectedMove)}
-							{@render outcomesPreview(selectedMove)}
-
-							<!-- ── Ask the Oracle ── -->
+							<ProgressRoll
+								move={selectedMove}
+								progress={progressValue}
+								{rolling}
+								display={displayHtml}
+								lead={detailLead}
+								notes={detailNotes}
+								aside={detailAside}
+								onroll={doProgressRoll}
+								onback={backToPicker}
+								onclose={close}
+							/>
 						{:else if isOracleRollMove}
-							<div class="md-stat-list">
-								{#each oracleTable as entry, i (entry.value.odds)}
-									<button
-										class="md-stat-row-btn"
-										class:selected={selectedOddsIdx === i}
-										style="--scolor: var(--color-accent, #f59e0b)"
-										onclick={() => (selectedOddsIdx = i)}
-									>
-										<span class="md-stat-check" aria-hidden="true"
-											>{selectedOddsIdx === i ? '\u2714' : ''}</span
-										>
-										<span class="md-sdesc">{entry.value.odds}</span>
-										<span class="md-oracle-threshold">{entry.value.threshold}</span>
-									</button>
-								{/each}
-							</div>
-
-							<!-- ── Table-roll move ── -->
+							<OracleRoll
+								table={oracleTable}
+								{rolling}
+								lead={detailLead}
+								notes={detailNotes}
+								aside={detailAside}
+								onroll={doAskOracle}
+								onback={backToPicker}
+								onclose={close}
+							/>
 						{:else if isTableRollMove(selectedMove)}
-							{@const tableEntries =
-								((selectedMove as Record<string, unknown>)['table'] as Array<{
-									topRange: number;
-									value: string;
-								}>) ?? []}
-							{#if tableEntries.length > 0}
-								<div class="md-table-list">
-									{#each tableEntries as entry, i (entry.topRange)}
-										{@const prevTop = i === 0 ? 0 : tableEntries[i - 1].topRange}
-										{@const rangeLabel =
-											prevTop + 1 === entry.topRange
-												? `${entry.topRange}`
-												: `${prevTop + 1}\u2013${entry.topRange}`}
-										<div class="md-table-row">
-											<span class="md-table-range">{rangeLabel}</span>
-											<span class="md-table-value">{@html displayHtml(entry.value)}</span>
-										</div>
-									{/each}
-								</div>
-							{/if}
-
-							<!-- ── No-roll move ── -->
-						{:else if isNoRollMove(selectedMove)}
-							{@render outcomesPreview(selectedMove)}
-						{/if}
-
-						<!-- Notes -->
-						{#if selectedMove.notes}
-							<div class="md-notes">
-								<div class="md-notes-text">{@html moveMd(selectedMove, selectedMove.notes)}</div>
-							</div>
-						{/if}
-					</div>
-					<!-- end md-detail-scroll -->
-
-					<!-- ── Sticky action footer ── -->
-					<div class="md-detail-footer">
-						<!-- Relevant Assets -->
-						{#if ctx && relevantAbilities.length > 0}
-							<div class="md-relevant-assets">
-								<span class="md-relevant-label">Relevant Assets</span>
-								<div class="md-relevant-tags">
-									{#each relevantAbilities as ra (`${ra.assetId}-${ra.abilityIndex}`)}
-										<div
-											class="md-relevant-tag"
-											use:tooltip={{ text: stripHtml(ra.abilityText), placement: 'above' }}
-										>
-											<span class="md-relevant-check">✓</span>
-											{ra.assetName} #{ra.abilityIndex + 1}
-										</div>
-									{/each}
-								</div>
-							</div>
-						{/if}
-
-						<!-- Debility Warnings -->
-						{#if ctx && debilityWarnings.length > 0}
-							<div class="md-debility-bar">
-								<span class="md-debility-label">Debilities</span>
-								<div class="md-debility-tags">
-									{#each debilityWarnings as w (w.key)}
-										<div
-											class="md-debility-tag"
-											use:tooltip={{ text: w.penalty, placement: 'above' }}
-										>
-											{w.label}
-										</div>
-									{/each}
-								</div>
-							</div>
-						{/if}
-
-						{#if hasRollableStats(selectedMove)}
-							{@const fail = moveFailReason(selectedMove)}
-							<div class="md-footer-top">
-								<div class="md-adds-row">
-									{@render addsStepper(true)}
-								</div>
-								<div class="md-roll-status" aria-live="polite">{@html rollStatusHtml}</div>
-							</div>
-							<div class="md-footer-btns">
-								<button class="btn back-btn" onclick={backToPicker} style="margin-right: auto"
-									>Back</button
-								>
-								<button class="btn" onclick={close}>Close</button>
-								<span use:tooltip={{ text: fail ?? '' }} style="display: inline-flex;">
-									<button
-										class="btn btn-primary md-roll-btn"
-										onclick={doActionRoll}
-										data-tour="move-roll"
-										disabled={rolling || !ctx || !!fail}
-									>
-										{rolling ? 'Rolling…' : 'Roll Move'}
-									</button>
-								</span>
-							</div>
-						{:else if isSpellRollMove(selectedMove)}
-							<div class="md-footer-top">
-								<div class="md-adds-row">
-									{@render addsStepper(true)}
-									<span class="md-adds-label md-adds-label--gap">Mana</span>
-									<button
-										class="md-adj"
-										onclick={() => (manaCommit = Math.max(0, manaCommit - 1))}
-										disabled={rolling || manaCommit <= 0}
-										aria-label="Decrease mana">−</button
-									>
-									<span class="md-adds-val" class:positive={manaCommit > 0}>{manaCommit}</span>
-									<button
-										class="md-adj"
-										onclick={() =>
-											(manaCommit = Math.min(
-												parseInt(ctx?.data?.globalValues?.['mana'] ?? '0'),
-												manaCommit + 1,
-											))}
-										disabled={rolling ||
-											manaCommit >= parseInt(ctx?.data?.globalValues?.['mana'] ?? '0')}
-										aria-label="Increase mana">+</button
-									>
-									<span class="md-adds-label md-adds-label--gap">Difficulty</span>
-									<button
-										class="md-adj"
-										onclick={() => (spellDifficulty = Math.max(1, spellDifficulty - 1))}
-										disabled={rolling || spellDifficulty <= 1}
-										aria-label="Decrease difficulty">−</button
-									>
-									<span class="md-adds-val">{spellDifficulty}</span>
-									<button
-										class="md-adj"
-										onclick={() => (spellDifficulty = Math.min(10, spellDifficulty + 1))}
-										disabled={rolling || spellDifficulty >= 10}
-										aria-label="Increase difficulty">+</button
-									>
-								</div>
-								<div class="md-roll-status" aria-live="polite">{@html rollStatusHtml}</div>
-							</div>
-							<div class="md-footer-btns">
-								<button class="btn back-btn" onclick={backToPicker} style="margin-right: auto"
-									>Back</button
-								>
-								<button class="btn" onclick={close}>Close</button>
-								<button
-									class="btn btn-primary md-roll-btn md-roll-btn--spell"
-									onclick={doSpellRoll}
-									disabled={rolling || !ctx}
-								>
-									{rolling ? 'Rolling…' : 'Roll Move'}
-								</button>
-							</div>
-						{:else if isProgressMove(selectedMove)}
-							<div class="md-footer-top">
-								<div class="md-adds-row">
-									{@render addsStepper(false)}
-								</div>
-								<div class="md-roll-status" aria-live="polite">{@html rollStatusHtml}</div>
-							</div>
-							<div class="md-footer-btns">
-								<button class="btn back-btn" onclick={backToPicker} style="margin-right: auto"
-									>Back</button
-								>
-								<button class="btn" onclick={close}>Close</button>
-								<button
-									class="btn btn-primary md-roll-btn"
-									onclick={doProgressRoll}
-									disabled={rolling}
-								>
-									{rolling ? 'Rolling…' : 'Roll Move'}
-								</button>
-							</div>
-						{:else if isOracleRollMove}
-							<div class="md-footer-btns">
-								<button class="btn back-btn" onclick={backToPicker}>Back</button>
-								<div class="md-roll-status" aria-live="polite">{@html rollStatusHtml}</div>
-								<button class="btn" onclick={close}>Close</button>
-								<button class="btn btn-primary md-roll-btn" onclick={doAskOracle} disabled={rolling}
-									>{rolling ? 'Rolling…' : 'Roll Move'}</button
-								>
-							</div>
-						{:else if isTableRollMove(selectedMove)}
-							<div class="md-footer-btns">
-								<button class="btn back-btn" onclick={backToPicker}>Back</button>
-								<div class="md-roll-status" aria-live="polite">{@html rollStatusHtml}</div>
-								<button class="btn" onclick={close}>Close</button>
-								<button
-									class="btn btn-primary md-roll-btn"
-									onclick={doTableRoll}
-									disabled={rolling || !ctx}>{rolling ? 'Rolling…' : 'Roll Move'}</button
-								>
-							</div>
-						{:else if isNoRollMove(selectedMove)}
-							<div class="md-footer-btns">
-								<button class="btn back-btn" onclick={backToPicker} style="margin-right: auto"
-									>Back</button
-								>
-								{#if selectedMove['logBody'] || USE_MOVES.has(selectedMove.id)}
-									<button
-										class="btn btn-primary md-roll-btn md-roll-btn--full"
-										disabled={selectedMove.id === 'move/forsake-your-vow' && !chosenVow}
-										onclick={doApplyNoRollMove}>Use Move</button
-									>
-								{/if}
-								<button class="btn" onclick={close}>Close</button>
-							</div>
+							<TableRoll
+								move={selectedMove}
+								{ctx}
+								{rolling}
+								display={displayHtml}
+								lead={detailLead}
+								notes={detailNotes}
+								aside={detailAside}
+								onroll={doTableRoll}
+								onback={backToPicker}
+								onclose={close}
+							/>
 						{:else}
-							<div class="md-footer-btns">
-								<button class="btn back-btn" onclick={backToPicker} style="margin-right: auto"
-									>Back</button
-								>
-								<button class="btn" onclick={close}>Close</button>
-							</div>
+							<!-- What's left takes no roll (isNoRollMove). -->
+							<NoRollMove
+								move={selectedMove}
+								usable={!!selectedMove['logBody'] || USE_MOVES.has(selectedMove.id)}
+								useDisabled={selectedMove.id === 'move/forsake-your-vow' && !chosenVow}
+								display={displayHtml}
+								lead={detailLead}
+								notes={detailNotes}
+								aside={detailAside}
+								onuse={doApplyNoRollMove}
+								onback={backToPicker}
+								onclose={close}
+							/>
 						{/if}
-					</div>
-					<!-- end md-detail-footer -->
+					{/key}
 				</div>
 			{/if}
 		</Dialog.Content>
@@ -1519,39 +1086,8 @@
 		fill: currentColor;
 	}
 
-	/* ── Controls (search + category tags) ─────────────────────────────── */
-	.md-controls {
-		padding: 8px 14px 6px;
-		border-bottom: 1px solid var(--border);
-		flex-shrink: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 6px;
-	}
-	.md-hide-disabled-btn {
-		background: transparent;
-		border: 1px solid transparent;
-		color: var(--text-dimmer);
-		cursor: pointer;
-		padding: 3px 5px;
-		border-radius: 3px;
-		display: flex;
-		align-items: center;
-		flex-shrink: 0;
-		transition:
-			color 0.15s,
-			border-color 0.15s;
-	}
-	.md-hide-disabled-btn:hover {
-		color: var(--text);
-		border-color: var(--border-mid);
-	}
-	.md-hide-disabled-btn--active {
-		color: var(--text-accent);
-	}
-
 	/* ── Scrollable body ─────────────────────────────────────────────────── */
-	.md-body {
+	:global(.moves-dialog .md-body) {
 		flex: 1;
 		overflow-y: auto;
 		overscroll-behavior: contain;
@@ -1566,7 +1102,7 @@
 		padding: 0;
 	}
 
-	.md-detail-scroll {
+	:global(.moves-dialog .md-detail-scroll) {
 		flex: 1;
 		overflow-y: auto;
 		overscroll-behavior: contain;
@@ -1577,7 +1113,7 @@
 		gap: 10px;
 	}
 
-	.md-detail-footer {
+	:global(.moves-dialog .md-detail-footer) {
 		flex-shrink: 0;
 		border-top: 1px solid var(--border);
 		padding: 10px 14px;
@@ -1587,131 +1123,18 @@
 		background: var(--bg-card);
 	}
 
-	.md-footer-top {
+	:global(.moves-dialog .md-footer-top) {
 		display: flex;
 		align-items: center;
 		flex-wrap: wrap;
 		gap: 8px;
 	}
 
-	.md-footer-btns {
+	:global(.moves-dialog .md-footer-btns) {
 		display: flex;
 		align-items: center;
 		justify-content: flex-end;
 		gap: 8px;
-	}
-
-	.md-loading,
-	.md-empty {
-		font-family: var(--font-ui);
-		font-size: 0.78rem;
-		color: var(--text-dimmer);
-		text-align: center;
-		padding: 2rem 1rem;
-	}
-
-	/* ── Category headers ───────────────────────────────────────────────── */
-	.md-category-header {
-		font-family: var(--font-ui);
-		font-size: 0.62rem;
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--ccolor, var(--text-dimmer));
-		padding: 10px 0 4px;
-	}
-	.md-category-header:first-child {
-		padding-top: 0;
-	}
-
-	/* ── Tile grid ───────────────────────────────────────────────────────── */
-	.md-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-		gap: 6px;
-		margin-bottom: 4px;
-	}
-	.md-tile {
-		display: flex;
-		flex-direction: row;
-		align-items: stretch;
-		text-align: left;
-		background: var(--bg-control);
-		border: 1px solid var(--border);
-		border-radius: 6px;
-		overflow: hidden;
-		cursor: pointer;
-		padding: 0;
-		color: var(--text);
-		font-family: var(--font-ui);
-		transition:
-			background 0.12s,
-			border-color 0.12s;
-	}
-	.md-tile:hover {
-		background: var(--bg-hover);
-		border-color: var(--tcolor, var(--border-mid));
-	}
-	.md-tile--dimmed,
-	.md-tile:disabled {
-		opacity: 0.45;
-		cursor: not-allowed;
-	}
-	.md-tile--dimmed:hover:not(:disabled) {
-		opacity: 0.65;
-	}
-
-	.md-tile-stripe {
-		width: 4px;
-		flex-shrink: 0;
-		background: var(--tcolor, var(--text-accent));
-	}
-	.md-tile-body {
-		padding: 6px 8px;
-		flex: 1;
-		min-width: 0;
-	}
-	/* Name row — small category glyph inline before the name, tinted with the
-	   category colour. Matches the asset picker tile (icon next to the header,
-	   not a full-height left column). */
-	.md-tile-name-row {
-		display: flex;
-		align-items: center;
-		gap: 6px;
-		min-width: 0;
-		margin-bottom: 2px;
-	}
-	.md-tile-icon {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 15px;
-		height: 15px;
-		flex-shrink: 0;
-		color: var(--tcolor, var(--text-muted));
-	}
-	.md-tile-icon :global(svg) {
-		width: 15px;
-		height: 15px;
-		fill: currentColor;
-	}
-	.md-tile-name {
-		flex: 1;
-		min-width: 0;
-		font-size: 0.72rem;
-		font-weight: 700;
-		line-height: 1.2;
-		color: var(--text);
-	}
-	.md-tile-desc {
-		font-size: 0.62rem;
-		color: var(--text-dimmer);
-		line-height: 1.3;
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		line-clamp: 2;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
 	}
 
 	/* ── Detail view ─────────────────────────────────────────────────────── */
@@ -1739,12 +1162,12 @@
 	}
 
 	/* ── Stat picker ─────────────────────────────────────────────────────── */
-	.md-stat-list {
+	:global(.moves-dialog .md-stat-list) {
 		display: flex;
 		flex-direction: column;
 		gap: 3px;
 	}
-	.md-stat-row-btn {
+	:global(.moves-dialog .md-stat-row-btn) {
 		display: flex;
 		align-items: center;
 		gap: 8px;
@@ -1760,20 +1183,20 @@
 			border-color 0.12s;
 		text-align: left;
 	}
-	.md-stat-row-btn:hover:not(:disabled):not(.selected) {
+	:global(.moves-dialog .md-stat-row-btn:hover:not(:disabled):not(.selected)) {
 		background: var(--bg-hover);
 		border-color: var(--border-mid);
 	}
-	.md-stat-row-btn.selected {
+	:global(.moves-dialog .md-stat-row-btn.selected) {
 		background: color-mix(in srgb, var(--scolor) 10%, var(--bg-control));
 		border-color: var(--scolor);
 	}
-	.md-stat-row-btn:disabled {
+	:global(.moves-dialog .md-stat-row-btn:disabled) {
 		opacity: 0.4;
 		cursor: not-allowed;
 	}
 
-	.md-stat-check {
+	:global(.moves-dialog .md-stat-check) {
 		width: 16px;
 		flex-shrink: 0;
 		font-size: 0.7rem;
@@ -1781,7 +1204,7 @@
 		text-align: center;
 	}
 
-	.md-sdesc {
+	:global(.moves-dialog .md-sdesc) {
 		flex: 1;
 		font-family: var(--font-ui);
 		font-size: 0.78rem;
@@ -1789,44 +1212,19 @@
 		line-height: 1.3;
 	}
 
-	.md-stat-chip {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 4px;
-		min-width: 80px;
-		padding: 2px 8px;
-		border-radius: 4px;
-		background: color-mix(in srgb, var(--scolor) 12%, var(--bg-control));
-		border: 1px solid color-mix(in srgb, var(--scolor) 30%, transparent);
-		color: var(--scolor);
-		flex-shrink: 0;
-	}
-	.md-sname {
-		font-size: 0.58rem;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
-		line-height: 1;
-	}
-	.md-sval {
-		font-size: 0.85rem;
-		font-weight: 700;
-		line-height: 1;
-	}
-
 	/* ── Action row (adds + roll button) ─────────────────────────────────── */
-	.md-adds-row {
+	:global(.moves-dialog .md-adds-row) {
 		display: flex;
 		align-items: center;
 		gap: 6px;
 	}
-	.md-adds-label {
+	:global(.moves-dialog .md-adds-label) {
 		font-family: var(--font-ui);
 		font-size: 0.75rem;
 		color: var(--text-muted);
 		min-width: 28px;
 	}
-	.md-adj {
+	:global(.moves-dialog .md-adj) {
 		width: 22px;
 		height: 22px;
 		padding: 0;
@@ -1842,16 +1240,16 @@
 		color: var(--text);
 		line-height: 1;
 	}
-	.md-adj:disabled {
+	:global(.moves-dialog .md-adj:disabled) {
 		opacity: 0.35;
 		cursor: not-allowed;
 	}
-	.md-adj:not(:disabled):hover {
+	:global(.moves-dialog .md-adj:not(:disabled):hover) {
 		background: var(--bg-hover);
 		border-color: var(--border-mid);
 	}
 
-	.md-adds-val {
+	:global(.moves-dialog .md-adds-val) {
 		min-width: 28px;
 		text-align: center;
 		font-family: var(--font-ui);
@@ -1860,10 +1258,10 @@
 		font-variant-numeric: tabular-nums;
 		color: var(--text);
 	}
-	.md-adds-val.positive {
+	:global(.moves-dialog .md-adds-val.positive) {
 		color: var(--color-success);
 	}
-	.md-adds-val.negative {
+	:global(.moves-dialog .md-adds-val.negative) {
 		color: var(--color-danger);
 	}
 
@@ -1939,14 +1337,14 @@
 	/* ── Progress row ────────────────────────────────────────────────────── */
 
 	/* ── Roll button ─────────────────────────────────────────────────────── */
-	.md-roll-btn {
+	:global(.moves-dialog .md-roll-btn) {
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
 		padding: 5px 16px;
 	}
 	/* Roll status — left side of footer-btns row, expands to fill space */
-	.md-roll-status {
+	:global(.moves-dialog .md-roll-status) {
 		flex: 1;
 		min-width: 0;
 		text-align: left;
@@ -1967,90 +1365,6 @@
 		vertical-align: -0.15em;
 	}
 
-	/* ── Ask the Oracle odds selection ───────────────────────── */
-	.md-oracle-threshold {
-		margin-left: auto;
-		font-size: 0.8rem;
-		font-weight: 600;
-		color: var(--text-muted);
-		min-width: 2.5em;
-		text-align: right;
-	}
-	.md-stat-row-btn.selected .md-oracle-threshold {
-		color: var(--scolor);
-	}
-	/* Roll formula elements */
-
-	/* ── Outcomes (no-roll moves) ────────────────────────────────────────── */
-	.md-outcomes {
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-	}
-	.md-outcome-section {
-		padding: 6px 8px;
-		border-left: 3px solid var(--outcome-color, var(--border));
-		border-radius: 0 4px 4px 0;
-		background: var(--bg-inset);
-	}
-	.md-outcome-label {
-		font-family: var(--font-ui);
-		font-size: 0.65rem;
-		font-weight: 700;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
-		margin-bottom: 3px;
-	}
-	.md-outcome-strong {
-		color: var(--color-success, #34d399);
-	}
-	.md-outcome-weak {
-		color: var(--color-momentum, #60a5fa);
-	}
-	.md-outcome-miss {
-		color: var(--color-danger, #ef4444);
-	}
-	.md-outcome-text {
-		font-family: var(--font-ui);
-		font-size: 0.76rem;
-		color: var(--text-muted);
-		line-height: 1.5;
-	}
-	.md-outcome-text :global(.log-only) {
-		display: none;
-	}
-	/* renderRich wraps prose in <p>; zero the browser default so spacing matches
-	   the old inline output (last-child flush to the container). */
-	.md-outcome-text :global(p) {
-		margin: 0 0 4px;
-	}
-	.md-outcome-text :global(p:last-child) {
-		margin-bottom: 0;
-	}
-	.md-outcome-text :global(strong) {
-		color: var(--text);
-		font-weight: 600;
-	}
-	.md-outcome-text :global(ul) {
-		margin: 3px 0;
-		padding-left: 1.3em;
-	}
-	.md-outcome-text :global(li) {
-		margin-bottom: 2px;
-	}
-	.md-outcome-text :global(a) {
-		color: var(--text-accent);
-		text-decoration: underline;
-		cursor: pointer;
-	}
-	/* Value links are inert in an outcome preview: they come alive in the log,
-	   once the roll is made. Move and oracle links stay live. */
-	.md-outcome-text :global(a.cmd-link:not([data-verb])) {
-		pointer-events: none;
-		cursor: default;
-		text-decoration: none;
-	}
-
 	/* The vow or companion a move acts on. */
 	.md-choose-row {
 		display: flex;
@@ -2061,44 +1375,6 @@
 	.md-choose-row :global(.md-choose-select) {
 		flex: 1;
 		min-width: 0;
-	}
-
-	/* Harm placeholder: no foe context — player must resolve manually */
-	.md-outcome-text :global(.harm-note) {
-		font-style: italic;
-		color: var(--text-dimmer);
-	}
-
-	/* ── Inline table (tableRoll moves) ───────────────────────────────────── */
-	.md-table-list {
-		display: flex;
-		flex-direction: column;
-		gap: 2px;
-		margin: 8px 0;
-	}
-	.md-table-row {
-		display: grid;
-		grid-template-columns: 3.5rem 1fr;
-		gap: 8px;
-		font-size: 0.8rem;
-		line-height: 1.4;
-		padding: 4px 0;
-		border-bottom: 1px solid var(--border);
-	}
-	.md-table-row:last-child {
-		border-bottom: none;
-	}
-	.md-table-range {
-		color: var(--text-dimmer);
-		font-size: 0.75rem;
-		text-align: right;
-		padding-right: 4px;
-		white-space: nowrap;
-		align-self: start;
-		padding-top: 1px;
-	}
-	.md-table-value {
-		color: var(--text);
 	}
 
 	/* ── Notes ────────────────────────────────────────────────────────────── */
@@ -2120,116 +1396,12 @@
 	.md-notes-text :global(p:last-child) {
 		margin-bottom: 0;
 	}
-	/* ── Difficulty Factors (spell roll collapsible) ───────────────────────── */
-	.md-factors {
-		margin-top: 6px;
-		border: 1px solid var(--border-mid);
-		border-radius: 6px;
-		overflow: hidden;
-	}
 
-	.md-factors-summary {
-		padding: 6px 10px;
-		font-size: 0.7rem;
-		font-weight: 600;
-		color: var(--text-muted);
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		cursor: pointer;
-		list-style: none;
-		display: flex;
-		align-items: center;
-		gap: 6px;
-		user-select: none;
-	}
-	.md-factors-summary::-webkit-details-marker {
-		display: none;
-	}
-	.md-factors-summary::before {
-		content: '\25B8';
-		font-size: 0.65rem;
-		transition: transform 0.15s;
-	}
-	details.md-factors[open] .md-factors-summary::before {
-		transform: rotate(90deg);
-	}
-
-	.md-factors-total {
-		margin-left: auto;
-		font-size: 0.8rem;
-		font-weight: 700;
-		color: var(--text-accent, #60a5fa);
-	}
-
-	.md-factors-ritual-name {
-		padding: 4px 10px 2px;
-		font-size: 0.65rem;
-		color: var(--text-dimmer);
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
-		font-weight: 600;
-	}
-
-	.md-factor {
-		padding: 5px 10px;
-		border-top: 1px solid var(--border-mid);
-	}
-
-	.md-factor-header {
-		display: flex;
-		align-items: center;
-		gap: 6px;
-	}
-
-	.md-factor-name {
-		flex: 1;
-		font-size: 0.72rem;
-		color: var(--text);
-		font-weight: 500;
-	}
-
-	.md-factor-levels {
-		display: flex;
-		gap: 3px;
-	}
-
-	.md-factor-lvl {
-		width: 22px;
-		height: 22px;
-		border-radius: 4px;
-		border: 1px solid var(--border-mid);
-		background: transparent;
-		color: var(--text-muted);
-		font-size: 0.72rem;
-		cursor: pointer;
-		padding: 0;
-		text-align: center;
-		transition:
-			background 0.1s,
-			color 0.1s;
-	}
-	.md-factor-lvl.active {
-		background: var(--text-accent, #60a5fa);
-		color: #fff;
-		border-color: transparent;
-	}
-	.md-factor-lvl:hover:not(.active) {
-		background: rgba(255, 255, 255, 0.06);
-		color: var(--text);
-	}
-
-	.md-factor-desc {
-		margin-top: 2px;
-		font-size: 0.67rem;
-		color: var(--text-dimmer);
-		line-height: 1.45;
-	}
-
-	.md-adds-label--gap {
+	:global(.moves-dialog .md-adds-label--gap) {
 		margin-left: 0.65rem;
 	}
 
-	.md-roll-btn--spell {
+	:global(.moves-dialog .md-roll-btn--spell) {
 		flex: 0 0 auto;
 		margin-left: auto;
 	}
