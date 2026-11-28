@@ -50,18 +50,10 @@
 	import MapOptionsDialog from './MapOptionsDialog.svelte';
 	import MarkerPropertiesDialog from './MarkerPropertiesDialog.svelte';
 	import { mapSettings } from '#lib/mapSettingsStore.svelte.js';
-	import iconExpandSvg from '#icons/expand-solid.svg?raw';
-	import iconZoomInSvg from '#icons/magnifying-glass-plus-solid.svg?raw';
-	import iconZoomOutSvg from '#icons/magnifying-glass-minus-solid.svg?raw';
-	import iconGearSvg from '#icons/gear-solid.svg?raw';
-	import iconEditSvg from '#icons/pen-to-square-solid.svg?raw';
-	import iconRulerSvg from '#icons/ruler-solid.svg?raw';
-	import iconLocationDotSvg from '#icons/location-dot-solid.svg?raw';
 	import iconMaximizeSvg from '#icons/maximize-solid.svg?raw';
 	import iconMinimizeSvg from '#icons/minimize-solid.svg?raw';
 	import xmarkSvg from '#icons/xmark-solid.svg?raw';
 	import { Dialog } from 'bits-ui';
-	import Combobox from '#lib/components/Combobox.svelte';
 	import { pushDialog, popDialog, overlayZ, contentZ } from '#lib/dialogStack.svelte.js';
 	import { tooltip } from '#lib/actions/tooltip.js';
 	import { dropImage, canDropFiles } from '#lib/actions/dropImage.js';
@@ -73,25 +65,14 @@
 		DEFAULT_MARKER_COLOR,
 		DEFAULT_MARKER_ICON,
 		gridDimsForAspect,
-		haloColor,
-		mapGlyphInner,
 		subGridOctaveForZoom,
 	} from '#lib/mapConstants.js';
-	import {
-		formatMapDistance,
-		gridLineOffsets,
-		isMajorLine,
-		normalizeAngle,
-		polylineLength,
-	} from '#lib/mapGeometry.js';
+	import { gridLineOffsets, isMajorLine } from '#lib/mapGeometry.js';
 	import {
 		mapState,
-		mapListState,
 		markersAt,
-		markerScale,
 		markerShown,
 		markerShowsIcon,
-		markerShowsLabel,
 		isMarkerVisible,
 		revealMarkerLayer,
 		activeLayerId,
@@ -103,16 +84,19 @@
 		setBackground,
 		initMap,
 		backgroundUrl,
-		persistSettings,
 		switchMap,
 		createMap,
 		type MapMarker,
 	} from '#lib/mapStore.svelte.js';
 	import { downscaleImage, MapImageError } from '#lib/mapImage.js';
-	import { LABEL_SIZE_MULT, labelPlacement, labelStyleCss } from '#lib/mapLabel.js';
 	import { resolveEntity } from '#lib/mapEntityLinks.js';
 	import { exportMapPng } from '#lib/mapExport.js';
-	import MapLayersMenu from './MapLayersMenu.svelte';
+	import MapToolbar from './map/MapToolbar.svelte';
+	import MapMarkerView from './map/MapMarker.svelte';
+	import MapMeasure from './map/MapMeasure.svelte';
+	import MapScaleBar from './map/MapScaleBar.svelte';
+	import { MapViewport } from './map/mapViewport.svelte.js';
+	import { MAX_ZOOM, MIN_ZOOM, dialogSize, svgSize } from '#lib/mapView.js';
 
 	// bits-ui Dialog open flag + Content ref. The ref is needed for:
 	//   - the sizing $effect (ResizeObserver + inline style.width/height)
@@ -130,20 +114,13 @@
 	let fileInputEl = $state<HTMLInputElement | null>(null);
 	let uploadError = $state('');
 
-	// Map picker chip state — Popover open/close driven by bits-ui. The
-	// combobox itself lives in the template (`Popover.Root` +
-	// `Command.Root`); this state just lets the pick handlers below
-	// dismiss the popover after committing a choice.
-	let mapPickerOpen = $state(false);
-	const mapActions = [{ label: '+ New map…', value: '+ New map', onselect: pickNewMap }];
+	// The map switcher's picks (MapToolbar closes its popover first).
 	async function pickMap(id: string) {
-		mapPickerOpen = false;
 		if (id === mapState.activeId) return;
 		selectedMarkerId = null;
 		await switchMap(id);
 	}
 	async function pickNewMap() {
-		mapPickerOpen = false;
 		const name = window.prompt('Name for the new map:', 'Untitled Map');
 		if (name == null) return; // cancelled
 		selectedMarkerId = null;
@@ -212,7 +189,7 @@
 		dialogOpen = true;
 		// Re-arm view restore so reopening re-applies the saved zoom/pan (the
 		// canvas is recreated each open, so scroll would otherwise reset to 0).
-		armViewRestore();
+		viewport.arm();
 		// `createIfMissing: true` — this is the only entry point that reflects
 		// a deliberate "open the map" gesture, so a fresh user with zero maps
 		// gets a starter "My New Map" created here. Every other caller of
@@ -298,7 +275,7 @@
 				// would re-center the map), and the dedicated pan-restore
 				// effect owns positioning. Once restored, this preserves the
 				// pan across container resizes (toolbar band pop, etc.).
-				if (!restoredPan) return;
+				if (!viewport.restoredPan) return;
 				const newMaxX = Math.max(0, canvasEl.scrollWidth - canvasEl.clientWidth);
 				const newMaxY = Math.max(0, canvasEl.scrollHeight - canvasEl.clientHeight);
 				canvasEl.scrollLeft = newMaxX * fx;
@@ -361,23 +338,18 @@
 			}
 			const ahh = bodyEl.offsetTop;
 			if (ahh < 0) return;
-			// Give phone-width viewports more room — a fixed-aspect map at
-			// 80vw × 80vh leaves too much bezel around it on a 400 px
-			// wide screen. Desktop keeps 80 % so the dialog isn't
-			// aggressively edge-to-edge on very large monitors.
-			const isMobile = window.innerWidth <= 640;
-			const fraction = isMobile ? 0.9 : 0.8;
-			const maxIW = fraction * window.innerWidth;
-			const maxIH = Math.max(0, fraction * window.innerHeight - ahh);
-			if (maxIW <= 0 || maxIH <= 0) return;
-			const scale = Math.min(maxIW / pw, maxIH / ph);
-			const iw = Math.max(1, pw * scale);
-			const ih = Math.max(1, ph * scale);
-			const dw = Math.round(iw);
-			const dh = Math.round(ih + ahh);
-			if (Math.abs(dw - el.clientWidth) < 1 && Math.abs(dh - el.clientHeight) < 1) return;
-			el.style.width = `${dw}px`;
-			el.style.height = `${dh}px`;
+			const size = dialogSize({
+				cols: pw,
+				rows: ph,
+				chrome: ahh,
+				windowW: window.innerWidth,
+				windowH: window.innerHeight,
+			});
+			if (!size) return;
+			if (Math.abs(size.width - el.clientWidth) < 1 && Math.abs(size.height - el.clientHeight) < 1)
+				return;
+			el.style.width = `${size.width}px`;
+			el.style.height = `${size.height}px`;
 		};
 
 		const schedule = () => {
@@ -401,352 +373,44 @@
 	});
 
 	// ─── Zoom + pan ────────────────────────────────────────────────────────────
-	// The SVG's viewBox is fixed at world units (0 0 cols rows); zoom
-	// scales its rendered pixel size and the canvas div's `overflow: auto`
-	// handles the pan. Zoom multiplier persists server-side (per map);
-	// scroll position persists in localStorage (per device).
-	const MIN_ZOOM = 1;
-	const MAX_ZOOM = 4;
-	function clampZoom(z: number): number {
-		return Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, z));
-	}
-
-	let zoom = $state(1);
+	// The view (zoom, the pan as the canvas's scroll, their save and
+	// restore, wheel and pinch) is map/mapViewport.svelte.ts's.
+	const viewport: MapViewport = new MapViewport(
+		() => canvasEl,
+		(): { width: number; height: number } => ({ width: svgWidth, height: svgHeight }),
+		() => cancelLongPress(),
+	);
 
 	/** Visible sub-grid octave at the current zoom. 0 at zoom 1 (base
 	 *  grid only), 1 at zoom 2 (half-cells appear), 2 at zoom 4, etc. */
-	const subOctave = $derived(subGridOctaveForZoom(zoom));
+	const subOctave = $derived(subGridOctaveForZoom(viewport.zoom));
 
-	/** SVG rendered pixel size — canvas dims × zoom. viewBox stays
-	 *  0 0 cols rows so at zoom = 2 the SVG renders internally at 2× its
-	 *  viewBox, visually enlarging everything (image, grid, markers,
-	 *  scale bar) in lockstep. */
-	/**
-	 * SVG pixel dimensions. In the default (aspect-fit) path the body
-	 * has already been sized to the map's aspect via `.mp-body {
-	 * aspect-ratio }` + the outer dialog sizing effect, so the SVG
-	 * simply fills the body: `canvasPxW × zoom`.
-	 *
-	 * In fullscreen the body drops its aspect-ratio and grows to fill
-	 * the leftover dialog space, so `canvasPxW × canvasPxH` no longer
-	 * matches the map's aspect. Sizing the SVG to those raw dims would
-	 * stretch the map non-uniformly (`preserveAspectRatio="none"`
-	 * distorts the artwork). Instead compute a `contain`-style aspect
-	 * fit: fill the smaller-relative axis, letterbox the other so the
-	 * whole map is visible at its natural cell scale — labels + icons
-	 * stay the same size they'd be at in non-fullscreen mode; the
-	 * user just gets more of the map on screen. `.mp-canvas`'s grid
-	 * centering (see the CSS block below) keeps the letterbox even on
-	 * both sides.
-	 */
-	const svgWidth = $derived.by(() => {
-		if (!effectiveFullscreen) return canvasPxW * zoom;
-		const mapAspect = gridDims.cols / gridDims.rows;
-		const bodyAspect = canvasPxW / canvasPxH;
-		if (!Number.isFinite(mapAspect) || !Number.isFinite(bodyAspect) || bodyAspect <= 0) {
-			return canvasPxW * zoom;
-		}
-		// Body is more portrait than the map → fill width, letterbox
-		// vertically. Otherwise the body is wider → letterbox
-		// horizontally by fitting the width to the map's height.
-		const baseW = bodyAspect < mapAspect ? canvasPxW : canvasPxH * mapAspect;
-		return baseW * zoom;
-	});
-	const svgHeight = $derived.by(() => {
-		if (!effectiveFullscreen) return canvasPxH * zoom;
-		const mapAspect = gridDims.cols / gridDims.rows;
-		const bodyAspect = canvasPxW / canvasPxH;
-		if (!Number.isFinite(mapAspect) || !Number.isFinite(bodyAspect) || bodyAspect <= 0) {
-			return canvasPxH * zoom;
-		}
-		// Mirror svgWidth: body more portrait → derive height from
-		// the map aspect; wider body → fill height, letterbox
-		// horizontally.
-		const baseH = bodyAspect < mapAspect ? canvasPxW / mapAspect : canvasPxH;
-		return baseH * zoom;
-	});
+	/** The map SVG's pixel size: the canvas × zoom, so at zoom 2 everything
+	 *  (image, grid, markers) draws twice the size in lockstep; in
+	 *  fullscreen, fitted inside the canvas at the map's own shape
+	 *  (svgSize). `.mp-canvas`'s grid centring keeps any letterbox even. */
+	const svgDims: { width: number; height: number } = $derived.by(() =>
+		svgSize({
+			canvasW: canvasPxW,
+			canvasH: canvasPxH,
+			cols: gridDims.cols,
+			rows: gridDims.rows,
+			zoom: viewport.zoom,
+			fullscreen: effectiveFullscreen,
+		}),
+	);
+	const svgWidth: number = $derived(svgDims.width);
+	const svgHeight: number = $derived(svgDims.height);
 	/** Screen pixels per world unit inside a marker group — constant across
 	 *  zoom, since the group's scale(1/zoom) cancels it. Tells mapGlyphInner
 	 *  how big a marker icon really draws (small ones skip wall patterns). */
-	const markerPxPerUnit = $derived(svgWidth / zoom / Math.max(1, gridDims.cols));
-
-	// Zoom + pan are restored once per (open × active map) via these guards.
-	// `armViewRestore()` re-arms them so a reopen or a map switch re-applies the
-	// new context's saved view; the map-switch effect below calls it on
-	// `activeId` change, and `open()` calls it on reopen.
-	let hydratedZoom = false;
-	let restoredPan = false;
-	function armViewRestore() {
-		hydratedZoom = false;
-		restoredPan = false;
-	}
-	/** Apply the active map's saved zoom (or reset to fit when it has none). */
-	$effect(() => {
-		if (hydratedZoom) return;
-		if (!mapState.loaded) return;
-		const saved = mapState.settings.view?.zoom;
-		zoom = typeof saved === 'number' && saved > 0 ? clampZoom(saved) : 1;
-		hydratedZoom = true;
-	});
-
-	// Re-arm the restore whenever the active map changes so each map applies
-	// its own saved zoom + pan (the guards would otherwise stick after the
-	// first map and leave subsequent maps at the previous view).
-	let lastRestoredMapId: string | null = null;
-	$effect(() => {
-		const id = mapState.activeId;
-		if (id === lastRestoredMapId) return;
-		lastRestoredMapId = id;
-		armViewRestore();
-	});
-
-	/** Restore the saved pan fraction once the SVG has grown to its zoomed
-	 *  size and the canvas is actually scrollable. Re-armed by
-	 *  `armViewRestore()` on reopen / map switch.
-	 *
-	 *  Reading `svgWidth`/`svgHeight` (which fold in `zoom`) is load-bearing:
-	 *  it makes this effect re-run *after* the zoom effect enlarges the SVG.
-	 *  Without that dependency the effect fired once at fit-size — while the
-	 *  2× SVG was still only scheduled to paint — measured `maxX ≈ 0`, bailed,
-	 *  and never restored a zoomed-in map's scroll on reopen. The rAF then
-	 *  measures `scrollWidth` after the enlarged SVG has actually painted. */
-	$effect(() => {
-		if (restoredPan) return;
-		if (!canvasEl) return;
-		if (!mapState.loaded) return;
-		// Establish a reactive dependency on the zoomed content size so this
-		// re-runs when `zoom` (or the canvas) grows the SVG.
-		if (svgWidth <= 0 || svgHeight <= 0) return;
-		const el = canvasEl;
-		const pan = mapState.settings.view?.pan;
-		const raf = requestAnimationFrame(() => {
-			if (restoredPan || !el) return;
-			const maxX = el.scrollWidth - el.clientWidth;
-			const maxY = el.scrollHeight - el.clientHeight;
-			if (maxX <= 0 && maxY <= 0) return; // not scrollable yet — a later run catches it
-			el.scrollLeft = Math.max(0, maxX) * (pan?.fx ?? 0.5);
-			el.scrollTop = Math.max(0, maxY) * (pan?.fy ?? 0.5);
-			restoredPan = true;
-		});
-		return () => cancelAnimationFrame(raf);
-	});
-
-	let zoomSaveTimer: ReturnType<typeof setTimeout> | null = null;
-	function saveZoomSoon() {
-		if (zoomSaveTimer) clearTimeout(zoomSaveTimer);
-		zoomSaveTimer = setTimeout(() => {
-			mapState.settings.view = { ...(mapState.settings.view ?? {}), zoom };
-			void persistSettings();
-		}, 400);
-	}
-
-	let panSaveTimer: ReturnType<typeof setTimeout> | null = null;
-	function savePanSoon() {
-		if (panSaveTimer) clearTimeout(panSaveTimer);
-		panSaveTimer = setTimeout(() => {
-			if (!canvasEl) return;
-			const maxX = canvasEl.scrollWidth - canvasEl.clientWidth;
-			const maxY = canvasEl.scrollHeight - canvasEl.clientHeight;
-			const fx = maxX > 0 ? canvasEl.scrollLeft / maxX : 0.5;
-			const fy = maxY > 0 ? canvasEl.scrollTop / maxY : 0.5;
-			// Per-map, server-persisted (co-located with zoom under settings.view)
-			// so scroll survives reload/sessions and is restored per map.
-			mapState.settings.view = { ...(mapState.settings.view ?? {}), pan: { fx, fy } };
-			void persistSettings();
-		}, 300);
-	}
-
-	function onScroll() {
-		if (!restoredPan) return; // don't stomp the restored value with the pre-restore 0/0
-		savePanSoon();
-	}
-
-	/**
-	 * Zoom to a specific point (in canvas viewport coords). Adjusts scroll
-	 * so that the world-space pixel under the anchor stays under the anchor
-	 * after the zoom — the standard "zoom to cursor" behavior.
-	 */
-	function zoomAround(newZoom: number, anchorX: number, anchorY: number) {
-		const nz = clampZoom(newZoom);
-		if (nz === zoom || !canvasEl) return;
-		const worldX = canvasEl.scrollLeft + anchorX;
-		const worldY = canvasEl.scrollTop + anchorY;
-		const scale = nz / zoom;
-		zoom = nz;
-		saveZoomSoon();
-		requestAnimationFrame(() => {
-			if (!canvasEl) return;
-			canvasEl.scrollLeft = worldX * scale - anchorX;
-			canvasEl.scrollTop = worldY * scale - anchorY;
-			savePanSoon();
-		});
-	}
-
-	function zoomCentered(newZoom: number) {
-		if (!canvasEl) {
-			zoom = clampZoom(newZoom);
-			saveZoomSoon();
-			return;
-		}
-		zoomAround(newZoom, canvasEl.clientWidth / 2, canvasEl.clientHeight / 2);
-	}
-
-	function onWheel(e: WheelEvent) {
-		// Ctrl/Cmd + wheel = zoom-to-cursor. Trackpad pinch on macOS/Windows
-		// synthesises the exact same event (ctrlKey=true + wheel), so this
-		// path also drives pinch-zoom on trackpads. Bare wheel scrolls the
-		// canvas natively via `overflow: auto` and is left alone.
-		if (!e.ctrlKey && !e.metaKey) return;
-		e.preventDefault();
-		if (!canvasEl) return;
-		const rect = canvasEl.getBoundingClientRect();
-		const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
-		zoomAround(zoom * factor, e.clientX - rect.left, e.clientY - rect.top);
-	}
-
-	/**
-	 * Wheel + trackpad-pinch handler attachment. Svelte's `onwheel={…}`
-	 * shorthand adds a passive listener, and browsers ignore `preventDefault`
-	 * on passive wheel events — including the ctrl+wheel events synthesised
-	 * by trackpad pinch. Attach manually with `passive: false` so pinch
-	 * lands on us instead of the browser's page-zoom.
-	 */
-	$effect(() => {
-		if (!canvasEl) return;
-		const el = canvasEl;
-		const handler = (ev: WheelEvent) => onWheel(ev);
-		el.addEventListener('wheel', handler, { passive: false });
-		return () => el.removeEventListener('wheel', handler);
-	});
-
-	// ─── Mobile pinch-zoom ─────────────────────────────────────────────────────
-	// Two-finger touch on iOS/Android maps directly to zoom-around-midpoint.
-	// Also cancels any pending long-press timer (a second finger = pinch, not
-	// a tap-and-hold). Listeners attached with passive: false so we can call
-	// preventDefault and stop the browser from page-zooming.
-	let pinchStartDist = 0;
-	let pinchStartZoom = 1;
-	let pinchCenterX = 0;
-	let pinchCenterY = 0;
-
-	function distBetween(t1: Touch, t2: Touch): number {
-		return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
-	}
-
-	function onTouchStart(e: TouchEvent) {
-		if (e.touches.length !== 2 || !canvasEl) return;
-		e.preventDefault();
-		cancelLongPress();
-		const [t1, t2] = [e.touches[0], e.touches[1]];
-		pinchStartDist = distBetween(t1, t2);
-		pinchStartZoom = zoom;
-		const rect = canvasEl.getBoundingClientRect();
-		pinchCenterX = (t1.clientX + t2.clientX) / 2 - rect.left;
-		pinchCenterY = (t1.clientY + t2.clientY) / 2 - rect.top;
-	}
-	function onTouchMove(e: TouchEvent) {
-		if (e.touches.length !== 2 || pinchStartDist <= 0) return;
-		e.preventDefault();
-		const [t1, t2] = [e.touches[0], e.touches[1]];
-		const currentDist = distBetween(t1, t2);
-		if (currentDist <= 0) return;
-		const factor = currentDist / pinchStartDist;
-		zoomAround(pinchStartZoom * factor, pinchCenterX, pinchCenterY);
-	}
-	function onTouchEnd() {
-		pinchStartDist = 0;
-	}
-
-	$effect(() => {
-		if (!canvasEl) return;
-		const el = canvasEl;
-		const opts = { passive: false } as const;
-		el.addEventListener('touchstart', onTouchStart, opts);
-		el.addEventListener('touchmove', onTouchMove, opts);
-		el.addEventListener('touchend', onTouchEnd);
-		el.addEventListener('touchcancel', onTouchEnd);
-		return () => {
-			el.removeEventListener('touchstart', onTouchStart);
-			el.removeEventListener('touchmove', onTouchMove);
-			el.removeEventListener('touchend', onTouchEnd);
-			el.removeEventListener('touchcancel', onTouchEnd);
-		};
-	});
-
-	function zoomIn() {
-		zoomCentered(zoom * 1.25);
-	}
-	function zoomOut() {
-		zoomCentered(zoom / 1.25);
-	}
-	function zoomFit() {
-		// "Fit" = zoom 1 (canvas exactly holds the SVG viewBox). Also
-		// re-centers by resetting the fraction to (0.5, 0.5).
-		zoomCentered(1);
-		requestAnimationFrame(() => {
-			if (!canvasEl) return;
-			const maxX = canvasEl.scrollWidth - canvasEl.clientWidth;
-			const maxY = canvasEl.scrollHeight - canvasEl.clientHeight;
-			canvasEl.scrollLeft = Math.max(0, maxX) / 2;
-			canvasEl.scrollTop = Math.max(0, maxY) / 2;
-			savePanSoon();
-		});
-	}
+	const markerPxPerUnit = $derived(svgWidth / viewport.zoom / Math.max(1, gridDims.cols));
 
 	// ─── Grid line geometry (major + minor at the current octave) ──────────────
 	// Recomputed reactively so zooming past the next power-of-two adds a
 	// finer sub-grid on the fly.
 	const vLines = $derived([...gridLineOffsets(gridDims.cols, subOctave)]);
 	const hLines = $derived([...gridLineOffsets(gridDims.rows, subOctave)]);
-
-	// ─── Scale bar overlay ─────────────────────────────────────────────────────
-	/**
-	 * Scale bar overlay geometry — computed in pixel-space (overlay SVG
-	 * viewBox matches the canvas 1:1) so it stays locked to the visible
-	 * view at any dialog size.
-	 *
-	 * One segment = one base cell width at zoom 1. At other zoom levels,
-	 * the underlying grid renders bigger/smaller than the bar, so the
-	 * tick labels re-scale to keep the ruler honest — the same real-world
-	 * distance always maps to the same on-screen length. `perHex` is
-	 * defined at zoom 1, so effective distance per segment at the current
-	 * zoom is `perHex / zoom`.
-	 */
-	const overlayGeom = $derived.by(() => {
-		const cellW = canvasPxW / gridDims.cols;
-
-		const sb = mapState.settings.scale ?? {};
-		const sbEnabled = sb.enabled === true;
-		const sbSegments = sb.segments ?? 4;
-		const sbPerCellAtZoom1 = sb.perHex ?? 5;
-		const sbPerSegment = sbPerCellAtZoom1 / zoom;
-		const sbUnit = sb.unit ?? 'miles';
-		const sbSegW = cellW;
-		const sbTotalW = sbSegments * sbSegW;
-		// Slim bar (~half the old height) — reads clearly at a glance
-		// but stops covering marker labels near the bottom edge.
-		const sbH = Math.max(3, Math.round(cellW * 0.15));
-		const sbBottomMargin = 24;
-		const sbLeftMargin = 20;
-		return {
-			sbEnabled,
-			sbSegments,
-			sbPerSegment,
-			sbUnit,
-			sbSegW,
-			sbTotalW,
-			sbH,
-			sbX: sbLeftMargin,
-			sbY: canvasPxH - sbBottomMargin - sbH,
-		};
-	});
-
-	/** Format a scale-bar tick — always nearest integer. Fractional
-	 *  distances (post-zoom) round to whole numbers so the ruler stays
-	 *  legible in the narrow overlay space. */
-	function formatScaleTick(n: number): string {
-		return String(Math.round(n));
-	}
 
 	// ─── Selection + long-press ────────────────────────────────────────────────
 	/**
@@ -1126,7 +790,7 @@
 				setTimeout(() => {
 					dragJustEnded = false;
 				}, 0);
-				savePanSoon();
+				viewport.savePanSoon();
 			}
 			return;
 		}
@@ -1231,12 +895,6 @@
 	);
 	const scaleUnit = $derived<'miles' | 'km'>(mapScale.unit === 'km' ? 'km' : 'miles');
 	const scalePerCell = $derived(typeof mapScale.perHex === 'number' ? mapScale.perHex : 0);
-
-	/** The ruler's polyline length in world units: the committed waypoints,
-	 *  plus the pending segment to the cursor while measuring. */
-	const measureTotal = $derived(
-		polylineLength(measureCursor ? [...measurePoints, measureCursor] : measurePoints),
-	);
 
 	/** Enter measure mode. Clears any previous polyline so the user
 	 *  starts fresh — a re-arm always means "new measurement". */
@@ -1595,12 +1253,6 @@
 		}
 	}
 	const ICON_SIZE = $derived(isMobileViewport ? 0.84375 : 0.421875);
-	/** Raster (PNG) icons and layered settlement-kit icons are detailed art
-	 *  that reads visually smaller than the bold vector glyph silhouettes at
-	 *  the same box size, so they render at this multiple of ICON_SIZE. Vector icons stay at 1×. The
-	 *  marker's `<svg>` element is enlarged and re-centred on the anchor
-	 *  point (not the image inside a fixed box), so nothing clips. */
-	const RASTER_ICON_SCALE = 2;
 	/** Gap between the icon's SVG-box edge and the label's near edge,
 	 *  in world units. Scales with the icon so proportions stay stable.
 	 *  Most glyphs leave a bit of inner padding inside their SVG box,
@@ -1644,125 +1296,28 @@
 				{/snippet}
 			</DialogHeader>
 
-			<div class="mp-toolbar">
-				<div class="mp-tools mp-tools-map">
-					<!-- Map switcher — shadcn-style combobox (Popover + Command).
-			     Same visual + interaction as the marker link picker so
-			     the two chips on the dialog stay consistent. Sits alone on
-			     the first row so long map names never crowd out the zoom
-			     controls at phone widths. -->
-					<Combobox
-						bind:open={mapPickerOpen}
-						items={mapListState.maps}
-						getKey={(m) => m.id}
-						getLabel={(m) => m.name}
-						activeKey={mapState.activeId}
-						onselect={(m) => pickMap(m.id)}
-						triggerValue={mapState.name || 'Map'}
-						searchPlaceholder="Search maps…"
-						emptyText="No matching maps."
-						ariaLabel="Switch, create, or manage maps"
-						class="mp-picker-btn"
-						actions={mapActions}
-					/>
-				</div>
-				<div class="mp-tools mp-tools-actions">
-					<button
-						class="mp-btn mp-btn-add mp-btn-icon mp-btn-add-marker"
-						class:mp-btn-add--armed={placingMarker}
-						onclick={togglePlacingMarker}
-						aria-pressed={placingMarker}
-						data-tour="map-add-marker"
-						use:tooltip={placingMarker
-							? 'Click on the map to place the marker (Esc to cancel)'
-							: 'Click, then tap the map to place a marker'}
-						aria-label="Add marker"
-						><span class="mp-btn-add-plus" aria-hidden="true">+</span
-						>{@html iconLocationDotSvg}</button
-					>
-					<span class="mp-tool-divider" aria-hidden="true"></span>
-					<!-- Edit selected marker — double-click and Ctrl/Cmd+E do the
-					     same thing; the button surfaces the affordance for touch
-					     users. Cut / copy / paste stay keyboard-only (Ctrl+X /
-					     +C / +V) to keep the toolbar tight. -->
-					<button
-						class="mp-btn mp-btn-icon"
-						onclick={editSelected}
-						disabled={!selectedMarker}
-						use:tooltip={'Edit selected marker (double-click / Ctrl+E)'}
-						aria-label="Edit marker">{@html iconEditSvg}</button
-					>
-					<!-- Measure distance — polyline ruler that only lights up when
-					     the map has a scale defined (Map options → Scale). Click
-					     to arm, click on the map to drop each waypoint, double-
-					     click on the map to commit + keep the pins visible.
-					     Click the ruler button again (or Esc on desktop) to clear
-					     the measurement entirely — this is the mobile abort path
-					     since there's no Escape key on touch. -->
-					<button
-						class="mp-btn mp-btn-icon"
-						class:mp-btn-add--armed={measuring}
-						onclick={toggleMeasuring}
-						disabled={!hasScale}
-						aria-pressed={measuring}
-						use:tooltip={hasScale
-							? measuring
-								? 'Click the map to add waypoints; Backspace undoes; Enter or double-click commits; Esc cancels'
-								: 'Measure distance — click to arm the ruler'
-							: 'Turn on Scale in Map options (⚙) to measure distances'}
-						aria-label="Measure distance">{@html iconRulerSvg}</button
-					>
-					<span class="mp-tool-divider" aria-hidden="true"></span>
-					<div class="mp-zoom" role="group" aria-label="Zoom controls">
-						<button
-							class="mp-btn mp-btn-icon"
-							onclick={zoomOut}
-							disabled={zoom <= MIN_ZOOM}
-							use:tooltip={`Zoom out (Ctrl/Cmd + wheel) — currently ${Math.round(zoom * 100)}%`}
-							aria-label="Zoom out">{@html iconZoomOutSvg}</button
-						>
-						<button
-							class="mp-btn mp-btn-icon"
-							onclick={zoomIn}
-							disabled={zoom >= MAX_ZOOM}
-							use:tooltip={`Zoom in (Ctrl/Cmd + wheel) — currently ${Math.round(zoom * 100)}%`}
-							aria-label="Zoom in">{@html iconZoomInSvg}</button
-						>
-						{#if !isMobileViewport}
-							<button
-								class="mp-btn mp-btn-icon"
-								onclick={zoomFit}
-								disabled={zoom === 1}
-								use:tooltip={'Fit map to view (100%)'}
-								aria-label="Fit to view">{@html iconExpandSvg}</button
-							>
-						{/if}
-					</div>
-					<span class="mp-tool-divider" aria-hidden="true"></span>
-					{#if !isMobileViewport}
-						<span class="mp-active-layer" use:tooltip={'New markers go on this layer'}
-							>{activeLayerName}</span
-						>
-					{/if}
-					<MapLayersMenu />
-					<span class="mp-tool-divider" aria-hidden="true"></span>
-					<button
-						class="mp-btn mp-btn-icon mp-btn-gear"
-						onclick={() => optionsDialogRef?.open()}
-						use:tooltip={'Map options — names, grid, scale bar, danger zone'}
-						aria-label="Map options">{@html iconGearSvg}</button
-					>
-				</div>
-				<input
-					id="mp-file-input"
-					name="mp-file-input"
-					bind:this={fileInputEl}
-					type="file"
-					accept="image/*"
-					hidden
-					onchange={handleFileChosen}
-				/>
-			</div>
+			<MapToolbar
+				placing={placingMarker}
+				{measuring}
+				{hasScale}
+				canEdit={!!selectedMarker}
+				zoom={viewport.zoom}
+				minZoom={MIN_ZOOM}
+				maxZoom={MAX_ZOOM}
+				mobile={isMobileViewport}
+				{activeLayerName}
+				bind:fileInput={fileInputEl}
+				onpickmap={(id) => void pickMap(id)}
+				onnewmap={() => void pickNewMap()}
+				ontoggleplacing={togglePlacingMarker}
+				onedit={editSelected}
+				ontogglemeasure={toggleMeasuring}
+				onzoomin={() => viewport.zoomIn()}
+				onzoomout={() => viewport.zoomOut()}
+				onzoomfit={() => viewport.zoomFit()}
+				onoptions={() => optionsDialogRef?.open()}
+				onfilechosen={handleFileChosen}
+			/>
 
 			<!--
 		Selection toolbar. Sits above the map so it never scrolls off, but
@@ -1809,7 +1364,7 @@
 					class:mp-canvas--focused={selectedMarkerId != null}
 					data-tour="map-canvas"
 					bind:this={canvasEl}
-					onscroll={onScroll}
+					onscroll={() => viewport.onScroll()}
 				>
 					<!--
 				viewBox is world-unit space (0 0 cols rows). SVG rendered
@@ -1947,140 +1502,19 @@
 						     at the same spot draws on top. -->
 
 						{#each shownMarkers as m (m.id)}
-							{@const ic = resolveMarkerIcon(m)}
-							{@const color = m.color || DEFAULT_MARKER_COLOR}
-							{@const halo = haloColor(color)}
-							{@const isDragging =
-								dragState?.id === m.id && dragState.moved && dragPreview !== null}
-							{@const mx = isDragging && dragPreview ? dragPreview.x : m.x}
-							{@const my = isDragging && dragPreview ? dragPreview.y : m.y}
-							{@const showIcon = markerShowsIcon(m)}
-							{@const showLabel = markerShowsLabel(m)}
-							{@const isSelected = m.id === selectedMarkerId}
-							{@const rot = normalizeAngle(m.angle)}
-							<!--
-						`scale(1/zoom)` keeps the whole marker (icon + label +
-						strokes) a constant on-screen size regardless of zoom —
-						children keep their world-unit sizes; the scale absorbs
-						the zoom. When the marker shows no icon (a label-only
-						`type`, or no icon chosen) the label centres both axes on
-						the point instead of hanging below where the icon would be.
-					-->
-							<g
-								class="mp-marker"
-								data-marker-id={m.id}
-								class:mp-marker-selected={isSelected}
-								class:mp-marker-dragging={isDragging}
-								transform="translate({mx} {my}) scale({1 / zoom}) rotate({rot})"
-							>
-								{#if showIcon && ic}
-									{@const iconExtent =
-										ICON_SIZE * (ic.raster || ic.layered ? RASTER_ICON_SCALE : 1) * markerScale(m)}
-									<svg
-										class="mp-marker-icon"
-										x={-iconExtent / 2}
-										y={-iconExtent / 2}
-										width={iconExtent}
-										height={iconExtent}
-										viewBox={ic.viewBox}
-									>
-										<!--
-									mapGlyphInner() colours the glyph to the marker's
-									`color` and lays a white halo behind it so the icon
-									stays readable over any background map — a
-									`paint-order="stroke"` halo for vector icons (pinned
-									to 2 device px via non-scaling-stroke, matching the
-									label halo) and a dilated-alpha white flood for raster
-									(PNG) icons, whose black line-art is tinted through
-									the same call. `m.id` keys the raster filter id.
-								-->
-										{@html mapGlyphInner(
-											ic,
-											color,
-											`mk-${m.id}`,
-											true,
-											iconExtent * markerPxPerUnit,
-										)}
-									</svg>
-								{:else if showIcon}
-									<!-- Legacy/broken slug: fall back to a plain dot so
-							     the marker doesn't vanish. Non-scaling stroke +
-							     stroke-width 2 for the same halo weight everywhere. -->
-									<circle
-										r={(ICON_SIZE * markerScale(m)) / 2 - 0.04}
-										fill={color}
-										stroke={halo}
-										stroke-width="2"
-										paint-order="stroke"
-										vector-effect="non-scaling-stroke"
-									/>
-								{/if}
-								{#if isSelected}
-									<!-- Selection outline — a square wrapping the icon itself,
-									     drawn inside the marker group so it
-									     shares the icon's zoom compensation and rotation and is
-									     sized from the icon's real extent: layered settlement
-									     and raster icons draw at RASTER_ICON_SCALE, so a fixed
-									     square was hidden under them. `non-scaling-stroke`
-									     keeps the outline a fixed screen weight. Drawn AFTER
-									     the icon, with margin to clear it, so the icon's halo
-									     can't paint over it. -->
-									{@const cell =
-										ICON_SIZE *
-										(ic?.raster || ic?.layered ? RASTER_ICON_SCALE : 1) *
-										1.3 *
-										markerScale(m)}
-									<rect
-										class="mp-marker-selection"
-										x={-cell / 2}
-										y={-cell / 2}
-										width={cell}
-										height={cell}
-										vector-effect="non-scaling-stroke"
-									/>
-								{/if}
-								{#if showLabel}
-									{@const labelCss = labelStyleCss(m.labelStyle)}
-									{#if showIcon}
-										<!-- Label placement intentionally ignores `markerScale(m)`:
-										     only the icon scales, the label stays anchored where
-										     the default-sized icon's edge would be. A marker set
-										     to 3× has its glyph drawn 3× bigger but the label
-										     still hangs at the 1× offset, so a group of mixed-
-										     size markers lines their labels up to the same
-										     visual baseline (and label text size, driven by
-										     `labelStyle.size`, remains the only control that
-										     changes label size). -->
-										{@const iconExtent =
-											ICON_SIZE * (ic?.raster || ic?.layered ? RASTER_ICON_SCALE : 1)}
-										{@const p = labelPlacement(
-											m.labelPosition ?? 'bottom',
-											iconExtent / 2,
-											LABEL_GAP,
-											LABEL_FONT_SIZE * LABEL_SIZE_MULT[m.labelStyle?.size ?? 'md'],
-										)}
-										<text
-											class="mp-marker-label"
-											fill={color}
-											style={`--halo:${halo}${labelCss ? ';' + labelCss : ''}`}
-											vector-effect="non-scaling-stroke"
-											x={p.x}
-											y={p.y}
-											text-anchor={p.anchor}
-											dominant-baseline={p.baseline}>{m.label}</text
-										>
-									{:else}
-										<text
-											class="mp-marker-label mp-marker-label--centered"
-											fill={color}
-											style={`--halo:${halo}${labelCss ? ';' + labelCss : ''}`}
-											vector-effect="non-scaling-stroke"
-											text-anchor="middle"
-											y="0">{m.label}</text
-										>
-									{/if}
-								{/if}
-							</g>
+							{@const dragging = dragState?.id === m.id && dragState.moved && dragPreview !== null}
+							<MapMarkerView
+								marker={m}
+								x={dragging && dragPreview ? dragPreview.x : m.x}
+								y={dragging && dragPreview ? dragPreview.y : m.y}
+								zoom={viewport.zoom}
+								selected={m.id === selectedMarkerId}
+								{dragging}
+								iconSize={ICON_SIZE}
+								labelGap={LABEL_GAP}
+								labelFontSize={LABEL_FONT_SIZE}
+								pxPerUnit={markerPxPerUnit}
+							/>
 						{/each}
 
 						<!-- Measure ruler overlay — drawn after markers so the line
@@ -2091,35 +1525,13 @@
 						     when there's an active or committed polyline AND the
 						     map has a scale defined. -->
 						{#if hasScale && (measuring || measurePoints.length > 0)}
-							{@const pts =
-								measuring && measureCursor && measurePoints.length > 0
-									? [...measurePoints, measureCursor]
-									: measurePoints}
-							{#if pts.length > 1}
-								<polyline
-									class="mp-measure-line"
-									points={pts.map((p) => `${p.x},${p.y}`).join(' ')}
-									fill="none"
-									vector-effect="non-scaling-stroke"
-								/>
-							{/if}
-							{#each measurePoints as pt, i (`mp-${i}`)}
-								<circle class="mp-measure-dot" cx={pt.x} cy={pt.y} r="0.06" />
-							{/each}
-							{#if pts.length > 1}
-								{@const last = pts[pts.length - 1]}
-								<text
-									class="mp-measure-total"
-									x={last.x + 0.15}
-									y={last.y - 0.15}
-									font-size="0.35"
-									paint-order="stroke"
-									stroke="#fff"
-									stroke-width="0.05"
-									stroke-linejoin="round"
-									>{formatMapDistance(measureTotal, scalePerCell, scaleUnit)}</text
-								>
-							{/if}
+							<MapMeasure
+								{measuring}
+								points={measurePoints}
+								cursor={measureCursor}
+								perCell={scalePerCell}
+								unit={scaleUnit}
+							/>
 						{/if}
 					</svg>
 				</div>
@@ -2132,40 +1544,13 @@
 			pointer-events: none passes clicks through to the click-capture
 			rect below.
 		-->
-				<svg
-					class="mp-overlay-svg"
+				<MapScaleBar
 					width={canvasPxW}
 					height={canvasPxH}
-					viewBox="0 0 {canvasPxW} {canvasPxH}"
-					aria-hidden="true"
-				>
-					{#if overlayGeom.sbEnabled}
-						<g class="mp-scale" transform="translate({overlayGeom.sbX} {overlayGeom.sbY})">
-							{#each Array(overlayGeom.sbSegments) as _, i (`ss-${i}`)}
-								<rect
-									x={i * overlayGeom.sbSegW}
-									y="0"
-									width={overlayGeom.sbSegW}
-									height={overlayGeom.sbH}
-									fill={i % 2 === 0 ? '#111' : '#fff'}
-									stroke="#111"
-									stroke-width="0.75"
-								/>
-							{/each}
-							{#each Array(overlayGeom.sbSegments + 1) as _, i (`st-${i}`)}
-								<text class="mp-scale-tick" x={i * overlayGeom.sbSegW} y={-4} text-anchor="middle"
-									>{formatScaleTick(i * overlayGeom.sbPerSegment)}</text
-								>
-							{/each}
-							<text
-								class="mp-scale-unit"
-								x={overlayGeom.sbTotalW / 2}
-								y={overlayGeom.sbH + 12}
-								text-anchor="middle">{overlayGeom.sbUnit === 'miles' ? 'MILES' : 'KM'}</text
-							>
-						</g>
-					{/if}
-				</svg>
+					cols={gridDims.cols}
+					zoom={viewport.zoom}
+					scale={mapState.settings.scale}
+				/>
 
 				<!-- Empty-map call-to-action. Rendered when the active map has no
 		     background yet — a big centred button the user clicks to pick
@@ -2532,17 +1917,6 @@
 		outline-offset: -8px;
 		pointer-events: none;
 	}
-	/* Overlay SVG — floats above .mp-canvas at fixed canvas-pixel
-	   dimensions so the scale bar stays put while the map pans and zooms
-	   underneath. pointer-events: none so clicks pass through to the
-	   click-capture rect. */
-	:global(.mp-overlay-svg) {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		pointer-events: none;
-	}
 	/* Empty-map CTA. Absolutely-positioned overlay that fills the
 	   canvas area and stacks a big "Add background image" button + a
 	   small hint. Auto-hides when a background loads because the
@@ -2695,38 +2069,6 @@
 		filter: brightness(1.1);
 	}
 
-	/* Measure-ruler overlay drawn inside the world-coord SVG. Colour is
-	   the app accent so it reads as a UI overlay, not map content; the
-	   dashed line makes it easy to tell from a marker's radial link. */
-	:global(.mp-measure-line) {
-		stroke: var(--text-accent);
-		stroke-width: 2;
-		stroke-dasharray: 6 4;
-		stroke-linecap: round;
-		stroke-linejoin: round;
-		pointer-events: none;
-	}
-	/* Waypoint dot: `r` is in the map's world units (grid cells), and
-	   the halo is a narrow world-unit stroke rather than a
-	   non-scaling-stroke — iOS Safari doesn't honour non-scaling-stroke
-	   on descendants of an SVG with `preserveAspectRatio: none`, so a
-	   `stroke-width: 1.5` there would render as 1.5 world units (~40 px
-	   at typical mobile scales), which is what the initial ruler
-	   commit shipped and looked like a giant translucent blob. Small
-	   world-unit values keep the render consistent between desktop and
-	   mobile. */
-	:global(.mp-measure-dot) {
-		fill: var(--text-accent);
-		stroke: #fff;
-		stroke-width: 0.02;
-		pointer-events: none;
-	}
-	:global(.mp-measure-total) {
-		font-family: var(--font-ui);
-		font-weight: 700;
-		fill: var(--text-accent);
-		pointer-events: none;
-	}
 	:global(.mp-canvas svg) {
 		display: block;
 		user-select: none;
@@ -2778,142 +2120,10 @@
 		cursor: pointer;
 	}
 
-	/* Scale bar overlay — parchment-style black-and-white with a soft
-	   drop-shadow so it reads over both light and dark map images. */
-	:global(.mp-scale-tick) {
-		font-family: var(--font-ui);
-		font-size: 9px;
-		font-weight: 600;
-		fill: #111;
-		paint-order: stroke fill;
-		stroke: #fff;
-		stroke-width: 2.5px;
-		stroke-linejoin: round;
-	}
-	:global(.mp-scale-unit) {
-		font-family: var(--font-ui);
-		font-size: 8px;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		fill: #111;
-		paint-order: stroke fill;
-		stroke: #fff;
-		stroke-width: 2.5px;
-		stroke-linejoin: round;
-	}
-	:global(.mp-scale rect) {
-		filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
-	}
-
-	:global(.mp-marker) {
-		pointer-events: none;
-	}
-	/* Selected marker owns its own pointer/touch: pointer-events: auto so
-	   a tap lands on the icon (not the capture rect below), and
-	   touch-action: none so a mobile finger-drag on it moves the marker
-	   instead of the browser stealing the gesture as a native pan of the
-	   .mp-canvas container. Only the selected marker takes this — every
-	   other marker still falls through to markersAt hit-testing via the
-	   capture rect, so panning from anywhere else on the map still works
-	   naturally. */
-	:global(.mp-marker-selected) {
-		filter: drop-shadow(0 0 3px var(--text-accent));
-		pointer-events: auto;
-		touch-action: none;
-	}
-	/* Selection outline — a bright square around the snap-cell the
-	   selected marker sits in. Sizes with the sub-grid at current zoom
-	   so it always matches the granularity the user is placing at. */
-	:global(.mp-marker-selection) {
-		fill: none;
-		stroke: var(--text-accent);
-		stroke-width: 2;
-		pointer-events: none;
-	}
-	:global(.mp-marker-dragging) {
-		opacity: 0.85;
-	}
 	:global(.mp-drag-snap) {
 		fill: none;
 		stroke: var(--text-accent);
 		stroke-width: 2;
 		pointer-events: none;
-	}
-	/* Cursor cue for markers under the pointer (only when not in placing
-	   mode, since placing has its own crosshair cue). Since the grid-
-	   capture rect is what receives the pointer, we can't target markers
-	   directly for hover cursor — but a `grab` cursor over the whole
-	   canvas would be misleading. Leave the default `pointer` on the
-	   capture rect and rely on the drag threshold to feel discoverable. */
-	:global(.mp-marker-icon) {
-		overflow: visible;
-	}
-	/* `vector-effect` is NOT inherited per the SVG spec, so setting it
-	   on the wrapping <g> doesn't reach the child <path> elements
-	   pulled in via `{@html ic.inner}`. Force it on every descendant
-	   here so the icon halo renders at 2 device pixels — same weight
-	   as the label halo. Without this the stroke was being interpreted
-	   in the icon's local viewBox coords (~2/640 of an icon unit,
-	   invisible). */
-	:global(.mp-marker-icon *) {
-		vector-effect: non-scaling-stroke;
-	}
-	:global(.mp-marker-label) {
-		/* Font size is in world units at zoom 1. The parent `<g>` applies
-		   `scale(1/zoom)`, which cancels the zoom so labels render at a
-		   constant screen size at any zoom level. Fill is set inline to
-		   the marker's colour so the label reads as the annotation, not
-		   as generic body text. Stroke uses `vector-effect: non-scaling-
-		   stroke` (set on the element) so `1` translates to 1 device
-		   pixel — a crisp white halo that traces cleanly against a
-		   busy background map. Labels never capture pointer events —
-		   they can extend well past the icon (esp. position: right /
-		   top-right / etc), and a tap on the far end of the label should
-		   not arm a drag or block a mobile pan gesture that starts
-		   there. Only the icon captures.
-		   No `text-anchor` here on purpose — each label carries its own
-		   text-anchor attribute (start/middle/end) matching its position
-		   (labelPlacement). A CSS `text-anchor` here beats the SVG
-		   presentation attribute per the spec, which used to force every
-		   label to `middle` and made left/right positioned labels sit
-		   centered on their anchor point instead of aligning to the far
-		   side of it — so a `left` label overlapped the icon by half its
-		   width.
-		   Font: Fira Sans — a humanist sans that stays legible at label
-		   size under the halo (the serif it replaced, EB Garamond, broke
-		   up there: thin strokes, small x-height), with real bold (loaded
-		   at 400/700/800) and true italics for each (see app.html).
-		   Small caps go through `font-variant: small-caps` (see
-		   labelStyleCss), browser-synthesised from its caps. Falls back
-		   through the UI stack when Fira Sans isn't available. */
-		font-family: 'Fira Sans', var(--font-ui);
-		font-size: calc(0.24px * var(--label-size-mult, 1));
-		font-weight: 400;
-		paint-order: stroke fill;
-		pointer-events: none;
-		/* Halo colour is set inline per marker via `--halo` (haloColor of
-		   the label colour): white behind a dark label, black behind a
-		   light one so it never vanishes on a light map. Falls back to
-		   white when `--halo` is absent. */
-		stroke: var(--halo, #fff);
-		stroke-width: 2;
-		stroke-linejoin: round;
-	}
-	/* Doubled on mobile so labels stay legible when the whole map
-	   is inside a phone-width viewport. Matches the ICON_SIZE
-	   doubling in the marker render loop. Mobile keeps stroke-width
-	   at 1 device px: phone displays are 2–3× DPR, so a non-scaling-
-	   `stroke-width: 1` already renders as a thicker halo there, and
-	   the desktop bump (2) would swallow the label glyphs. */
-	@media (max-width: 640px) {
-		:global(.mp-marker-label) {
-			font-size: calc(0.48px * var(--label-size-mult, 1));
-			stroke-width: 1;
-		}
-	}
-	/* Label-only markers (no icon chosen) centre both axes on the point
-	   instead of sitting below where the icon would be. */
-	:global(.mp-marker-label--centered) {
-		dominant-baseline: central;
 	}
 </style>
