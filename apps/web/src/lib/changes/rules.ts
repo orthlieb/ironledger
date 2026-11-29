@@ -162,9 +162,10 @@ const resourceFloors: CoreRule = {
 // Fights
 // ---------------------------------------------------------------------------
 
-/** The fight is over when every foe in it is vanquished: every character's
- *  initiative ends with it. Nothing while a foe is still in it. */
-function fightEndFollowUps(ctx: RuleContext): FollowUp[] {
+/** The fight is over when no foe is left in it (every one vanquished or
+ *  deleted): every character's initiative ends with it. Nothing while a foe
+ *  is still in it. Deleting a foe makes these too (endFightIfOver). */
+export function fightEndFollowUps(ctx: RuleContext): FollowUp[] {
 	if (ctx.foes().some((f) => !f.vanquished)) return [];
 	return ctx
 		.characters()
@@ -173,7 +174,8 @@ function fightEndFollowUps(ctx: RuleContext): FollowUp[] {
 }
 
 /** The last foe in the fight vanquished: initiative ends with the fight.
- *  (Deleting a foe doesn't: one can be swapped for another mid-fight.) */
+ *  (Deleting the last one ends it too: commands/run.svelte.ts's
+ *  endFightIfOver, as a foe deleted isn't a change to a value.) */
 const fightEnds: CoreRule = {
 	id: 'fight-ends',
 	owners: ['foe'],

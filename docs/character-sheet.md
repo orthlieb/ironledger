@@ -120,13 +120,13 @@ Moves dialog reads it for moves that require initiative (Strike's
 `initiative == me`). A change on the toggle is logged as `/initiative=me`
 would log it: "Kael — Initiative / Initiative: None → Me".
 
-Initiative ends with the fight. When the last foe in it is vanquished (every
-foe in the Foes area marked Vanquished, by its Status or by
-`/foe.vanquished++`), every character's initiative goes back to None, saved
-and logged as "Kael — Initiative / Initiative: Me → None (the fight is
-over)" (the `fight-ends` rule, [change-rules.md](change-rules.md)). Deleting a foe
-doesn't end the fight, so a foe can be swapped for another mid-fight without
-losing initiative; marking a foe Active again doesn't bring it back.
+Initiative ends with the fight. When no foe is left in it, the last one
+vanquished (by its Status or `/foe.vanquished++`) or deleted, every
+character's initiative goes back to None, saved and logged as "Kael —
+Initiative / Initiative: Me → None (the fight is over)" (the `fight-ends`
+rule, [change-rules.md](change-rules.md)). Deleting a foe while another is
+still in the fight, or one already vanquished, leaves initiative alone;
+marking a foe Active again doesn't bring it back.
 
 ---
 

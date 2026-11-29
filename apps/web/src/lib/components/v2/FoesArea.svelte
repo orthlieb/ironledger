@@ -24,6 +24,7 @@
 	import { setActiveFoeId } from '#lib/activeContext.svelte.js';
 	import {
 		changeValue,
+		endFightIfOver,
 		escalatingDefenseMax,
 		escalatingHarmMax,
 	} from '#lib/commands/run.svelte.js';
@@ -170,11 +171,16 @@
 		changeValue({ kind: 'foe', id: activeEnc.id }, 'vanquished', { to: vanquished ? 1 : 0 });
 	}
 
+	/** Delete the foe. The last one still in the fight ends it, as
+	 *  vanquishing it would: initiative back to None, logged. One already
+	 *  vanquished had left the fight: nothing more. */
 	async function confirmDeleteFoe() {
 		if (!activeEnc) return;
 		const id = activeEnc.id;
+		const inFight = !activeEnc.vanquished;
 		await removeEncounter(id);
 		if (activeFoeId === id) activeFoeId = null;
+		if (inFight) endFightIfOver();
 	}
 
 	// ── Derived combat values (mirror FoeCard) ────────────────────────────

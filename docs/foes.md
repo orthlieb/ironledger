@@ -89,7 +89,7 @@ The **Delve** and **YRT** [expansion toggles](expansion-toggles.md) filter which
 
 The Foes area (`apps/web/src/lib/components/v2/FoesArea.svelte`) shows one encounter at a time:
 
-- **Header** — the switcher (`Combobox`) lists the encounters, each with its foe's nature glyph and colour, and its **+ New foe…** action opens FoePickerDialog. The gear opens `FoeOptionsDialog` (rename — the encounter's `customName` — and delete).
+- **Header** — the switcher (`Combobox`) lists the encounters, each with its foe's nature glyph and colour, and its **+ New foe…** action opens FoePickerDialog. The gear opens `FoeOptionsDialog` (rename — the encounter's `customName` — and delete). Deleting the last foe still in the fight ends it, as vanquishing it would (`endFightIfOver` in `commands/run.svelte.ts`): initiative back to None, logged.
 - **Core** tab:
   - Pill row: nature → rank → quantity → harm (↑ italic when escalating) → progress (↓ italic when defense active)
   - **Active** / **Vanquished** status toggle, logged as `/foe.vanquished++` would be ("Raider — Vanquished / Vanquished: Yes"). Vanquishing the last foe still active ends the fight: every character's initiative goes back to None, logged (see [character-sheet.md](character-sheet.md#initiative))

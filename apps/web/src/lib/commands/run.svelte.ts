@@ -34,7 +34,12 @@ import {
 import { getEncounters, flushEncountersToApi } from '#lib/encounterStore.svelte.js';
 import { applyChange, applyFollowUps, characterOf, type ChangeIO } from '#lib/changes/pipeline.js';
 import { planScreenChange, type OwnerRef, type ScreenChange } from '#lib/changes/screen.js';
-import { CORE_RULES, counterCapFollowUps, type RuleContext } from '#lib/changes/rules.js';
+import {
+	CORE_RULES,
+	counterCapFollowUps,
+	fightEndFollowUps,
+	type RuleContext,
+} from '#lib/changes/rules.js';
 import { getExpeditions, persistExpeditionsNow } from '#lib/expeditionStore.svelte.js';
 import { getNpcs, persistNpcsNow } from '#lib/npcStore.svelte.js';
 import {
@@ -358,6 +363,17 @@ export function capAssetCounters(charId: string): void {
 		ruleContext(),
 		changeIO,
 	);
+}
+
+/**
+ * After a foe in the fight is deleted: if none is left in it, the fight is
+ * over, as when the last is vanquished: every character's initiative back
+ * to None, logged "Initiative: Me → None (the fight is over)", through the
+ * change pipeline (rule `fight-ends`).
+ */
+export function endFightIfOver(): void {
+	const ctx = ruleContext();
+	applyFollowUps(fightEndFollowUps(ctx), 'fight-ends', CORE_RULES, ctx, changeIO);
 }
 
 /** Roll dice and log them, each group with its dice and sum. */

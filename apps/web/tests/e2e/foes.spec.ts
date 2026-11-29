@@ -317,13 +317,37 @@ test.describe('The end of a fight', () => {
 		).toHaveAttribute('aria-checked', 'true');
 	});
 
-	test('deleting a foe leaves initiative alone, so one can be swapped mid-fight', async ({
+	test('deleting a foe while another is still in the fight leaves initiative alone', async ({
 		page,
 	}) => {
 		await open(page);
+		await pick(page, 'Raider Two');
+		await deleteActiveFoe(page);
+		await expect(page.locator(`${FOE_AREA} .fa-area`)).toHaveAttribute('data-foe-count', '1');
+		await expect(initiativeEntries(page)).toHaveCount(0);
+		expect(await storedInitiative(page)).toEqual({ Astrid: 1, Bjorn: 2 });
+	});
+
+	test('deleting the last foe in the fight ends it, as vanquishing it would', async ({ page }) => {
+		await open(page);
 		await pick(page, 'Raider One');
 		await vanquish(page);
+		await expect(initiativeEntries(page)).toHaveCount(0);
 		await pick(page, 'Raider Two');
+		await deleteActiveFoe(page);
+		await expect(page.locator('.log-entry', { hasText: 'Astrid — Initiative' })).toContainText(
+			'Initiative: Me → None (the fight is over)',
+		);
+		await expect(page.locator('.log-entry', { hasText: 'Bjorn — Initiative' })).toContainText(
+			'Initiative: Foe → None (the fight is over)',
+		);
+		await expect.poll(() => storedInitiative(page)).toEqual({ Astrid: 0, Bjorn: 0 });
+	});
+
+	test('deleting a foe already vanquished: the fight it left changes nothing', async ({ page }) => {
+		await open(page);
+		await pick(page, 'Raider One');
+		await vanquish(page);
 		await deleteActiveFoe(page);
 		await expect(page.locator(`${FOE_AREA} .fa-area`)).toHaveAttribute('data-foe-count', '1');
 		await expect(initiativeEntries(page)).toHaveCount(0);

@@ -6,7 +6,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { applyChange, type Planned } from '../../src/lib/changes/pipeline.js';
-import { CORE_RULES, counterCapFollowUps } from '../../src/lib/changes/rules.js';
+import { CORE_RULES, counterCapFollowUps, fightEndFollowUps } from '../../src/lib/changes/rules.js';
 import type { CharacterOwner, FoeOwner } from '../../src/lib/commands/values.js';
 import {
 	assetOf,
@@ -324,6 +324,18 @@ describe('fight-ends', () => {
 		const t = run({ ...planned(again, 'vanquished', 1), from: 1 }, [astrid], [back, again]);
 		expect([s.log.length, t.log.length]).toEqual([1, 1]);
 		expect(astrid.data.initiative).toBe(1);
+	});
+
+	it('fightEndFollowUps (a foe deleted): no foe left in the fight, initiative back to none', () => {
+		const astrid = char('Astrid', { initiative: 1 });
+		const bjorn = char('Bjorn', { initiative: 0 });
+		// The last one deleted: only a vanquished foe left, or none.
+		expect(fightEndFollowUps(context([astrid, bjorn], [foe('Raider One', true)]))).toEqual([
+			{ owner: astrid, key: 'initiative', to: 'none', why: '(the fight is over)' },
+		]);
+		expect(fightEndFollowUps(context([astrid, bjorn]))).toHaveLength(1);
+		// Another still in it: nothing.
+		expect(fightEndFollowUps(context([astrid], [foe('Raider Two')]))).toEqual([]);
 	});
 });
 
