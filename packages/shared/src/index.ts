@@ -197,8 +197,13 @@ export interface CharacterFieldDef {
    *  choice. New Character starts every field empty. */
   default: string;
   placeholder?: string;
-  /** While this condition is false the field is hidden (and keeps its value). */
+  /** While this condition is false the field is hidden (and keeps its value,
+   *  unless `clearWhenHidden`). */
   if?: string;
+  /** With `if`: a change that hides or shows the field puts it back to its
+   *  default, so a value doesn't outlive the condition it was chosen under
+   *  (Touched set to Pure leaves no animal). Default false. */
+  clearWhenHidden?: boolean;
   /** Whose the value is (docs/command-language.md → Scopes): `party` (one
    *  value every character shares), `character` (the default), or `global`
    *  (one per character, shared by the assets that refer to it, like mana).

@@ -276,6 +276,9 @@ function validateCharacterFields(id, m, oracles, core = new Map()) {
       throw new Error(`${at}: writable must be true or false`);
     if (f.custom !== undefined && (f.custom !== true || f.type !== 'dropdown'))
       throw new Error(`${at}: custom is true or left out, and only on a dropdown`);
+    // Only a field with an `if` is ever hidden.
+    if (f.clearWhenHidden !== undefined && (f.clearWhenHidden !== true || f.if === undefined))
+      throw new Error(`${at}: clearWhenHidden is true or left out, and only with an if`);
     if (f.scope === 'global') {
       // Shown on the assets that refer to it, not the Details tab.
       if (f.type !== 'counter' && f.type !== 'switch')

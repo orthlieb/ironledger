@@ -92,6 +92,7 @@ YRT adds three more:
     "default": "",
     "placeholder": "Animal…",
     "if": "touched >= prime",
+    "clearWhenHidden": true,
     "roll": { "oracle": "yrtAnimal" },
     "tooltip": "From the Character: Touched Aspect oracle."
   }
@@ -104,7 +105,9 @@ then a YRT heading over:
 - **Religion:** a dropdown of Puritan, Optime, Wildens and None, or their
   own. Hovering it shows the chosen religion's text from the oracle.
 - **Touched:** a dropdown of the five levels.
-- **Animal:** one line of text, hidden while Touched is Pure.
+- **Animal:** one line of text, hidden while Touched is Pure. Setting
+  Touched to Pure clears it (`clearWhenHidden`): a Pure character has no
+  animal, so the old one doesn't come back with a later level.
 
 New Character shows the same fields, each with a d6. Religion is rolled on
 the column for the origin's country (a property of YRT's region rows), so
@@ -118,22 +121,23 @@ Touched rows as their `className`.
 
 ## Declaring a field
 
-| Field         | Type   | Required        | Description                                                                                                                                                                                                                                                                                                                                                                                  |
-| ------------- | ------ | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`          | string | yes             | camelCase key, unique across all extensions. Stores the value, and a condition names the field by it.                                                                                                                                                                                                                                                                                        |
-| `label`       | string | yes             | Shown on the sheet, in New Character, and in log lines.                                                                                                                                                                                                                                                                                                                                      |
-| `type`        | string | yes             | One of the asset custom field types: `"dropdown"`, `"radio"` (the same kind of choice, shown as a row of buttons), `"counter"` (pips from 0 to `maxValue`), `"switch"` (on or off), `"string"` (one line of text) or `"markdown"` (notes, the full width of the sheet).                                                                                                                      |
-| `options`     | array  | dropdown, radio | `{ id, label }` in order. A condition compares by the options' order, so order them from lowest to highest.                                                                                                                                                                                                                                                                                  |
-| `optionsFrom` | object | dropdown, radio | Instead of `options`: one option per row of an oracle. `oracle`: its key. `label`: the row property to show (default `value`).                                                                                                                                                                                                                                                               |
-| `maxValue`    | number | counter         | The most pips: a whole number, 1 or more.                                                                                                                                                                                                                                                                                                                                                    |
-| `default`     | string | yes             | The value of a character made before the field existed, or with the extension off: an option `id` or `""` for no choice, a whole number from 0 to `maxValue` for a counter, `"0"` or `"1"` for a switch, or text. New Character starts every field empty.                                                                                                                                    |
-| `placeholder` | string | no              | Hint shown in an empty text box.                                                                                                                                                                                                                                                                                                                                                             |
-| `if`          | string | no              | A condition ([command-language.md → Conditions](command-language.md#conditions)) on fields declared above it in the same extension, or in the core rules: `"touched >= prime"`. While it's false, the field is hidden, in New Character and on the sheet; its value is kept.                                                                                                                 |
-| `roll`        | object | no              | The oracle New Character rolls for the field; see below.                                                                                                                                                                                                                                                                                                                                     |
-| `tooltip`     | string | no              | Hover hint on the sheet's control.                                                                                                                                                                                                                                                                                                                                                           |
-| `scope`       | string | no              | Whose the value is: `character` (the default), `party` (one value every character shares, copied to each on change, as supply is), or `global` (one per character, shared by the assets that refer to it: YRT's mana). A global field is a counter or a switch, has an `icon`, and shows on its assets, not the Details tab. See [command-language.md → Scopes](command-language.md#scopes). |
-| `writable`    | bool   | no              | `false`: commands and log links can show and test the value but not change it. The sheet edits it either way. Default `true`. Region of origin, Religion and Touched are `false`.                                                                                                                                                                                                            |
-| `custom`      | bool   | dropdown        | `true`: a value that isn't one of the options is kept as typed. A condition can then only test whether one is chosen.                                                                                                                                                                                                                                                                        |
+| Field             | Type   | Required        | Description                                                                                                                                                                                                                                                                                                                                                                                  |
+| ----------------- | ------ | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`              | string | yes             | camelCase key, unique across all extensions. Stores the value, and a condition names the field by it.                                                                                                                                                                                                                                                                                        |
+| `label`           | string | yes             | Shown on the sheet, in New Character, and in log lines.                                                                                                                                                                                                                                                                                                                                      |
+| `type`            | string | yes             | One of the asset custom field types: `"dropdown"`, `"radio"` (the same kind of choice, shown as a row of buttons), `"counter"` (pips from 0 to `maxValue`), `"switch"` (on or off), `"string"` (one line of text) or `"markdown"` (notes, the full width of the sheet).                                                                                                                      |
+| `options`         | array  | dropdown, radio | `{ id, label }` in order. A condition compares by the options' order, so order them from lowest to highest.                                                                                                                                                                                                                                                                                  |
+| `optionsFrom`     | object | dropdown, radio | Instead of `options`: one option per row of an oracle. `oracle`: its key. `label`: the row property to show (default `value`).                                                                                                                                                                                                                                                               |
+| `maxValue`        | number | counter         | The most pips: a whole number, 1 or more.                                                                                                                                                                                                                                                                                                                                                    |
+| `default`         | string | yes             | The value of a character made before the field existed, or with the extension off: an option `id` or `""` for no choice, a whole number from 0 to `maxValue` for a counter, `"0"` or `"1"` for a switch, or text. New Character starts every field empty.                                                                                                                                    |
+| `placeholder`     | string | no              | Hint shown in an empty text box.                                                                                                                                                                                                                                                                                                                                                             |
+| `if`              | string | no              | A condition ([command-language.md → Conditions](command-language.md#conditions)) on fields declared above it in the same extension, or in the core rules: `"touched >= prime"`. While it's false, the field is hidden, in New Character and on the sheet; its value is kept, unless `clearWhenHidden`.                                                                                       |
+| `clearWhenHidden` | bool   | with `if`       | `true`: a change that hides the field clears it, back to its `default`, so the value doesn't outlive the condition it was chosen under. See [A hidden field's value](#a-hidden-fields-value). Default: kept.                                                                                                                                                                                 |
+| `roll`            | object | no              | The oracle New Character rolls for the field; see below.                                                                                                                                                                                                                                                                                                                                     |
+| `tooltip`         | string | no              | Hover hint on the sheet's control.                                                                                                                                                                                                                                                                                                                                                           |
+| `scope`           | string | no              | Whose the value is: `character` (the default), `party` (one value every character shares, copied to each on change, as supply is), or `global` (one per character, shared by the assets that refer to it: YRT's mana). A global field is a counter or a switch, has an `icon`, and shows on its assets, not the Details tab. See [command-language.md → Scopes](command-language.md#scopes). |
+| `writable`        | bool   | no              | `false`: commands and log links can show and test the value but not change it. The sheet edits it either way. Default `true`. Region of origin, Religion and Touched are `false`.                                                                                                                                                                                                            |
+| `custom`          | bool   | dropdown        | `true`: a value that isn't one of the options is kept as typed. A condition can then only test whether one is chosen.                                                                                                                                                                                                                                                                        |
 
 `roll` holds:
 
@@ -146,6 +150,26 @@ Touched rows as their `className`.
 Fields are rolled in the order they're declared, so a field's `if` or
 `roll.column` can only use a field declared above it in the same extension,
 or a core field: another extension may be turned off, the core rules can't.
+
+### A hidden field's value
+
+A hidden field keeps its value by default, and shows it again when its `if`
+holds once more: the sample extension's Notes, hidden while Sworn is off,
+come back as they were. That suits a value that still means something.
+
+With `clearWhenHidden: true` the value goes instead. YRT's Animal has it: a
+Pure character has no animal, so setting Touched to Pure clears it, and a
+later Prime starts with an empty box. The change that hides the field
+clears it, wherever it's made: on the sheet, in New Character's draft, or by
+a command or log link (`clearHiddenFields`, `characterFieldsCore.ts`). The
+log line keeps what it held: `Touched: Prime → Pure; cleared Animal (was
+Boar)`. A field hidden by one just cleared goes too, in declaration order.
+
+A value saved while the field was hidden (before the flag, or set by a
+command then) is cleared when a change shows the field again, so it never
+reappears. Only a change in whether the field shows clears it: loading,
+importing or exporting a character leaves its values alone, and so does a
+change while the oracles that a condition reads are still loading.
 
 A radio is a dropdown drawn as a row of buttons (`SegmentedRadio`, as
 Initiative uses), which suits a few short options; a long list suits a
@@ -354,8 +378,10 @@ Gizmo oracle's rows, with a die; Rank, a radio; Resolve, a counter; Sworn, a
 switch; Epithet, a line of text whose die reads the `prefix` of a Sample –
 Prefix/Suffix row; Home, a `custom` dropdown that takes one of its three
 options or anything typed; Banner, a `party` field every character shares;
-and Notes, markdown, shown only while Sworn is on (`"if": "sampleSworn"`).
-The unit and E2E suites exercise them.
+Notes, markdown, shown only while Sworn is on (`"if": "sampleSworn"`); and
+Oath, a line of text shown on the same condition but `clearWhenHidden`, so
+turning Sworn off clears the Oath and keeps the Notes. The unit and E2E
+suites exercise them.
 
 A field id is camelCase and an asset id has a slash, so a field is never
 mistaken for an asset.

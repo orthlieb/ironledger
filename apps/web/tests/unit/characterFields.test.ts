@@ -10,6 +10,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import {
 	cleanFieldValues,
+	clearedFieldNotes,
+	clearHiddenFields,
 	counterValue,
 	fieldHint,
 	fieldNumber,
@@ -121,6 +123,90 @@ describe('fieldShown', () => {
 		expect(fieldShown(animal, { touched: 'pure' }, byId)).toBe(false);
 		expect(fieldShown(animal, { touched: 'prime' }, byId)).toBe(true);
 		expect(fieldShown(field('religion'), {}, byId)).toBe(true);
+	});
+});
+
+describe('clearHiddenFields', () => {
+	it('clears the Animal when Touched goes to Pure, and the note keeps what it held', () => {
+		expect(field('touchedAnimal').clearWhenHidden).toBe(true);
+		const before = { touched: 'second', touchedAnimal: 'Boar' };
+		const { values, cleared } = clearHiddenFields(
+			fields,
+			before,
+			{ ...before, touched: 'pure' },
+			byId,
+		);
+		expect(values).toEqual({ touched: 'pure' });
+		expect(clearedFieldNotes(cleared)).toEqual(['cleared Animal (was Boar)']);
+	});
+
+	it('clears an Animal kept from before, as Touched comes back', () => {
+		const before = { touched: 'pure', touchedAnimal: 'Boar' };
+		const { values } = clearHiddenFields(fields, before, { ...before, touched: 'prime' }, byId);
+		expect(values).toEqual({ touched: 'prime' });
+	});
+
+	it('keeps the Animal through a change that leaves it shown', () => {
+		const before = { touched: 'prime', touchedAnimal: 'Boar' };
+		for (const after of [
+			{ ...before, touched: 'feral' },
+			{ ...before, touchedAnimal: 'Wolf' },
+			{ ...before, origin: 'piscis' },
+		]) {
+			const r = clearHiddenFields(fields, before, after, byId);
+			expect(r.values).toEqual(after);
+			expect(r.cleared).toEqual([]);
+		}
+	});
+
+	it('keeps a hidden value without the flag, and one with nothing stored', () => {
+		const kept = fields.map((f) => ({ ...f, clearWhenHidden: undefined }));
+		const before = { touched: 'second', touchedAnimal: 'Boar' };
+		const after = { ...before, touched: 'pure' };
+		expect(clearHiddenFields(kept, before, after, byId).values).toEqual(after);
+		expect(clearHiddenFields(fields, { touched: 'second' }, { touched: 'pure' }, byId)).toEqual({
+			values: { touched: 'pure' },
+			cleared: [],
+		});
+	});
+
+	it('clears a field hidden by one it just cleared', () => {
+		const made = (f: Partial<ResolvedField> & { id: string }): ResolvedField =>
+			({
+				label: f.id,
+				type: 'switch',
+				default: '0',
+				source: 'x',
+				options: [],
+				...f,
+			}) as ResolvedField;
+		const chain = [
+			made({ id: 'rank', type: 'counter', maxValue: 3 }),
+			made({ id: 'sworn', if: 'rank >= 1', clearWhenHidden: true }),
+			made({ id: 'oathbound', if: 'sworn', clearWhenHidden: true }),
+		];
+		const find = (id: string) => chain.find((f) => f.id === id);
+		const before = { rank: '2', sworn: '1', oathbound: '1' };
+		const { values, cleared } = clearHiddenFields(chain, before, { ...before, rank: '0' }, find);
+		expect(values).toEqual({ rank: '0' });
+		expect(cleared.map((c) => c.field.id)).toEqual(['sworn', 'oathbound']);
+	});
+
+	it('keeps a value whose `if` reads options not loaded yet', () => {
+		// No oracles: Region of origin has no options, so "origin" reads unset
+		// both before and after.
+		const bare = [
+			resolveField(declared('base')[0]!, 'base', []),
+			{
+				...field('touchedAnimal'),
+				id: 'homeland',
+				if: 'origin',
+			} as ResolvedField,
+		];
+		const find = (id: string) => bare.find((f) => f.id === id);
+		const before = { origin: 'piscis', homeland: 'Piscis' };
+		const after = { ...before, homeland: 'Piscis Bay' };
+		expect(clearHiddenFields(bare, before, after, find).values).toEqual(after);
 	});
 });
 
@@ -284,9 +370,24 @@ describe('the asset field types', () => {
 			'dropdown',
 			'string',
 			'markdown',
+			'string',
 		]);
 		expect(sf('sampleHome').custom).toBe(true);
 		expect(sf('sampleBanner').scope).toBe('party');
+	});
+
+	it('clears Oath as Sworn goes off, and keeps the Notes', () => {
+		expect(sf('sampleNotes').clearWhenHidden).toBeUndefined();
+		expect(sf('sampleOath').clearWhenHidden).toBe(true);
+		const before = { sampleSworn: '1', sampleNotes: 'Owes the ferryman.', sampleOath: 'Free him' };
+		const { values, cleared } = clearHiddenFields(
+			sample,
+			before,
+			{ ...before, sampleSworn: '0' },
+			sampleById,
+		);
+		expect(values).toEqual({ sampleSworn: '0', sampleNotes: 'Owes the ferryman.' });
+		expect(clearedFieldNotes(cleared)).toEqual(['cleared Oath (was Free him)']);
 	});
 
 	it('reads a custom dropdown’s typed value as chosen, with no place in the order', () => {

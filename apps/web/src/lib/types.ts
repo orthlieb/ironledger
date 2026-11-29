@@ -131,9 +131,14 @@ export interface CharacterFieldDef {
 	 *  choice. New Character starts every field empty. */
 	default: string;
 	placeholder?: string;
-	/** While this condition is false the field is hidden (and keeps its value):
-	 *  an expression over the fields above it (docs/command-language.md). */
+	/** While this condition is false the field is hidden (and keeps its value,
+	 *  unless `clearWhenHidden`): an expression over the fields above it
+	 *  (docs/command-language.md). */
 	if?: string;
+	/** With `if`: a change that hides or shows the field puts it back to its
+	 *  default (clearHiddenFields), so a value doesn't outlive the condition it
+	 *  was chosen under. Default false. */
+	clearWhenHidden?: boolean;
 	/** The oracle New Character's die rolls, by key. */
 	roll?: { oracle: string; from?: string; column?: { field: string; from: string } };
 	tooltip?: string;

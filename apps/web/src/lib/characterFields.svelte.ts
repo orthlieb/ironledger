@@ -15,8 +15,10 @@ import type { CharacterFieldDef, ExtensionInfo } from '#lib/types.js';
 import { getExtensions, isSourceEnabled, resolveOracleKey } from '#lib/expansionStore.svelte.js';
 import { getOracles } from '#lib/oracleStore.svelte.js';
 import {
+	clearHiddenFields,
 	resolveField,
 	rollField,
+	type ClearedField,
 	type FieldRoll,
 	type ResolvedField,
 } from '#lib/characterFieldsCore.js';
@@ -78,6 +80,22 @@ export function characterFieldGroups(): FieldGroup[] {
 			heading: e.fieldsHeading === false ? null : (e.fieldsHeading ?? e.name),
 			fields: sheetFields(e).map((f) => resolveField(f, e.id, oracles, resolveOracleKey)),
 		}));
+}
+
+/** A change to a character's fields, less the enabled `clearWhenHidden`
+ *  fields it hides or shows (clearHiddenFields). Every writer of
+ *  `character.fields` goes through this: the sheet, New Character's draft
+ *  and the command runner. */
+export function clearHiddenCharacterFields(
+	before: Values,
+	after: Record<string, string>,
+): { values: Record<string, string>; cleared: ClearedField[] } {
+	return clearHiddenFields(
+		characterFieldGroups().flatMap((g) => g.fields),
+		before,
+		after,
+		findCharacterField,
+	);
 }
 
 /** Roll a field against the live catalogue (supersession applied). */

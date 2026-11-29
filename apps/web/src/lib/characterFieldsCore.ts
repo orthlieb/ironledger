@@ -178,6 +178,52 @@ export function fieldShown(
 	});
 }
 
+/** A value a change dropped (`clearWhenHidden`): the field, and what it held. */
+export interface ClearedField {
+	field: ResolvedField;
+	old: string;
+}
+
+/**
+ * The values after a change, less those of the `clearWhenHidden` fields the
+ * change hides or shows: back to their default (the key goes). A value kept
+ * while its field is hidden is stale (Touched set to Pure leaves no animal),
+ * so it goes as the field is hidden, and one kept from before the flag goes
+ * as the field comes back. Fields are taken in declaration order against the
+ * values cleared so far, so a field hidden by one just cleared goes too (an
+ * `if` reads only fields above it). A field whose visibility doesn't change
+ * keeps its value: one whose `if` reads options not loaded yet reads the
+ * same either side, so nothing is lost before the oracles arrive.
+ *
+ * `fields` are the enabled ones, in declaration order; `byId` resolves the
+ * fields an `if` names, as for fieldShown.
+ */
+export function clearHiddenFields(
+	fields: ResolvedField[],
+	before: Values,
+	after: Record<string, string>,
+	byId: (id: string) => ResolvedField | undefined,
+): { values: Record<string, string>; cleared: ClearedField[] } {
+	let values = after;
+	const cleared: ClearedField[] = [];
+	for (const f of fields) {
+		if (!f.clearWhenHidden || !f.if || !(f.id in values)) continue;
+		const old = values[f.id]!;
+		if (old === f.default) continue;
+		if (fieldShown(f, before, byId) === fieldShown(f, values, byId)) continue;
+		values = { ...values };
+		delete values[f.id];
+		cleared.push({ field: f, old });
+	}
+	return { values, cleared };
+}
+
+/** The log's note for each value a change cleared: `cleared Animal (was
+ *  Boar)`, so the old value stays in the log. */
+export function clearedFieldNotes(cleared: ClearedField[]): string[] {
+	return cleared.map(({ field, old }) => `cleared ${field.label} (was ${valueLabel(field, old)})`);
+}
+
 /** A comparison as bounds, for fieldRequirement: `>= 1` is `{ min: 1 }`,
  *  `> 1` is `{ min: 2 }`. */
 export function boundFor(op: CompareOp, n: number): Bound {

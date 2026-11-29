@@ -53,6 +53,8 @@
 	import CharacterFields from '#lib/components/CharacterFields.svelte';
 	import {
 		characterFieldGroups,
+		clearedFieldNotes,
+		clearHiddenCharacterFields,
 		counterValue,
 		fieldShown,
 		fieldValue,
@@ -307,16 +309,31 @@
 	 *  a field an asset's ability limit follows (a Touched asset's
 	 *  `abilityMaxByField.touched`) — the abilities above the new limit
 	 *  unmarked, keeping the first ones. No XP comes back, as when an ability
-	 *  is unmarked by hand. */
+	 *  is unmarked by hand. A `clearWhenHidden` field the change hides or
+	 *  shows is cleared (Touched to Pure clears the Animal), and the log keeps
+	 *  what it held. */
 	function setCharField(field: ResolvedField, value: string) {
 		const data = activeData;
 		if (!data) return;
 		const old = fieldValue(field, data.fields);
 		if (value === old) return;
-		data.fields = { ...(data.fields ?? {}), [field.id]: value };
+		const { values, cleared } = clearHiddenCharacterFields(data.fields, {
+			...(data.fields ?? {}),
+			[field.id]: value,
+		});
+		data.fields = values;
 		// A party field is the whole party's: every character gets the value.
-		if (field.scope === 'party') setPartyFields({ [field.id]: value });
-		const notes = capAbilitiesForField(data, field.id, value, findAsset);
+		setPartyFields({
+			...(field.scope === 'party' ? { [field.id]: value } : {}),
+			...Object.fromEntries(
+				cleared.filter((c) => c.field.scope === 'party').map((c) => [c.field.id, c.field.default]),
+			),
+		});
+		const notes = [
+			...clearedFieldNotes(cleared),
+			...capAbilitiesForField(data, field.id, value, findAsset),
+			...cleared.flatMap((c) => capAbilitiesForField(data, c.field.id, c.field.default, findAsset)),
+		];
 		// Notes aren't logged as they're typed, as the background isn't.
 		if (field.type === 'markdown') return;
 		const show = (v: string) => escHtml(valueLabel(field, v) || '—');
@@ -1289,7 +1306,11 @@
 	<CharacterFields
 		mode="create"
 		values={newCharFields}
-		onset={(f, v) => (newCharFields = { ...newCharFields, [f.id]: v })}
+		onset={(f, v) =>
+			(newCharFields = clearHiddenCharacterFields(newCharFields, {
+				...newCharFields,
+				[f.id]: v,
+			}).values)}
 	/>
 
 	<RandomizeBlock bind:flags={newCharFlags} characterFields />

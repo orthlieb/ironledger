@@ -534,6 +534,10 @@ character and global fields:
   A custom value has no place in the options' order, so a condition on such a
   field can only test whether something is chosen; the checker rejects any
   other comparison on it.
+- `clearWhenHidden` (with `if` only): `true` clears the field, back to its
+  default, when a change hides it, by command or link as on the sheet; the
+  log line says what it held. YRT's Animal has it. See
+  [character-fields.md → A hidden field's value](character-fields.md#a-hidden-fields-value).
 
 An asset declares its own `asset` fields in `customFields`, as now (they
 take `writable` too). It refers to a `global` field rather than declaring it:

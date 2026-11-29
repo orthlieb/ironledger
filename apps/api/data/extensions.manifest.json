@@ -440,6 +440,7 @@
           "default": "",
           "placeholder": "Animal…",
           "if": "touched >= prime",
+          "clearWhenHidden": true,
           "roll": {
             "oracle": "yrtAnimal"
           },
@@ -605,6 +606,16 @@
           "default": "",
           "placeholder": "Anything the other fields don't hold…",
           "if": "sampleSworn"
+        },
+        {
+          "id": "sampleOath",
+          "label": "Oath",
+          "type": "string",
+          "default": "",
+          "placeholder": "Oath…",
+          "if": "sampleSworn",
+          "clearWhenHidden": true,
+          "tooltip": "Shown while Sworn; turning Sworn off clears it (Notes keep theirs)."
         }
       ],
       "root": "extensions/sample",

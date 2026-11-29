@@ -34,7 +34,11 @@ import {
 } from '#lib/activeContext.svelte.js';
 import { getActiveDiceCtx } from '#lib/diceContext.svelte.js';
 import { findAsset, getAssets } from '#lib/assetStore.svelte.js';
-import { characterFieldGroups } from '#lib/characterFields.svelte.js';
+import {
+	characterFieldGroups,
+	clearedFieldNotes,
+	clearHiddenCharacterFields,
+} from '#lib/characterFields.svelte.js';
 import { isSourceEnabled, getExtensions } from '#lib/expansionStore.svelte.js';
 import { FOE_RANKS, findFoe, resolveFoeName } from '#lib/foeStore.svelte.js';
 import { foeExtraFlag } from '#lib/foeExtras.js';
@@ -279,21 +283,44 @@ function runChange(p: Extract<Plan, { kind: 'change' }>, quiet = false): RunResu
 	// The plan was made against the stores a moment ago; take the live value
 	// again in case something moved since.
 	const live = findValue(owner, spec.key, liveCatalogue()) ?? spec;
+	const ch = characterOf(owner);
+	const fieldsBefore = ch?.data.fields;
 	live.set(p.to);
 	let line = p.line;
-	const ch = characterOf(owner);
+	/** Party fields a change cleared, which every character takes too. */
+	let clearedParty: Record<string, string> = {};
+	let clearedOwn = false;
 	if (owner.kind === 'character' && ch) {
 		const field = liveCatalogue().fields.find((f) => f.id === spec.key);
 		if (field) {
-			const notes = capAbilitiesForField(ch.data, field.id, String(p.to), findAsset);
+			// A `clearWhenHidden` field the change hides or shows is cleared,
+			// as on the sheet (setCharField).
+			const { values, cleared } = clearHiddenCharacterFields(fieldsBefore, ch.data.fields ?? {});
+			ch.data.fields = values;
+			clearedParty = Object.fromEntries(
+				cleared.filter((c) => c.field.scope === 'party').map((c) => [c.field.id, c.field.default]),
+			);
+			clearedOwn = cleared.some((c) => c.field.scope !== 'party');
+			const notes = [
+				...clearedFieldNotes(cleared),
+				...capAbilitiesForField(ch.data, field.id, String(p.to), findAsset),
+				...cleared.flatMap((c) =>
+					capAbilitiesForField(ch.data, c.field.id, c.field.default, findAsset),
+				),
+			];
 			if (notes.length) line = line.replace(/<\/div>$/, `; ${escHtml(notes.join('; '))}</div>`);
 		}
 	}
 	appendLog(p.title, line);
 	if (spec.party) {
 		if (spec.key === 'supply') setPartySupply(Number(p.to));
-		else setPartyFields({ [spec.key]: String(p.to) });
-	} else save(owner);
+		else setPartyFields({ [spec.key]: String(p.to), ...clearedParty });
+		// A party value that hid one of this character's own fields.
+		if (clearedOwn) save(owner);
+	} else {
+		save(owner);
+		setPartyFields(clearedParty);
+	}
 	if (owner.kind === 'character' && ch) cascade(ch, spec.key, p.from, p.to, p.wanted);
 	// A vow forsaken: Endure Stress at its rank, as the card's Forsake logs.
 	if (owner.kind === 'vow' && spec.key === 'status' && p.to === 'forsaken') {

@@ -52,6 +52,7 @@
       "default": "",
       "placeholder": "Animal…",
       "if": "touched >= prime",
+      "clearWhenHidden": true,
       "roll": { "oracle": "yrtAnimal" },
       "tooltip": "From the Character: Touched Aspect oracle."
     },
