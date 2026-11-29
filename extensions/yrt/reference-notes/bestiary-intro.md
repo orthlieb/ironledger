@@ -63,7 +63,7 @@ _Foes: Necrotic Sea Hare_
 
 Some foes carry a Gray-mana defense that builds up on each miss, making progress progressively harder to mark. Defense starts at **0** and increases by **1** on each Miss. As it builds, each progress mark puts in fewer ticks. You can always mark progress, but the more the armor consolidates, the less each mark counts.
 
-- **On a Miss**, press **+** on the Escalating Defense spinner to increase defense by 1.
+- **On a Miss**, defense rises by 1 by itself, noted in the log ("Defense: 0 → 1 (Escalating Defense)"). The Escalating Defense spinner's **+** and **−** adjust it by hand.
 - **You can still mark progress** at any time, but ticks per mark = `progressPerHit − currentDefense` (minimum 1).
 - The max defense = `progressPerHit − 1` for the foe's effective rank.
 

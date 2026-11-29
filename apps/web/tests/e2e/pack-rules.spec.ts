@@ -71,7 +71,7 @@ test.describe('A content pack’s rules', () => {
 		await expect(page.locator(`${DIALOG} .md-harm-val`)).toHaveText('2', { timeout: 5_000 });
 	});
 
-	test('YRT’s escalating defense: a miss offers +1 defense, and a mark is a tick less', async ({
+	test('YRT’s escalating defense: a miss raises its defense, and a mark is a tick less', async ({
 		page,
 	}) => {
 		const tok = await getTestToken();
@@ -84,28 +84,48 @@ test.describe('A content pack’s rules', () => {
 		await openHome(page);
 
 		const bar = page.locator('.cb-input');
-		await bar.fill('/move make-camp');
-		await bar.press('Enter');
-		await expect(page.locator(DIALOG)).toBeVisible({ timeout: 5_000 });
-		await queueDice(page, [1, 9, 9]);
-		await page.locator(`${DIALOG} [data-tour="move-roll"]`).click();
+		/** Make Camp rolled with these dice: supply 3 + the action die. */
+		async function makeCamp(dice: number[]) {
+			await page.keyboard.press('Escape');
+			await bar.fill('/move make-camp');
+			await bar.press('Enter');
+			await expect(page.locator(DIALOG)).toBeVisible({ timeout: 5_000 });
+			await queueDice(page, dice);
+			await page.locator(`${DIALOG} [data-tour="move-roll"]`).click();
+		}
+		await makeCamp([1, 9, 9]);
 
-		const offer = page.locator('.log-entry', { hasText: 'Escalating Defense' }).first();
-		await expect(offer).toBeVisible({ timeout: 8_000 });
+		// Every miss raises it, by itself: no link to click, the rule's title
+		// as the reason.
+		const raised = page.locator('.log-entry', { hasText: 'Tomb Walker — Defense' }).first();
+		await expect(raised).toContainText('Defense: 0 → 1 (Escalating Defense)', { timeout: 8_000 });
 		// Its harm doesn't escalate: no offer for it.
 		await expect(page.locator('.log-entry', { hasText: 'Escalating Harm' })).toHaveCount(0);
-		await offer.locator('a.cmd-link[data-cmd="/foe.defense++"]').click();
-		await expect(page.locator('.cb-status')).toHaveText('Tomb Walker: Defense 0 → 1');
+		const foes = page.locator('.home-area--foes');
+		await expect(
+			foes.locator('.fa-escalate-row', { hasText: 'Defense' }).locator('.fa-harm-val'),
+		).toHaveText('1');
+
+		// A second miss: 2.
+		await makeCamp([1, 9, 9]);
+		await expect(
+			page.locator('.log-entry', { hasText: 'Tomb Walker — Defense' }).first(),
+		).toContainText('Defense: 1 → 2 (Escalating Defense)', { timeout: 8_000 });
+		// A hit leaves it.
+		await makeCamp([6, 1, 1]);
+		await expect(page.locator('.log-entry', { hasText: 'Strong Hit' }).first()).toBeVisible({
+			timeout: 8_000,
+		});
+		await expect(page.locator('.log-entry', { hasText: 'Tomb Walker — Defense' })).toHaveCount(2);
 		await page.keyboard.press('Escape');
 
-		// A mark of progress is now 7 ticks, not 8: typed, and on the card.
+		// A mark of progress is now 6 ticks, not 8: typed, and on the card.
 		await bar.fill('/foe.progress++');
 		await bar.press('Enter');
 		await expect(page.locator('.cb-status')).toHaveText(
-			'Tomb Walker: Progress 0 boxes → 1 box, 3 ticks',
+			'Tomb Walker: Progress 0 boxes → 1 box, 2 ticks',
 		);
-		const foes = page.locator('.home-area--foes');
-		await expect(foes.locator('.fa-badge--defense-progress')).toHaveText('Progress: 7 ↓');
+		await expect(foes.locator('.fa-badge--defense-progress')).toHaveText('Progress: 6 ↓');
 	});
 
 	test('the sample pack’s: momentum reaching 10 raises Resolve, logged with the rule’s title', async ({

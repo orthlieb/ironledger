@@ -92,7 +92,7 @@ function renderBestiary(foes, intro = '', outro = '') {
     if (yrt.escalates)
       s.push('> **Escalating Harm** (YRT): harm rises on each miss, capped by rank.', '');
     if (yrt.escalatesDefense)
-      s.push('> **Escalating Defense** (YRT): a mana shield erodes on each miss.', '');
+      s.push('> **Escalating Defense** (YRT): a mana shield builds on each miss.', '');
     if (f.description) s.push(clean(f.description), '');
     out.push(s.join('\n'));
   });

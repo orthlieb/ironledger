@@ -83,7 +83,7 @@
       "on": "roll",
       "if": "miss & foe.escalatesDefense",
       "title": "Escalating Defense",
-      "offer": "{foe}’s armor consolidates on a miss: [+1 defense](/foe.defense++)."
+      "do": ["/foe.defense++"]
     }
   ]
 }

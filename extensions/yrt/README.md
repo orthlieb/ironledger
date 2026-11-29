@@ -352,7 +352,7 @@ Max defense = `progressPerHit − 1`, ensuring ticks per mark never drop below 1
 #### Game mechanic
 
 - Defense starts at **0** (no armor).
-- On a **Miss**, press **+** to increase `currentDefense` by 1 (armor consolidates). After any miss against such a foe, YRT's `escalating-defense` rule offers it in the log, a link running `/foe.defense++`.
+- On a **Miss**, `currentDefense` rises by 1 (armor consolidates): each mark of progress is a tick less. YRT's `escalating-defense` rule (extension.json `rules`) does it after any miss against such a foe, `/foe.defense++`, logged "Tomb Walker: Defense 0 → 1 (Escalating Defense)"; at its max it stays. The **+** button raises it by hand.
 - To recover, press **−** to decrease `currentDefense` by 1 (minimum 0).
 - Ticks per **Mark Progress** = `progressPerHit − currentDefense` (minimum 1). As defense grows, each progress mark puts in fewer ticks.
 - The pill row shows `Progress: N ↓` in italic blue when `currentDefense > 0`, where N is the current ticks-per-mark value.

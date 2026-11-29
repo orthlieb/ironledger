@@ -68,7 +68,7 @@ _Foes: Necrotic Sea Hare_
 
 Some foes carry a Gray-mana defense that builds up on each miss, making progress progressively harder to mark. Defense starts at **0** and increases by **1** on each Miss. As it builds, each progress mark puts in fewer ticks. You can always mark progress, but the more the armor consolidates, the less each mark counts.
 
-- **On a Miss**, press **+** on the Escalating Defense spinner to increase defense by 1.
+- **On a Miss**, defense rises by 1 by itself, noted in the log ("Defense: 0 → 1 (Escalating Defense)"). The Escalating Defense spinner's **+** and **−** adjust it by hand.
 - **You can still mark progress** at any time, but ticks per mark = `progressPerHit − currentDefense` (minimum 1).
 - The max defense = `progressPerHit − 1` for the foe's effective rank.
 
@@ -583,7 +583,7 @@ A tainted person is still themselves, mostly. They remember who they are, they c
 - Methodical, relentless assault once inside engagement distance
 - Use whatever weapons and knowledge the host had in life, none of which have decayed
 
-> **Escalating Defense** (YRT): a mana shield erodes on each miss.
+> **Escalating Defense** (YRT): a mana shield builds on each miss.
 
 A tomb walker is a living person encased in a partial life-support rig designed to extend function indefinitely past the natural end of their body. The setup is Conclave-illegal and brutal: a Gray-and-Azure lattice fitted around the torso replacing failing organ function with mana-driven equivalents, with a reservoir at the small of the back running the whole system. Azure handles tissue maintenance. Gray provides structural support where the skeleton has begun to fail.
 
