@@ -23,6 +23,7 @@ import {
 	setPartySupply,
 } from '#lib/characterStore.svelte.js';
 import { getEncounters, flushEncountersToApi } from '#lib/encounterStore.svelte.js';
+import { endFightIfOver } from '#lib/fight.svelte.js';
 import { getExpeditions, persistExpeditionsNow } from '#lib/expeditionStore.svelte.js';
 import {
 	getActiveCharacterId,
@@ -322,6 +323,9 @@ function runChange(p: Extract<Plan, { kind: 'change' }>, quiet = false): RunResu
 		setPartyFields(clearedParty);
 	}
 	if (owner.kind === 'character' && ch) cascade(ch, spec.key, p.from, p.to, p.wanted);
+	// The last foe in the fight vanquished: initiative ends with the fight.
+	if (owner.kind === 'foe' && spec.key === 'vanquished' && Number(p.to) > 0 && !Number(p.from))
+		endFightIfOver();
 	// A vow forsaken: Endure Stress at its rank, as the card's Forsake logs.
 	if (owner.kind === 'vow' && spec.key === 'status' && p.to === 'forsaken') {
 		const entryId = crypto.randomUUID();

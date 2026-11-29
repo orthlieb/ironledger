@@ -22,6 +22,7 @@
 	} from '#lib/encounterStore.svelte.js';
 	import LoadingSpinner from '#lib/components/LoadingSpinner.svelte';
 	import { setActiveFoeId } from '#lib/activeContext.svelte.js';
+	import { endFightIfOver } from '#lib/fight.svelte.js';
 	import { createDebouncedSave } from '#lib/debouncedSave.js';
 	import { initialSelection, rememberSelection } from '#lib/rememberedSelection.js';
 	import { tooltip } from '#lib/actions/tooltip.js';
@@ -155,6 +156,14 @@
 		_save.schedule(() => void flushEncountersToApi());
 		return () => _save.flush();
 	});
+
+	/** Vanquishing the last foe in the fight ends it, and initiative with it. */
+	function setVanquished(vanquished: boolean) {
+		if (!activeEnc) return;
+		const was = activeEnc.vanquished;
+		update({ vanquished });
+		if (vanquished && !was) endFightIfOver();
+	}
 
 	async function confirmDeleteFoe() {
 		if (!activeEnc) return;
@@ -399,7 +408,7 @@
 										ariaLabel="Foe status"
 										labels="always"
 										value={activeEnc.vanquished ? 'vanquished' : 'active'}
-										onchange={(v) => update({ vanquished: v === 'vanquished' })}
+										onchange={(v) => setVanquished(v === 'vanquished')}
 										options={[
 											{
 												value: 'active',

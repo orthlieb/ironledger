@@ -92,7 +92,7 @@ The Foes area (`apps/web/src/lib/components/v2/FoesArea.svelte`) shows one encou
 - **Header** — the switcher (`Combobox`) lists the encounters, each with its foe's nature glyph and colour, and its **+ New foe…** action opens FoePickerDialog. The gear opens `FoeOptionsDialog` (rename — the encounter's `customName` — and delete).
 - **Core** tab:
   - Pill row: nature → rank → quantity → harm (↑ italic when escalating) → progress (↓ italic when defense active)
-  - **Active** / **Vanquished** status toggle
+  - **Active** / **Vanquished** status toggle. Vanquishing the last foe still active ends the fight: every character's initiative goes back to None, logged (see [character-sheet.md](character-sheet.md#initiative))
   - 10-box progress track (`ProgressTrackPanel`); its +/− buttons mark `progressPerHit − currentDefense` ticks and stay enabled by track state alone (defense only changes the step)
   - **Escalating Harm** row (− / value / + / cap) when `foeExtraFlag(foeDef, 'yrt', 'escalates')` — tracks `currentHarm`
   - **Escalating Defense** row (− / value / + / cap) when `foeExtraFlag(foeDef, 'yrt', 'escalatesDefense')` — tracks `currentDefense`

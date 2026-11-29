@@ -119,6 +119,14 @@ outcomes set it through their initiative links (`/initiative=me`,
 Moves dialog reads it for moves that require initiative (Strike's
 `initiative == me`).
 
+Initiative ends with the fight. When the last foe in it is vanquished (every
+foe in the Foes area marked Vanquished, by its Status or by
+`/foe.vanquished++`), every character's initiative goes back to None, saved
+and logged as "Kael — Initiative / Initiative: Character → None (the fight is
+over)" (`fight.svelte.ts`, the rule in `fightCore.ts`). Deleting a foe
+doesn't end the fight, so a foe can be swapped for another mid-fight without
+losing initiative; marking a foe Active again doesn't bring it back.
+
 ---
 
 ## Header Controls

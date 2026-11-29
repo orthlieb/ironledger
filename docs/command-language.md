@@ -485,6 +485,12 @@ Setting a vow's `status` to `forsaken` (typed, or by a link) also writes what
 the vow card's Forsake writes: "Forsook the iron vow **Avenge Bjorn**
 (Dangerous) — [Endure Stress](/move endure-stress 2) (−2) for its rank".
 
+Setting a foe's `vanquished` (`/foe.vanquished++`, End the Fight's Vanquish
+Foe link) ends the fight when no foe is left in it, as the Foes area's Status
+does: every character's initiative goes back to none, each logged as
+"Kael — Initiative / Initiative: Character → None (the fight is over)" (see
+[character-sheet.md](character-sheet.md#initiative)).
+
 ### Scopes
 
 A content pack's field has one of four scopes, which say whose it is:
