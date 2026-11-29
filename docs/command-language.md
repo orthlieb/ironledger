@@ -491,6 +491,9 @@ does: every character's initiative goes back to none, each logged as
 "Kael — Initiative / Initiative: Character → None (the fight is over)" (see
 [character-sheet.md](character-sheet.md#initiative)).
 
+Everything a change sets off (these, the cascades, a hidden field cleared)
+is a rule of the change pipeline: [change-rules.md](change-rules.md).
+
 ### Scopes
 
 A content pack's field has one of four scopes, which say whose it is:

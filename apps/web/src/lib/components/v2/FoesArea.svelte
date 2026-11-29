@@ -22,7 +22,7 @@
 	} from '#lib/encounterStore.svelte.js';
 	import LoadingSpinner from '#lib/components/LoadingSpinner.svelte';
 	import { setActiveFoeId } from '#lib/activeContext.svelte.js';
-	import { endFightIfOver } from '#lib/fight.svelte.js';
+	import { endFightIfOver } from '#lib/commands/run.svelte.js';
 	import { createDebouncedSave } from '#lib/debouncedSave.js';
 	import { initialSelection, rememberSelection } from '#lib/rememberedSelection.js';
 	import { tooltip } from '#lib/actions/tooltip.js';

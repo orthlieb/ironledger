@@ -488,7 +488,7 @@ function activeHarm(w: World): Harm | undefined {
 }
 
 /** The log entry's title: whose value, and which. */
-function logTitle(owner: Owner, spec: ValueSpec): string {
+export function logTitle(owner: Owner, spec: ValueSpec): string {
 	switch (owner.kind) {
 		case 'character':
 			return `${owner.name} — ${spec.label}`;
