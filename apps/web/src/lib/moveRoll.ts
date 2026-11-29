@@ -3,10 +3,10 @@
 //
 // The pure half of MovesDialog's rolls: each roll's lines, the outcome's class
 // and label, the move's outcome text with its harm links resolved, the log
-// title, the burn-momentum offer and the Take a Hiatus body. MovesDialog rolls
-// the dice, animates them and appends the log entry; everything here is text
-// from numbers, so it's testable. LogPanel and DiceRollerDialog share the
-// outcome class and label.
+// title, the burn-momentum offer and the burn (LogPanel's), and the Take a
+// Hiatus body. MovesDialog rolls the dice, animates them and appends the log
+// entry; everything here is text from numbers, so it's testable.
+// DiceRollerDialog shares the outcome class and label.
 // =============================================================================
 
 import { commandLinkHtml } from './commands/links.js';
@@ -14,6 +14,7 @@ import type { MoveDefinition } from '@ironledger/shared';
 import { renderRich } from '#lib/dsl.js';
 import { escHtml } from '#lib/markdown.js';
 import { actionScoreHtml } from '#lib/rules/actionScore.js';
+import { matchNoteHtml } from '#lib/rollMatch.js';
 
 // ── Outcome ──────────────────────────────────────────────────────────────────
 
@@ -323,6 +324,80 @@ export function burnMomentumOffer(r: {
 	if (r.cancelled || r.momentum <= 0 || (r.hits1 && r.hits2)) return null;
 	if (burn1 === r.hits1 && burn2 === r.hits2) return null;
 	return { from: outcomeLabel(r.hits1, r.hits2), to: outcomeLabel(burn1, burn2) };
+}
+
+/** What a burn writes: the roll's entry as it now reads, and the burn's own. */
+export interface BurnedRoll {
+	/** The roll's entry: its lines, a note that momentum was burned, then its
+	 *  old outcome (`.roll-superseded`: dimmed, its heading struck), the links
+	 *  in it inert and a link already clicked still struck as taken. */
+	rollHtml: string;
+	/** The burn's entry, its links not yet bound: the roll's lines again, the
+	 *  burn, and the new outcome, as a roll to it would read. */
+	burnHtml: string;
+	/** The new outcome's label: "Weak Hit". */
+	outcome: string;
+}
+
+/** Every live command link in some HTML made inert text (`.rule-disabled`). */
+export function inertLinks(html: string): string {
+	return html.replace(
+		/<a class="cmd-link"[^>]*>([\s\S]*?)<\/a>/g,
+		'<span class="rule-disabled">$1</span>',
+	);
+}
+
+/** Whether a log entry is a burned roll, or a burn: once burned, never
+ *  again (the marks are in its HTML, so they outlast a reload). */
+export function isBurned(html: string): boolean {
+	return /class="roll-burn(?:ed)?"/.test(html);
+}
+
+/**
+ * Burn momentum on an action roll: momentum cancels each challenge die it
+ * beats. The roll's entry keeps what it said, its outcome superseded and
+ * a note saying what it became; the burn is a new entry, after it, with the
+ * roll's lines, the burn and the new outcome (`outcome` builds the move's
+ * text for it, as moveOutcomeBlock does for a roll).
+ */
+export function burnedRollHtml(r: {
+	/** The roll's entry. */
+	html: string;
+	momentum: number;
+	reset: number;
+	actionScore: number;
+	c1: number;
+	c2: number;
+	outcome: (hits1: boolean, hits2: boolean) => string;
+}): BurnedRoll {
+	const cancel1 = r.momentum > r.c1;
+	const cancel2 = r.momentum > r.c2;
+	const hits1 = cancel1 || r.actionScore > r.c1;
+	const hits2 = cancel2 || r.actionScore > r.c2;
+	const isMatch = r.c1 === r.c2;
+	const label = outcomeLabel(hits1, hits2);
+
+	// The roll's lines: everything before its outcome.
+	const at = r.html.search(/<div class="roll-outcome/);
+	const lines = at >= 0 ? r.html.slice(0, at) : r.html;
+	const was = at >= 0 ? r.html.slice(at) : '';
+
+	const cancelled = [cancel1 && `[${r.c1}]`, cancel2 && `[${r.c2}]`].filter(Boolean);
+	const burnLine =
+		`<div class="roll-burn">↯ Burned momentum (${r.momentum} → reset ${r.reset}). ` +
+		`Challenge ${cancelled.length > 1 ? 'dice' : 'die'} ${cancelled.join(' ')} cancelled.</div>`;
+	const note = `<div class="roll-burned">↯ Momentum burned: a <strong>${label}</strong> now, in the entry that follows.</div>`;
+
+	return {
+		rollHtml: lines + note + (was ? `<div class="roll-superseded">${inertLinks(was)}</div>` : ''),
+		burnHtml:
+			lines +
+			burnLine +
+			outcomeHeaderHtml(hits1, hits2, isMatch) +
+			matchNoteHtml(hits1, hits2, isMatch) +
+			r.outcome(hits1, hits2),
+		outcome: label,
+	};
 }
 
 /** The log entry that offers the burn: a `/burn` link bound to the roll

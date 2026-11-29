@@ -149,7 +149,7 @@ Moves that fail preconditions appear dimmed in the picker with a tooltip showing
 
 - **Phase 1** (complete): Browse, filter, roll, and log moves with 3D dice animation
 - **Phase 2** (complete): Interactive log links: command links that change values through the change pipeline ([change-rules.md](change-rules.md)), struck through once applied
-- **Phase 3** (complete): Burn momentum — auto-appended "Momentum: Burn Available" log entry on action rolls where burn would upgrade the outcome; clicking it burns momentum and rewrites the outcome text in-place (if momentum has since fallen too low to improve the roll, it burns nothing and the offer is spent). The roll and the burn build the outcome with the same function (`moveOutcomeBlock` in `moveRoll.ts`: rendered text, harm links resolved, Delve the Depths' oracle on the column of the stat the roll saved), so a burned outcome reads as a roll to that result would
+- **Phase 3** (complete): Burn momentum — auto-appended "Momentum: Burn Available" log entry on action rolls where burn would upgrade the outcome; clicking it burns momentum and logs the burn as a new entry with the new outcome, striking the roll's old outcome through and making its links inert (see [log.md → Burning momentum](log.md#burning-momentum); if momentum has since fallen too low to improve the roll, it burns nothing and the offer is spent). The roll and the burn build the outcome with the same function (`moveOutcomeBlock` in `moveRoll.ts`: rendered text, harm links resolved, Delve the Depths' oracle on the column of the stat the roll saved), so a burned outcome reads as a roll to that result would
 
 ## Key Files
 

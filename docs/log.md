@@ -116,7 +116,29 @@ The command bar's status line says what happened, or why a link couldn't run
 (the foe it was bound to is gone, the value is read-only): that link stays
 live. A burn whose momentum has since fallen too low to improve its roll
 burns nothing: the status line says so and the offer is struck through, its
-moment passed. A link can't make something active, write a note, mark a story
+moment passed.
+
+#### Burning momentum
+
+A burn adds to the log; it doesn't rewrite the roll. `burnedRollHtml`
+(`#lib/moveRoll.ts`), from LogPanel's `burnMomentum`, writes two things:
+
+- **A new entry**, "Kael — Face Danger (Edge): momentum burned": the roll's
+  dice line again, "↯ Burned momentum (8 → reset 2). Challenge dice [7] [3]
+  cancelled.", and the new outcome, its text and links built and bound as
+  the roll's were (`moveOutcomeBlock`). It carries the roll's `roll` data,
+  so the story preface still finds its foe and expedition.
+- **The roll's entry, updated:** a note, "↯ Momentum burned: a **Strong
+  Hit** now, in the entry that follows.", and its old outcome kept, dimmed
+  under a struck-through heading (`.roll-superseded`). A link already clicked
+  in it stays struck as taken; the others go inert (`.rule-disabled`), so the
+  old outcome can't be acted on and the two still read apart.
+
+Then momentum goes back to its reset, logged as a change. A roll and its burn
+are both marked burned in their HTML (`roll-burned`, `roll-burn`;
+`isBurned`), which outlasts a reload: `/burn` on either says momentum is
+already burned. The AI story leaves the struck outcome and its note out
+(`aiSerialize.ts`); the Markdown export keeps them, as the log shows them. A link can't make something active, write a note, mark a story
 section or open help.
 
 Links saved before links were commands (`resource-link`, `progress-link`,
@@ -193,7 +215,7 @@ interface LogEntry {
   ts: string; // ISO 8601 timestamp
   note?: string; // user-authored note attached to this entry
   source?: string; // original markdown source (for editable entries like Notes)
-  roll?: RollMeta; // present on action roll entries — enables burn-momentum after the fact
+  roll?: RollMeta; // present on action roll entries (and a burn's) — enables burn-momentum after the fact
 }
 ```
 

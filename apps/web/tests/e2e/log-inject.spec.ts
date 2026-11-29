@@ -626,14 +626,16 @@ test.describe('Log interactive links (injected mock entries)', () => {
 	 * Raise momentum well above its reset, log a missed action roll (action 1
 	 * against 1 and 9) with its roll data and the offer to burn on it, then
 	 * click the offer: momentum (above 1) cancels the 1, making a weak hit.
-	 * The roll's entry id.
+	 * The burn is its own entry, after the roll's; the roll's outcome is
+	 * struck. The roll's entry, and the burn's.
 	 */
 	async function burnAMiss(
 		page: Page,
 		charId: string,
 		title: string,
 		roll: { moveId: string; stat?: string },
-	): Promise<string> {
+		missHtml = '<p>Miss — pay the price.</p>',
+	) {
 		const boostId = crypto.randomUUID();
 		const momBefore = await readMomentum(page);
 		await injectBound(page, 'Boost', `<p>${cmdLink('+3 momentum', '/momentum+=3')}</p>`, boostId, {
@@ -644,17 +646,17 @@ test.describe('Log interactive links (injected mock entries)', () => {
 
 		const rollId = crypto.randomUUID();
 		await page.evaluate(
-			({ rollId, charId, title, roll }) => {
+			({ rollId, charId, title, roll, missHtml }) => {
 				// eslint-disable-next-line @typescript-eslint/no-explicit-any
 				(window as any).__testLog.appendLog(
 					title,
-					'<div class="roll-outcome roll-outcome-miss"><p>Miss — pay the price.</p></div>',
+					`<div class="roll-outcome roll-outcome-miss">${missHtml}</div>`,
 					rollId,
 					null,
 					{ ...roll, actionScore: 1, c1: 1, c2: 9, charId },
 				);
 			},
-			{ rollId, charId, title, roll },
+			{ rollId, charId, title, roll, missHtml },
 		);
 		const burnId = crypto.randomUUID();
 		await injectBound(
@@ -669,23 +671,53 @@ test.describe('Log interactive links (injected mock entries)', () => {
 		await waitMomentumChange(page, momBoosted);
 		expect(await readMomentum(page)).toBeLessThan(momBoosted);
 		await expect(entryById(page, burnId).locator('s.resource-spent')).toBeVisible();
-		await expect(entryById(page, rollId).locator('.roll-burn')).toBeVisible();
-		await expect(entryById(page, rollId).locator('.roll-outcome-weak')).toHaveText('Weak Hit');
-		return rollId;
+		const rolled = entryById(page, rollId);
+		// The newest burn (the log carries over between these tests).
+		const burned = page.locator('.log-entry', { hasText: `${title}: momentum burned` }).first();
+		await expect(burned.locator('.roll-burn')).toBeVisible();
+		await expect(burned.locator('.roll-outcome-weak')).toHaveText('Weak Hit');
+		await expect(rolled.locator('.roll-burned')).toContainText('a Weak Hit now');
+		await expect(rolled.locator('.roll-superseded .roll-outcome-miss')).toBeVisible();
+		return { rolled, burned };
 	}
 
-	test('a burn link resets momentum and shows the burn in the roll', async ({ page }) => {
+	test('a burn link resets momentum and logs the burn as its own entry', async ({ page }) => {
 		const charId = await goToHomeWithCharacter(page);
-		const rollId = await burnAMiss(page, charId, 'Strike', { moveId: 'move/strike' });
+		const { burned } = await burnAMiss(page, charId, 'Strike', { moveId: 'move/strike' });
 		// The burn turns the miss into Strike's weak hit, whose links are live.
-		const roll = entryById(page, rollId);
-		await expect(roll.locator('a.cmd-link[data-cmd="/foe.progress++"]')).toHaveText(
+		await expect(burned.locator('a.cmd-link[data-cmd="/foe.progress++"]')).toHaveText(
 			'Inflict your harm',
 		);
-		await expect(roll.locator('a.cmd-link[data-cmd="/initiative=foe"]')).toHaveText(
+		await expect(burned.locator('a.cmd-link[data-cmd="/initiative=foe"]')).toHaveText(
 			'lose initiative',
 		);
-		await expect(roll).not.toContainText('](');
+		await expect(burned).not.toContainText('](');
+		// Typed again, it's already burned.
+		const bar = page.locator('.cb-input');
+		await bar.fill('/burn');
+		await bar.press('Enter');
+		await expect(page.locator('.cb-status')).toHaveText(
+			'Momentum is already burned on the newest roll.',
+		);
+	});
+
+	test('a link taken before the burn stays taken; the rest of the old outcome goes inert', async ({
+		page,
+	}) => {
+		const charId = await goToHomeWithCharacter(page);
+		// Pay the Price's -1 supply, already taken, and a link not taken.
+		const { rolled } = await burnAMiss(
+			page,
+			charId,
+			'Strike',
+			{ moveId: 'move/strike' },
+			'<p><s class="resource-spent">-1 supply</s> or ' +
+				'<a class="cmd-link" data-cmd="/momentum--">-1 momentum</a></p>',
+		);
+		const old = rolled.locator('.roll-superseded');
+		await expect(old.locator('s.resource-spent')).toHaveText('-1 supply');
+		await expect(old.locator('a.cmd-link')).toHaveCount(0);
+		await expect(old.locator('.rule-disabled')).toHaveText('-1 momentum');
 	});
 
 	test('a burn offer whose momentum has since fallen burns nothing and is spent', async ({
@@ -737,7 +769,7 @@ test.describe('Log interactive links (injected mock entries)', () => {
 		await expect(entryById(page, clicked.offerId).locator('s.resource-spent')).toHaveText(
 			'burn momentum',
 		);
-		await expect(entryById(page, clicked.rollId).locator('.roll-burn')).toHaveCount(0);
+		await expect(entryById(page, clicked.rollId).locator('.roll-burned')).toHaveCount(0);
 		await expect(entryById(page, clicked.rollId).locator('.roll-outcome-miss')).toBeVisible();
 
 		// Typed: the newest roll's offer, the same.
@@ -749,7 +781,7 @@ test.describe('Log interactive links (injected mock entries)', () => {
 		await expect(entryById(page, typed.offerId).locator('s.resource-spent')).toHaveText(
 			'burn momentum',
 		);
-		await expect(entryById(page, typed.rollId).locator('.roll-burn')).toHaveCount(0);
+		await expect(entryById(page, typed.rollId).locator('.roll-burned')).toHaveCount(0);
 		expect(await readMomentum(page)).toBe(1);
 		await run('/momentum=2');
 	});
@@ -758,17 +790,14 @@ test.describe('Log interactive links (injected mock entries)', () => {
 		page,
 	}) => {
 		const charId = await goToHomeWithCharacter(page);
-		const rollId = await burnAMiss(page, charId, 'Delve the Depths', {
+		const { burned } = await burnAMiss(page, charId, 'Delve the Depths', {
 			moveId: 'move/delve-the-depths',
 			stat: 'shadow',
 		});
 		// As a roll to a weak hit would: the oracle link opens on Shadow.
-		await expect(
-			entryById(page, rollId).locator('a.cmd-link[data-cmd="/oracle delveDepths"]'),
-		).toHaveAttribute('data-stat', 'shadow');
-		await expect(
-			entryById(page, rollId).locator('a.cmd-link[data-cmd="/oracle delveDepths"]'),
-		).toHaveText('Delve the Depths Weak Hit Oracle (Shadow column)');
+		const oracle = burned.locator('a.cmd-link[data-cmd="/oracle delveDepths"]');
+		await expect(oracle).toHaveAttribute('data-stat', 'shadow');
+		await expect(oracle).toHaveText('Delve the Depths Weak Hit Oracle (Shadow column)');
 	});
 
 	// ── Moves and oracles ───────────────────────────────────────────────────
