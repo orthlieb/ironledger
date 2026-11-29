@@ -196,9 +196,10 @@ function follow<Ctx>(f: FollowUp, rule: string, run: Run<Ctx>, depth: number): v
 	);
 }
 
-/** A log line with text added at its end, inside its div. */
+/** A log line with text added at its end, inside its div if it has one. */
 function after(line: string, text: string): string {
-	return line.replace(/<\/div>$/, `${escHtml(text)}</div>`);
+	const t = escHtml(text);
+	return line.endsWith('</div>') ? `${line.slice(0, -'</div>'.length)}${t}</div>` : line + t;
 }
 
 /**

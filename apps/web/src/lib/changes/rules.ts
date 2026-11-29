@@ -50,10 +50,11 @@ const hiddenFields: CoreRule = {
 		const field = ctx.cat.fields.find((f) => f.id === c.spec.key);
 		if (!field) return;
 		const ch = c.owner as CharacterOwner;
+		// The field's value was just written, so the character has fields.
 		const { values, cleared } = clearHiddenFields(
 			ctx.cat.fields,
 			c.fieldsBefore,
-			ch.data.fields ?? {},
+			{ ...ch.data.fields },
 			ctx.findField,
 		);
 		ch.data.fields = values;

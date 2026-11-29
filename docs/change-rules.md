@@ -3,8 +3,9 @@
 A change to a value (a character's health, a foe's Vanquished, a vow's
 status) goes through one pipeline, which writes it and then runs what
 follows from it. The pipeline is `apps/web/src/lib/changes/pipeline.ts`.
-The built-in rules are in `apps/web/src/lib/changes/rules.ts`, and both are
-pure. Their wiring to the stores is in `commands/run.svelte.ts`. Every
+The built-in rules are in `apps/web/src/lib/changes/rules.ts`, and a change
+made on screen is planned in `apps/web/src/lib/changes/screen.ts`. All three
+are pure. Their wiring to the stores is in `commands/run.svelte.ts`. Every
 command and log link that changes a value goes through it, and so does
 every control on screen that changes a value with rules (below).
 
@@ -62,10 +63,13 @@ entry or a follow-up.
 ## Changes made on screen
 
 `changeValue(owner, key, { to } | { by }, { quiet })` in
-`commands/run.svelte.ts` makes a control's change as the command would:
-the same operators (`planSet` or `planChange`), so the same range and log
-line, then `applyChange`. The owner is a character, a vow or a foe, by id,
-looked up in the stores.
+`commands/run.svelte.ts` makes a control's change as the command would.
+`planScreenChange` (`changes/screen.ts`) finds the owner, a character, a
+vow or a foe, by id among the stores', and plans the change with the same
+operators (`planSet` or `planChange`), so the same range and log line.
+`changeValue` hands it to `applyChange`. Nothing to change (no such owner
+or value, a change by 0, a value already so) is no change; a value the
+control asked for that it can't take is warned in the console.
 
 | Control                                      | Change                                 | Logged                                   |
 | -------------------------------------------- | -------------------------------------- | ---------------------------------------- |
@@ -95,3 +99,20 @@ They run in this order:
 | `fight-ends`                | a foe vanquished                 | No foe left in the fight: every character's initiative back to none (follow-ups; see [character-sheet.md](character-sheet.md#initiative))                                                                               |
 | `forsaken-vow`              | a vow's status to forsaken       | Endure Stress at the vow's rank (offer)                                                                                                                                                                                 |
 | `companion-health-overflow` | a companion's health past 0      | The rest from momentum (offer)                                                                                                                                                                                          |
+
+## Tests
+
+Every condition in the pipeline, the built-in rules and a change on screen
+has a test: `changes.test.ts` (the pipeline, its guards and `ruleCycle`),
+`changeRules.test.ts` (each rule, through `applyChange` with all of them, as
+the app runs them) and `changeScreen.test.ts` (`planScreenChange`), with
+their fixtures in `changesFixtures.ts`. Together they cover every statement
+and branch of `src/lib/changes/`:
+
+```
+cd apps/web && npx vitest run tests/unit/change --coverage \
+  --coverage.include='src/lib/changes/**' --coverage.reporter=text
+```
+
+A new rule comes with a test for each way it can go, and that run stays at
+100%.
