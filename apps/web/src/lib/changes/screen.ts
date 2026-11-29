@@ -81,7 +81,7 @@ export function amountText(spec: ValueSpec, n: number): string {
  * nothing to change: no such owner or value, a change by 0, a value already
  * so, or one the value can't take (warned: a control asked for what its
  * value can't hold, a count say). `quiet`: its own line isn't logged (a
- * choice a control shows itself, initiative).
+ * choice a control shows itself, a foe's Status).
  */
 export function planScreenChange(
 	ref: OwnerRef,

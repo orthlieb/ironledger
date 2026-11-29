@@ -12,9 +12,9 @@
 	 * Failures tracks are changed through the change pipeline (changeValue),
 	 * so their rules run: a debility marked brings momentum down to its new
 	 * top, supply is the party's, a resource at its floor says what comes
-	 * next. Each ± is logged as the command would log it ("Health: 4 → 3
-	 * (−1)"), as are a debility and the momentum reset; initiative isn't,
-	 * as it never was.
+	 * next. Each is logged as the command would log it: a ± "Health: 4 → 3
+	 * (−1)", initiative "Initiative: None → Me", a debility, the momentum
+	 * reset.
 	 */
 	import StatControl from '#lib/components/StatControl.svelte';
 	import ResourceTile from '#lib/components/ResourceTile.svelte';
@@ -225,8 +225,7 @@
 		ariaLabel="Initiative"
 		labels="always"
 		value={(cd.initiative as number) ?? 0}
-		onchange={(v) =>
-			changeValue(me, 'initiative', { to: INITIATIVE[v]?.id ?? 'none' }, { quiet: true })}
+		onchange={(v) => changeValue(me, 'initiative', { to: INITIATIVE[v]?.id ?? 'none' })}
 		options={[
 			{ value: 0, text: 'None', label: 'No initiative', tone: 'neutral' },
 			{

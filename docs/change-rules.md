@@ -86,10 +86,11 @@ value worked out from the owner (`vowCount` and the other counts,
 | The sheet's ± on momentum, health, spirit, supply, experience   | `{ by }`                               | yes                                      |
 | The sheet's Bonds and Failures tracks (± or a box)              | `{ by }` in ticks                      | yes                                      |
 | The sheet's momentum reset                                      | `{ by }`                               | yes                                      |
-| The sheet's initiative                                          | `{ to }`                               | quiet                                    |
+| The sheet's initiative                                          | `{ to }`                               | yes                                      |
 | The sheet's debilities                                          | `{ to }`                               | yes                                      |
 | A character field (Details tab)                                 | `{ to }`                               | yes (a notes field isn't a change)       |
 | An asset's counter ± (Assets tab; Mana is the character's)      | `{ by }`                               | yes                                      |
+| The asset dialog's counter pips, on OK (✕ discards them)        | `{ to }`, once each                    | yes                                      |
 | A vow's progress (± or a box) and menace ±                      | `{ by }`                               | yes                                      |
 | A vow's Forsake                                                 | `status` `{ to: 'forsaken' }`          | quiet: the rule's Endure Stress entry is |
 | The Foes area's progress (± or a box), a YRT foe's harm/defense | `{ by }`                               | yes                                      |
@@ -100,7 +101,7 @@ value worked out from the owner (`vowCount` and the other counts,
 | The fight tutorial setting initiative                           | `{ to }`                               | yes                                      |
 
 Every ± is logged. What stays quiet is a choice whose control shows it and
-was never logged (initiative, a foe's Status, a vow's Forsake), and what
+was never logged (a foe's Status, a vow's Forsake), and what
 follows from it is still logged.
 
 ## The built-in rules

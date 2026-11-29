@@ -117,7 +117,8 @@ toggle (`SegmentedRadio`), stored in `data.initiative` (0 / 2 / 1). Move
 outcomes set it through their initiative links (`/initiative=me`,
 `/initiative=foe`; see [command-language.md](command-language.md)), and the
 Moves dialog reads it for moves that require initiative (Strike's
-`initiative == me`).
+`initiative == me`). A change on the toggle is logged as `/initiative=me`
+would log it: "Kael — Initiative / Initiative: None → Me".
 
 Initiative ends with the fight. When the last foe in it is vanquished (every
 foe in the Foes area marked Vanquished, by its Status or by
@@ -241,12 +242,13 @@ run, it's saved at once, and every ± is logged as its command would be.
 | Experience (±)                                | "Experience: 9 → 10 (+1)"                                     | none                                                                     |
 | Bonds, Failures (± or a box)                  | "Bonds: 0 boxes → 1 tick (+1 tick)"                           | none                                                                     |
 | Momentum's reset                              | "Momentum: 6 → 2 (−4)"                                        | none                                                                     |
-| Initiative                                    | no, as before                                                 | none                                                                     |
+| Initiative                                    | "Kael — Initiative / Initiative: None → Me"                   | none                                                                     |
 | A debility                                    | "Kael — Wounded / Wounded: Marked"                            | momentum above its new top brought down to it, logged "(max 9)"          |
 | A character field (Details)                   | "Touched: Prime → Pure"                                       | hidden fields cleared and abilities held, noted on the line; party share |
 | A vow's progress (± or a box), its menace (±) | "Kael — Avenge Bjorn / Progress: 0 boxes → 2 boxes (+1 mark)" | none                                                                     |
 | A vow's Forsake (on its card)                 | no; the rule's "Forsook the iron vow" entry is                | Endure Stress at the vow's rank (an offer)                               |
 | An asset's counter (±, Assets tab)            | "Kael — Ash / Health: 3 → 2 (−1)"; Mana is Kael's             | a companion's health past 0: the rest from momentum (an offer)           |
+| An asset's counter (pips, asset dialog)       | on OK, as a set: "Kael — Ash / Health: 3 → 1"; ✕ discards     | the same                                                                 |
 
 A control that isn't logged still logs what follows from it (a quiet change,
 `quiet` on `Planned`). The stats (logged when their draft is applied) and a

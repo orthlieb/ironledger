@@ -355,8 +355,8 @@
 	}
 
 	/** OK / Add — diff the draft against the snapshot, log the consolidated
-	 *  XP cost (if any) and the `log` of each newly marked ability, and
-	 *  persist draft → live. */
+	 *  XP cost (if any) and the `log` of each newly marked ability, persist
+	 *  draft → live, then set each counter its pips changed, logged. */
 	function commitAssetDialog() {
 		if (!dialogDraft || !activeData || !activeChar) return;
 
@@ -379,8 +379,24 @@
 			mode: dialogMode,
 		});
 
-		// Persist draft → live
+		// The counters the dialog's pips set (a companion's health, Mana): each
+		// goes live as it was, then is set through the change pipeline, so it's
+		// logged as `/hawk.health=2` would be and its rules run.
 		const arr = (activeData.assets ?? []) as CharacterAsset[];
+		const live = arr.find((a) => a.assetId === dialogDraft!.assetId);
+		const counters = (def?.customFields ?? [])
+			.filter((f) => f.type === 'counter')
+			.map((f) => {
+				const global = !!f.global;
+				const draft = global ? dialogGlobals : (dialogDraft!.customValues ??= {});
+				const was = global ? activeData!.globalValues?.[f.id] : live?.customValues?.[f.id];
+				const to = draft[f.id];
+				if (was === undefined) delete draft[f.id];
+				else draft[f.id] = was;
+				return { id: f.id, global, to };
+			});
+
+		// Persist draft → live
 		if (dialogMode === 'add') {
 			activeData.assets = [...arr, dialogDraft];
 		} else {
@@ -405,6 +421,15 @@
 				bindCommandLinks(head + logs.join(''), entryId, { charId: activeChar.id }),
 				entryId,
 			);
+		}
+
+		// Then the counters it changed, each logged (one the same is no change).
+		for (const c of counters) {
+			if (c.to === undefined) continue;
+			const ref = c.global
+				? ({ kind: 'character', id: activeChar.id } as const)
+				: ({ kind: 'asset', charId: activeChar.id, id: dialogDraft.assetId } as const);
+			changeValue(ref, c.id, { to: Number(c.to) });
 		}
 
 		closeAssetDialog();

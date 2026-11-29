@@ -850,6 +850,35 @@ test.describe('The sheet’s changes go through their rules', () => {
 		await expect(entry('Kael — Bonds')).toContainText('Bonds: 0 boxes → 1 tick (+1 tick)');
 	});
 
+	test('initiative is logged', async ({ page }) => {
+		await page.locator(`${CHAR_AREA} [role="radio"][aria-label="You have initiative"]`).click();
+		await expect(
+			page.locator('.log-entry', { hasText: 'Kael — Initiative' }).first(),
+		).toContainText('Initiative: None → Me');
+	});
+
+	test('the asset dialog’s pips: logged on OK, not on ✕', async ({ page }) => {
+		const ashEntries = page.locator('.log-entry', { hasText: 'Kael — Ash' });
+		await switchCharTab(page, 'Assets');
+		const open = async () => {
+			await page.locator(`${CHAR_AREA} .ca-asset-card .ca-asset-card-main`).first().click();
+			const dialog = page.locator('.ca-asset-dialog').last();
+			await expect(dialog).toBeVisible({ timeout: 5_000 });
+			return dialog;
+		};
+		// ✕ discards the draft: nothing logged, nothing saved.
+		let dialog = await open();
+		await dialog.locator('button[aria-label="Health pip 2"]').click();
+		await dialog.locator('button.asset-close').click();
+		await expect(ashEntries).toHaveCount(0);
+		// OK sets it, logged as /hawk.health=1 would be.
+		dialog = await open();
+		await dialog.locator('button[aria-label="Health pip 2"]').click();
+		await dialog.getByRole('button', { name: 'OK' }).click();
+		await expect(ashEntries.first()).toContainText('Health: 3 → 1');
+		await expect(page.locator(`${CHAR_AREA} .ca-asset-card-tile-val`)).toHaveText('1/3');
+	});
+
 	test('a vow’s progress and an asset’s counter: logged too', async ({ page }) => {
 		const entry = (title: string) => page.locator('.log-entry', { hasText: title }).first();
 		await switchCharTab(page, 'Vows');

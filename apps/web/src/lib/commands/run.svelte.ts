@@ -310,8 +310,8 @@ export type { OwnerRef, ScreenChange } from '#lib/changes/screen.js';
  * an expedition, the Moves dialog, a burn's momentum reset), as the command
  * would: held to its range, logged as the command logs it, and through the
  * change pipeline, rules and all (#lib/changes/screen.ts,
- * docs/change-rules.md). `quiet`: its own line isn't logged (initiative),
- * but what follows from it is. False when nothing changed.
+ * docs/change-rules.md). `quiet`: its own line isn't logged (a foe's
+ * Status), but what follows from it is. False when nothing changed.
  */
 export function changeValue(
 	ref: OwnerRef,
