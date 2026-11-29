@@ -76,6 +76,13 @@ export function planSet(spec: ValueSpec, to: number | string): ChangeResult {
 	return planChange(spec, '=', spec.kind === 'track' ? `${to}t` : String(to), undefined, true);
 }
 
+/** `spec` as the app itself writes it (a control on screen, a rule): a
+ *  field commands can't change (`writable: false`, Touched) it can; a
+ *  value worked out from the owner (a count) nothing can. */
+export function appWritable(spec: ValueSpec): ValueSpec {
+	return spec.writable || spec.computed ? spec : { ...spec, writable: true };
+}
+
 // ── True/false ───────────────────────────────────────────────────────────
 
 const TRUE_WORDS = ['true', 'yes', 'on'];

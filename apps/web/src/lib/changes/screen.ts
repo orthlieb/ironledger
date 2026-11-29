@@ -11,7 +11,7 @@
 
 import type { Catalogue, CharacterOwner, FoeOwner, Owner } from '#lib/commands/values.js';
 import { findValue } from '#lib/commands/values.js';
-import { planChange, planSet } from '#lib/commands/change.js';
+import { appWritable, planChange, planSet } from '#lib/commands/change.js';
 import { logTitle, ownerLabel, vowOwners } from '#lib/commands/resolve.js';
 import type { Planned, Value } from './pipeline.js';
 
@@ -46,10 +46,12 @@ export function findOwner(ref: OwnerRef, s: Stores): Owner | undefined {
 }
 
 /**
- * The change a control asks for, planned for the change pipeline. Null when
- * there's nothing to change: no such owner or value, a change by 0, a value
- * already so, or one the value can't take (warned: a control asked for what
- * its value can't hold). `quiet`: its own line isn't logged (the sheet's ±).
+ * The change a control asks for, planned for the change pipeline. A field
+ * commands can't change (`writable: false`) a control can. Null when there's
+ * nothing to change: no such owner or value, a change by 0, a value already
+ * so, or one the value can't take (warned: a control asked for what its
+ * value can't hold, a count say). `quiet`: its own line isn't logged (the
+ * sheet's ±).
  */
 export function planScreenChange(
 	ref: OwnerRef,
@@ -62,10 +64,12 @@ export function planScreenChange(
 	const spec = owner && findValue(owner, key, s.cat);
 	if (!owner || !spec) return null;
 	if ('by' in change && change.by === 0) return null;
+	// The sheet edits a field commands can't (`writable: false`, Touched).
+	const as = appWritable(spec);
 	const r =
 		'to' in change
-			? planSet(spec, change.to)
-			: planChange(spec, change.by < 0 ? '-=' : '+=', String(Math.abs(change.by)));
+			? planSet(as, change.to)
+			: planChange(as, change.by < 0 ? '-=' : '+=', String(Math.abs(change.by)));
 	if (!r.ok) {
 		console.warn(`[changes] ${ownerLabel(owner)}: ${r.message}`);
 		return null;

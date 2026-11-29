@@ -71,6 +71,12 @@ operators (`planSet` or `planChange`), so the same range and log line.
 or value, a change by 0, a value already so) is no change; a value the
 control asked for that it can't take is warned in the console.
 
+A field declared `"writable": false` (Region of origin, Religion, Touched)
+is read-only to commands and log links, not to the app: the sheet's control
+and a rule's follow-up set it (`appWritable` in `commands/change.ts`). A
+value worked out from the owner (`vowCount` and the other counts,
+`computed`) nothing sets.
+
 | Control                                      | Change                                 | Logged                                   |
 | -------------------------------------------- | -------------------------------------- | ---------------------------------------- |
 | The sheet's momentum, health, spirit, supply | `{ to }`                               | quiet                                    |

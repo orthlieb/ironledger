@@ -108,7 +108,18 @@ describe('planScreenChange', () => {
 		expect(planScreenChange(me, 'health', { to: 4 }, {}, s)).toBeNull();
 	});
 
-	it('a value it can’t take: nothing, with a warning', () => {
+	it('a field commands can’t change (`writable: false`), a control can', () => {
+		const { kael, s } = world();
+		expect(planScreenChange(me, 'touched', { to: 'prime' }, {}, s)).toMatchObject({
+			from: 'pure',
+			to: 'prime',
+			line: '<div>Touched: Pure → <strong>Prime</strong></div>',
+		});
+		// Planned, not made: the character is as it was.
+		expect(kael.data.fields?.touched).toBeUndefined();
+	});
+
+	it('a value it can’t take (no such option, a count): nothing, with a warning', () => {
 		const { s } = world();
 		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 		expect(planScreenChange(me, 'initiative', { to: 'sideways' }, {}, s)).toBeNull();

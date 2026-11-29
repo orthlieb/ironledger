@@ -41,7 +41,13 @@ export const field = (f: Partial<ResolvedField> & { id: string }): ResolvedField
 /** Touched, its Animal (cleared when Touched hides it), an Oath for the
  *  party (cleared when Sworn goes off), and Sworn. */
 export const FIELDS: ResolvedField[] = [
-	field({ id: 'touched', options: opts('Pure', 'Prime', 'Second'), default: 'pure' }),
+	// Read-only to commands, as YRT declares it; the sheet and rules set it.
+	field({
+		id: 'touched',
+		options: opts('Pure', 'Prime', 'Second'),
+		default: 'pure',
+		writable: false,
+	}),
 	field({
 		id: 'animal',
 		options: opts('Lynx', 'Boar'),

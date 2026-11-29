@@ -13,7 +13,7 @@
 
 import type { CharacterOwner, Owner, OwnerKind, ValueSpec } from '#lib/commands/values.js';
 import type { LinkBinding } from '#lib/commands/links.js';
-import { planSet } from '#lib/commands/change.js';
+import { appWritable, planSet } from '#lib/commands/change.js';
 import { escHtml } from '#lib/markdown.js';
 
 export type Value = number | string;
@@ -174,7 +174,8 @@ function follow<Ctx>(f: FollowUp, rule: string, run: Run<Ctx>, depth: number): v
 	const id = valueId(found.owner, f.key);
 	if (run.seen.has(id)) return;
 	run.seen.add(id);
-	const r = planSet(found.spec, f.to);
+	// A rule may set a field commands can't (`writable: false`).
+	const r = planSet(appWritable(found.spec), f.to);
 	if (!r.ok) {
 		console.warn(`[changes] ${rule}: ${r.message}`);
 		return;

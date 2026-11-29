@@ -104,8 +104,11 @@ export interface ValueSpec {
 	key: string;
 	label: string;
 	kind: ValueKind;
-	/** False: commands and links can show it but not change it. */
+	/** False: commands and links can show it but not change it. The sheet
+	 *  and the rules still can, unless it's `computed`. */
 	writable: boolean;
+	/** Worked out from the owner (a count): nothing sets it. */
+	computed?: boolean;
 	/** One value the whole party shares (supply, a party field): it takes no
 	 *  owner, and a change reaches every character. */
 	party?: boolean;
@@ -331,6 +334,7 @@ function counts(owner: CharacterOwner, cat: Catalogue): ValueSpec[] {
 		label,
 		kind: 'number',
 		writable: false,
+		computed: true,
 		min: 0,
 		max: Infinity,
 		get: n,

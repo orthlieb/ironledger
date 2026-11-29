@@ -296,6 +296,20 @@ describe('applyChange: entries and follow-ups', () => {
 		]);
 	});
 
+	it('a follow-up may set a field commands can’t (`writable: false`)', () => {
+		const kael = char('Kael', { health: 5 });
+		const s = stores([kael]);
+		const rules: Rule<null>[] = [
+			{ id: 'a', keys: ['health'], apply: () => ({ then: [follow(kael, 'touched', 'second')] }) },
+		];
+		applyChange(planned(kael, 'health', 3), rules, null, s.io);
+		expect(kael.data.fields?.touched).toBe('second');
+		expect(s.log[1]).toEqual({
+			title: 'Kael — Touched',
+			html: '<div>Touched: Pure → <strong>Second</strong></div>',
+		});
+	});
+
 	it('a follow-up is made to its owner as the stores hold it now', () => {
 		const kael = char('Kael', { momentum: 5 });
 		// The stores replaced Kael's object since (a party value shared).
