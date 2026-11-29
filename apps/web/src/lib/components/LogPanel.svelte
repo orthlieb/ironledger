@@ -9,29 +9,28 @@
 	 * Notes are attached per-entry and persist to localStorage.
 	 * Clearing the log requires confirmation via a native dialog (irreversible).
 	 */
-	import {
-		burnMomentumOffer,
-		outcomeClass,
-		outcomeLabel,
-		moveOutcomeBlock,
-	} from '#lib/moveRoll.js';
+	import { burnHtml, burnMomentumOffer, isBurned, moveOutcomeBlock } from '#lib/moveRoll.js';
 	import { inertBody } from '#lib/inertHtml.js';
 	import {
 		type LogEntry,
+		appendLog,
 		initLog,
 		clearLog,
 		deleteLogEntry,
 		updateLogEntryHtml,
 		getLog,
 		sessionLog,
-		triggerAction,
 	} from '#lib/log.svelte.js';
 	import { bindCommandLinks, readCommandLink, spendCommandLink } from '#lib/commands/links.js';
-	import { runLink, reportCommandResult } from '#lib/commands/run.svelte.js';
+	import {
+		changeValue,
+		runLink,
+		runRollRules,
+		reportCommandResult,
+	} from '#lib/commands/run.svelte.js';
 	import { logOrder } from '#lib/logOrderStore.svelte.js';
 	import type { DiceCtx } from '#lib/diceContext.svelte.js';
 	import { headingText } from '#lib/fontStore.svelte.js';
-	import { matchNoteHtml } from '#lib/rollMatch.js';
 	import { momentumReset } from '#lib/character.js';
 	import { tooltip } from '#lib/actions/tooltip.js';
 	import { findMove } from '#lib/moveStore.svelte.js';
@@ -179,10 +178,11 @@
 		const entries = getLog();
 		const roll = rollId
 			? entries.find((x) => x.id === rollId)
-			: entries.find((x) => x.roll || x.html.includes('class="roll-burn"'));
+			: entries.find((x) => x.roll || isBurned(x.html));
 		const which = rollId ? 'that' : 'the newest';
 		if (!roll) return ['No action roll to burn momentum on.', false];
-		if (!roll.roll) return [`Momentum is already burned on ${which} roll.`, false];
+		if (!roll.roll || isBurned(roll.html))
+			return [`Momentum is already burned on ${which} roll.`, false];
 		const offer = entries.find(
 			(x) => x.html.includes(`data-cmd="/burn"`) && offerFor(x.html, roll.id),
 		);
@@ -240,63 +240,57 @@
 	// Burn Momentum
 	// ---------------------------------------------------------------------------
 
+	/** Burn momentum on a roll: a new entry with the roll's lines, the burn
+	 *  and the new outcome, its links bound as the roll's were. The roll's
+	 *  own entry is left as it was. Then momentum back to its reset, logged
+	 *  as a change. */
 	function burnMomentum(entry: LogEntry) {
-		if (!entry.roll || !ctx) return;
-		const { moveId, actionScore, c1, c2, charId } = entry.roll;
-		const mom = ctx.data.momentum;
-		const resetVal = momentumReset(ctx.data);
-
-		// Determine which dice are cancelled
-		const cancel1 = mom > c1;
-		const cancel2 = mom > c2;
-		const newHits1 = cancel1 ? true : actionScore > c1;
-		const newHits2 = cancel2 ? true : actionScore > c2;
-
-		// Build burn notification line
-		const cancelled: string[] = [];
-		if (cancel1) cancelled.push(`[${c1}]`);
-		if (cancel2) cancelled.push(`[${c2}]`);
-		const burnLine =
-			`<div class="roll-burn">↯ Burned momentum (${mom} → reset ${resetVal}). ` +
-			`Challenge ${cancelled.length > 1 ? 'dice' : 'die'} ${cancelled.join(' ')} cancelled.</div>`;
-
-		// New outcome line
-		const isMatch = c1 === c2;
-		const matchSpan = isMatch ? ' <span class="roll-match">with a match!</span>' : '';
-		const newOutcomeLine =
-			`<div class="${outcomeClass(newHits1, newHits2)}">` +
-			`<strong>${outcomeLabel(newHits1, newHits2)}</strong>${matchSpan}` +
-			`</div>` +
-			matchNoteHtml(newHits1, newHits2, isMatch);
-
-		// The new outcome's text, built as the roll builds it (moveOutcomeBlock)
-		// and its links bound as the roll's were.
-		const move = findMove(moveId);
-		const outcome = move
-			? moveOutcomeBlock(move, newHits1, newHits2, {
-					foeHarm: entry.roll.bind?.harm,
-					curHealth: ctx.data.health,
-					curSpirit: ctx.data.spirit,
-					stat: entry.roll.stat,
-				})
-			: '';
-		const outcomeTextHtml = outcome
-			? bindCommandLinks(outcome, entry.id, { charId, ...entry.roll.bind })
-			: '';
-
-		// Rebuild HTML: keep roll-line and roll-cancel, replace everything after
-		const existingHtml = entry.html;
-		// Find the end of the roll-line div(s) — everything before the outcome class
-		const outcomeIdx = existingHtml.search(/<div class="roll-outcome/);
-		const prefix = outcomeIdx >= 0 ? existingHtml.substring(0, outcomeIdx) : existingHtml;
-
-		const newHtml = prefix + burnLine + newOutcomeLine + outcomeTextHtml;
-
-		// Update log entry and clear roll meta (prevents double-burn)
-		updateLogEntryHtml(entry.id, newHtml, undefined, true);
-
-		// Reset momentum via action bus
-		triggerAction({ charId, type: 'resource', key: 'momentum', value: resetVal - mom });
+		const roll = entry.roll;
+		if (!roll || !ctx) return;
+		const data = ctx.data;
+		const move = findMove(roll.moveId);
+		const html = burnHtml({
+			html: entry.html,
+			momentum: data.momentum,
+			reset: momentumReset(data),
+			actionScore: roll.actionScore,
+			c1: roll.c1,
+			c2: roll.c2,
+			// Built as the roll builds it (moveOutcomeBlock).
+			outcome: (hits1, hits2) =>
+				move
+					? moveOutcomeBlock(move, hits1, hits2, {
+							foeHarm: roll.bind?.harm,
+							curHealth: data.health,
+							curSpirit: data.spirit,
+							stat: roll.stat,
+						})
+					: '',
+		});
+		const burnId = crypto.randomUUID();
+		appendLog(
+			`${entry.title}: momentum burned`,
+			bindCommandLinks(html, burnId, { charId: roll.charId, ...roll.bind }),
+			burnId,
+			undefined,
+			roll,
+		);
+		// The new outcome: momentum cancels each challenge die it beats.
+		const hits1 = data.momentum > roll.c1 || roll.actionScore > roll.c1;
+		const hits2 = data.momentum > roll.c2 || roll.actionScore > roll.c2;
+		changeValue({ kind: 'character', id: roll.charId }, 'momentum', {
+			by: momentumReset(data) - data.momentum,
+		});
+		// The content packs' roll rules, on the outcome that stands now.
+		runRollRules({
+			moveId: roll.moveId,
+			kind: 'action',
+			hits1,
+			hits2,
+			match: roll.c1 === roll.c2,
+			charId: roll.charId,
+			bind: { charId: roll.charId, ...roll.bind },
+		});
 	}
 
 	// ---------------------------------------------------------------------------

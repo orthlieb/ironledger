@@ -225,5 +225,201 @@ test.describe('End the Fight', () => {
 					return encs.find((e) => e.id === foeId)?.vanquished;
 				})
 				.toBe(true);
+			// The only foe vanquished: the fight is over, and Bjorn's initiative with it.
+			await expect(page.locator('.log-entry', { hasText: 'Bjorn — Initiative' })).toContainText(
+				'Initiative: Me → None (the fight is over)',
+			);
+			await expect.poll(() => storedInitiative(page)).toEqual({ Bjorn: 0 });
 		});
+});
+
+// ── The fight is over: initiative ends ──────────────────────────────────────
+
+/** Each character's stored initiative, by name. */
+async function storedInitiative(page: Page): Promise<Record<string, number>> {
+	const list = (await page.evaluate(async () =>
+		(await fetch('/api/characters', { credentials: 'include' })).json(),
+	)) as Array<{ name: string; data: { initiative?: number } }>;
+	return Object.fromEntries(list.map((c) => [c.name, c.data.initiative ?? 0]));
+}
+
+test.describe('The end of a fight', () => {
+	const API = 'http://127.0.0.1:3000/api/v1';
+	const foe = (customName: string) => ({
+		id: crypto.randomUUID(),
+		foeId: 'ironsworn/raider',
+		quantity: 'solo',
+		effectiveRank: 2,
+		ticks: 0,
+		notes: '',
+		customName,
+		vanquished: false,
+	});
+
+	test.beforeEach(async () => {
+		const tok = await getTestToken();
+		await resetAll(tok);
+		await seedCharacter('Astrid', tok, { initiative: 1 });
+		await seedCharacter('Bjorn', tok, { initiative: 2 });
+		const res = await fetch(`${API}/session/encounters`, {
+			method: 'PATCH',
+			headers: { Authorization: `Bearer ${tok}`, 'Content-Type': 'application/json' },
+			body: JSON.stringify({ encounters: [foe('Raider One'), foe('Raider Two')] }),
+		});
+		expect(res.ok, 'seed foes').toBeTruthy();
+	});
+	test.afterAll(async () => {
+		await resetAll(await getTestToken());
+	});
+
+	async function open(page: Page) {
+		await page.goto('/home');
+		await waitForArea(page, 'foes', { settle: true });
+		await settleHome(page);
+	}
+	async function pick(page: Page, name: string) {
+		await page.locator(FOE_COMBOBOX).click();
+		await page.locator('.cb-popover .cb-item', { hasText: name }).click();
+		await expect(page.locator('.cb-popover')).toBeHidden({ timeout: 3_000 });
+	}
+	const vanquishButton = (page: Page) =>
+		page.locator(`${FOE_AREA} [role="radio"][aria-label="Mark vanquished"]`);
+	async function vanquish(page: Page) {
+		await vanquishButton(page).click();
+		await expect(vanquishButton(page)).toHaveAttribute('aria-checked', 'true');
+	}
+	const initiativeEntries = (page: Page) =>
+		page.locator('.log-entry', { hasText: '(the fight is over)' });
+
+	test('initiative ends when the last foe in the fight is vanquished, not before', async ({
+		page,
+	}) => {
+		await open(page);
+		await pick(page, 'Raider One');
+		await vanquish(page);
+		// Raider Two is still in the fight: no one's initiative changes.
+		await expect(initiativeEntries(page)).toHaveCount(0);
+		expect(await storedInitiative(page)).toEqual({ Astrid: 1, Bjorn: 2 });
+
+		await pick(page, 'Raider Two');
+		await vanquish(page);
+		// Every foe vanquished: the fight is over, for every character.
+		await expect(page.locator('.log-entry', { hasText: 'Astrid — Initiative' })).toContainText(
+			'Initiative: Me → None (the fight is over)',
+		);
+		await expect(page.locator('.log-entry', { hasText: 'Bjorn — Initiative' })).toContainText(
+			'Initiative: Foe → None (the fight is over)',
+		);
+		await expect.poll(() => storedInitiative(page)).toEqual({ Astrid: 0, Bjorn: 0 });
+		// The sheet shows it.
+		await expect(
+			page.locator('[data-tour="char-initiative"] [role="radio"][aria-label="No initiative"]'),
+		).toHaveAttribute('aria-checked', 'true');
+	});
+
+	test('deleting a foe while another is still in the fight leaves initiative alone', async ({
+		page,
+	}) => {
+		await open(page);
+		await pick(page, 'Raider Two');
+		await deleteActiveFoe(page);
+		await expect(page.locator(`${FOE_AREA} .fa-area`)).toHaveAttribute('data-foe-count', '1');
+		await expect(initiativeEntries(page)).toHaveCount(0);
+		expect(await storedInitiative(page)).toEqual({ Astrid: 1, Bjorn: 2 });
+	});
+
+	test('deleting the last foe in the fight ends it, as vanquishing it would', async ({ page }) => {
+		await open(page);
+		await pick(page, 'Raider One');
+		await vanquish(page);
+		await expect(initiativeEntries(page)).toHaveCount(0);
+		await pick(page, 'Raider Two');
+		await deleteActiveFoe(page);
+		await expect(page.locator('.log-entry', { hasText: 'Astrid — Initiative' })).toContainText(
+			'Initiative: Me → None (the fight is over)',
+		);
+		await expect(page.locator('.log-entry', { hasText: 'Bjorn — Initiative' })).toContainText(
+			'Initiative: Foe → None (the fight is over)',
+		);
+		await expect.poll(() => storedInitiative(page)).toEqual({ Astrid: 0, Bjorn: 0 });
+	});
+
+	test('deleting a foe already vanquished: the fight it left changes nothing', async ({ page }) => {
+		await open(page);
+		await pick(page, 'Raider One');
+		await vanquish(page);
+		await deleteActiveFoe(page);
+		await expect(page.locator(`${FOE_AREA} .fa-area`)).toHaveAttribute('data-foe-count', '1');
+		await expect(initiativeEntries(page)).toHaveCount(0);
+		expect(await storedInitiative(page)).toEqual({ Astrid: 1, Bjorn: 2 });
+	});
+
+	test('/foe.vanquished++ on the last foe ends the fight too', async ({ page }) => {
+		await open(page);
+		await pick(page, 'Raider One');
+		const bar = page.locator('.cb-input');
+		await bar.fill('/foe.vanquished++');
+		await bar.press('Enter');
+		await expect(page.locator('.cb-status')).toHaveText('Raider One: Vanquished: No → Yes');
+		await expect(initiativeEntries(page)).toHaveCount(0);
+
+		await pick(page, 'Raider Two');
+		await bar.fill('/foe.vanquished++');
+		await bar.press('Enter');
+		await expect(page.locator('.cb-status')).toHaveText('Raider Two: Vanquished: No → Yes');
+		await expect(initiativeEntries(page)).toHaveCount(2);
+		await expect.poll(() => storedInitiative(page)).toEqual({ Astrid: 0, Bjorn: 0 });
+	});
+});
+
+// ── A ± on a foe is logged ──────────────────────────────────────────────────
+
+test.describe('A foe’s ±', () => {
+	test.beforeEach(async () => {
+		const tok = await getTestToken();
+		await resetAll(tok);
+		await setExpansions({ yrt: true });
+		await seedCharacter('Bjorn', tok);
+		await seedFoeEncounter({ name: 'Raider', foeId: 'ironsworn/raider' }, tok);
+	});
+	test.afterAll(async () => {
+		await resetFoes();
+		await resetExpansions();
+	});
+
+	async function open(page: Page) {
+		await page.goto('/home');
+		await waitForArea(page, 'foes', { settle: true });
+		await settleHome(page);
+	}
+	const entry = (page: Page, title: string) =>
+		page.locator('.log-entry', { hasText: title }).first();
+
+	test('marking progress is logged as /foe.progress++ would be', async ({ page }) => {
+		await open(page);
+		await page.locator(`${FOE_AREA} button[aria-label="Mark progress (+8 ticks)"]`).click();
+		await expect(entry(page, 'Raider — Progress')).toContainText(
+			'Progress: 0 boxes → 2 boxes (+1 mark)',
+		);
+		await page.locator(`${FOE_AREA} button[aria-label="Unmark progress (−8 ticks)"]`).click();
+		await expect(entry(page, 'Raider — Progress')).toContainText(
+			'Progress: 2 boxes → 0 boxes (−1 mark)',
+		);
+	});
+
+	test('the Status is logged as /foe.vanquished++ would be', async ({ page }) => {
+		await open(page);
+		await page.locator(`${FOE_AREA} [role="radio"][aria-label="Mark vanquished"]`).click();
+		await expect(entry(page, 'Raider — Vanquished')).toContainText('Vanquished: Yes');
+	});
+
+	test('a YRT foe’s escalating harm is logged', async ({ page }) => {
+		const tok = await getTestToken();
+		await resetFoes();
+		await seedFoeEncounter({ name: 'Sea Hare', foeId: 'yrt/necrotic-sea-hare' }, tok);
+		await open(page);
+		await page.locator(`${FOE_AREA} button[aria-label="Increase harm"]`).click();
+		await expect(entry(page, 'Sea Hare — Harm')).toContainText('Harm: 1 → 2 (+1)');
+		await expect(page.locator(`${FOE_AREA} .fa-harm-val`)).toHaveText('2');
+	});
 });

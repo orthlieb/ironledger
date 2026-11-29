@@ -9,13 +9,17 @@
 	 *   - a scene's countdown and notes (a scene has no Description tab);
 	 *   - Map, a chip per marker that points at it (journeys and sites).
 	 *
-	 * `onupdate` patches the expedition (ExpeditionsArea saves it).
+	 * `onupdate` patches the expedition (ExpeditionsArea saves it). The
+	 * status, the progress track and a scene's countdown go through the
+	 * change pipeline instead, and are logged as the command's ("Complete:
+	 * Yes", "Progress: 1 box → 2 boxes (+1 mark)").
 	 */
 	import MarkdownNotes from '#lib/components/MarkdownNotes.svelte';
 	import ProgressTrackPanel from '#lib/components/ProgressTrackPanel.svelte';
 	import CountdownTrack from '#lib/components/CountdownTrack.svelte';
 	import SegmentedRadio from '#lib/components/SegmentedRadio.svelte';
 	import { tooltip } from '#lib/actions/tooltip.js';
+	import { changeValue } from '#lib/commands/run.svelte.js';
 	import { difficultyBadgeStyle } from '#lib/badgeStyles.js';
 	import type { EntityMarkerRef } from '#lib/mapStore.svelte.js';
 	import { EXPEDITION_MARK_TICKS, type Expedition, type Scene, type Site } from '#lib/types.js';
@@ -51,6 +55,11 @@
 	const site = $derived(exp.type === 'site' ? (exp as Site) : null);
 	const scene = $derived(exp.type === 'scene' ? (exp as Scene) : null);
 
+	/** A step on its progress (in ticks) or a scene's countdown. */
+	function step(key: 'progress' | 'countdown', from: number, to: number) {
+		changeValue({ kind: 'expedition', id: exp.id }, key, { by: to - from });
+	}
+
 	/** Short "(x, y)" for a marker's tooltip: integers stay integer, else 2 dp. */
 	function fmtCoord(v: number): string {
 		return Number.isInteger(v) ? String(v) : v.toFixed(2);
@@ -78,7 +87,10 @@
 		ariaLabel="Expedition status"
 		labels="always"
 		value={exp.complete ? 'complete' : 'active'}
-		onchange={(v) => onupdate({ complete: v === 'complete' })}
+		onchange={(v) =>
+			changeValue({ kind: 'expedition', id: exp.id }, 'complete', {
+				to: v === 'complete' ? 1 : 0,
+			})}
 		options={[
 			{ value: 'active', icon: locationSvg, text: 'Active', label: 'Mark active', tone: 'warn' },
 			{ value: 'complete', icon: checkSvg, text: 'Complete', label: 'Mark complete', tone: 'go' },
@@ -126,7 +138,7 @@
 			{color}
 			step={EXPEDITION_MARK_TICKS[exp.difficulty]}
 			showStep
-			onchange={(_o, n) => onupdate({ ticks: n })}
+			onchange={(o, n) => step('progress', o, n)}
 		/>
 	</div>
 
@@ -137,7 +149,7 @@
 				label="Countdown"
 				{color}
 				filled={scene.countdownFilled}
-				onchange={(_o, n) => onupdate({ countdownFilled: n })}
+				onchange={(o, n) => step('countdown', o, n)}
 			/>
 		</div>
 		<div class="ea-section ea-scene-notes">

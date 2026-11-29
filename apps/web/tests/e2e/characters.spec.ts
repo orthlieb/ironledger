@@ -6,8 +6,15 @@
  * Status are sub-tabs INSIDE the area's stage (.ca-tab buttons).
  */
 import { test, expect } from '@playwright/test';
-import { resetCharacters } from './helpers/reset';
-import { selectCharacterByName, waitForArea } from './helpers/home';
+import {
+	getTestToken,
+	resetAll,
+	resetCharacters,
+	resetExpansions,
+	seedCharacter,
+	setExpansions,
+} from './helpers/reset';
+import { selectCharacterByName, settleHome, waitForArea } from './helpers/home';
 import { waitForSave } from './helpers/saves';
 
 const CHAR_AREA = '.home-area--characters';
@@ -531,7 +538,10 @@ test.describe('Characters area (v2)', () => {
 			'aria-checked',
 			'true',
 		);
-		// The forsake wrote a log entry with an Endure Stress link.
+		// The forsake is logged, then its entry with an Endure Stress link.
+		await expect(
+			page.locator('.log-entry', { hasText: 'Status: Active → Forsaken' }).first(),
+		).toBeVisible({ timeout: 3_000 });
 		await expect(
 			page.locator('.entry-body a.cmd-link[data-cmd^="/move endure-stress"]').first(),
 		).toBeVisible({ timeout: 3_000 });
@@ -759,5 +769,218 @@ test.describe('Characters area (v2)', () => {
 			await expect(page.locator('.confirm-modal')).not.toBeVisible({ timeout: 5_000 });
 		}
 		await expect(page.locator(`${CHAR_AREA} .ca-empty`)).toBeVisible({ timeout: 5_000 });
+	});
+});
+
+// ── The sheet's changes and their rules ─────────────────────────────────────
+// The sheet's debilities, resources, tracks, vows and asset counters change
+// through the change pipeline (docs/change-rules.md), so the rules a command
+// runs run on the sheet too, and each ± is logged as the command logs it.
+
+test.describe('The sheet’s changes go through their rules', () => {
+	test.beforeEach(async ({ page }) => {
+		const tok = await getTestToken();
+		await resetAll(tok);
+		await seedCharacter('Kael', tok, {
+			momentum: 10,
+			health: 5,
+			supply: 1,
+			xp: 9,
+			bonds: 0,
+			vows: [
+				{
+					id: 'v1',
+					name: 'Avenge Bjorn',
+					difficulty: 'dangerous',
+					ticks: 0,
+					menace: 0,
+					threat: '',
+				},
+			],
+			assets: [
+				{
+					assetId: 'companion/hawk',
+					abilities: [true, false, false],
+					customValues: { 'companion-name': 'Ash', health: '3' },
+				},
+			],
+		});
+		await page.goto('/home');
+		await waitForArea(page, 'characters', { settle: true });
+		await settleHome(page);
+	});
+	test.afterAll(async () => {
+		await resetAll(await getTestToken());
+	});
+
+	const stored = async (page: import('@playwright/test').Page) => {
+		const list = (await page.evaluate(async () =>
+			(await fetch('/api/characters', { credentials: 'include' })).json(),
+		)) as Array<{ data: { momentum: number; wounded: boolean; supply: number } }>;
+		return list[0]!.data;
+	};
+
+	test('marking a debility logs it, and momentum comes down to its new top', async ({ page }) => {
+		const core = page.locator(`${CHAR_AREA} [data-tour="char-debilities"]`);
+		await core.locator('.debility-btn', { hasText: /^Wounded$/ }).click();
+		await expect(page.locator('.log-entry', { hasText: 'Kael — Wounded' })).toContainText(
+			'Wounded: Marked',
+		);
+		await expect(page.locator('.log-entry', { hasText: 'Kael — Momentum' })).toContainText(
+			'Momentum: 10 → 9 (max 9)',
+		);
+		await expect(page.locator(`${CHAR_AREA} .mt-val`)).toHaveText('9');
+		await expect
+			.poll(async () => {
+				const d = await stored(page);
+				return [d.wounded, d.momentum];
+			})
+			.toEqual([true, 9]);
+	});
+
+	test('supply taken to 0 on the sheet is logged, and offers what comes next', async ({ page }) => {
+		await page.locator(`${CHAR_AREA} button[aria-label="Decrease Supply"]`).click();
+		await expect(page.locator('.log-entry', { hasText: 'Kael — Supply' })).toContainText(
+			'Supply: 1 → 0 (−1)',
+		);
+		await expect(page.locator('.log-entry', { hasText: 'Supply: Exhausted' })).toBeVisible();
+		await expect.poll(async () => (await stored(page)).supply).toBe(0);
+	});
+
+	test('every ± on the Core tab is logged as its command would be', async ({ page }) => {
+		const entry = (title: string) => page.locator('.log-entry', { hasText: title }).first();
+		await page.locator(`${CHAR_AREA} button[aria-label="Decrease Health"]`).click();
+		await expect(entry('Kael — Health')).toContainText('Health: 5 → 4 (−1)');
+		await page.locator(`${CHAR_AREA} button[aria-label="Decrease Momentum"]`).click();
+		await expect(entry('Kael — Momentum')).toContainText('Momentum: 10 → 9 (−1)');
+		await page.locator(`${CHAR_AREA} button[aria-label="Increase Experience"]`).click();
+		await expect(entry('Kael — Experience')).toContainText('Experience: 9 → 10 (+1)');
+		const bonds = page.locator(`${CHAR_AREA} [data-tour="char-tracks"] .ptp-group`).first();
+		await bonds.locator('button[aria-label="Increase"]').click();
+		await expect(entry('Kael — Bonds')).toContainText('Bonds: 0 boxes → 1 tick (+1 tick)');
+	});
+
+	test('initiative is logged', async ({ page }) => {
+		await page.locator(`${CHAR_AREA} [role="radio"][aria-label="You have initiative"]`).click();
+		await expect(
+			page.locator('.log-entry', { hasText: 'Kael — Initiative' }).first(),
+		).toContainText('Initiative: None → Me');
+	});
+
+	test('the asset dialog’s pips: logged on OK, not on ✕', async ({ page }) => {
+		const ashEntries = page.locator('.log-entry', { hasText: 'Kael — Ash' });
+		await switchCharTab(page, 'Assets');
+		const open = async () => {
+			await page.locator(`${CHAR_AREA} .ca-asset-card .ca-asset-card-main`).first().click();
+			const dialog = page.locator('.ca-asset-dialog').last();
+			await expect(dialog).toBeVisible({ timeout: 5_000 });
+			return dialog;
+		};
+		// ✕ discards the draft: nothing logged, nothing saved.
+		let dialog = await open();
+		await dialog.locator('button[aria-label="Health pip 2"]').click();
+		await dialog.locator('button.asset-close').click();
+		await expect(ashEntries).toHaveCount(0);
+		// OK sets it, logged as /hawk.health=1 would be.
+		dialog = await open();
+		await dialog.locator('button[aria-label="Health pip 2"]').click();
+		await dialog.getByRole('button', { name: 'OK' }).click();
+		await expect(ashEntries.first()).toContainText('Health: 3 → 1');
+		await expect(page.locator(`${CHAR_AREA} .ca-asset-card-tile-val`)).toHaveText('1/3');
+	});
+
+	test('unmarking Awakening’s 6 health ability brings its health down to 3, logged', async ({
+		page,
+	}) => {
+		const tok = await getTestToken();
+		await resetAll(tok);
+		await seedCharacter('Kael', tok, {
+			assets: [
+				{
+					assetId: 'ritual/awakening',
+					abilities: [true, true, false],
+					customValues: { health: '6' },
+				},
+			],
+		});
+		await page.reload();
+		await waitForArea(page, 'characters', { settle: true });
+		await switchCharTab(page, 'Assets');
+		const chit = page.locator(`${CHAR_AREA} .ca-asset-card`, { hasText: 'Awakening' });
+		await expect(chit.locator('.ca-asset-card-tile-val')).toHaveText('6/6');
+		await chit.locator('.ca-asset-card-main').click();
+		const dialog = page.locator('.ca-asset-dialog').last();
+		await dialog.locator('.ability-row').nth(1).locator('.ability-check').click();
+		await dialog.getByRole('button', { name: 'OK' }).click();
+		await expect(page.locator('.log-entry', { hasText: 'Kael — Awakening' }).first()).toContainText(
+			'Health: 6 → 3 (max 3)',
+		);
+		await expect(chit.locator('.ca-asset-card-tile-val')).toHaveText('3/3');
+	});
+
+	test('unmarking a Cantrip ability drops the picks past its slots, the last first, logged', async ({
+		page,
+	}) => {
+		const tok = await getTestToken();
+		await resetAll(tok);
+		await setExpansions({ yrt: true }, tok);
+		await seedCharacter('Kael', tok, {
+			assets: [
+				{
+					assetId: 'ritual/yrt-cantrip',
+					abilities: [true, true, false],
+					selections: ['tidy-clean', 'mark-unmark', 'mute-amplify', 'freshen-spoil'],
+				},
+			],
+		});
+		try {
+			await page.reload();
+			await waitForArea(page, 'characters', { settle: true });
+			await switchCharTab(page, 'Assets');
+			const open = async () => {
+				await page
+					.locator(`${CHAR_AREA} .ca-asset-card`, { hasText: 'Cantrip' })
+					.locator('.ca-asset-card-main')
+					.click();
+				const dialog = page.locator('.ca-asset-dialog').last();
+				await expect(dialog).toBeVisible({ timeout: 5_000 });
+				return dialog;
+			};
+			let dialog = await open();
+			await expect(dialog.locator('.selections-tally')).toHaveText('4/4');
+			await dialog.locator('.ability-row').nth(1).locator('.ability-check').click();
+			await dialog.getByRole('button', { name: 'OK' }).click();
+			await expect(page.locator('.log-entry', { hasText: 'Kael — Assets' }).first()).toContainText(
+				'Dropped Mute/Amplify and Freshen/Spoil: 2 cantrips left.',
+			);
+			dialog = await open();
+			await expect(dialog.locator('.selections-tally')).toHaveText('2/2');
+		} finally {
+			await resetExpansions(tok);
+		}
+	});
+
+	test('a vow’s status is logged', async ({ page }) => {
+		const entry = page.locator('.log-entry', { hasText: 'Kael — Avenge Bjorn' }).first();
+		await switchCharTab(page, 'Vows');
+		const vow = page.locator(`${CHAR_AREA} .vow-card`).first();
+		await vow.getByRole('radio', { name: 'Mark fulfilled' }).click();
+		await expect(entry).toContainText('Status: Active → Fulfilled');
+		await vow.getByRole('radio', { name: 'Mark active' }).click();
+		await expect(entry).toContainText('Status: Fulfilled → Active');
+	});
+
+	test('a vow’s progress and an asset’s counter: logged too', async ({ page }) => {
+		const entry = (title: string) => page.locator('.log-entry', { hasText: title }).first();
+		await switchCharTab(page, 'Vows');
+		await page
+			.locator(`${CHAR_AREA} .vow-card button[aria-label="Mark progress (+8 ticks)"]`)
+			.click();
+		await expect(entry('Kael — Avenge Bjorn')).toContainText(
+			'Progress: 0 boxes → 2 boxes (+1 mark)',
+		);
+		await switchCharTab(page, 'Assets');
+		await page.locator(`${CHAR_AREA} button[aria-label="Decrease Health"]`).click();
+		await expect(entry('Kael — Ash')).toContainText('Health: 3 → 2 (−1)');
 	});
 });

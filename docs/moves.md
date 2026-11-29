@@ -107,7 +107,11 @@ runs for the dialog's character, and move and oracle links open what they
 name.
 
 `/health-=harm` and `/spirit-=harm` in Endure Harm and Endure Stress show the
-amount resolved (`resolveHarmLinks`); the Apply button applies it. Companion
+amount resolved (`resolveHarmLinks`); the Apply button applies it, as the
+move says: the resource down to 0, and the rest off momentum. These are two
+changes through the change pipeline (`changeValue()`), each logged ("Health:
+3 → 0 (−3)", "Momentum: 2 → 0 (−2)") and each with its rules. A typed
+`/health-=3` at 1 health offers the rest as a link instead. Companion
 Endure Harm works the same way on the companion chosen:
 `/companion.health-=harm` shows the amount, split at the companion's health,
 and Apply takes it off the companion through the command runner, which logs
@@ -144,22 +148,22 @@ Moves that fail preconditions appear dimmed in the picker with a tooltip showing
 ## Phased Implementation
 
 - **Phase 1** (complete): Browse, filter, roll, and log moves with 3D dice animation
-- **Phase 2** (complete): Interactive log links — 7 link types with click handlers, action bus for stat mutations, strikethrough for applied links
-- **Phase 3** (complete): Burn momentum — auto-appended "Momentum: Burn Available" log entry on action rolls where burn would upgrade the outcome; clicking it burns momentum and rewrites the outcome text in-place (if momentum has since fallen too low to improve the roll, it burns nothing and the offer is spent). The roll and the burn build the outcome with the same function (`moveOutcomeBlock` in `moveRoll.ts`: rendered text, harm links resolved, Delve the Depths' oracle on the column of the stat the roll saved), so a burned outcome reads as a roll to that result would
+- **Phase 2** (complete): Interactive log links: command links that change values through the change pipeline ([change-rules.md](change-rules.md)), struck through once applied
+- **Phase 3** (complete): Burn momentum — auto-appended "Momentum: Burn Available" log entry on action rolls where burn would upgrade the outcome; clicking it burns momentum and logs the burn as a new entry with the new outcome, leaving the roll's entry as it was (see [log.md → Burning momentum](log.md#burning-momentum); if momentum has since fallen too low to improve the roll, it burns nothing and the offer is spent). The roll and the burn build the outcome with the same function (`moveOutcomeBlock` in `moveRoll.ts`: rendered text, harm links resolved, Delve the Depths' oracle on the column of the stat the roll saved), so a burned outcome reads as a roll to that result would
 
 ## Key Files
 
-| File                                                   | Purpose                                                                                                                                       |
-| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/api/data/moves/*.json`                           | Move definitions (10 category files)                                                                                                          |
-| `apps/api/src/routes/catalogue.ts`                     | API endpoint serving moves                                                                                                                    |
-| `apps/web/src/routes/api/catalogue/moves/+server.ts`   | BFF proxy with ETag caching                                                                                                                   |
-| `apps/web/src/lib/moveStore.svelte.ts`                 | Reactive data store                                                                                                                           |
-| `apps/web/src/lib/components/MovesDialog.svelte`       | Two-view dialog (picker + detail); `resolveTitle(move, stat?)` resolves `logTitle` templates at roll time                                     |
-| `apps/web/src/lib/components/moves/*.svelte`           | The list view (`MovePicker`) and a component per kind of roll, with the outcome preview and the Adds stepper                                  |
-| `apps/web/src/routes/+layout.svelte`                   | Move button in the `.app-nav` toolbar; builds the dialog's condition and progress-track context from the active character, foe and expedition |
-| `apps/web/src/lib/components/LogPanel.svelte`          | Move outcome CSS + click delegation for all link types                                                                                        |
-| `apps/web/src/lib/components/OraclesDialog.svelte`     | Oracle dialog (supports open with key)                                                                                                        |
-| `apps/web/src/lib/log.svelte.ts`                       | Session log store + action bus                                                                                                                |
-| `apps/web/src/lib/components/v2/CharactersArea.svelte` | Consumes action bus for resource/debility changes                                                                                             |
-| `apps/web/src/lib/preconditions.ts`                    | Precondition evaluation engine                                                                                                                |
+| File                                                 | Purpose                                                                                                                                       |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/api/data/moves/*.json`                         | Move definitions (10 category files)                                                                                                          |
+| `apps/api/src/routes/catalogue.ts`                   | API endpoint serving moves                                                                                                                    |
+| `apps/web/src/routes/api/catalogue/moves/+server.ts` | BFF proxy with ETag caching                                                                                                                   |
+| `apps/web/src/lib/moveStore.svelte.ts`               | Reactive data store                                                                                                                           |
+| `apps/web/src/lib/components/MovesDialog.svelte`     | Two-view dialog (picker + detail); `resolveTitle(move, stat?)` resolves `logTitle` templates at roll time                                     |
+| `apps/web/src/lib/components/moves/*.svelte`         | The list view (`MovePicker`) and a component per kind of roll, with the outcome preview and the Adds stepper                                  |
+| `apps/web/src/routes/+layout.svelte`                 | Move button in the `.app-nav` toolbar; builds the dialog's condition and progress-track context from the active character, foe and expedition |
+| `apps/web/src/lib/components/LogPanel.svelte`        | Move outcome CSS + click delegation for all link types                                                                                        |
+| `apps/web/src/lib/components/OraclesDialog.svelte`   | Oracle dialog (supports open with key)                                                                                                        |
+| `apps/web/src/lib/log.svelte.ts`                     | Session log store                                                                                                                             |
+| `apps/web/src/lib/commands/run.svelte.ts`            | `changeValue()`: Endure Harm's Apply and a burn's momentum reset, through the change pipeline                                                 |
+| `apps/web/src/lib/preconditions.ts`                  | Precondition evaluation engine                                                                                                                |

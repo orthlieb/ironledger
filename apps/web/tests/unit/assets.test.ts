@@ -14,6 +14,9 @@ import {
 	abilityLogsToWrite,
 	assetDisplayName,
 	reconcileGlobalValues,
+	listNames,
+	selectionSlots,
+	trimSelections,
 } from '../../src/lib/character.js';
 import { buildGlobalCounterRegistry } from '../../src/lib/globalCounters.js';
 import type { AssetDefinition } from '../../src/lib/types.js';
@@ -404,11 +407,6 @@ describe('reconcileGlobalValues', () => {
 		expect(reconcileGlobalValues({ mana: '10' }, manaOnly)).toEqual({ mana: '10' });
 	});
 
-	it('does not clamp array-typed maxValue (depends on per-asset abilities)', () => {
-		const arrayMax = new Map([['ticks', { maxValue: [3, 6, 9] }]]);
-		expect(reconcileGlobalValues({ ticks: '12' }, arrayMax)).toEqual({ ticks: '12' });
-	});
-
 	it('handles a missing maxValue (counter with no cap)', () => {
 		const uncapped = new Map([['mana', {}]]);
 		expect(reconcileGlobalValues({ mana: '99' }, uncapped)).toEqual({ mana: '99' });
@@ -623,68 +621,6 @@ describe('buildGlobalCounterRegistry', () => {
 		expect(onMismatch).toHaveBeenCalledTimes(2);
 	});
 
-	it('compares array-typed maxValue structurally', () => {
-		const onMismatch = vi.fn();
-		buildGlobalCounterRegistry(
-			[
-				asset('a/1', [
-					{
-						id: 'rage',
-						type: 'counter',
-						label: 'Rage',
-						maxValue: [3, 6, 9],
-						default: 0,
-						icon: 'sword',
-						global: true,
-					},
-				]),
-				asset('a/2', [
-					{
-						id: 'rage',
-						type: 'counter',
-						label: 'Rage',
-						maxValue: [3, 6, 9],
-						default: 0,
-						icon: 'sword',
-						global: true,
-					},
-				]),
-			],
-			onMismatch,
-		);
-		expect(onMismatch).not.toHaveBeenCalled();
-
-		const onMismatch2 = vi.fn();
-		buildGlobalCounterRegistry(
-			[
-				asset('a/1', [
-					{
-						id: 'rage',
-						type: 'counter',
-						label: 'Rage',
-						maxValue: [3, 6, 9],
-						default: 0,
-						icon: 'sword',
-						global: true,
-					},
-				]),
-				asset('a/2', [
-					{
-						id: 'rage',
-						type: 'counter',
-						label: 'Rage',
-						maxValue: [3, 7, 9],
-						default: 0,
-						icon: 'sword',
-						global: true,
-					},
-				]),
-			],
-			onMismatch2,
-		);
-		expect(onMismatch2).toHaveBeenCalledOnce();
-	});
-
 	it('does not call onMismatch for non-conflicting assets', () => {
 		const onMismatch = vi.fn();
 		buildGlobalCounterRegistry(
@@ -726,5 +662,75 @@ describe('buildGlobalCounterRegistry', () => {
 			onMismatch,
 		);
 		expect(onMismatch).not.toHaveBeenCalled();
+	});
+});
+
+// ── Picks held to their slots (Cantrip) ─────────────────────────────────────
+
+describe('trimSelections: an asset’s picks held to its slots', () => {
+	/** Cantrip: 2 slots a marked ability, a pool of four. */
+	const cantrip = {
+		id: 'ritual/yrt-cantrip',
+		name: 'Cantrip',
+		abilities: [{}, {}, {}],
+		cantrips: [
+			{ key: 'tidy', name: 'Tidy/Clean' },
+			{ key: 'mark', name: 'Mark/Unmark' },
+			{ key: 'mute', name: 'Mute/Amplify' },
+			{ key: 'warm', name: 'Warm/Chill' },
+		],
+		cantripSlots: [2, 2, 2],
+	} as unknown as AssetDefinition;
+	const owned = (abilities: boolean[], selections?: string[]) => ({
+		assetId: 'ritual/yrt-cantrip',
+		abilities,
+		selections,
+	});
+
+	it('the slots: what each marked ability gives', () => {
+		expect(selectionSlots(owned([true, false, false]), cantrip)).toBe(2);
+		expect(selectionSlots(owned([true, true, false]), cantrip)).toBe(4);
+		expect(selectionSlots(owned([true, false, true]), cantrip)).toBe(4);
+		expect(selectionSlots(owned([true]), undefined)).toBe(0);
+	});
+
+	it('past the slots: the last picks go, by name', () => {
+		const a = owned([true, false, false], ['tidy', 'mark', 'mute', 'warm']);
+		expect(trimSelections(a, cantrip)).toEqual(['Mute/Amplify', 'Warm/Chill']);
+		expect(a.selections).toEqual(['tidy', 'mark']);
+	});
+
+	it('within them, none picked, no list, or no definition: nothing', () => {
+		const within = owned([true, true, false], ['tidy', 'mark']);
+		expect(trimSelections(within, cantrip)).toEqual([]);
+		expect(within.selections).toEqual(['tidy', 'mark']);
+		expect(trimSelections(owned([true, false, false]), cantrip)).toEqual([]);
+		const plain = { id: 'combat/archer', abilities: [{}] } as unknown as AssetDefinition;
+		expect(trimSelections(owned([true], ['x']), plain)).toEqual([]);
+		expect(trimSelections(owned([true], ['x']), undefined)).toEqual([]);
+	});
+
+	it('a pick no longer in the pool goes by its key', () => {
+		const a = owned([true, false, false], ['tidy', 'mark', 'gone']);
+		expect(trimSelections(a, cantrip)).toEqual(['gone']);
+	});
+
+	it('the generic list (selectableItems, selectableSlots) the same', () => {
+		const generic = {
+			abilities: [{}, {}],
+			selectableItems: [
+				{ key: 'a', name: 'A' },
+				{ key: 'b', name: 'B' },
+			],
+			selectableSlots: [1, 1],
+		} as unknown as AssetDefinition;
+		expect(trimSelections(owned([true, false], ['a', 'b']), generic)).toEqual(['B']);
+	});
+
+	it('listNames: a sentence’s list', () => {
+		expect(listNames([])).toBe('');
+		expect(listNames(['A'])).toBe('A');
+		expect(listNames(['A', 'B'])).toBe('A and B');
+		expect(listNames(['A', 'B', 'C'])).toBe('A, B and C');
 	});
 });

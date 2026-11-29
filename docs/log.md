@@ -74,25 +74,13 @@ export function updateLogEntryNote(entryId: string, note: string): void;
 export function clearLog(): void;
 ```
 
-The log is **global, not per-character** — one DB row per entry (JSONB), server-side, capped at 1000. Local state is optimistic and the source of truth for rendering; API calls are fire-and-forget. (The log functions previously took a `charId` first arg keyed against a per-character map; that was always called with a single `SESSION_LOG_ID` constant and was removed as dead code.) The `charId` on the action bus below is unrelated — it's the real character an action targets.
+The log is **global, not per-character** — one DB row per entry (JSONB), server-side, capped at 1000. Local state is optimistic and the source of truth for rendering; API calls are fire-and-forget. (The log functions previously took a `charId` first arg keyed against a per-character map; that was always called with a single `SESSION_LOG_ID` constant and was removed as dead code.)
 
-#### Generalized Action Bus
-
-```ts
-export interface LogAction {
-  charId: string;
-  type: 'resource' | 'debility' | 'reset-track' | 'set' | 'initiative';
-  key: string;
-  value: number;
-}
-export function getActionNonce(): number; // Read in $effect to subscribe
-export function triggerAction(action: LogAction); // Queue from MovesDialog (Endure Harm's Apply), LogPanel (a burn's momentum reset)
-export function drainActions(charId): LogAction[]; // Consume in CharactersArea's $effect
-```
-
-Log links don't go through the bus: they are commands (below), which write
-values themselves. That includes an asset purchase's XP cost (`/xp-=n`);
-there is no separate XP-spend bus.
+The log store only holds entries; it changes no values. A change to a value
+goes through the change pipeline ([change-rules.md](change-rules.md)), which
+logs it: a command or a log link (below), or a control on screen through
+`changeValue()` (Endure Harm's Apply, a burn's momentum reset, the sheet's
+controls). That includes an asset purchase's XP cost (`/xp-=n`).
 
 ### `LogPanel.svelte`
 
@@ -128,8 +116,23 @@ The command bar's status line says what happened, or why a link couldn't run
 (the foe it was bound to is gone, the value is read-only): that link stays
 live. A burn whose momentum has since fallen too low to improve its roll
 burns nothing: the status line says so and the offer is struck through, its
-moment passed. A link can't make something active, write a note, mark a story
-section or open help.
+moment passed.
+
+#### Burning momentum
+
+A burn adds to the log; it leaves the roll's entry as it was. `burnHtml`
+(`#lib/moveRoll.ts`), from LogPanel's `burnMomentum`, writes a new entry,
+"Kael — Face Danger (Edge): momentum burned": the roll's dice line again,
+"↯ Burned momentum (8 → reset 2). Challenge dice [7] [3] cancelled.", and
+the new outcome, its text and links built and bound as the roll's were
+(`moveOutcomeBlock`). It carries the roll's `roll` data, so the story
+preface still finds its foe and expedition. The offer's link is struck
+through, as any clicked link is, and momentum goes back to its reset,
+logged as a change.
+
+A burn is marked in its HTML (`roll-burn`; `isBurned`), and it's the
+newest roll once made, so `/burn` after it says momentum is already burned,
+across a reload too.
 
 Links saved before links were commands (`resource-link`, `progress-link`,
 `move-link`, …) do nothing now: their text stays, styled as plain text.
@@ -205,7 +208,7 @@ interface LogEntry {
   ts: string; // ISO 8601 timestamp
   note?: string; // user-authored note attached to this entry
   source?: string; // original markdown source (for editable entries like Notes)
-  roll?: RollMeta; // present on action roll entries — enables burn-momentum after the fact
+  roll?: RollMeta; // present on action roll entries (and a burn's) — enables burn-momentum after the fact
 }
 ```
 

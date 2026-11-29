@@ -29,6 +29,13 @@ import { fileURLToPath } from 'url';
 // From source, not the built package: this runs before packages/shared is
 // built (CI's manifest check, the API's prebuild).
 import { parseCondition, conditionTests } from '../packages/shared/src/condition.js';
+import { parseCommand, BUILTIN_VALUES } from '../packages/shared/src/command.js';
+import {
+  CORE_RULE_SHAPES,
+  ROLL_NAMES,
+  RULE_OWNERS,
+  ruleCycle,
+} from '../packages/shared/src/rules.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(__dirname, '..');
@@ -276,6 +283,9 @@ function validateCharacterFields(id, m, oracles, core = new Map()) {
       throw new Error(`${at}: writable must be true or false`);
     if (f.custom !== undefined && (f.custom !== true || f.type !== 'dropdown'))
       throw new Error(`${at}: custom is true or left out, and only on a dropdown`);
+    // Only a field with an `if` is ever hidden.
+    if (f.clearWhenHidden !== undefined && (f.clearWhenHidden !== true || f.if === undefined))
+      throw new Error(`${at}: clearWhenHidden is true or left out, and only with an if`);
     if (f.scope === 'global') {
       // Shown on the assets that refer to it, not the Details tab.
       if (f.type !== 'counter' && f.type !== 'switch')
@@ -444,6 +454,142 @@ async function legacyProvides(ids) {
   return { byId, orphans };
 }
 
+/** A value of an owner kind as a condition reads it, for checking a
+ *  comparison against it (fieldKind's shape), or null if it has none. A
+ *  character's are the built-in ones and every pack's fields; an asset's
+ *  come from its content, so any name passes. */
+function valueKind(kind, name, allFields) {
+  if (kind === 'asset') return { kind: 'any' };
+  const b = BUILTIN_VALUES[kind]?.[name];
+  if (b) {
+    if (b.kind === 'count') return { kind: 'number' };
+    if (b.kind === 'list')
+      return {
+        kind: 'list',
+        options: [...b.options.map((o) => String(o).toLowerCase())],
+        choices: b.options.join(', '),
+      };
+    return { kind: b.kind };
+  }
+  if (kind === 'character' && allFields.has(name)) return fieldKind(allFields.get(name));
+  return null;
+}
+
+/** The owner kind a `do` command's owner keyword names (none: the
+ *  character); null for a name, which a rule can't use. */
+function commandOwnerKind(owner) {
+  const kw = owner?.text;
+  if (owner?.quoted || owner?.qualifier) return null;
+  if (!kw || ['me', 'character', 'allies', 'everyone'].includes(kw)) return 'character';
+  if (['foe', 'journey', 'site', 'scene', 'vow'].includes(kw)) return kw;
+  if (['companion', 'companions', 'self'].includes(kw)) return 'asset';
+  return null;
+}
+
+const RULE_KEYS = new Set(['id', 'on', 'owner', 'if', 'title', 'offer', 'do']);
+
+/**
+ * Check an extension's `rules` (docs/extensions.md → Rules); throws on the
+ * first problem. Returns each change rule's shape (what it looks at and
+ * writes) for the cycle check, and every rule's id.
+ */
+function validateRules(id, m, allFields, moveIds) {
+  const where = `extensions/${id}/extension.json`;
+  const rules = m.rules;
+  if (rules === undefined) return { shapes: [], ids: [] };
+  if (!Array.isArray(rules)) throw new Error(`${where}: rules must be an array`);
+  const shapes = [];
+  const ids = [];
+  for (const [i, r] of rules.entries()) {
+    const at = `${where}: rules[${i}]${r?.id ? ` ("${r.id}")` : ''}`;
+    if (!r || typeof r !== 'object') throw new Error(`${at}: a rule is an object`);
+    for (const k of Object.keys(r))
+      if (!RULE_KEYS.has(k))
+        throw new Error(`${at}: "${k}" isn't a rule's key (${[...RULE_KEYS].join(', ')})`);
+    if (typeof r.id !== 'string' || !/^[a-z][a-z0-9-]*$/.test(r.id))
+      throw new Error(`${at}: id is kebab-case, e.g. "escalating-harm"`);
+    if (ids.includes(`${id}/${r.id}`)) throw new Error(`${at}: id "${r.id}" is used twice`);
+    ids.push(`${id}/${r.id}`);
+    if (r.on !== 'change' && r.on !== 'roll') throw new Error(`${at}: on is "change" or "roll"`);
+    if (r.on === 'change' && !RULE_OWNERS.includes(r.owner))
+      throw new Error(`${at}: a change rule's owner is one of ${RULE_OWNERS.join(', ')}`);
+    if (r.on === 'roll' && r.owner !== undefined)
+      throw new Error(`${at}: a roll rule has no owner (it reads the roll, me. and foe.)`);
+    if (r.title !== undefined && !(typeof r.title === 'string' && r.title.trim()))
+      throw new Error(`${at}: title is non-empty text`);
+    if ((r.offer === undefined) === (r.do === undefined))
+      throw new Error(`${at}: a rule has an offer or a do, one of the two`);
+    if (r.offer !== undefined && !(typeof r.offer === 'string' && r.offer.trim()))
+      throw new Error(`${at}: offer is non-empty text (markdown, with command links)`);
+
+    // Its `if`: a change rule's names are its owner's values, as they are
+    // after the change; a roll rule's the roll's, the roller's (or me.'s),
+    // and foe.'s (its values, or a flag its data carries for this pack).
+    const looks = [];
+    checkCondition(r.if, `${at}: if`, (t, here) => {
+      looks.push(t.name);
+      if (r.on === 'change') {
+        if (t.owner)
+          throw new Error(
+            `${here}: a change rule reads its owner's values: no "${t.owner}." before them`,
+          );
+        const k = valueKind(r.owner, t.name, allFields);
+        if (!k) throw new Error(`${here}: no ${r.owner} value "${t.name}"`);
+        return k;
+      }
+      if (t.owner === 'foe')
+        return (
+          valueKind('foe', t.name, allFields) ??
+          (/^[a-z][A-Za-z0-9]*$/.test(t.name)
+            ? { kind: 'bool' }
+            : (() => {
+                throw new Error(
+                  `${here}: foe.${t.name} is neither a foe's value nor a flag's name`,
+                );
+              })())
+        );
+      if (t.owner && t.owner !== 'me')
+        throw new Error(
+          `${here}: a roll rule reads the roll, the roller (or me.) and foe., not ${t.owner}.`,
+        );
+      if (!t.owner && ROLL_NAMES.includes(t.name)) return { kind: 'bool' };
+      if (!t.owner && t.name.startsWith('move/')) {
+        if (!moveIds.has(t.name)) throw new Error(`${here}: no move "${t.name}"`);
+        return { kind: 'bool' };
+      }
+      const k = valueKind('character', t.name, allFields);
+      if (!k)
+        throw new Error(
+          `${here}: neither the roll's (${ROLL_NAMES.join(', ')}), a move id, nor a character's value`,
+        );
+      return k;
+    });
+
+    // Its `do`: value changes (`/foe.harm++`), whose owner a keyword names.
+    const writes = [];
+    if (r.do !== undefined) {
+      if (!Array.isArray(r.do) || !r.do.length || r.do.some((c) => typeof c !== 'string'))
+        throw new Error(`${at}: do is a list of commands, e.g. ["/foe.harm++"]`);
+      for (const cmd of r.do) {
+        const p = parseCommand(cmd);
+        if (p.kind !== 'value' || !p.op)
+          throw new Error(`${at}: do "${cmd}" isn't a value change, like /foe.harm++`);
+        const kind = commandOwnerKind(p.owner);
+        if (!kind)
+          throw new Error(
+            `${at}: do "${cmd}": a rule names whom by keyword (me, foe, vow, companion, …), not by name`,
+          );
+        if (!valueKind(kind, p.value.text, allFields))
+          throw new Error(`${at}: do "${cmd}": no ${kind} value "${p.value.text}"`);
+        writes.push(p.value.text);
+      }
+    }
+    if (r.on === 'change')
+      shapes.push({ id: `${id}/${r.id}`, owners: [r.owner], keys: [...new Set(looks)], writes });
+  }
+  return { shapes, ids };
+}
+
 async function build() {
   const ids = (await readdir(EXT_ROOT, { withFileTypes: true }))
     .filter((d) => d.isDirectory())
@@ -540,6 +686,10 @@ async function build() {
       // on the sheet (docs/character-fields.md). Checked below.
       ...(meta[id].fields?.length ? { fields: meta[id].fields } : {}),
       ...(meta[id].fieldsHeading !== undefined ? { fieldsHeading: meta[id].fieldsHeading } : {}),
+      // Rules it adds to the change pipeline, and those it replaces
+      // (docs/extensions.md → Rules). Checked below.
+      ...(meta[id].rules?.length ? { rules: meta[id].rules } : {}),
+      ...(meta[id].supersedesRules?.length ? { supersedesRules: meta[id].supersedesRules } : {}),
       root,
       provides: Object.fromEntries(
         Object.entries(provides)
@@ -620,6 +770,42 @@ async function build() {
           allFields,
           assets,
         );
+
+  // Rules: each one checked; a pack replaces only rules that exist (built
+  // in, or another pack's); no chain of rules' changes runs in a circle,
+  // whichever packs are on (all of them together, the worst case).
+  const moveIds = new Set();
+  for (const e of entries)
+    for (const rel of e.provides.moves ?? [])
+      for (const mv of (await readJson(path.join(REPO, e.root, rel))).moves ?? [])
+        if (typeof mv?.id === 'string') moveIds.add(mv.id);
+  const shapes = [...CORE_RULE_SHAPES];
+  const ruleIds = new Set(CORE_RULE_SHAPES.map((r) => r.id));
+  const ownRules = new Map();
+  for (const e of entries) {
+    const r = validateRules(e.id, meta[e.id], allFields, moveIds);
+    shapes.push(...r.shapes);
+    for (const rid of r.ids) ruleIds.add(rid);
+    ownRules.set(e.id, new Set(r.ids));
+  }
+  for (const e of entries) {
+    const s = meta[e.id].supersedesRules;
+    if (s === undefined) continue;
+    const where = `extensions/${e.id}/extension.json`;
+    if (!Array.isArray(s) || s.some((x) => typeof x !== 'string'))
+      throw new Error(`${where}: supersedesRules is a list of rule ids`);
+    for (const rid of s) {
+      if (!ruleIds.has(rid))
+        throw new Error(
+          `${where}: supersedesRules: no rule "${rid}" (a built-in one, or <pack>/<id>)`,
+        );
+      if (ownRules.get(e.id).has(rid))
+        throw new Error(`${where}: supersedesRules: "${rid}" is its own rule`);
+    }
+  }
+  const cycle = ruleCycle(shapes);
+  if (cycle)
+    throw new Error(`rules make a cycle, each change setting off the next: ${cycle.join(' → ')}`);
 
   return {
     $comment:

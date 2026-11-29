@@ -280,14 +280,17 @@ async function main() {
   const assetById = new Map();
   for (const { data } of assets)
     for (const a of data.assets ?? []) if (a.id) assetById.set(a.id, a);
-  // Every content pack's party, character and global fields.
+  // Every content pack's party, character and global fields, and its rules.
   const fields = new Map();
+  const packs = [];
   const extRootDir = path.join(ROOT, 'extensions');
   if (existsSync(extRootDir))
     for (const e of await readdir(extRootDir)) {
       const f = path.join(extRootDir, e, 'extension.json');
       if (!existsSync(f)) continue;
-      for (const fd of JSON.parse(await readFile(f, 'utf8')).fields ?? []) fields.set(fd.id, fd);
+      const data = JSON.parse(await readFile(f, 'utf8'));
+      for (const fd of data.fields ?? []) fields.set(fd.id, fd);
+      packs.push({ file: path.relative(ROOT, f), data });
     }
   const cat = {
     moveIds,
@@ -352,8 +355,44 @@ async function main() {
         }
         if (ab.free !== undefined && ab.free !== true)
           errs.push({ token: `free: ${ab.free}`, reason: 'free is true or left out' });
+        // A counter's top while the ability is marked: a whole number, for
+        // a counter of this asset's own (a global one's top is the pack's).
+        if (ab.counterMax !== undefined) {
+          if (!ab.counterMax || typeof ab.counterMax !== 'object' || Array.isArray(ab.counterMax))
+            errs.push({ token: 'counterMax', reason: 'counterMax maps a counter id to its top' });
+          else
+            for (const [id, top] of Object.entries(ab.counterMax)) {
+              const cf = (a.customFields ?? []).find((f) => f.id === id);
+              if (!cf || cf.type !== 'counter' || cf.global || cf.field)
+                errs.push({
+                  token: `counterMax.${id}`,
+                  reason: "names a counter of the asset's own (not a global field)",
+                });
+              else if (!Number.isInteger(top) || top < 1)
+                errs.push({
+                  token: `counterMax.${id}: ${top}`,
+                  reason: 'a top is a whole number, 1 or more',
+                });
+            }
+        }
       }
+      // A counter's top is a whole number; an ability raises it (counterMax).
+      for (const cf of a.customFields ?? [])
+        if (cf.maxValue !== undefined && (!Number.isInteger(cf.maxValue) || cf.maxValue < 1))
+          errs.push({
+            token: `${cf.id}.maxValue`,
+            reason: 'a whole number, 1 or more (an ability raises it with counterMax)',
+          });
       record(file, a.id, errs);
+    }
+
+  // A pack rule's offer: an entry with links to click, checked as a move's
+  // outcome is (docs/extensions.md → Rules).
+  for (const { file, data } of packs)
+    for (const r of data.rules ?? []) {
+      const errs = [];
+      scanText(r.offer, cat, { strayHtml: false }, errs);
+      record(file, `rule ${r.id}`, errs);
     }
 
   // Oracles — validate any DSL token in a value (scheme + target checks).

@@ -117,7 +117,16 @@ toggle (`SegmentedRadio`), stored in `data.initiative` (0 / 2 / 1). Move
 outcomes set it through their initiative links (`/initiative=me`,
 `/initiative=foe`; see [command-language.md](command-language.md)), and the
 Moves dialog reads it for moves that require initiative (Strike's
-`initiative == me`).
+`initiative == me`). A change on the toggle is logged as `/initiative=me`
+would log it: "Kael — Initiative / Initiative: None → Me".
+
+Initiative ends with the fight. When no foe is left in it, the last one
+vanquished (by its Status or `/foe.vanquished++`) or deleted, every
+character's initiative goes back to None, saved and logged as "Kael —
+Initiative / Initiative: Me → None (the fight is over)" (the `fight-ends`
+rule, [change-rules.md](change-rules.md)). Deleting a foe while another is
+still in the fight, or one already vanquished, leaves initiative alone;
+marking a foe Active again doesn't bring it back.
 
 ---
 
@@ -220,19 +229,31 @@ A `$effect` in CharactersArea snapshots the active character's `data` deeply, so
 
 ---
 
-## Action Bus Integration
+## Changes and their rules
 
-CharactersArea consumes the action bus from `log.svelte.ts`. The Moves dialog (Endure Harm's Apply), LogPanel (a burn's momentum reset) and the tutorials queue actions with `triggerAction()`; log links don't use it any more — they are commands (`#lib/commands/`), which write values themselves (an asset purchase's XP cost is a `/xp-=n` link).
+The sheet's controls change their values through the change pipeline, as a
+command does ([change-rules.md](change-rules.md)): `changeValue()` in
+`commands/run.svelte.ts`. The value is held to the same range, its rules
+run, it's saved at once, and every ± is logged as its command would be.
 
-A `$effect` reads `getActionNonce()` and drains queued actions via `drainActions(charId)`. Handles:
+| Control                                       | Logged                                                              | Rules that can follow                                                    |
+| --------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Momentum, health, spirit, supply (±)          | "Kael — Health / Health: 5 → 4 (−1)"                                | supply shared with the party; at a floor, Desperate or Supply: Exhausted |
+| Experience (±)                                | "Experience: 9 → 10 (+1)"                                           | none                                                                     |
+| Bonds, Failures (± or a box)                  | "Bonds: 0 boxes → 1 tick (+1 tick)"                                 | none                                                                     |
+| Momentum's reset                              | "Momentum: 6 → 2 (−4)"                                              | none                                                                     |
+| Initiative                                    | "Kael — Initiative / Initiative: None → Me"                         | none                                                                     |
+| A debility                                    | "Kael — Wounded / Wounded: Marked"                                  | momentum above its new top brought down to it, logged "(max 9)"          |
+| A character field (Details)                   | "Touched: Prime → Pure"                                             | hidden fields cleared and abilities held, noted on the line; party share |
+| A vow's progress (± or a box), its menace (±) | "Kael — Avenge Bjorn / Progress: 0 boxes → 2 boxes (+1 mark)"       | none                                                                     |
+| A vow's status (on its card)                  | "Status: Active → Fulfilled"; Forsaken, then "Forsook the iron vow" | Forsaken: Endure Stress at the vow's rank (an offer)                     |
+| An asset's counter (±, Assets tab)            | "Kael — Ash / Health: 3 → 2 (−1)"; Mana is Kael's                   | a companion's health past 0: the rest from momentum (an offer)           |
+| An asset's counter (pips, asset dialog)       | on OK, as a set: "Kael — Ash / Health: 3 → 1"; ✕ discards           | the same                                                                 |
 
-- **Resource changes** (`type: 'resource'`): Applies delta to momentum, health, spirit, supply, mana, xp, bonds, or failures with proper clamping (e.g., momentum -6 to maxMomentum, health/spirit/supply 0-5, xp 0-30; `resourceRange()` in `character.ts`).
-- **Debility toggles** (`type: 'debility'`): Sets debility flags (wounded, shaken, etc.) to the specified value.
-- **Track resets** (`type: 'reset-track'`), **absolute sets** (`type: 'set'`) and **initiative** (`type: 'initiative'`, 0 / 1 / 2).
-
-Actions for the active character apply through the live data (with the floor and debility cascades); actions queued for another character are applied to a snapshot of its data and saved at once.
-
-The bus uses the nonce-queue-drain pattern to ensure mutations happen inside Svelte's reactive context (`$effect`), not from external callbacks.
+The stats (logged when their draft is applied) and a notes field are written
+to the live character directly. Endure Harm's Apply
+(the Moves dialog) and a burn's momentum reset (the log) make their changes
+the same way; there is no action queue.
 
 ---
 

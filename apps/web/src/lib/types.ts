@@ -3,6 +3,9 @@
 // Mirrors the YRT character model (stored as JSONB in PostgreSQL)
 // =============================================================================
 
+import type { PackRuleDef } from '@ironledger/shared';
+export type { PackRuleDef };
+
 export type VowDifficulty = 'troublesome' | 'dangerous' | 'formidable' | 'extreme' | 'epic';
 
 /** A vow's lifecycle state. Active → in progress; Fulfilled → completed;
@@ -103,6 +106,11 @@ export interface ExtensionInfo {
 	/** The heading over its party and character fields: left out, `name`;
 	 *  text, that text; `false`, none. */
 	fieldsHeading?: string | false;
+	/** Rules it adds to the change pipeline (#lib/changes/packRules.ts,
+	 *  docs/extensions.md → Rules). Mirrors ExtensionInfo in @ironledger/shared. */
+	rules?: PackRuleDef[];
+	/** Rules it replaces while on, by id (`fight-ends`, `yrt/escalating-harm`). */
+	supersedesRules?: string[];
 }
 
 /** One choice of a dropdown or radio character field. */
@@ -131,9 +139,14 @@ export interface CharacterFieldDef {
 	 *  choice. New Character starts every field empty. */
 	default: string;
 	placeholder?: string;
-	/** While this condition is false the field is hidden (and keeps its value):
-	 *  an expression over the fields above it (docs/command-language.md). */
+	/** While this condition is false the field is hidden (and keeps its value,
+	 *  unless `clearWhenHidden`): an expression over the fields above it
+	 *  (docs/command-language.md). */
 	if?: string;
+	/** With `if`: a change that hides or shows the field puts it back to its
+	 *  default (clearHiddenFields), so a value doesn't outlive the condition it
+	 *  was chosen under. Default false. */
+	clearWhenHidden?: boolean;
 	/** The oracle New Character's die rolls, by key. */
 	roll?: { oracle: string; from?: string; column?: { field: string; from: string } };
 	tooltip?: string;
@@ -480,7 +493,8 @@ export interface CustomFieldDef {
 	// string
 	placeholder?: string;
 	// counter
-	maxValue?: number | number[]; // array = per-ability-level
+	/** The most pips; an ability may raise it while marked (`counterMax`). */
+	maxValue?: number;
 	icon?: string;
 	/** One value per character, shared by every asset with this field: a
 	 *  reference to a global field (mana), resolved by the API. */
@@ -504,6 +518,10 @@ export interface AssetAbility {
 	/** The rules grant the ability rather than sell it: marking it costs no
 	 *  XP (Oathbreaker's third, at redemption). */
 	free?: boolean;
+	/** While it's marked, a counter of the asset tops out here instead of at
+	 *  its `maxValue`, by the counter's id: Awakening's "Your simulacrum has
+	 *  6 health" is `{ "health": 6 }`. */
+	counterMax?: Record<string, number>;
 }
 
 export interface AssetDefinition {

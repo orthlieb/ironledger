@@ -86,6 +86,25 @@ export async function resetExpeditions(token?: string): Promise<void> {
 	});
 }
 
+/** Seed one expedition (a journey, site or scene, as given) after the
+ *  others. Returns its id. */
+export async function seedExpedition(
+	exp: Record<string, unknown> & { type: 'journey' | 'site' | 'scene'; name: string },
+	token?: string,
+): Promise<string> {
+	const tok = token ?? (await getTestToken());
+	const id = crypto.randomUUID();
+	const res = await fetch(`${API}/session/expeditions`, {
+		method: 'PATCH',
+		headers: json(tok),
+		body: JSON.stringify({
+			expeditions: [{ id, difficulty: 'dangerous', ticks: 0, notes: '', complete: false, ...exp }],
+		}),
+	});
+	if (!res.ok) throw new Error(`seed expedition failed: ${res.status} ${await res.text()}`);
+	return id;
+}
+
 /** Replace the communities, NPC, and places lists with empty arrays. */
 export async function resetCommunities(token?: string): Promise<void> {
 	const tok = token ?? (await getTestToken());

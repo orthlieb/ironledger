@@ -5,7 +5,8 @@
  *
  * New Character shows each with a d6 and rolls the empty ones on Create,
  * keeping them out of the background. On the sheet (Details tab) Animal hides
- * for a Pure character, a change is logged, lowering Touched unmarks a
+ * for a Pure character and is cleared (clearWhenHidden: on the sheet, in New
+ * Character and by a command), a change is logged, lowering Touched unmarks a
  * Touched asset's extra abilities, and the Touched assets need Prime or
  * higher. Older characters get their values from the Touched asset and the
  * background New Character wrote. Import tidies the values and moves an older
@@ -78,7 +79,8 @@ test('The asset field types: a dropdown, a radio, a counter, a switch, text and 
 	// Notes waits for Sworn.
 	await expect(field(page, 'sampleNotes')).toHaveCount(0);
 	await field(page, 'sampleSworn').getByRole('checkbox').click();
-	await expect(page.locator('.log-entry').first()).toContainText('Sworn: off → on');
+	// As `/sampleSworn++` logs it (a switch, like a debility: its new state).
+	await expect(page.locator('.log-entry').first()).toContainText('Sworn: On');
 	await expect(field(page, 'sampleNotes')).toBeVisible();
 
 	await field(page, 'sampleEpithet').locator('input').fill('Iron');
@@ -223,11 +225,82 @@ test('Sheet: Animal hides for a Pure character, and a change is logged', async (
 	await field(page, 'touchedAnimal').locator('input').blur();
 	await expect(page.locator('.log-entry').first()).toContainText('Animal: — → Lynx');
 
-	// Back to Pure: Animal hides, and comes back with its value.
+	// Back to Pure: Animal hides and is cleared (clearWhenHidden), the log
+	// keeping what it held, and comes back empty.
 	await pick(page, 'touched', 'Pure');
 	await expect(field(page, 'touchedAnimal')).toHaveCount(0);
+	await expect(page.locator('.log-entry').first()).toContainText(
+		'Touched: Prime → Pure; cleared Animal (was Lynx)',
+	);
 	await pick(page, 'touched', 'Second');
-	await expect(field(page, 'touchedAnimal').locator('input')).toHaveValue('Lynx');
+	await expect(field(page, 'touchedAnimal').locator('input')).toHaveValue('');
+	// Saved so: still empty after a reload.
+	await openSheet(page, 'Pura');
+	await expect(field(page, 'touchedAnimal').locator('input')).toHaveValue('');
+});
+
+test('Sheet: an Animal kept while Pure is cleared as Touched comes back', async ({ page }) => {
+	// Saved before Animal cleared itself: Pure, with an animal from before.
+	await seedCharacter('Boaria', undefined, { fields: { touched: 'pure', touchedAnimal: 'Boar' } });
+	await openSheet(page, 'Boaria');
+	await expect(field(page, 'touchedAnimal')).toHaveCount(0);
+	await pick(page, 'touched', 'Prime');
+	await expect(field(page, 'touchedAnimal').locator('input')).toHaveValue('');
+	await expect(page.locator('.log-entry').first()).toContainText(
+		'Touched: Pure → Prime; cleared Animal (was Boar)',
+	);
+});
+
+test('New Character: Touched back to Pure clears the Animal typed', async ({ page }) => {
+	await page.goto('/home');
+	await settleHome(page);
+	await page.locator('[data-tour="char-switcher"]').first().click();
+	await page.locator('[data-tour="new-char-action"]').first().click();
+	const create = (id: string) => page.locator(`[data-tour="randomize-${id}"]`);
+	const touched = async (label: string) => {
+		await create('touched').locator('.bui-select-trigger').click();
+		await page.getByRole('option', { name: label, exact: true }).click();
+	};
+	await touched('Prime');
+	await create('touchedAnimal').locator('input').fill('Boar');
+	await touched('Pure');
+	await expect(create('touchedAnimal')).toHaveCount(0);
+	await touched('Prime');
+	await expect(create('touchedAnimal').locator('input')).toHaveValue('');
+	await page.keyboard.press('Escape');
+	await expect(page.locator('[data-tour="new-char-dialog"]')).toHaveCount(0);
+});
+
+test('A command that hides a field clears it, and leaves one without clearWhenHidden (the sample extension)', async ({
+	page,
+}) => {
+	await setExpansions({ yrt: true, sample: true });
+	await seedCharacter('Oathia', undefined, {
+		fields: {
+			touched: 'prime',
+			sampleSworn: '1',
+			sampleNotes: 'Owes the ferryman.',
+			sampleOath: 'Free him',
+		},
+	});
+	await openSheet(page, 'Oathia');
+	await expect(field(page, 'sampleOath').locator('input')).toHaveValue('Free him');
+
+	const bar = page.locator('.cb-input');
+	await bar.fill('/sampleSworn--');
+	await bar.press('Enter');
+	await expect(page.locator('.log-entry').first()).toContainText('cleared Oath (was Free him)');
+	await expect(field(page, 'sampleOath')).toHaveCount(0);
+	await expect(field(page, 'sampleNotes')).toHaveCount(0);
+
+	// Sworn again: Oath comes back empty; Notes kept theirs.
+	await field(page, 'sampleSworn').getByRole('checkbox').click();
+	await expect(field(page, 'sampleOath').locator('input')).toHaveValue('');
+	await expect(field(page, 'sampleNotes')).toContainText('Owes the ferryman.');
+	// Saved so.
+	await openSheet(page, 'Oathia');
+	await expect(field(page, 'sampleOath').locator('input')).toHaveValue('');
+	await setExpansions({ yrt: true, sample: null });
 });
 
 test('Touched assets need Touched: Prime or higher', async ({ page }) => {

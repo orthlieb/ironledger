@@ -192,6 +192,8 @@ function ownerDetail(o: Owner, w: World): string {
 			return 'vow';
 		case 'asset':
 			return o.given ? `${o.name} (companion)` : 'asset';
+		case 'npc':
+			return 'NPC';
 	}
 }
 

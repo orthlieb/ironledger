@@ -626,14 +626,15 @@ test.describe('Log interactive links (injected mock entries)', () => {
 	 * Raise momentum well above its reset, log a missed action roll (action 1
 	 * against 1 and 9) with its roll data and the offer to burn on it, then
 	 * click the offer: momentum (above 1) cancels the 1, making a weak hit.
-	 * The roll's entry id.
+	 * The burn is its own entry, after the roll's, which is left as it was.
+	 * The burn's entry.
 	 */
 	async function burnAMiss(
 		page: Page,
 		charId: string,
 		title: string,
 		roll: { moveId: string; stat?: string },
-	): Promise<string> {
+	) {
 		const boostId = crypto.randomUUID();
 		const momBefore = await readMomentum(page);
 		await injectBound(page, 'Boost', `<p>${cmdLink('+3 momentum', '/momentum+=3')}</p>`, boostId, {
@@ -669,23 +670,35 @@ test.describe('Log interactive links (injected mock entries)', () => {
 		await waitMomentumChange(page, momBoosted);
 		expect(await readMomentum(page)).toBeLessThan(momBoosted);
 		await expect(entryById(page, burnId).locator('s.resource-spent')).toBeVisible();
-		await expect(entryById(page, rollId).locator('.roll-burn')).toBeVisible();
-		await expect(entryById(page, rollId).locator('.roll-outcome-weak')).toHaveText('Weak Hit');
-		return rollId;
+		// The newest burn (the log carries over between these tests).
+		const burned = page.locator('.log-entry', { hasText: `${title}: momentum burned` }).first();
+		await expect(burned.locator('.roll-burn')).toBeVisible();
+		await expect(burned.locator('.roll-outcome-weak')).toHaveText('Weak Hit');
+		// The roll's entry is as it was.
+		await expect(entryById(page, rollId).locator('.entry-body')).toHaveText(
+			'Miss — pay the price.',
+		);
+		return burned;
 	}
 
-	test('a burn link resets momentum and shows the burn in the roll', async ({ page }) => {
+	test('a burn link resets momentum and logs the burn as its own entry', async ({ page }) => {
 		const charId = await goToHomeWithCharacter(page);
-		const rollId = await burnAMiss(page, charId, 'Strike', { moveId: 'move/strike' });
+		const burned = await burnAMiss(page, charId, 'Strike', { moveId: 'move/strike' });
 		// The burn turns the miss into Strike's weak hit, whose links are live.
-		const roll = entryById(page, rollId);
-		await expect(roll.locator('a.cmd-link[data-cmd="/foe.progress++"]')).toHaveText(
+		await expect(burned.locator('a.cmd-link[data-cmd="/foe.progress++"]')).toHaveText(
 			'Inflict your harm',
 		);
-		await expect(roll.locator('a.cmd-link[data-cmd="/initiative=foe"]')).toHaveText(
+		await expect(burned.locator('a.cmd-link[data-cmd="/initiative=foe"]')).toHaveText(
 			'lose initiative',
 		);
-		await expect(roll).not.toContainText('](');
+		await expect(burned).not.toContainText('](');
+		// Typed again, it's already burned.
+		const bar = page.locator('.cb-input');
+		await bar.fill('/burn');
+		await bar.press('Enter');
+		await expect(page.locator('.cb-status')).toHaveText(
+			'Momentum is already burned on the newest roll.',
+		);
 	});
 
 	test('a burn offer whose momentum has since fallen burns nothing and is spent', async ({
@@ -758,17 +771,14 @@ test.describe('Log interactive links (injected mock entries)', () => {
 		page,
 	}) => {
 		const charId = await goToHomeWithCharacter(page);
-		const rollId = await burnAMiss(page, charId, 'Delve the Depths', {
+		const burned = await burnAMiss(page, charId, 'Delve the Depths', {
 			moveId: 'move/delve-the-depths',
 			stat: 'shadow',
 		});
 		// As a roll to a weak hit would: the oracle link opens on Shadow.
-		await expect(
-			entryById(page, rollId).locator('a.cmd-link[data-cmd="/oracle delveDepths"]'),
-		).toHaveAttribute('data-stat', 'shadow');
-		await expect(
-			entryById(page, rollId).locator('a.cmd-link[data-cmd="/oracle delveDepths"]'),
-		).toHaveText('Delve the Depths Weak Hit Oracle (Shadow column)');
+		const oracle = burned.locator('a.cmd-link[data-cmd="/oracle delveDepths"]');
+		await expect(oracle).toHaveAttribute('data-stat', 'shadow');
+		await expect(oracle).toHaveText('Delve the Depths Weak Hit Oracle (Shadow column)');
 	});
 
 	// ── Moves and oracles ───────────────────────────────────────────────────

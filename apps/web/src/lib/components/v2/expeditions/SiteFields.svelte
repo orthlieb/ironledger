@@ -7,7 +7,9 @@
 	 *     domain make together; they wait for both to be set. A 99 or 100
 	 *     logs a Change Theme or Change Domain link, as the rules say.
 	 * Every roll is logged. The Feature and Danger pickers offer that same
-	 * table's entries.
+	 * table's entries. A theme or domain change goes through the change
+	 * pipeline, logged ("Theme: Ancient → Haunted"), and clears the Feature
+	 * and Danger rolled on the old tables (the `site-nature` rule).
 	 *
 	 * `rolling` is shared with the parent (ExpeditionsArea), whose Roll Denizen
 	 * waits on it too.
@@ -18,6 +20,7 @@
 	import { rollFromRangeTable, rollOracle, getOracles } from '#lib/oracleStore.svelte.js';
 	import { appendLog } from '#lib/log.svelte.js';
 	import { bindCommandLinks, commandLinkHtml } from '#lib/commands/links.js';
+	import { changeValue } from '#lib/commands/run.svelte.js';
 	import { DELVE_THEMES, DELVE_DOMAINS } from '#lib/types.js';
 	import type { DelveDomain, DelveTheme, Expedition, Site } from '#lib/types.js';
 	import diceD6Svg from '#icons/dice-d6-light.svg?raw';
@@ -35,6 +38,11 @@
 	} = $props();
 
 	const hasThemeAndDomain = $derived(!!site.theme && !!site.domain);
+
+	/** Set the theme or domain, through the change pipeline. */
+	function setNature(key: 'theme' | 'domain', to: string) {
+		changeValue({ kind: 'expedition', id: site.id }, key, { to });
+	}
 
 	/** The theme and domain's combined `features` or `dangers` table, each
 	 *  entry once (the theme's and domain's tables overlap). */
@@ -55,15 +63,15 @@
 		if (rolling) return;
 		const r = rollOracle('siteNatureTheme', getOracles());
 		if (!r.value) return;
-		onupdate({ theme: r.value as Site['theme'] });
 		appendLog(r.title || 'Site Theme', r.html);
+		setNature('theme', r.value);
 	}
 	function randomizeDomain() {
 		if (rolling) return;
 		const r = rollOracle('siteNatureDomain', getOracles());
 		if (!r.value) return;
-		onupdate({ domain: r.value as Site['domain'] });
 		appendLog(r.title || 'Site Domain', r.html);
+		setNature('domain', r.value);
 	}
 
 	/** Roll a feature or a danger on the site's combined table, log it, and
@@ -108,7 +116,7 @@
 		class="ea-select"
 		value={site.theme}
 		options={DELVE_THEMES.map((t) => ({ value: t, label: t }))}
-		onchange={(v) => onupdate({ theme: v as Site['theme'] })}
+		onchange={(v) => setNature('theme', v)}
 	/>
 	<button
 		class="dice-btn"
@@ -125,7 +133,7 @@
 		class="ea-select"
 		value={site.domain}
 		options={DELVE_DOMAINS.map((d) => ({ value: d, label: d }))}
-		onchange={(v) => onupdate({ domain: v as Site['domain'] })}
+		onchange={(v) => setNature('domain', v)}
 	/>
 	<button
 		class="dice-btn"

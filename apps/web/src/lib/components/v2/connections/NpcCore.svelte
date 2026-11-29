@@ -8,11 +8,14 @@
 	 *
 	 * The parent (CommunitiesArea) keeps the situational notes below, the
 	 * shared field-row styles, and every write: `onupdate` patches the NPC.
+	 * The status goes through the change pipeline instead, and is logged:
+	 * "Torvald — Status / Status: Alive → Deceased".
 	 */
 	import type { Snippet } from 'svelte';
 	import Select from '#lib/components/Select.svelte';
 	import SegmentedRadio from '#lib/components/SegmentedRadio.svelte';
 	import { resolveCharacterOracle } from '#lib/oracleStore.svelte.js';
+	import { changeValue } from '#lib/commands/run.svelte.js';
 	import type { Npc, NpcRelationship } from '#lib/types.js';
 	import heartPulseSvg from '#icons/heart-pulse-solid.svg?raw';
 	import skullSvg from '#icons/skull-crossbones-solid.svg?raw';
@@ -46,7 +49,7 @@
 		ariaLabel="NPC status"
 		labels="always"
 		value={n.deceased ? 'deceased' : 'alive'}
-		onchange={(v) => onupdate({ deceased: v === 'deceased' })}
+		onchange={(v) => changeValue({ kind: 'npc', id: n.id }, 'status', { to: v })}
 		options={[
 			{ value: 'alive', icon: heartPulseSvg, text: 'Alive', label: 'Mark alive', tone: 'go' },
 			{

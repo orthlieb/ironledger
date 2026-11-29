@@ -390,7 +390,14 @@ export const BUILTIN_VALUES = {
     companionCount: { kind: 'count' },
     rarityCount: { kind: 'count' },
   },
-  foe: { progress: { kind: 'track' }, vanquished: { kind: 'bool' } },
+  // harm and defense: a YRT foe's, rising on a miss (only a foe that
+  // escalates has them).
+  foe: {
+    progress: { kind: 'track' },
+    vanquished: { kind: 'bool' },
+    harm: { kind: 'number' },
+    defense: { kind: 'number' },
+  },
   journey: { progress: { kind: 'track' }, complete: { kind: 'bool' } },
   site: {
     progress: { kind: 'track' },

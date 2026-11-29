@@ -82,6 +82,13 @@ and everything filters out — nothing else changes.
     { "id": "sampleRank", "label": "Rank", "type": "radio", "options": [ … ], "default": "" },
   ],
   "fieldsHeading": "Sample", // or false for none; left out: `name`
+
+  // Optional — rules this extension adds to the change pipeline, and the
+  // rules it replaces while on. See "Rules" below.
+  "rules": [
+    { "id": "twist-offer", "on": "roll", "if": "strong & match", "offer": "[Ask the Oracle](/move ask-the-oracle)" },
+  ],
+  "supersedesRules": ["yrt/escalating-harm"],
 }
 ```
 
@@ -290,6 +297,75 @@ in the order declared, under a heading: the extension's `name`, the
 Delve and Lodestar). The build checks every field (ids unique across extensions and
 clear of built-in precondition keys, options, defaults, the oracles named).
 The full reference is [character-fields.md](character-fields.md).
+
+### Rules — `rules` / `supersedesRules`
+
+A rule is something that follows from a change or a roll, as the app's own
+rules do (a debility lowering momentum's top, the end of a fight; see
+[change-rules.md](change-rules.md)). It runs while its extension is on,
+after the built-in rules and earlier extensions' (by `order`), in the order
+declared.
+
+```jsonc
+"rules": [
+  // On a roll: after an action or progress roll (or a burn's new outcome)
+  // whose `if` holds. Offers an entry with links to click.
+  {
+    "id": "escalating-harm",
+    "on": "roll",
+    "if": "miss & foe.escalates",
+    "title": "Escalating Harm",
+    "offer": "{foe}’s harm escalates on a miss: [+1 harm](/foe.harm++)."
+  },
+  // On a change: when a value of its owner changes and its `if` goes from
+  // false to true. Does its commands at once.
+  {
+    "id": "momentum-resolve",
+    "on": "change",
+    "owner": "character",
+    "if": "momentum >= 10",
+    "title": "Full momentum",
+    "do": ["/sampleResolve++"]
+  }
+]
+```
+
+| Key     | Required        | What it is                                                                                                                                                                                                                                                                               |
+| ------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`    | yes             | Kebab-case, unique in the extension. The rule is known as `<extension>/<id>` (`yrt/escalating-harm`).                                                                                                                                                                                    |
+| `on`    | yes             | `"change"` or `"roll"`.                                                                                                                                                                                                                                                                  |
+| `owner` | a change rule's | Whose change it looks at, and whose values its `if` reads: `character`, `foe`, `journey`, `site`, `scene`, `vow` or `asset`.                                                                                                                                                             |
+| `if`    | yes             | A condition ([command-language.md → Conditions](command-language.md#conditions)). A change rule's names are its owner's values, as commands name them (`momentum`, a field's id, a foe's `vanquished`); it acts only when the change makes the `if` true. A roll rule's names are below. |
+| `offer` | `offer` or `do` | Markdown with command links: logged as an entry for the player to act on (the default kind of rule). Its links are bound to the owner (a change rule) or to the roll's character and foe.                                                                                                |
+| `do`    | `offer` or `do` | Commands made at once, through the rules: value changes (`/foe.harm++`, `/me.momentum+=1`), whose owner a keyword names (`me`, `foe`, `vow`, `companion`, …), not a name. Each is logged, with the rule's title as its reason: "Resolve: 2 → 3 (Full momentum)".                         |
+| `title` | no              | The offer's log title, and a `do` change's reason; the extension's `name` if left out. `{character}`, `{foe}` and `{name}` (the owner's) fill in.                                                                                                                                        |
+
+A roll rule's `if` reads:
+
+- the roll's own names, each true or false: `strong`, `weak`, `miss`,
+  `hit` (strong or weak), `match`, `action`, `progress`, and a move's id
+  (`move/face-danger`: the roll was that move);
+- the roller's values, by name (`health`, `wounded`) or as `me.health`;
+- `foe.*`: the foe in the fight (the one the roll was made against, or the
+  active one, if it isn't vanquished). Its values (`foe.progress`,
+  `foe.harm`), else a flag its data carries for this extension under
+  `extras.<extension>` (YRT's `foe.escalates` reads `extras.yrt.escalates`).
+  With no foe in the fight, every `foe.*` is false.
+
+`supersedesRules` lists rules this extension replaces while it's on, by id:
+a built-in one's (`fight-ends`; [change-rules.md](change-rules.md#the-built-in-rules))
+or another extension's (`yrt/escalating-harm`).
+
+The build checks every rule: its keys, `on` and `owner`; each name in its
+`if`, and that each comparison fits what it names; `offer` or `do`, one of
+the two; each `do` command a value change of a value its owner has; and
+each id in `supersedesRules`. Then it checks that no chain of rules' `do`
+changes, built-in rules' and every extension's together, runs in a circle:
+"rules make a cycle, each change setting off the next: a → b → a". The
+content linter checks an offer's links as it does a move's outcome. The web
+side is `#lib/changes/packRules.ts`; the sample extension has one rule of
+each kind (a change rule that offers and one that does, a roll rule that
+offers and one that does).
 
 ---
 

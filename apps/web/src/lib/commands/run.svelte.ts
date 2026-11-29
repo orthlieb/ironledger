@@ -3,19 +3,28 @@
 //
 // buildWorld() gathers what a command resolves against from the stores (the
 // characters, foes and expeditions, what's active, the content packs' fields
-// and the catalogue); runPlan() carries out a Plan from resolve.ts: it
-// writes the value through the registry, logs the sheet's line, saves, and
-// runs the cascades a change on the sheet has (the party's supply reaching
-// every character, a debility lowering momentum's top, a resource reaching
-// its floor).
+// and the catalogue); runPlan() carries out a Plan from resolve.ts, and
+// changeValue() a control's change on screen. A change goes through the
+// change pipeline (#lib/changes/): it writes the value through the
+// registry, logs the command's line, saves, and runs the rules (the party's
+// supply reaching every character, a debility lowering momentum's top, a
+// resource reaching its floor, the end of a fight).
 // =============================================================================
 
 import type { Plan, World, MoveRef, OracleRef } from './resolve.js';
-import { companionOwners, ownerLabel, plan as planCommand } from './resolve.js';
+import { companionOwners, logTitle, ownerLabel, plan as planCommand } from './resolve.js';
 import type { CompanionHealth } from '#lib/moveRoll.js';
 import { bindCommandLinks, type LinkBinding } from './links.js';
-import type { Catalogue, CharacterOwner, ExpeditionOwner, FoeOwner, Owner } from './values.js';
+import type {
+	Catalogue,
+	CharacterOwner,
+	ExpeditionOwner,
+	FoeOwner,
+	NpcOwner,
+	Owner,
+} from './values.js';
 import { findValue } from './values.js';
+import type { CharacterFull } from '#lib/api.js';
 import {
 	getCharacters,
 	flushCharacterToApi,
@@ -23,7 +32,28 @@ import {
 	setPartySupply,
 } from '#lib/characterStore.svelte.js';
 import { getEncounters, flushEncountersToApi } from '#lib/encounterStore.svelte.js';
+import {
+	applyChange,
+	applyFollowUps,
+	characterOf,
+	type ChangeIO,
+	type FollowUp,
+} from '#lib/changes/pipeline.js';
+import { planScreenChange, type OwnerRef, type ScreenChange } from '#lib/changes/screen.js';
+import {
+	CORE_RULES,
+	counterCapFollowUps,
+	fightEndFollowUps,
+	type RuleContext,
+} from '#lib/changes/rules.js';
+import {
+	rollResults,
+	withPackRules,
+	type PackRules,
+	type PackRuleSource,
+} from '#lib/changes/packRules.js';
 import { getExpeditions, persistExpeditionsNow } from '#lib/expeditionStore.svelte.js';
+import { getNpcs, persistNpcsNow } from '#lib/npcStore.svelte.js';
 import {
 	getActiveCharacterId,
 	getActiveExpeditionId,
@@ -34,7 +64,7 @@ import {
 } from '#lib/activeContext.svelte.js';
 import { getActiveDiceCtx } from '#lib/diceContext.svelte.js';
 import { findAsset, getAssets } from '#lib/assetStore.svelte.js';
-import { characterFieldGroups } from '#lib/characterFields.svelte.js';
+import { characterFieldGroups, findCharacterField } from '#lib/characterFields.svelte.js';
 import { isSourceEnabled, getExtensions } from '#lib/expansionStore.svelte.js';
 import { FOE_RANKS, findFoe, resolveFoeName } from '#lib/foeStore.svelte.js';
 import { foeExtraFlag } from '#lib/foeExtras.js';
@@ -43,18 +73,9 @@ import { getOracles, getVisibleOracles } from '#lib/oracleStore.svelte.js';
 import { movePreconditionFailure, type PreconditionContext } from '#lib/preconditions.js';
 import { appendLog, sessionLog } from '#lib/log.svelte.js';
 import { renderNote, escHtml } from '#lib/markdown.js';
-import { forsakeVowHtml } from '#lib/vows.js';
 import { rollDie, animateDice, type DiceSpec } from '#lib/dice.js';
 import { getEndId, getStartId, hasSection, setEnd, setStart } from '#lib/sectionStore.svelte.js';
-import { capAbilitiesForField, maxMomentum } from '#lib/character.js';
-import {
-	COMPANION_HEALTH_OVERFLOW,
-	FLOOR_RULES,
-	FLOOR_OVERFLOW_RULES,
-	OVERFLOW_RULES,
-} from '#lib/cascadeRules.js';
-import { DEBILITIES } from './values.js';
-import type { CharacterData, FoeEncounter } from '#lib/types.js';
+import type { CharacterData, Expedition, FoeEncounter, Npc } from '#lib/types.js';
 
 // ---------------------------------------------------------------------------
 // The world, from the stores
@@ -77,6 +98,17 @@ export function foeTicksPerMark(enc: FoeEncounter): number {
 		: per;
 }
 
+/** A YRT foe's escalating harm at its highest: its rank's, plus one, to 5. */
+export function escalatingHarmMax(enc: FoeEncounter): number {
+	return Math.min(enc.effectiveRank + 1, 5);
+}
+
+/** A YRT foe's escalating defense at its highest: a mark of progress less
+ *  one, so a hit still marks a tick. */
+export function escalatingDefenseMax(enc: FoeEncounter): number {
+	return (FOE_RANKS[enc.effectiveRank]?.progressPerHit ?? 8) - 1;
+}
+
 /** The catalogue a command reads: the enabled packs' fields and the assets. */
 export function liveCatalogue(): Catalogue {
 	return {
@@ -88,11 +120,22 @@ export function liveCatalogue(): Catalogue {
 		assets: getAssets(),
 		foe: (enc) => {
 			const r = FOE_RANKS[enc.effectiveRank];
+			const def = findFoe(enc.foeId);
+			const harm = foeExtraFlag(def, 'yrt', 'escalates');
+			const defense = foeExtraFlag(def, 'yrt', 'escalatesDefense');
 			return {
 				name: encounterName(enc),
 				rank: r?.label ?? 'Unranked',
 				ticksPerMark: foeTicksPerMark(enc),
 				harm: r?.harm ?? 0,
+				...(harm || defense
+					? {
+							escalates: {
+								...(harm ? { harm: escalatingHarmMax(enc) } : {}),
+								...(defense ? { defense: escalatingDefenseMax(enc) } : {}),
+							},
+						}
+					: {}),
 			};
 		},
 	};
@@ -119,28 +162,37 @@ function preconditionContext(): PreconditionContext {
 	};
 }
 
+/** A stored character as a command's owner: its sheet name, else its
+ *  record's. */
+function characterOwner(c: CharacterFull): CharacterOwner {
+	const data = c.data as unknown as CharacterData;
+	return { kind: 'character', id: c.id, name: data.name?.trim() || c.name || 'Unnamed', data };
+}
+
+/** A stored foe encounter as a command's owner. */
+function foeOwner(enc: FoeEncounter): FoeOwner {
+	return { kind: 'foe', id: enc.id, name: encounterName(enc), enc };
+}
+
+/** A stored journey, site or scene as a command's owner. */
+function expeditionOwner(exp: Expedition): ExpeditionOwner {
+	return { kind: exp.type, id: exp.id, name: exp.name?.trim() || `New ${exp.type}`, exp };
+}
+
+/** A stored NPC as an owner (a change on screen; commands don't name NPCs). */
+function npcOwner(npc: Npc): NpcOwner {
+	return { kind: 'npc', id: npc.id, name: npc.name?.trim() || 'Unnamed NPC', npc };
+}
+
 /** Everything a command resolves against, read from the stores. Call it in
  *  a reactive context to follow them. A link's binding stands in for what's
  *  active: the entry's character, foe and expedition, the vow or companion
  *  its move chose, the harm it was made with. A link opens a move whatever
  *  its condition (the dialog says why it can't be made). */
 export function buildWorld(bind?: LinkBinding): World {
-	const characters: CharacterOwner[] = getCharacters().map((c) => {
-		const data = c.data as unknown as CharacterData;
-		return { kind: 'character', id: c.id, name: data.name?.trim() || c.name || 'Unnamed', data };
-	});
-	const foes: FoeOwner[] = getEncounters().map((enc) => ({
-		kind: 'foe',
-		id: enc.id,
-		name: encounterName(enc),
-		enc,
-	}));
-	const expeditions: ExpeditionOwner[] = getExpeditions().map((exp) => ({
-		kind: exp.type,
-		id: exp.id,
-		name: exp.name?.trim() || `New ${exp.type}`,
-		exp,
-	}));
+	const characters = getCharacters().map(characterOwner);
+	const foes = getEncounters().map(foeOwner);
+	const expeditions = getExpeditions().map(expeditionOwner);
 	const ctx = preconditionContext();
 	const data = getActiveDiceCtx()?.data;
 	// A link reaches a move or an oracle whatever packs are on (a saved log
@@ -208,130 +260,206 @@ export interface RunUi {
 	openHelp(topic: string): void;
 }
 
-/** The character a value change lands on, if it's a character's. */
-function characterOf(owner: Owner): CharacterOwner | undefined {
-	if (owner.kind === 'character') return owner;
-	if (owner.kind === 'vow' || owner.kind === 'asset') return owner.character;
-	return undefined;
-}
-
 /** Save the owner a change was made to. */
 function save(owner: Owner): void {
 	const ch = characterOf(owner);
 	if (ch) flushCharacterToApi(ch.id);
 	else if (owner.kind === 'foe') void flushEncountersToApi();
+	else if (owner.kind === 'npc')
+		persistNpcsNow().catch((err) => console.error('[commands] NPC save failed', err));
 	else
 		persistExpeditionsNow().catch((err) => console.error('[commands] expedition save failed', err));
 }
 
-/** A change to a character's own data sets off what the sheet's would. */
-function cascade(
-	ch: CharacterOwner,
-	key: string,
-	from: number | string,
-	to: number | string,
-	wanted?: number,
-): void {
-	const data = ch.data;
-	/** A cascade's own entry, its links bound to it. */
-	const note = (title: string, html: string) => {
-		const entryId = crypto.randomUUID();
-		appendLog(title, bindCommandLinks(html, entryId), entryId);
-	};
-	// Marking a debility lowers momentum's top: momentum above it comes down.
-	if (typeof to === 'number' && to > 0 && Number(from) === 0) {
-		const top = maxMomentum(data);
-		if ((DEBILITIES as readonly string[]).includes(key) && data.momentum > top) {
-			const old = data.momentum;
-			data.momentum = top;
-			appendLog(
-				`${ch.name} — Momentum`,
-				`<div>Momentum: ${old} → <strong>${top}</strong> (max ${top})</div>`,
-			);
-		}
+/** A character or foe as the stores hold it now (a party value shared
+ *  since a rule named it gives every character a new object). */
+function storedOwner(kind: 'character' | 'foe', id: string): Owner | undefined {
+	if (kind === 'character') {
+		const c = getCharacters().find((x) => x.id === id);
+		return c ? characterOwner(c) : undefined;
 	}
-	if (typeof to !== 'number' || typeof from !== 'number') return;
-	const asked = wanted ?? to;
-	if (asked < from) {
-		// Taken past 0: the rest comes off momentum (health, spirit).
-		const over = OVERFLOW_RULES.find((r) => r.resource === key);
-		if (over && asked < 0) note(over.logTitle, over.logHtml({ overflow: -asked, charId: ch.id }));
-		// Already at the floor and taken further: Face Death, Face a Setback, …
-		const past = FLOOR_OVERFLOW_RULES.find((r) => r.resource === key && from <= r.floor);
-		if (past) note(past.logTitle, past.logHtml({ overflow: from - asked, charId: ch.id }));
-	}
-	// Reaching the floor this change: what happens next.
-	if (to < from) {
-		const rule = FLOOR_RULES.find((r) => r.resource === key && to === r.floor);
-		if (rule) note(rule.logTitle, rule.logHtml({ charId: ch.id }));
-	}
+	const enc = getEncounters().find((e) => e.id === id);
+	return enc ? foeOwner(enc) : undefined;
 }
 
-/** Make a planned change: write it, log it, save it, and cascade. */
+/** An owner as the stores hold it now: a character or foe afresh, another
+ *  as it was. */
+function freshOwner(o: Owner): Owner | undefined {
+	return o.kind === 'character' || o.kind === 'foe' ? storedOwner(o.kind, o.id) : o;
+}
+
+/** What the rules read of the stores. */
+function ruleContext(): RuleContext {
+	return {
+		cat: liveCatalogue(),
+		findField: findCharacterField,
+		characters: () => getCharacters().map(characterOwner),
+		foes: getEncounters,
+		followUps: commandFollowUps,
+	};
+}
+
+/** A pack rule's `do` command as the changes it makes, planned against the
+ *  stores as it's bound (`/foe.harm++` on the rule's foe). A value already
+ *  so is no change; a command that can't run is warned and makes none. */
+function commandFollowUps(cmd: string, bind: LinkBinding): FollowUp[] {
+	const p = planCommand(cmd, buildWorld(bind));
+	const one = (c: Extract<Plan, { kind: 'change' }>): FollowUp[] =>
+		c.nothing ? [] : [{ owner: c.owner, key: c.spec.key, to: c.to }];
+	if (p.kind === 'change') return one(p);
+	if (p.kind === 'changes') return p.changes.flatMap(one);
+	console.warn(`[rules] "${cmd}": ${'message' in p ? p.message : `a ${p.kind}, not a change`}`);
+	return [];
+}
+
+/** The enabled packs that add or replace rules, in pack order. */
+function packRuleSources(): PackRuleSource[] {
+	return getExtensions()
+		.filter((e) => isSourceEnabled(e.id) && (e.rules?.length || e.supersedesRules?.length))
+		.sort((a, b) => a.order - b.order)
+		.map((e) => ({
+			pack: e.id,
+			name: e.name,
+			rules: e.rules,
+			supersedesRules: e.supersedesRules,
+		}));
+}
+
+/** The rules running now: the built-in ones (but those a pack replaces),
+ *  then the enabled packs' (#lib/changes/packRules.ts). */
+function activeRules(): PackRules {
+	return withPackRules(CORE_RULES, packRuleSources());
+}
+
+/** The change pipeline's way into the stores. */
+const changeIO: ChangeIO = {
+	value(owner, key) {
+		const fresh = freshOwner(owner);
+		const spec = fresh && findValue(fresh, key, liveCatalogue());
+		return fresh && spec ? { owner: fresh, spec } : undefined;
+	},
+	title: logTitle,
+	log(title, html, bind) {
+		const entryId = crypto.randomUUID();
+		appendLog(title, bindCommandLinks(html, entryId, bind), entryId);
+	},
+	save,
+	setPartySupply,
+	setPartyFields,
+};
+
 /** Make one change. Already so, nothing changes; typed, the log says so
- *  (every command has output), but a link (`quiet`) is only struck through. */
+ *  (every command has output), but a link (`quiet`) is only struck through.
+ *  Otherwise the change pipeline writes, logs and saves it, and runs what
+ *  follows (#lib/changes/rules.ts). */
 function runChange(p: Extract<Plan, { kind: 'change' }>, quiet = false): RunResult {
 	if (p.nothing) {
 		if (!quiet) appendLog(p.title, p.line);
 		return { ok: true, message: p.summary };
 	}
-	const { owner, spec } = p;
 	// The plan was made against the stores a moment ago; take the live value
 	// again in case something moved since.
-	const live = findValue(owner, spec.key, liveCatalogue()) ?? spec;
-	live.set(p.to);
-	let line = p.line;
-	const ch = characterOf(owner);
-	if (owner.kind === 'character' && ch) {
-		const field = liveCatalogue().fields.find((f) => f.id === spec.key);
-		if (field) {
-			const notes = capAbilitiesForField(ch.data, field.id, String(p.to), findAsset);
-			if (notes.length) line = line.replace(/<\/div>$/, `; ${escHtml(notes.join('; '))}</div>`);
-		}
-	}
-	appendLog(p.title, line);
-	if (spec.party) {
-		if (spec.key === 'supply') setPartySupply(Number(p.to));
-		else setPartyFields({ [spec.key]: String(p.to) });
-	} else save(owner);
-	if (owner.kind === 'character' && ch) cascade(ch, spec.key, p.from, p.to, p.wanted);
-	// A vow forsaken: Endure Stress at its rank, as the card's Forsake logs.
-	if (owner.kind === 'vow' && spec.key === 'status' && p.to === 'forsaken') {
-		const entryId = crypto.randomUUID();
-		appendLog(
-			`${owner.character.name} — Vow`,
-			bindCommandLinks(forsakeVowHtml(owner.vow), entryId, {
-				charId: owner.character.id,
-				vowId: owner.vow.id,
-			}),
-			entryId,
-		);
-	}
-	// A companion's health taken past 0: the rest comes off momentum.
-	const asked = p.wanted ?? Number(p.to);
-	if (
-		owner.kind === 'asset' &&
-		owner.def?.category === 'Companion' &&
-		spec.key === 'health' &&
-		typeof p.from === 'number' &&
-		asked < 0 &&
-		asked < p.from
-	) {
-		const entryId = crypto.randomUUID();
-		appendLog(
-			COMPANION_HEALTH_OVERFLOW.logTitle,
-			bindCommandLinks(
-				COMPANION_HEALTH_OVERFLOW.logHtml({
-					overflow: -asked,
-					charId: owner.character.id,
-					name: ownerLabel(owner),
-				}),
-				entryId,
-			),
-			entryId,
-		);
-	}
+	const spec = findValue(p.owner, p.spec.key, liveCatalogue()) ?? p.spec;
+	applyChange({ ...p, spec }, activeRules().change, ruleContext(), changeIO);
 	return { ok: true, message: p.summary };
+}
+
+// ---------------------------------------------------------------------------
+// Changes made on screen
+// ---------------------------------------------------------------------------
+
+export type { OwnerRef, ScreenChange } from '#lib/changes/screen.js';
+
+/**
+ * Change one value from a control on screen (a ±, a status, the sheet, the
+ * Foes area, an expedition, an NPC, the Moves dialog, a burn's momentum
+ * reset), as the command would: held to its range, logged as the command
+ * logs it, and through the change pipeline, rules and all
+ * (#lib/changes/screen.ts, docs/change-rules.md). False when nothing
+ * changed.
+ */
+export function changeValue(ref: OwnerRef, key: string, change: ScreenChange): boolean {
+	const p = planScreenChange(ref, key, change, {
+		characters: getCharacters().map(characterOwner),
+		foes: getEncounters().map(foeOwner),
+		expeditions: getExpeditions().map(expeditionOwner),
+		npcs: getNpcs().map(npcOwner),
+		cat: liveCatalogue(),
+	});
+	if (!p) return false;
+	applyChange(p, activeRules().change, ruleContext(), changeIO);
+	return true;
+}
+
+/**
+ * A character's asset counters held to their tops, after its abilities
+ * changed (the asset dialog's OK): a counter above its top (an ability that
+ * raised it unmarked) comes down, logged "Health: 6 → 3 (max 3)", through
+ * the change pipeline.
+ */
+export function capAssetCounters(charId: string): void {
+	const c = getCharacters().find((x) => x.id === charId);
+	if (!c) return;
+	const cat = liveCatalogue();
+	applyFollowUps(
+		counterCapFollowUps(characterOwner(c), cat),
+		'asset-counter-caps',
+		activeRules().change,
+		ruleContext(),
+		changeIO,
+	);
+}
+
+/**
+ * After a foe in the fight is deleted: if none is left in it, the fight is
+ * over, as when the last is vanquished: every character's initiative back
+ * to None, logged "Initiative: Me → None (the fight is over)", through the
+ * change pipeline (rule `fight-ends`).
+ */
+export function endFightIfOver(): void {
+	const ctx = ruleContext();
+	applyFollowUps(fightEndFollowUps(ctx), 'fight-ends', activeRules().change, ctx, changeIO);
+}
+
+/**
+ * After a roll is logged (an action or progress roll, a burn's new
+ * outcome): the enabled packs' roll rules whose `if` holds offer their
+ * entries, bound as the roll's links are, and make their `do` changes,
+ * through the rules (docs/extensions.md → Rules). The foe is the one the
+ * roll was made against, or the active one, while it's in the fight.
+ */
+export function runRollRules(roll: {
+	moveId: string;
+	kind: 'action' | 'progress';
+	hits1: boolean;
+	hits2: boolean;
+	match: boolean;
+	charId?: string;
+	bind: LinkBinding;
+}): void {
+	const rules = activeRules();
+	if (!rules.roll.length) return;
+	const c = roll.charId ? getCharacters().find((x) => x.id === roll.charId) : undefined;
+	const foeId = roll.bind.foeId ?? getActiveFoeId();
+	const enc = foeId ? getEncounters().find((e) => e.id === foeId && !e.vanquished) : undefined;
+	const ctx = ruleContext();
+	const done = rollResults(
+		rules.roll,
+		{
+			...roll,
+			roller: c && characterOwner(c),
+			foe: enc && foeOwner(enc),
+			foeExtras: enc && findFoe(enc.foeId)?.extras,
+			bind: {
+				...roll.bind,
+				...(roll.charId ? { charId: roll.charId } : {}),
+				...(enc ? { foeId: enc.id } : {}),
+			},
+		},
+		ctx,
+	);
+	for (const e of done.entries) changeIO.log(e.title, e.html, e.bind);
+	for (const t of done.then) applyFollowUps(t.followUps, t.rule, rules.change, ctx, changeIO);
 }
 
 /** Roll dice and log them, each group with its dice and sum. */

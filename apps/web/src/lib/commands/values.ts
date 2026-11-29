@@ -20,6 +20,7 @@ import type {
 	CustomFieldDef,
 	Expedition,
 	FoeEncounter,
+	Npc,
 	Vow,
 	VowStatus,
 } from '#lib/types.js';
@@ -32,7 +33,15 @@ import { counterValue, type ResolvedField } from '#lib/characterFieldsCore.js';
 // Owners
 // ---------------------------------------------------------------------------
 
-export type OwnerKind = 'character' | 'foe' | 'journey' | 'site' | 'scene' | 'vow' | 'asset';
+export type OwnerKind =
+	| 'character'
+	| 'foe'
+	| 'journey'
+	| 'site'
+	| 'scene'
+	| 'vow'
+	| 'asset'
+	| 'npc';
 
 export interface CharacterOwner {
 	kind: 'character';
@@ -71,7 +80,17 @@ export interface AssetOwner {
 	def: AssetDefinition | undefined;
 	character: CharacterOwner;
 }
-export type Owner = CharacterOwner | FoeOwner | ExpeditionOwner | VowOwner | AssetOwner;
+/** An NPC (the Connections area's). Its status is changed on screen; commands
+ *  don't name NPCs. */
+export interface NpcOwner {
+	kind: 'npc';
+	id: string;
+	name: string;
+	npc: Npc;
+}
+export type Owner = CharacterOwner | FoeOwner | ExpeditionOwner | VowOwner | AssetOwner | NpcOwner;
+/** An owner a command can name: every kind but an NPC. */
+export type NamedOwner = Exclude<Owner, NpcOwner>;
 
 /** What the registry needs from the catalogue. */
 export interface Catalogue {
@@ -83,8 +102,15 @@ export interface Catalogue {
 	/** Every asset definition, to say "Edda has no Hawk" of one she lacks. */
 	assets?: AssetDefinition[];
 	/** A foe's name, its rank's label, ticks per mark (its rank, less a YRT
-	 *  foe's escalating defense) and harm. */
-	foe(enc: FoeEncounter): { name: string; rank: string; ticksPerMark: number; harm: number };
+	 *  foe's escalating defense) and harm; a YRT foe's escalating harm's top
+	 *  and its defense's, when it has them. */
+	foe(enc: FoeEncounter): {
+		name: string;
+		rank: string;
+		ticksPerMark: number;
+		harm: number;
+		escalates?: { harm?: number; defense?: number };
+	};
 }
 
 // ---------------------------------------------------------------------------
@@ -104,8 +130,11 @@ export interface ValueSpec {
 	key: string;
 	label: string;
 	kind: ValueKind;
-	/** False: commands and links can show it but not change it. */
+	/** False: commands and links can show it but not change it. The sheet
+	 *  and the rules still can, unless it's `computed`. */
 	writable: boolean;
+	/** Worked out from the owner (a count): nothing sets it. */
+	computed?: boolean;
 	/** One value the whole party shares (supply, a party field): it takes no
 	 *  owner, and a change reaches every character. */
 	party?: boolean;
@@ -139,7 +168,8 @@ export const DEBILITIES = [
 	'cursed',
 	'tormented',
 ] as const;
-const INITIATIVE: ValueOption[] = [
+/** Initiative's settings, in the order it's stored (0, 1, 2). */
+export const INITIATIVE: ValueOption[] = [
 	{ id: 'none', label: 'None' },
 	{ id: 'me', label: 'Me' },
 	{ id: 'foe', label: 'Foe' },
@@ -148,6 +178,10 @@ const VOW_STATUS: ValueOption[] = [
 	{ id: 'active', label: 'Active' },
 	{ id: 'fulfilled', label: 'Fulfilled' },
 	{ id: 'forsaken', label: 'Forsaken' },
+];
+const NPC_STATUS: ValueOption[] = [
+	{ id: 'alive', label: 'Alive' },
+	{ id: 'deceased', label: 'Deceased' },
 ];
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const asOptions = (labels: readonly string[]): ValueOption[] =>
@@ -330,6 +364,7 @@ function counts(owner: CharacterOwner, cat: Catalogue): ValueSpec[] {
 		label,
 		kind: 'number',
 		writable: false,
+		computed: true,
 		min: 0,
 		max: Infinity,
 		get: n,
@@ -354,17 +389,18 @@ export function vowStatus(v: Vow): VowStatus {
 	return v.status ?? (v.fulfilled ? 'fulfilled' : 'active');
 }
 
-/** A counter's top on an asset: a number, or one per ability level (the
- *  highest marked ability's). */
-function assetCounterMax(cf: CustomFieldDef, asset: CharacterAsset): number {
-	const mv = cf.maxValue;
-	if (mv === undefined) return Infinity;
-	if (typeof mv === 'number') return mv;
-	let last = 0;
-	asset.abilities.forEach((on, i) => {
-		if (on) last = i;
-	});
-	return mv[Math.min(last, mv.length - 1)] ?? Infinity;
+/** A counter's top on an asset: its `maxValue` (none, no top), or higher
+ *  while an ability that raises it (`counterMax`) is marked: Awakening's
+ *  health is 3, 6 with its second ability. */
+export function counterTop(
+	cf: CustomFieldDef,
+	asset: CharacterAsset,
+	def: AssetDefinition | undefined,
+): number {
+	const raised = (def?.abilities ?? [])
+		.filter((_ab, i) => asset.abilities[i])
+		.map((ab) => ab.counterMax?.[cf.id] ?? 0);
+	return Math.max(cf.maxValue ?? Infinity, ...raised);
 }
 
 /** An owner's values. */
@@ -373,11 +409,22 @@ export function valuesOf(owner: Owner, cat: Catalogue): ValueSpec[] {
 		case 'character':
 			return characterValues(owner, cat);
 		case 'foe': {
-			const f = cat.foe(owner.enc);
-			return [
-				trackProp(owner.enc, 'ticks', 'progress', 'Progress', f.ticksPerMark, f.rank),
-				boolProp(owner.enc, 'vanquished', 'vanquished', 'Vanquished'),
+			const { enc } = owner;
+			const f = cat.foe(enc);
+			const out = [
+				trackProp(enc, 'ticks', 'progress', 'Progress', f.ticksPerMark, f.rank),
+				boolProp(enc, 'vanquished', 'vanquished', 'Vanquished'),
 			];
+			// A YRT foe's harm and defense, rising on a miss (from 1 and 0).
+			const top = f.escalates;
+			if (top?.harm !== undefined)
+				out.push({
+					...numberProp(enc, 'currentHarm', 'harm', 'Harm', 1, top.harm),
+					get: () => enc.currentHarm ?? 1,
+				});
+			if (top?.defense !== undefined)
+				out.push(numberProp(enc, 'currentDefense', 'defense', 'Defense', 0, top.defense));
+			return out;
 		}
 		case 'journey':
 		case 'site':
@@ -439,6 +486,22 @@ export function valuesOf(owner: Owner, cat: Catalogue): ValueSpec[] {
 				},
 			];
 		}
+		case 'npc': {
+			const n = owner.npc;
+			return [
+				{
+					key: 'status',
+					label: 'Status',
+					kind: 'list',
+					writable: true,
+					options: NPC_STATUS,
+					get: () => (n.deceased ? 'deceased' : 'alive'),
+					set: (v) => {
+						n.deceased = v === 'deceased';
+					},
+				},
+			];
+		}
 		case 'asset': {
 			const { asset, def, character } = owner;
 			return (def?.customFields ?? []).map((cf) => {
@@ -447,7 +510,7 @@ export function valuesOf(owner: Owner, cat: Catalogue): ValueSpec[] {
 					const g = cat.globals.find((x) => x.id === cf.id) ?? {
 						...cf,
 						default: String(cf.default ?? ''),
-						maxValue: typeof cf.maxValue === 'number' ? cf.maxValue : undefined,
+						maxValue: cf.maxValue,
 					};
 					return stringField(
 						character.data,
@@ -458,12 +521,13 @@ export function valuesOf(owner: Owner, cat: Catalogue): ValueSpec[] {
 				}
 				const spec = stringField(asset, 'customValues', cf as never, cf.options ?? []);
 				if (cf.type === 'counter') {
-					const max = assetCounterMax(cf, asset);
 					const raw = () => asset.customValues?.[cf.id] ?? String(cf.default ?? '0');
 					return {
 						...spec,
-						max,
-						get: () => Math.max(0, Math.min(max, Math.floor(Number(raw())) || 0)),
+						max: counterTop(cf, asset, def),
+						// As stored: when the top falls (an ability unmarked) the
+						// value is brought down to it, logged (counterCapFollowUps).
+						get: () => Math.max(0, Math.floor(Number(raw())) || 0),
 					};
 				}
 				return spec;
@@ -586,6 +650,8 @@ export function ownerRows(owner: Owner, cat: Catalogue): ValueRow[] {
 			return valuesOf(owner, cat)
 				.filter((v) => v.kind !== 'notes')
 				.map(valueRow);
+		case 'npc':
+			return valuesOf(owner, cat).map(valueRow);
 	}
 }
 
@@ -598,6 +664,7 @@ export const KIND_NOUN: Record<OwnerKind, string> = {
 	scene: 'scene',
 	vow: 'vow',
 	asset: 'asset',
+	npc: 'NPC',
 };
 
 /** What naming an owner shows: "Wolf (Dangerous foe): 3 boxes, 2 ticks". */
@@ -631,5 +698,7 @@ export function showOwner(owner: Owner, cat: Catalogue): string {
 			const given = owner.given ? ` (${owner.given})` : '';
 			return `${owner.name}${given}${vals.length ? `: ${vals.map(showValue).join(' · ')}` : ''}`;
 		}
+		case 'npc':
+			return `${owner.name} (NPC): ${owner.npc.deceased ? 'deceased' : 'alive'}`;
 	}
 }

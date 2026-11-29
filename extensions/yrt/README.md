@@ -39,7 +39,7 @@ column for that region's country.
 | -------- | --------------- | -------- | ------------------------------------------------------------------------------------------------------------------- |
 | Religion | `religion`      | dropdown | Character: Religion (`yrtReligion`), on the column for the Region of origin's country; options are the rows' `name` |
 | Touched  | `touched`       | dropdown | Character: Touched (`yrtTouched`), its `className`: Pure, Prime, Second, Third or Feral                             |
-| Animal   | `touchedAnimal` | string   | Character: Touched Aspect (`yrtAnimal`); hidden while Touched is Pure                                               |
+| Animal   | `touchedAnimal` | string   | Character: Touched Aspect (`yrtAnimal`); hidden, and cleared (`clearWhenHidden`), while Touched is Pure             |
 
 New Character rolls whichever are left empty when the player clicks Create,
 and writes none of them into the background. The Touched features are still
@@ -122,7 +122,7 @@ Some Yrt ritual assets include a cantrip system: minor magical effects that don'
 | `cantrips[].desc` | string            | Short description of the effect                                                                                                                                                                                                                        |
 | `cantripSlots`    | array of numbers  | Number of cantrip slots unlocked per ability tier (e.g., `[2, 2, 2]` = 2 slots per ability, 6 total when all marked)                                                                                                                                   |
 
-The character selects cantrips from the pool to fill their available slots. Unlocking more abilities opens more slots.
+The character selects cantrips from the pool to fill their available slots. Unlocking more abilities opens more slots. Unmarking one (in the asset dialog, or a Touched level lowered) drops the picks past the slots left, the last picked first, logged: "Dropped Mute/Amplify and Freshen/Spoil: 2 cantrips left."
 
 **Preamble / postamble / description placement for Ritual assets:**
 
@@ -292,7 +292,7 @@ The Foes area (`FoesArea.svelte`) derives the escalation ceiling from the encoun
 #### Game mechanic
 
 - Harm starts at **1** regardless of rank.
-- On a **Miss** where the fiction calls for **Endure Harm**, the GM increases `currentHarm` by 1 using the + button (up to the rank cap).
+- On a **Miss** where the fiction calls for **Endure Harm**, the GM increases `currentHarm` by 1 using the + button (up to the rank cap). After any miss against such a foe, YRT's `escalating-harm` rule (extension.json `rules`) offers it in the log: "Escalating Harm / Sea Hare’s harm escalates on a miss where the fiction calls for Endure Harm: +1 harm", the link running `/foe.harm++`.
 - On a **Strong Hit when Enduring Harm**, the player may narrate shaking the foe loose: the GM decreases `currentHarm` by 1 using the − button.
 - The counter resets to 1 only when the foe is fully removed **and** the contact site treated. Killing the creature while attached does not reset: use the − button to reflect partial treatment.
 - The Harm badge in the pills row shows the current value (`Harm: N ↑`) in italic red while escalation is active, distinguishing it from the static harm badge on non-escalating foes.
@@ -351,7 +351,7 @@ Max defense = `progressPerHit − 1`, ensuring ticks per mark never drop below 1
 #### Game mechanic
 
 - Defense starts at **0** (no armor).
-- On a **Miss**, press **+** to increase `currentDefense` by 1 (armor consolidates).
+- On a **Miss**, press **+** to increase `currentDefense` by 1 (armor consolidates). After any miss against such a foe, YRT's `escalating-defense` rule offers it in the log, a link running `/foe.defense++`.
 - To recover, press **−** to decrease `currentDefense` by 1 (minimum 0).
 - Ticks per **Mark Progress** = `progressPerHit − currentDefense` (minimum 1). As defense grows, each progress mark puts in fewer ticks.
 - The pill row shows `Progress: N ↓` in italic blue when `currentDefense > 0`, where N is the current ticks-per-mark value.

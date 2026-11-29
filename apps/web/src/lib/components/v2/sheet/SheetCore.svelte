@@ -5,12 +5,16 @@
 	 *
 	 * Stats read out; a double-click (or double-tap) on one asks first, then
 	 * opens a draft for an asset ability that changes it, and leaving the
-	 * field asks to apply the change, which is logged. A debility toggle is
-	 * logged and clamps momentum to the new maximum. The note button at the
+	 * field asks to apply the change, which is logged. The note button at the
 	 * end of each track opens its notes (Bonds Formed, Lessons Learned).
 	 *
-	 * `data` is the live character: edits land on it directly, and the
-	 * parent's autosave sees them.
+	 * Initiative, the vitals, experience, the debilities and the Bonds and
+	 * Failures tracks are changed through the change pipeline (changeValue),
+	 * so their rules run: a debility marked brings momentum down to its new
+	 * top, supply is the party's, a resource at its floor says what comes
+	 * next. Each is logged as the command would log it: a ± "Health: 4 → 3
+	 * (−1)", initiative "Initiative: None → Me", a debility, the momentum
+	 * reset.
 	 */
 	import StatControl from '#lib/components/StatControl.svelte';
 	import ResourceTile from '#lib/components/ResourceTile.svelte';
@@ -21,8 +25,9 @@
 	import TrackNotesDialog from '#lib/components/TrackNotesDialog.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
 	import { tooltip } from '#lib/actions/tooltip.js';
-	import { setPartySupply } from '#lib/characterStore.svelte.js';
 	import { isSourceEnabled } from '#lib/expansionStore.svelte.js';
+	import { changeValue } from '#lib/commands/run.svelte.js';
+	import { INITIATIVE } from '#lib/commands/values.js';
 	import { maxMomentum, momentumReset } from '#lib/character.js';
 	import { STAT_MAX, STAT_MIN, type Stat } from '#lib/rules/statArrays.js';
 	import { appendLog } from '#lib/log.svelte.js';
@@ -38,15 +43,18 @@
 	let {
 		charId,
 		data: cd,
-		onmomentumreset,
 	}: {
 		/** The character's id: switching character drops a stat draft. */
 		charId: string;
 		/** The live character data. */
 		data: CharacterData;
-		/** Momentum's reset button: the parent applies and logs it. */
-		onmomentumreset: () => void;
 	} = $props();
+
+	const me = $derived({ kind: 'character', id: charId } as const);
+	/** A ±, by what it moved the value: logged as `/health-=1` would be. */
+	function step(key: string, from: number, to: number) {
+		changeValue(me, key, { by: to - from });
+	}
 
 	// The notes behind the Bonds and Failures note buttons.
 	let bondsNotesRef = $state<ReturnType<typeof TrackNotesDialog> | null>(null);
@@ -54,22 +62,6 @@
 
 	function charTitle(name: string): string {
 		return `${cd.name || 'Unnamed'} — ${name}`;
-	}
-
-	// Write a session-log entry whenever a debility toggles. Mirrors V1
-	// CharacterSheet's logDebility — uses the character's current name so
-	// the log entry attributes the change to the right character.
-	// Also clamps current momentum to the new cap (each debility reduces
-	// max momentum by 1, so an active debility can push current momentum
-	// above the new cap).
-	function logDebility(data: CharacterData, label: string, active: boolean) {
-		const name = data.name || 'Unnamed';
-		appendLog(
-			`${name} — Debilities`,
-			`<div>${label}: <strong>${active ? 'Marked' : 'Cleared'}</strong></div>`,
-		);
-		const cap = maxMomentum(data);
-		if (data.momentum > cap) data.momentum = cap;
 	}
 
 	// Stats are set when the character is made; a few path assets change one
@@ -233,7 +225,7 @@
 		ariaLabel="Initiative"
 		labels="always"
 		value={(cd.initiative as number) ?? 0}
-		onchange={(v) => (cd.initiative = v)}
+		onchange={(v) => changeValue(me, 'initiative', { to: INITIATIVE[v]?.id ?? 'none' })}
 		options={[
 			{ value: 0, text: 'None', label: 'No initiative', tone: 'neutral' },
 			{
@@ -304,44 +296,48 @@
 	<div class="ca-side-label">Vitals</div>
 	<div class="ca-vitals-row">
 		<MomentumTile
-			bind:value={cd.momentum}
+			value={cd.momentum}
 			resetVal={momentumReset(cd)}
 			maxVal={maxMomentum(cd)}
 			tooltipText="Your overall advantage or disadvantage on the quest. Build it up through good rolls and smart choices, then burn it at a crucial moment to force a better outcome."
-			onreset={onmomentumreset}
+			onchange={(old, next) => step('momentum', old, next)}
+			onreset={() => changeValue(me, 'momentum', { by: momentumReset(cd) - cd.momentum })}
 		/>
 		<ResourceTile
 			label="Health"
-			bind:value={cd.health}
+			value={cd.health}
 			color="var(--color-health)"
 			max={5}
 			icon={iconHealth}
 			tooltip="Physical condition and readiness"
+			onchange={(old, next) => step('health', old, next)}
 		/>
 		<ResourceTile
 			label="Spirit"
-			bind:value={cd.spirit}
+			value={cd.spirit}
 			color="var(--color-spirit)"
 			max={5}
 			icon={iconSpirit}
 			tooltip="Mental fortitude and morale"
+			onchange={(old, next) => step('spirit', old, next)}
 		/>
 		<ResourceTile
 			label="Supply"
-			bind:value={cd.supply}
+			value={cd.supply}
 			color="var(--color-supply)"
 			max={5}
 			icon={iconSupply}
 			tooltip="Available provisions and resources"
-			onchange={(_old, next) => setPartySupply(next)}
+			onchange={(old, next) => step('supply', old, next)}
 		/>
 		<ResourceTile
 			label="Experience"
-			bind:value={cd.xp}
+			value={cd.xp}
 			color="var(--color-xp)"
 			max={30}
 			icon={iconStar}
 			tooltip="Accumulated experience that can be spent on assets and other enhancements."
+			onchange={(old, next) => step('xp', old, next)}
 		/>
 	</div>
 </div>
@@ -350,7 +346,10 @@
 <div class="ca-debilities-wrapper" data-tour="char-debilities">
 	<div class="ca-side-label">Debilities</div>
 	<div class="ca-debilities-body">
-		<DebilitiesSection data={cd} onchange={(label, active) => logDebility(cd, label, active)} />
+		<DebilitiesSection
+			data={cd}
+			onchange={(key, active) => changeValue(me, key, { to: active ? 1 : 0 })}
+		/>
 	</div>
 </div>
 
@@ -360,7 +359,11 @@
 <div class="ca-tracks-wrapper" data-tour="char-tracks">
 	<div class="ca-side-label">Tracks</div>
 	<div class="ca-tracks-row">
-		<ProgressTrackPanel label="Bonds" bind:value={cd.bonds}>
+		<ProgressTrackPanel
+			label="Bonds"
+			value={cd.bonds}
+			onchange={(old, next) => step('bonds', old, next)}
+		>
 			{#snippet trailing()}
 				{@render trackNotesButton(
 					'Bonds Formed',
@@ -371,7 +374,11 @@
 			{/snippet}
 		</ProgressTrackPanel>
 		{#if isSourceEnabled('delve')}
-			<ProgressTrackPanel label="Failures" bind:value={cd.failures}>
+			<ProgressTrackPanel
+				label="Failures"
+				value={cd.failures}
+				onchange={(old, next) => step('failures', old, next)}
+			>
 				{#snippet trailing()}
 					{@render trackNotesButton(
 						'Lessons Learned',

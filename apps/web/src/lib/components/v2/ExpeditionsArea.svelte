@@ -39,6 +39,7 @@
 	import { loadDelveData } from '#lib/delveStore.svelte.js';
 	import { rollOracle, getOracles } from '#lib/oracleStore.svelte.js';
 	import { appendLog } from '#lib/log.svelte.js';
+	import { changeValue } from '#lib/commands/run.svelte.js';
 	import { addEncounter } from '#lib/encounterStore.svelte.js';
 	import { onMount } from 'svelte';
 
@@ -316,11 +317,15 @@
 			}
 		});
 	}
+	/** The Change Theme / Domain dialog's choice, through the change
+	 *  pipeline: logged, and the Feature and Danger cleared (`site-nature`). */
 	function confirmChangeTheme() {
-		if (newThemeValue) updateExp({ theme: newThemeValue as Site['theme'] });
+		if (activeSite && newThemeValue)
+			changeValue({ kind: 'expedition', id: activeSite.id }, 'theme', { to: newThemeValue });
 	}
 	function confirmChangeDomain() {
-		if (newDomainValue) updateExp({ domain: newDomainValue as Site['domain'] });
+		if (activeSite && newDomainValue)
+			changeValue({ kind: 'expedition', id: activeSite.id }, 'domain', { to: newDomainValue });
 	}
 
 	function handleDenizenChange(index: number, value: string) {

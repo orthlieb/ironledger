@@ -23,7 +23,8 @@
 import { getActiveFoeId } from '#lib/activeContext.svelte.js';
 import { getActiveDiceCtx } from '#lib/diceContext.svelte.js';
 import { getEncounters } from '#lib/encounterStore.svelte.js';
-import { triggerAction } from '#lib/log.svelte.js';
+import { changeValue } from '#lib/commands/run.svelte.js';
+import { INITIATIVE } from '#lib/commands/values.js';
 import { closeMoves, LINK, logWatch, pickHighest, searchFor, tabbed, use } from './moves.js';
 import { tourTarget, type TourStep, type Tutorial } from './tour.js';
 import { MOVE } from './keys.js';
@@ -36,7 +37,8 @@ const initiative = () => (getActiveDiceCtx()?.data.initiative as number | undefi
 
 function setInitiative(value: number) {
 	const ctx = getActiveDiceCtx();
-	if (ctx) triggerAction({ charId: ctx.charId, type: 'set', key: 'initiative', value });
+	const to = INITIATIVE[value]?.id;
+	if (ctx && to) changeValue({ kind: 'character', id: ctx.charId }, 'initiative', { to });
 }
 
 /** Is a foe in play — picked, and not yet vanquished? */

@@ -3,10 +3,10 @@
 //
 // The pure half of MovesDialog's rolls: each roll's lines, the outcome's class
 // and label, the move's outcome text with its harm links resolved, the log
-// title, the burn-momentum offer and the Take a Hiatus body. MovesDialog rolls
-// the dice, animates them and appends the log entry; everything here is text
-// from numbers, so it's testable. LogPanel and DiceRollerDialog share the
-// outcome class and label.
+// title, the burn-momentum offer and the burn (LogPanel's), and the Take a
+// Hiatus body. MovesDialog rolls the dice, animates them and appends the log
+// entry; everything here is text from numbers, so it's testable.
+// DiceRollerDialog shares the outcome class and label.
 // =============================================================================
 
 import { commandLinkHtml } from './commands/links.js';
@@ -14,6 +14,7 @@ import type { MoveDefinition } from '@ironledger/shared';
 import { renderRich } from '#lib/dsl.js';
 import { escHtml } from '#lib/markdown.js';
 import { actionScoreHtml } from '#lib/rules/actionScore.js';
+import { matchNoteHtml } from '#lib/rollMatch.js';
 
 // ── Outcome ──────────────────────────────────────────────────────────────────
 
@@ -323,6 +324,49 @@ export function burnMomentumOffer(r: {
 	if (r.cancelled || r.momentum <= 0 || (r.hits1 && r.hits2)) return null;
 	if (burn1 === r.hits1 && burn2 === r.hits2) return null;
 	return { from: outcomeLabel(r.hits1, r.hits2), to: outcomeLabel(burn1, burn2) };
+}
+
+/** Whether a log entry is a burn of momentum (it carries the roll's data,
+ *  so it's the newest roll once made): a burn isn't burned again. An entry
+ *  rewritten by a burn before burns were their own entries is one too. */
+export function isBurned(html: string): boolean {
+	return html.includes('class="roll-burn"');
+}
+
+/**
+ * A burn of momentum on an action roll, as its own log entry (the roll's
+ * entry is left as it was): momentum cancels each challenge die it beats.
+ * The roll's lines again, the burn, and the new outcome, as a roll to it
+ * would read (`outcome` builds the move's text for it, as moveOutcomeBlock
+ * does for a roll); its links not yet bound.
+ */
+export function burnHtml(r: {
+	/** The roll's entry: its lines, before its outcome, are repeated. */
+	html: string;
+	momentum: number;
+	reset: number;
+	actionScore: number;
+	c1: number;
+	c2: number;
+	outcome: (hits1: boolean, hits2: boolean) => string;
+}): string {
+	const cancel1 = r.momentum > r.c1;
+	const cancel2 = r.momentum > r.c2;
+	const hits1 = cancel1 || r.actionScore > r.c1;
+	const hits2 = cancel2 || r.actionScore > r.c2;
+	const isMatch = r.c1 === r.c2;
+
+	const at = r.html.search(/<div class="roll-outcome/);
+	const lines = at >= 0 ? r.html.slice(0, at) : r.html;
+	const cancelled = [cancel1 && `[${r.c1}]`, cancel2 && `[${r.c2}]`].filter(Boolean);
+	return (
+		lines +
+		`<div class="roll-burn">↯ Burned momentum (${r.momentum} → reset ${r.reset}). ` +
+		`Challenge ${cancelled.length > 1 ? 'dice' : 'die'} ${cancelled.join(' ')} cancelled.</div>` +
+		outcomeHeaderHtml(hits1, hits2, isMatch) +
+		matchNoteHtml(hits1, hits2, isMatch) +
+		r.outcome(hits1, hits2)
+	);
 }
 
 /** The log entry that offers the burn: a `/burn` link bound to the roll

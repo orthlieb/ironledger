@@ -30,7 +30,7 @@ export function buildGlobalCounterRegistry(
 				seen.set(cf.id, a.id);
 				continue;
 			}
-			const sameMax = JSON.stringify(existing.maxValue) === JSON.stringify(cf.maxValue);
+			const sameMax = existing.maxValue === cf.maxValue;
 			const sameDefault = existing.default === cf.default;
 			const sameIcon = existing.icon === cf.icon;
 			if (!sameMax || !sameDefault || !sameIcon) {

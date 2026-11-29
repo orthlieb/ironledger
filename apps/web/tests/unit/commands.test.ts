@@ -72,7 +72,16 @@ const cat: Catalogue = {
 	assets: ASSETS,
 	foe: (enc) => {
 		const r = RANKS[enc.effectiveRank]!;
-		return { name: enc.customName, rank: r.label, ticksPerMark: r.tpm, harm: r.harm };
+		return {
+			name: enc.customName,
+			rank: r.label,
+			ticksPerMark: r.tpm,
+			harm: r.harm,
+			// An Amber-touched foe (YRT): its harm and defense rise on a miss.
+			...(enc.foeId === 'amber'
+				? { escalates: { harm: enc.effectiveRank + 1, defense: r.tpm - 1 } }
+				: {}),
+		};
 	},
 };
 
@@ -338,6 +347,11 @@ describe('true/false, lists and text', () => {
 			'Initiative is a list: set it with =, e.g. /initiative=none.',
 		);
 		expect(says('/oath=Gold')).toBe('Oath has no option "Gold": Iron, Silver');
+		// `=""` clears it; a bare `=` still asks for a value.
+		const w = world();
+		w.characters[0]!.data.fields = { ...w.characters[0]!.data.fields, oath: 'iron' };
+		expect(says('/oath=""', w)).toBe('Oath: Iron → —');
+		expect(says('/oath=', w)).toMatch(/^Needs a value after =/);
 		expect(says('/touched=third')).toBe('Touched is read-only.');
 		expect(says('/touched')).toBe('Touched: Prime');
 	});
@@ -378,6 +392,32 @@ describe('tracks', () => {
 		expect(says('/foe.progress+=9')).toBe(
 			'Wolf: Progress 2 boxes, 2 ticks → 10 boxes (max 10 boxes)',
 		);
+	});
+});
+
+describe('a YRT foe’s escalating harm and defense', () => {
+	/** The world with an Amber-touched Wolf (Dangerous) the active foe. */
+	function amber(over: Partial<FoeEncounter> = {}): World {
+		const w = world();
+		Object.assign(w.foes[0]!.enc, { foeId: 'amber', ...over });
+		return w;
+	}
+
+	it('harm starts at 1 and rises to its rank’s plus one', () => {
+		expect(says('/foe.harm', amber())).toBe('Wolf: Harm 1');
+		expect(says('/foe.harm++', amber())).toBe('Wolf: Harm 1 → 2');
+		expect(says('/foe.harm+=5', amber())).toBe('Wolf: Harm 1 → 3 (max 3)');
+		expect(says('/foe.harm--', amber({ currentHarm: 1 }))).toBe('Wolf: Harm 1 → 1 (min 1)');
+	});
+
+	it('defense starts at 0 and rises to a mark less one', () => {
+		expect(says('/foe.defense++', amber())).toBe('Wolf: Defense 0 → 1');
+		expect(says('/foe.defense+=9', amber())).toBe('Wolf: Defense 0 → 7 (max 7)');
+	});
+
+	it('a foe that doesn’t escalate has neither', () => {
+		expect(says('/foe.harm++')).toBe('Wolf has no harm.');
+		expect(says('/foe.defense++')).toBe('Wolf has no defense.');
 	});
 });
 
@@ -601,7 +641,11 @@ describe('BUILTIN_VALUES, which the content linter checks links against', () => 
 				.sort();
 		const table = (k: keyof typeof BUILTIN_VALUES) => Object.keys(BUILTIN_VALUES[k]).sort();
 		expect(keys(w.characters[0]!)).toEqual(table('character'));
-		expect(keys(w.foes[0]!)).toEqual(table('foe'));
+		// Harm and defense: only a foe whose rise on a miss (YRT's Amber-touched).
+		const amber = foe('f9', 'Amber Wolf', 2);
+		amber.enc.foeId = 'amber';
+		expect(keys(amber)).toEqual(table('foe'));
+		expect(keys(w.foes[0]!)).toEqual(table('foe').filter((k) => k !== 'harm' && k !== 'defense'));
 		expect(keys(w.expeditions[0]!)).toEqual(table('journey'));
 		expect(keys(w.expeditions[1]!)).toEqual(table('site'));
 		expect(keys(w.expeditions[2]!)).toEqual(table('scene'));

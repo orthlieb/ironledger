@@ -1817,7 +1817,8 @@
         },
         {
           "enabled": false,
-          "text": "Your simulacrum has 6 health."
+          "text": "Your simulacrum has 6 health.",
+          "counterMax": { "health": 6 }
         },
         {
           "enabled": false,
@@ -1831,7 +1832,7 @@
           "type": "counter",
           "label": "Health",
           "position": "bottom",
-          "maxValue": [3, 6, 6],
+          "maxValue": 3,
           "default": 3,
           "icon": "rock-golem"
         }

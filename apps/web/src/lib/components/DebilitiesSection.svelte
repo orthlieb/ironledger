@@ -2,12 +2,18 @@
 	import type { CharacterData } from '#lib/types.js';
 	import { tooltip } from '#lib/actions/tooltip.js';
 
+	/**
+	 * The debility toggles: Conditions, Banes, Burdens. A click hands the
+	 * debility's key and its new state to `onchange`, which makes the change
+	 * (the sheet, through the change pipeline), so marking one lowers
+	 * momentum's top.
+	 */
 	let {
 		data,
 		onchange,
 	}: {
 		data: CharacterData;
-		onchange?: (label: string, active: boolean) => void;
+		onchange: (key: string, active: boolean) => void;
 	} = $props();
 
 	const CONDITIONS = [
@@ -70,11 +76,7 @@
 						class="debility-btn"
 						class:active={data[d.key]}
 						use:tooltip={d.tip}
-						onclick={() => {
-							const v = !data[d.key];
-							data[d.key] = v;
-							onchange?.(d.label, v);
-						}}>{d.label}</button
+						onclick={() => onchange(d.key, !data[d.key])}>{d.label}</button
 					>
 				{/each}
 			</div>
@@ -87,11 +89,7 @@
 						class="debility-btn"
 						class:active={data[d.key]}
 						use:tooltip={d.tip}
-						onclick={() => {
-							const v = !data[d.key];
-							data[d.key] = v;
-							onchange?.(d.label, v);
-						}}>{d.label}</button
+						onclick={() => onchange(d.key, !data[d.key])}>{d.label}</button
 					>
 				{/each}
 			</div>
@@ -104,11 +102,7 @@
 						class="debility-btn"
 						class:active={data[d.key]}
 						use:tooltip={d.tip}
-						onclick={() => {
-							const v = !data[d.key];
-							data[d.key] = v;
-							onchange?.(d.label, v);
-						}}>{d.label}</button
+						onclick={() => onchange(d.key, !data[d.key])}>{d.label}</button
 					>
 				{/each}
 			</div>
