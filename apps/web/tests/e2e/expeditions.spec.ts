@@ -11,8 +11,13 @@
  *   - Roll Denizen: opens the denizen dialog, rolls, and can add to Foes
  */
 import { test, expect } from '@playwright/test';
-import { resetExpeditions, resetFoes } from './helpers/reset';
-import { expectSwitcherShowsActiveIcon, waitForArea } from './helpers/home';
+import { resetAll, resetExpeditions, resetFoes, seedExpedition } from './helpers/reset';
+import {
+	expectSwitcherShowsActiveIcon,
+	selectExpeditionByName,
+	settleHome,
+	waitForArea,
+} from './helpers/home';
 
 const EXP_AREA = '.home-area--expeditions';
 const EXP_HEADER = `${EXP_AREA} .ea-header`;
@@ -519,5 +524,49 @@ test.describe('Expeditions area (v2)', () => {
 			await deleteActiveExpedition(page);
 		}
 		expect(await expCount(page)).toBe(0);
+	});
+});
+
+// ── A site's theme or domain changed ────────────────────────────────────────
+// Its Feature and Danger were rolled on the old tables: they're cleared, and
+// the change is logged with what was cleared (the `site-nature` rule).
+
+test.describe('A site’s theme or domain changed', () => {
+	test.beforeEach(async () => {
+		await resetAll();
+		await seedExpedition({
+			type: 'site',
+			name: 'The Barrow',
+			objective: '',
+			theme: 'Ancient',
+			domain: 'Barrow',
+			denizens: [],
+			currentFeature: 'Inscrutable relics',
+			currentDanger: 'Ancient trap',
+		});
+	});
+	test.afterAll(async () => {
+		await resetExpeditions();
+	});
+
+	test('clears its Feature and Danger, logged', async ({ page }) => {
+		await page.goto('/home');
+		await waitForArea(page, 'expeditions', { settle: true });
+		await settleHome(page);
+		await selectExpeditionByName(page, 'The Barrow');
+		await switchExpTab(page, 'Core');
+		const feature = page.locator(`${EXP_AREA} [id^="ea-feature-"]`);
+		await expect(feature).toContainText('Inscrutable relics');
+
+		await page.locator(`${EXP_AREA} [id^="ea-theme-"]`).click();
+		await page.getByRole('option', { name: 'Haunted', exact: true }).click();
+
+		await expect(
+			page.locator('.log-entry', { hasText: 'The Barrow — Theme' }).first(),
+		).toContainText(
+			'Theme: Ancient → Haunted; cleared Feature (was Inscrutable relics); cleared Danger (was Ancient trap)',
+		);
+		await expect(feature).not.toContainText('Inscrutable relics');
+		await expect(page.locator(`${EXP_AREA} [id^="ea-danger-"]`)).not.toContainText('Ancient trap');
 	});
 });

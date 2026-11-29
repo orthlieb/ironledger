@@ -17,6 +17,7 @@ import {
 	hawk,
 	planned,
 	shield,
+	site,
 	stores,
 	varou,
 	vowOf,
@@ -323,6 +324,48 @@ describe('fight-ends', () => {
 		const t = run({ ...planned(again, 'vanquished', 1), from: 1 }, [astrid], [back, again]);
 		expect([s.log.length, t.log.length]).toEqual([1, 1]);
 		expect(astrid.data.initiative).toBe(1);
+	});
+});
+
+// ---------------------------------------------------------------------------
+// site-nature
+// ---------------------------------------------------------------------------
+
+describe('site-nature', () => {
+	it('a theme changed clears the Feature and Danger rolled on the old one, noted', () => {
+		const barrow = site('The Barrow', {
+			currentFeature: 'A forgotten shrine',
+			currentDanger: 'Collapsing tunnel',
+		});
+		const s = run(planned(barrow, 'theme', 'Haunted'), []);
+		expect(s.log).toEqual([
+			{
+				title: 'The Barrow — Theme',
+				html: '<div>Theme: Ancient → <strong>Haunted</strong>; cleared Feature (was A forgotten shrine); cleared Danger (was Collapsing tunnel)</div>',
+			},
+		]);
+		expect(barrow.exp).not.toHaveProperty('currentFeature');
+		expect(barrow.exp).not.toHaveProperty('currentDanger');
+		expect(s.saved).toEqual(['The Barrow']);
+	});
+
+	it('a domain changed: the same, for what there is (a Danger only)', () => {
+		const barrow = site('The Barrow', { currentDanger: 'Collapsing tunnel' });
+		const s = run(planned(barrow, 'domain', 'Cavern'), []);
+		expect(s.log[0]!.html).toContain('; cleared Danger (was Collapsing tunnel)</div>');
+		expect(s.log[0]!.html).not.toContain('Feature');
+	});
+
+	it('nothing rolled yet: the change’s line alone', () => {
+		const barrow = site('The Barrow');
+		const s = run(planned(barrow, 'theme', 'Haunted'), []);
+		expect(s.log[0]!.html).toBe('<div>Theme: Ancient → <strong>Haunted</strong></div>');
+	});
+
+	it('another value of the site (its progress): its Feature and Danger stay', () => {
+		const barrow = site('The Barrow', { currentFeature: 'A forgotten shrine' });
+		run(planned(barrow, 'progress', 8), []);
+		expect(barrow.exp).toHaveProperty('currentFeature', 'A forgotten shrine');
 	});
 });
 

@@ -4,11 +4,19 @@
 // What follows from a change, in the order they run: a hidden field
 // cleared (and an asset counter above its fallen top brought down), a
 // debility lowering momentum's top, a resource's floor, the end of a fight,
-// a forsaken vow's Endure Stress, a companion's leftover harm.
+// a site's Feature and Danger cleared with its theme or domain, a forsaken
+// vow's Endure Stress, a companion's leftover harm.
 // Pure: what a rule reads of the stores comes in through RuleContext.
 // =============================================================================
 
-import type { AssetOwner, Catalogue, CharacterOwner, VowOwner } from '#lib/commands/values.js';
+import type {
+	AssetOwner,
+	Catalogue,
+	CharacterOwner,
+	ExpeditionOwner,
+	VowOwner,
+} from '#lib/commands/values.js';
+import type { Site } from '#lib/types.js';
 import { DEBILITIES, valuesOf } from '#lib/commands/values.js';
 import { assetOwners, ownerLabel } from '#lib/commands/resolve.js';
 import {
@@ -178,6 +186,29 @@ const fightEnds: CoreRule = {
 };
 
 // ---------------------------------------------------------------------------
+// Sites
+// ---------------------------------------------------------------------------
+
+/** A site's theme or domain changed: its Feature and Danger were rolled on
+ *  the old theme and domain's tables, so they're cleared, noted on the
+ *  change's line: "Theme: Ancient → Haunted; cleared Feature (was A
+ *  forgotten shrine)". */
+const siteNature: CoreRule = {
+	id: 'site-nature',
+	owners: ['site'],
+	keys: ['theme', 'domain'],
+	apply(c) {
+		const site = (c.owner as ExpeditionOwner).exp as Site;
+		const notes: string[] = [];
+		if (site.currentFeature) notes.push(`cleared Feature (was ${site.currentFeature})`);
+		if (site.currentDanger) notes.push(`cleared Danger (was ${site.currentDanger})`);
+		delete site.currentFeature;
+		delete site.currentDanger;
+		return { notes };
+	},
+};
+
+// ---------------------------------------------------------------------------
 // Vows and companions
 // ---------------------------------------------------------------------------
 
@@ -226,6 +257,7 @@ export const CORE_RULES: readonly CoreRule[] = [
 	debilityCapsMomentum,
 	resourceFloors,
 	fightEnds,
+	siteNature,
 	forsakenVow,
 	companionHealthOverflow,
 ];

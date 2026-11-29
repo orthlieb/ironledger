@@ -26,6 +26,7 @@ import {
 	type CharacterData,
 	type FoeEncounter,
 	type Scene,
+	type Site,
 	type Vow,
 } from '../../src/lib/types.js';
 
@@ -165,6 +166,25 @@ export function npc(id: string): NpcOwner {
 		name: id,
 		npc: { id, name: id, role: '', goal: '', descriptor: '', notes: '' } as NpcOwner['npc'],
 	};
+}
+
+/** A site: a Dangerous Ancient Barrow, with what was rolled on its tables. */
+export function site(id: string, over: Partial<Site> = {}): ExpeditionOwner {
+	const exp: Site = {
+		id,
+		type: 'site',
+		name: id,
+		objective: '',
+		notes: '',
+		theme: 'Ancient',
+		domain: 'Barrow',
+		difficulty: 'dangerous',
+		ticks: 0,
+		denizens: [],
+		complete: false,
+		...over,
+	};
+	return { kind: 'site', id, name: id, exp };
 }
 
 /** A vow of a character's, added to its vows. */

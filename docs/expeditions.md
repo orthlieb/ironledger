@@ -74,7 +74,7 @@ Notes fields are click-to-edit **markdown** (`MarkdownNotes`, rendered by `rende
 ### Site
 
 - **Core** — pills and status as for a journey, then:
-  - **Theme** and **Domain** selects, each with a d6 (`.dice-btn`) for a random pick
+  - **Theme** and **Domain** selects, each with a d6 (`.dice-btn`) for a random pick. A change (the select, the d6, the Change Theme / Domain dialog, or `/site.theme=Haunted`) goes through the change pipeline, logged as "The Barrow — Theme / Theme: Ancient → Haunted"; the Feature and Danger rolled on the old tables are cleared, noted on that line ("; cleared Feature (was Inscrutable relics)"; the `site-nature` rule, [change-rules.md](change-rules.md#the-built-in-rules))
   - **Feature** and **Danger** selects listing the combined theme + domain table (`buildCombinedTable`), each with a d6 that rolls d100 on that table, writes a session log entry and sets the field. A 99 or 100 adds a Change Theme / Change Domain link to the entry (`/site.theme`, `/site.domain`, which open the site's picker). Both wait for a theme and a domain.
   - Progress track and map chips
 - **Description** — Objective, then Summary and Detailed description as for a journey
