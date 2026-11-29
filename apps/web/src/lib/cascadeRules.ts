@@ -3,9 +3,9 @@
 // Defines automatic secondary effects triggered by resource/debility changes.
 //
 // Each rule's log HTML holds command links bound to the character
-// (#lib/commands/links.ts); the caller binds them to the entry. The command
-// runner checks these on every change to a character's value
-// (#lib/commands/run.svelte.ts → cascade).
+// (#lib/commands/links.ts); the change pipeline binds them to the entry. The
+// `resource-floors` and `companion-health-overflow` rules write them, on
+// every change to a character's value (#lib/changes/rules.ts).
 //
 // Rule categories:
 //   OVERFLOW_RULES         — a decrease past 0:
@@ -19,9 +19,6 @@
 //                            reduction is attempted; appends a cascade entry so
 //                            the player can resolve Face a Setback, Face Death,
 //                            Face Desolation, or Out of Supply as appropriate.
-//   DEBILITY_MOMENTUM_*    — checked in CharacterSheet.applyDebilityToggle:
-//                            marking a debility reduces maxMomentum by 1; if
-//                            current momentum exceeds the new cap, it is reduced.
 // =============================================================================
 
 import { commandLinkHtml } from './commands/links.js';
@@ -79,7 +76,7 @@ export const COMPANION_HEALTH_OVERFLOW = {
 };
 
 // ---------------------------------------------------------------------------
-// Floor Rules  (CharacterSheet — applyResourceChange)
+// Floor Rules
 // Fires when a resource transitions INTO its minimum this change (delta < 0).
 // Only appends a note — no state change (clamping is already done).
 // logHtml is a function so dynamic values (charId, entryId) can be embedded.
@@ -116,7 +113,7 @@ export const FLOOR_RULES: FloorRule[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Floor Overflow Rules  (a command link's click, or a change on the sheet)
+// Floor Overflow Rules
 // Fires when a resource is ALREADY at its minimum (currentVal <= floor) and
 // additional reduction is attempted (value < 0). Appends a cascade entry with
 // per-point command links or a /move link for the player to resolve.
@@ -200,14 +197,4 @@ export const FLOOR_OVERFLOW_RULES: FloorOverflowRule[] = [
 	},
 ];
 
-// ---------------------------------------------------------------------------
-// Debility Cascade  (CharacterSheet — applyDebilityToggle)
-// When a debility is marked, maxMomentum drops by 1. If current momentum
-// exceeds the new cap, a clickable log entry is appended — the player must
-// click its command link to apply the reduction (consistent with all other
-// resource changes in the app). The log HTML is built inline in CharacterSheet
-// since it requires runtime values (character.id, crypto.randomUUID()).
-// ---------------------------------------------------------------------------
-
-export const DEBILITY_MOMENTUM_TITLE = 'Momentum: Reduced';
 export const BURN_MOMENTUM_TITLE = 'Momentum: Burn Available';

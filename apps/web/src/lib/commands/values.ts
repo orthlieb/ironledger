@@ -139,7 +139,8 @@ export const DEBILITIES = [
 	'cursed',
 	'tormented',
 ] as const;
-const INITIATIVE: ValueOption[] = [
+/** Initiative's settings, in the order it's stored (0, 1, 2). */
+export const INITIATIVE: ValueOption[] = [
 	{ id: 'none', label: 'None' },
 	{ id: 'me', label: 'Me' },
 	{ id: 'foe', label: 'Foe' },

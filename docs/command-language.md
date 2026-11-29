@@ -87,7 +87,8 @@ set them, `!` flips them, `=n` sets them (`=3` is true).
 refused: a list has no "next". A value that isn't an option is refused with
 the options listed (`Region has no option "Timbuktu": Barrier Islands, …`),
 unless the field allows custom values ([below](#declaring-fields)), when it's
-stored as typed.
+stored as typed. `=""` clears one (`/animal=""`: no animal), as the sheet's
+"—" does.
 
 **Text** fields take `=` with the text. Markdown fields (notes) are edited on
 the sheet only.
@@ -488,7 +489,7 @@ the vow card's Forsake writes: "Forsook the iron vow **Avenge Bjorn**
 Setting a foe's `vanquished` (`/foe.vanquished++`, End the Fight's Vanquish
 Foe link) ends the fight when no foe is left in it, as the Foes area's Status
 does: every character's initiative goes back to none, each logged as
-"Kael — Initiative / Initiative: Character → None (the fight is over)" (see
+"Kael — Initiative / Initiative: Me → None (the fight is over)" (see
 [character-sheet.md](character-sheet.md#initiative)).
 
 Everything a change sets off (these, the cascades, a hidden field cleared)

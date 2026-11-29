@@ -74,25 +74,13 @@ export function updateLogEntryNote(entryId: string, note: string): void;
 export function clearLog(): void;
 ```
 
-The log is **global, not per-character** — one DB row per entry (JSONB), server-side, capped at 1000. Local state is optimistic and the source of truth for rendering; API calls are fire-and-forget. (The log functions previously took a `charId` first arg keyed against a per-character map; that was always called with a single `SESSION_LOG_ID` constant and was removed as dead code.) The `charId` on the action bus below is unrelated — it's the real character an action targets.
+The log is **global, not per-character** — one DB row per entry (JSONB), server-side, capped at 1000. Local state is optimistic and the source of truth for rendering; API calls are fire-and-forget. (The log functions previously took a `charId` first arg keyed against a per-character map; that was always called with a single `SESSION_LOG_ID` constant and was removed as dead code.)
 
-#### Generalized Action Bus
-
-```ts
-export interface LogAction {
-  charId: string;
-  type: 'resource' | 'debility' | 'reset-track' | 'set' | 'initiative';
-  key: string;
-  value: number;
-}
-export function getActionNonce(): number; // Read in $effect to subscribe
-export function triggerAction(action: LogAction); // Queue from MovesDialog (Endure Harm's Apply), LogPanel (a burn's momentum reset)
-export function drainActions(charId): LogAction[]; // Consume in CharactersArea's $effect
-```
-
-Log links don't go through the bus: they are commands (below), which write
-values themselves. That includes an asset purchase's XP cost (`/xp-=n`);
-there is no separate XP-spend bus.
+The log store only holds entries; it changes no values. A change to a value
+goes through the change pipeline ([change-rules.md](change-rules.md)), which
+logs it: a command or a log link (below), or a control on screen through
+`changeValue()` (Endure Harm's Apply, a burn's momentum reset, the sheet's
+controls). That includes an asset purchase's XP cost (`/xp-=n`).
 
 ### `LogPanel.svelte`
 

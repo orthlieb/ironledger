@@ -3,19 +3,27 @@
 //
 // buildWorld() gathers what a command resolves against from the stores (the
 // characters, foes and expeditions, what's active, the content packs' fields
-// and the catalogue); runPlan() carries out a Plan from resolve.ts. A change
-// goes through the change pipeline (#lib/changes/): it writes the value
-// through the registry, logs the sheet's line, saves, and runs the rules
-// (the party's supply reaching every character, a debility lowering
-// momentum's top, a resource reaching its floor, the end of a fight).
+// and the catalogue); runPlan() carries out a Plan from resolve.ts, and
+// changeValue() a control's change on screen. A change goes through the
+// change pipeline (#lib/changes/): it writes the value through the
+// registry, logs the command's line, saves, and runs the rules (the party's
+// supply reaching every character, a debility lowering momentum's top, a
+// resource reaching its floor, the end of a fight).
 // =============================================================================
 
 import type { Plan, World, MoveRef, OracleRef } from './resolve.js';
-import { companionOwners, logTitle, ownerLabel, plan as planCommand } from './resolve.js';
+import {
+	companionOwners,
+	logTitle,
+	ownerLabel,
+	plan as planCommand,
+	vowOwners,
+} from './resolve.js';
 import type { CompanionHealth } from '#lib/moveRoll.js';
 import { bindCommandLinks, type LinkBinding } from './links.js';
 import type { Catalogue, CharacterOwner, ExpeditionOwner, FoeOwner, Owner } from './values.js';
 import { findValue } from './values.js';
+import { planChange, planSet } from './change.js';
 import type { CharacterFull } from '#lib/api.js';
 import {
 	getCharacters,
@@ -24,8 +32,8 @@ import {
 	setPartySupply,
 } from '#lib/characterStore.svelte.js';
 import { getEncounters, flushEncountersToApi } from '#lib/encounterStore.svelte.js';
-import { applyChange, applyFollowUps, characterOf, type ChangeIO } from '#lib/changes/pipeline.js';
-import { CORE_RULES, fightEndFollowUps, type RuleContext } from '#lib/changes/rules.js';
+import { applyChange, characterOf, type ChangeIO, type Value } from '#lib/changes/pipeline.js';
+import { CORE_RULES, type RuleContext } from '#lib/changes/rules.js';
 import { getExpeditions, persistExpeditionsNow } from '#lib/expeditionStore.svelte.js';
 import {
 	getActiveCharacterId,
@@ -216,18 +224,20 @@ function save(owner: Owner): void {
 }
 
 /** A character or foe as the stores hold it now (a party value shared
- *  since a rule named it gives every character a new object); another
- *  owner as it was. */
-function freshOwner(o: Owner): Owner | undefined {
-	if (o.kind === 'character') {
-		const c = getCharacters().find((x) => x.id === o.id);
+ *  since a rule named it gives every character a new object). */
+function storedOwner(kind: 'character' | 'foe', id: string): Owner | undefined {
+	if (kind === 'character') {
+		const c = getCharacters().find((x) => x.id === id);
 		return c ? characterOwner(c) : undefined;
 	}
-	if (o.kind === 'foe') {
-		const enc = getEncounters().find((e) => e.id === o.id);
-		return enc ? { kind: 'foe', id: enc.id, name: encounterName(enc), enc } : undefined;
-	}
-	return o;
+	const enc = getEncounters().find((e) => e.id === id);
+	return enc ? { kind: 'foe', id: enc.id, name: encounterName(enc), enc } : undefined;
+}
+
+/** An owner as the stores hold it now: a character or foe afresh, another
+ *  as it was. */
+function freshOwner(o: Owner): Owner | undefined {
+	return o.kind === 'character' || o.kind === 'foe' ? storedOwner(o.kind, o.id) : o;
 }
 
 /** What the rules read of the stores. */
@@ -273,11 +283,67 @@ function runChange(p: Extract<Plan, { kind: 'change' }>, quiet = false): RunResu
 	return { ok: true, message: p.summary };
 }
 
-/** A foe marked Vanquished in the Foes area: if no foe is left in the
- *  fight, initiative ends with it, as `/foe.vanquished++` does. */
-export function endFightIfOver(): void {
-	const ctx = ruleContext();
-	applyFollowUps(fightEndFollowUps(ctx), 'fight-ends', CORE_RULES, ctx, changeIO);
+// ---------------------------------------------------------------------------
+// Changes made on screen
+// ---------------------------------------------------------------------------
+
+/** Whose value a control on screen changes. */
+export type OwnerRef =
+	| { kind: 'character' | 'foe'; id: string }
+	| { kind: 'vow'; charId: string; id: string };
+
+/** A control's change: to a value, or by an amount. */
+export type ScreenChange = { to: Value } | { by: number };
+
+function ownerOf(ref: OwnerRef): Owner | undefined {
+	if (ref.kind !== 'vow') return storedOwner(ref.kind, ref.id);
+	const c = getCharacters().find((x) => x.id === ref.charId);
+	return c ? vowOwners(characterOwner(c)).find((v) => v.id === ref.id) : undefined;
+}
+
+/**
+ * Change one value from a control on screen (the sheet, the Foes area, the
+ * Moves dialog, a burn's momentum reset), as the command would: held to its
+ * range, logged as the command logs it, and through the change pipeline,
+ * rules and all (docs/change-rules.md). `quiet`: its own line isn't logged
+ * (the sheet's ± never were), but what follows from it is. False when
+ * nothing changed.
+ */
+export function changeValue(
+	ref: OwnerRef,
+	key: string,
+	change: ScreenChange,
+	{ quiet = false }: { quiet?: boolean } = {},
+): boolean {
+	const owner = ownerOf(ref);
+	const spec = owner && findValue(owner, key, liveCatalogue());
+	if (!owner || !spec) return false;
+	if ('by' in change && change.by === 0) return false;
+	const r =
+		'to' in change
+			? planSet(spec, change.to)
+			: planChange(spec, change.by < 0 ? '-=' : '+=', String(Math.abs(change.by)));
+	if (!r.ok) {
+		console.warn(`[changes] ${ownerLabel(owner)}: ${r.message}`);
+		return false;
+	}
+	if (r.nothing) return false;
+	applyChange(
+		{
+			owner,
+			spec,
+			from: r.from,
+			to: r.to,
+			wanted: r.wanted,
+			title: logTitle(owner, spec),
+			line: r.line,
+			quiet,
+		},
+		CORE_RULES,
+		ruleContext(),
+		changeIO,
+	);
+	return true;
 }
 
 /** Roll dice and log them, each group with its dice and sum. */

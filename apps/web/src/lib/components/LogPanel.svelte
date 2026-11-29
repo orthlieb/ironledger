@@ -24,10 +24,9 @@
 		updateLogEntryHtml,
 		getLog,
 		sessionLog,
-		triggerAction,
 	} from '#lib/log.svelte.js';
 	import { bindCommandLinks, readCommandLink, spendCommandLink } from '#lib/commands/links.js';
-	import { runLink, reportCommandResult } from '#lib/commands/run.svelte.js';
+	import { changeValue, runLink, reportCommandResult } from '#lib/commands/run.svelte.js';
 	import { logOrder } from '#lib/logOrderStore.svelte.js';
 	import type { DiceCtx } from '#lib/diceContext.svelte.js';
 	import { headingText } from '#lib/fontStore.svelte.js';
@@ -295,8 +294,8 @@
 		// Update log entry and clear roll meta (prevents double-burn)
 		updateLogEntryHtml(entry.id, newHtml, undefined, true);
 
-		// Reset momentum via action bus
-		triggerAction({ charId, type: 'resource', key: 'momentum', value: resetVal - mom });
+		// Momentum back to its reset value, logged as a change.
+		changeValue({ kind: 'character', id: charId }, 'momentum', { by: resetVal - mom });
 	}
 
 	// ---------------------------------------------------------------------------

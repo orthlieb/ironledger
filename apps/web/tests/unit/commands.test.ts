@@ -338,6 +338,11 @@ describe('true/false, lists and text', () => {
 			'Initiative is a list: set it with =, e.g. /initiative=none.',
 		);
 		expect(says('/oath=Gold')).toBe('Oath has no option "Gold": Iron, Silver');
+		// `=""` clears it; a bare `=` still asks for a value.
+		const w = world();
+		w.characters[0]!.data.fields = { ...w.characters[0]!.data.fields, oath: 'iron' };
+		expect(says('/oath=""', w)).toBe('Oath: Iron → —');
+		expect(says('/oath=', w)).toMatch(/^Needs a value after =/);
 		expect(says('/touched=third')).toBe('Touched is read-only.');
 		expect(says('/touched')).toBe('Touched: Prime');
 	});

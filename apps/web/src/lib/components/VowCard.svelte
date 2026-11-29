@@ -26,8 +26,9 @@
 	}: {
 		vow: Vow;
 		onDelete: () => void;
-		/** Fires once the user confirms forsaking (status → forsaken). The parent
-		 *  logs it with an Endure Stress link. */
+		/** Once the user confirms forsaking, the parent makes the change
+		 *  (status → forsaken), whose rule logs it with an Endure Stress link.
+		 *  Without it, the card sets the status itself. */
 		onForsake?: () => void;
 	} = $props();
 
@@ -66,8 +67,10 @@
 		vow.status = next;
 	}
 	function confirmForsake() {
-		vow.status = 'forsaken';
-		onForsake?.();
+		// Back to what it was, so the parent's change sees it change.
+		vow.status = prevStatus;
+		if (onForsake) onForsake();
+		else vow.status = 'forsaken';
 	}
 	function cancelForsake() {
 		vow.status = prevStatus;

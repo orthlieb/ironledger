@@ -23,7 +23,7 @@ import {
 	OVERFLOW_RULES,
 } from '#lib/cascadeRules.js';
 import { forsakeVowHtml } from '#lib/vows.js';
-import type { FollowUp, Rule, RuleEntry, Value } from './pipeline.js';
+import type { FollowUp, Rule, RuleEntry } from './pipeline.js';
 
 /** What the rules read of the stores. */
 export interface RuleContext {
@@ -87,16 +87,7 @@ const debilityCapsMomentum: CoreRule = {
 		const ch = c.owner as CharacterOwner;
 		const top = maxMomentum(ch.data);
 		if (ch.data.momentum <= top) return;
-		return {
-			then: [
-				{
-					owner: ch,
-					key: 'momentum',
-					to: top,
-					line: (from) => `<div>Momentum: ${from} → <strong>${top}</strong> (max ${top})</div>`,
-				},
-			],
-		};
+		return { then: [{ owner: ch, key: 'momentum', to: top, why: `(max ${top})` }] };
 	},
 };
 
@@ -143,25 +134,14 @@ const resourceFloors: CoreRule = {
 // Fights
 // ---------------------------------------------------------------------------
 
-/** Initiative as a command names it, by its stored number (0, 1, 2). */
-const INITIATIVE_IDS = ['none', 'me', 'foe'];
-/** The sheet's words for it. */
-const INITIATIVE_LABELS = ['None', 'Character', 'Foe'];
-
-/** The log line for a character's initiative ending with the fight. */
-export function initiativeEndedHtml(from: Value): string {
-	const label = INITIATIVE_LABELS[INITIATIVE_IDS.indexOf(String(from))] ?? String(from);
-	return `<div>Initiative: ${label} → <strong>None</strong> (the fight is over)</div>`;
-}
-
 /** The fight is over when every foe in it is vanquished: every character's
  *  initiative ends with it. Nothing while a foe is still in it. */
-export function fightEndFollowUps(ctx: RuleContext): FollowUp[] {
+function fightEndFollowUps(ctx: RuleContext): FollowUp[] {
 	if (ctx.foes().some((f) => !f.vanquished)) return [];
 	return ctx
 		.characters()
 		.filter((ch) => (Number(ch.data.initiative) || 0) !== 0)
-		.map((ch) => ({ owner: ch, key: 'initiative', to: 'none', line: initiativeEndedHtml }));
+		.map((ch) => ({ owner: ch, key: 'initiative', to: 'none', why: '(the fight is over)' }));
 }
 
 /** The last foe in the fight vanquished: initiative ends with the fight.

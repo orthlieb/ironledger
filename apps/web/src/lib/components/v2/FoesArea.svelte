@@ -22,7 +22,7 @@
 	} from '#lib/encounterStore.svelte.js';
 	import LoadingSpinner from '#lib/components/LoadingSpinner.svelte';
 	import { setActiveFoeId } from '#lib/activeContext.svelte.js';
-	import { endFightIfOver } from '#lib/commands/run.svelte.js';
+	import { changeValue } from '#lib/commands/run.svelte.js';
 	import { createDebouncedSave } from '#lib/debouncedSave.js';
 	import { initialSelection, rememberSelection } from '#lib/rememberedSelection.js';
 	import { tooltip } from '#lib/actions/tooltip.js';
@@ -157,12 +157,17 @@
 		return () => _save.flush();
 	});
 
-	/** Vanquishing the last foe in the fight ends it, and initiative with it. */
+	/** The Status: through the change pipeline, so vanquishing the last foe
+	 *  in the fight ends it, and initiative with it (the `fight-ends` rule).
+	 *  Not logged itself, as it never was. */
 	function setVanquished(vanquished: boolean) {
 		if (!activeEnc) return;
-		const was = activeEnc.vanquished;
-		update({ vanquished });
-		if (vanquished && !was) endFightIfOver();
+		changeValue(
+			{ kind: 'foe', id: activeEnc.id },
+			'vanquished',
+			{ to: vanquished ? 1 : 0 },
+			{ quiet: true },
+		);
 	}
 
 	async function confirmDeleteFoe() {

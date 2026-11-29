@@ -13,6 +13,7 @@
 
 import type { CharacterOwner, Owner, OwnerKind, ValueSpec } from '#lib/commands/values.js';
 import type { LinkBinding } from '#lib/commands/links.js';
+import { planSet } from '#lib/commands/change.js';
 import { escHtml } from '#lib/markdown.js';
 
 export type Value = number | string;
@@ -27,6 +28,10 @@ export interface Planned {
 	wanted?: number;
 	title: string;
 	line: string;
+	/** Its own line isn't logged, unless a rule notes something on it: a
+	 *  control on screen that never logged its value (the sheet's ±). What
+	 *  follows from it is. */
+	quiet?: boolean;
 }
 
 /** A change, written: what the rules see. */
@@ -44,13 +49,14 @@ export interface RuleEntry {
 	bind?: LinkBinding;
 }
 
-/** A change a rule makes itself, logged as its own entry. */
+/** A change a rule makes itself, logged as its own entry: its line as the
+ *  command setting it writes it, then why. */
 export interface FollowUp {
 	owner: Owner;
 	key: string;
 	to: Value;
-	/** Its log line, from the value it had. */
-	line(from: Value): string;
+	/** After its line: "(max 9)", "(the fight is over)". */
+	why?: string;
 }
 
 export interface RuleResult {
@@ -128,18 +134,6 @@ export function applyChange<Ctx>(
 	write(p, undefined, run, 0);
 }
 
-/** Make follow-ups that come from no one change (the Foes area's Status). */
-export function applyFollowUps<Ctx>(
-	followUps: readonly FollowUp[],
-	rule: string,
-	rules: readonly Rule<Ctx>[],
-	ctx: Ctx,
-	io: ChangeIO,
-): void {
-	const run: Run<Ctx> = { rules, ctx, io, seen: new Set() };
-	for (const f of followUps) follow(f, rule, run, 0);
-}
-
 function write<Ctx>(p: Planned, rule: string | undefined, run: Run<Ctx>, depth: number): void {
 	const { io } = run;
 	const fields = characterOf(p.owner)?.data.fields;
@@ -150,10 +144,8 @@ function write<Ctx>(p: Planned, rule: string | undefined, run: Run<Ctx>, depth: 
 		.map((r) => ({ id: r.id, ...(r.apply(change, run.ctx) ?? {}) }));
 
 	const notes = results.flatMap((r) => r.notes ?? []);
-	const line = notes.length
-		? p.line.replace(/<\/div>$/, `; ${escHtml(notes.join('; '))}</div>`)
-		: p.line;
-	io.log(p.title, line);
+	if (!p.quiet || notes.length)
+		io.log(p.title, notes.length ? after(p.line, `; ${notes.join('; ')}`) : p.line);
 
 	const party: Record<string, string> = Object.assign({}, ...results.map((r) => r.party ?? {}));
 	if (p.spec.party) {
@@ -182,21 +174,31 @@ function follow<Ctx>(f: FollowUp, rule: string, run: Run<Ctx>, depth: number): v
 	const id = valueId(found.owner, f.key);
 	if (run.seen.has(id)) return;
 	run.seen.add(id);
-	const from = found.spec.get();
-	if (String(from) === String(f.to)) return;
+	const r = planSet(found.spec, f.to);
+	if (!r.ok) {
+		console.warn(`[changes] ${rule}: ${r.message}`);
+		return;
+	}
+	// Already so: nothing to change.
+	if (r.nothing) return;
 	write(
 		{
 			owner: found.owner,
 			spec: found.spec,
-			from,
-			to: f.to,
+			from: r.from,
+			to: r.to,
 			title: run.io.title(found.owner, found.spec),
-			line: f.line(from),
+			line: f.why ? after(r.line, ` ${f.why}`) : r.line,
 		},
 		rule,
 		run,
 		depth,
 	);
+}
+
+/** A log line with text added at its end, inside its div. */
+function after(line: string, text: string): string {
+	return line.replace(/<\/div>$/, `${escHtml(text)}</div>`);
 }
 
 /**

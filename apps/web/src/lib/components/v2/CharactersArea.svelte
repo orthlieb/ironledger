@@ -27,8 +27,6 @@
 		createCharacter,
 		deleteCharacter,
 		flushCharacterToApi,
-		persistCharacterNow,
-		setPartySupply,
 		setPartyFields,
 	} from '#lib/characterStore.svelte.js';
 	import { setActiveDiceCtx } from '#lib/diceContext.svelte.js';
@@ -53,13 +51,10 @@
 	import CharacterFields from '#lib/components/CharacterFields.svelte';
 	import {
 		characterFieldGroups,
-		clearedFieldNotes,
 		clearHiddenCharacterFields,
-		counterValue,
 		fieldShown,
 		fieldValue,
 		findCharacterField,
-		findGlobalField,
 		rollCharacterField,
 		valueLabel,
 		type ResolvedField,
@@ -77,15 +72,9 @@
 	import { isSourceEnabled } from '#lib/expansionStore.svelte.js';
 	import {
 		hydrateCharacterInPlace,
-		maxMomentum,
-		momentumReset,
-		capAbilitiesForField,
-		changeResource,
-		setResource,
 		computeAssetXpDiff,
 		abilityLogsToWrite,
 		STARTING_XP,
-		type ResourceChange,
 	} from '#lib/character.js';
 	import hornedHelmSvg from '#icons/horned-helm.svg?raw';
 	import { appIcon } from '#lib/liveryIcons.js';
@@ -104,18 +93,10 @@
 	import SheetCore from '#lib/components/v2/sheet/SheetCore.svelte';
 	import SheetVows from '#lib/components/v2/sheet/SheetVows.svelte';
 	import SheetAssets from '#lib/components/v2/sheet/SheetAssets.svelte';
-	import {
-		appendLog,
-		bindCommandLinks,
-		getActionNonce,
-		drainActions,
-		type LogAction,
-	} from '#lib/log.svelte.js';
+	import { appendLog, bindCommandLinks } from '#lib/log.svelte.js';
 	import { renderRich } from '#lib/dsl.js';
-	import { forsakeVowHtml } from '#lib/vows.js';
 	import { commandLinkHtml, readCommandLink } from '#lib/commands/links.js';
-	import { runLink, reportCommandResult } from '#lib/commands/run.svelte.js';
-	import { FLOOR_RULES, DEBILITY_MOMENTUM_TITLE } from '#lib/cascadeRules.js';
+	import { changeValue, runLink, reportCommandResult } from '#lib/commands/run.svelte.js';
 	import { type Vow, type VowDifficulty } from '#lib/types.js';
 	import iconGearSvg from '#icons/gear-solid.svg?raw';
 	import gemSvg from '#icons/gem-solid.svg?raw';
@@ -250,8 +231,9 @@
 	});
 
 	// Bindable view of the active character's data. Reads through the store
-	// proxy so mutations from anywhere — UI binds, bus drains, log-link
-	// clicks — all hit the single source of truth.
+	// proxy so mutations from anywhere — UI binds, the change pipeline
+	// (commands, log links, the sheet's controls) — all hit the single
+	// source of truth.
 	const activeData = $derived(activeChar?.data as CharacterData | undefined);
 
 	// Auto-save — watch the live data deeply; debounce a 1.5 s write to the
@@ -305,290 +287,21 @@
 		});
 	}
 
-	/** A change to an extension field on the sheet: stored, logged, and — for
-	 *  a field an asset's ability limit follows (a Touched asset's
-	 *  `abilityMaxByField.touched`) — the abilities above the new limit
-	 *  unmarked, keeping the first ones. No XP comes back, as when an ability
-	 *  is unmarked by hand. A `clearWhenHidden` field the change hides or
-	 *  shows is cleared (Touched to Pure clears the Animal), and the log keeps
-	 *  what it held. */
+	/** A change to a character field on the sheet, through the change
+	 *  pipeline: logged, and its rules run (a `clearWhenHidden` field the
+	 *  change hides or shows is cleared, Touched to Pure clearing the Animal;
+	 *  an asset's abilities are held to a field its limit follows; a party
+	 *  field reaches every character). A notes field is written as it's
+	 *  typed, as the background is, with no log line. */
 	function setCharField(field: ResolvedField, value: string) {
-		const data = activeData;
-		if (!data) return;
-		const old = fieldValue(field, data.fields);
-		if (value === old) return;
-		const { values, cleared } = clearHiddenCharacterFields(data.fields, {
-			...(data.fields ?? {}),
-			[field.id]: value,
-		});
-		data.fields = values;
-		// A party field is the whole party's: every character gets the value.
-		setPartyFields({
-			...(field.scope === 'party' ? { [field.id]: value } : {}),
-			...Object.fromEntries(
-				cleared.filter((c) => c.field.scope === 'party').map((c) => [c.field.id, c.field.default]),
-			),
-		});
-		const notes = [
-			...clearedFieldNotes(cleared),
-			...capAbilitiesForField(data, field.id, value, findAsset),
-			...cleared.flatMap((c) => capAbilitiesForField(data, c.field.id, c.field.default, findAsset)),
-		];
-		// Notes aren't logged as they're typed, as the background isn't.
-		if (field.type === 'markdown') return;
-		const show = (v: string) => escHtml(valueLabel(field, v) || '—');
-		appendLog(
-			charTitle(field.label),
-			`<div>${escHtml(field.label)}: ${show(old)} → <strong>${show(value)}</strong>${notes.length ? `; ${notes.join('; ')}` : ''}</div>`,
-		);
-	}
-
-	// ── Apply functions invoked by the action bus ─────────────────────────
-	// All mutations target `activeData` (the v2 writable copy synced from
-	// the store on character switch). Mirrors v1 CharacterSheet.applyResourceChange.
-
-	/** A resource change's log line: `Health: 4 → 5 (+2)`, adding the top of
-	 *  the range when that cut the change short: `Health: 4 → 5 (+2, max 5)`. */
-	function resourceLine(label: string, old: number, delta: number, change: ResourceChange) {
-		const cap = change.capped ? `, max ${change.max}` : '';
-		return (
-			`<div>${label}: ${old} → <strong>${change.next}</strong> ` +
-			`(${delta > 0 ? '+' : '−'}${Math.abs(delta)}${cap})</div>`
-		);
-	}
-
-	/**
-	 * A resource link's change to a character's data: held to the resource's
-	 * range (changeResource), logged under `title(label)`, and for supply,
-	 * shared with the party. Returns the old and new values, or null for a
-	 * key that isn't a resource or a change of nothing. A change the top of
-	 * the range swallows whole still logs (`Health: 5 → 5 (+1, max 5)`), so
-	 * the spent link says why nothing moved.
-	 */
-	function applyResourceTo(
-		data: CharacterData,
-		key: string,
-		delta: number,
-		title: (label: string) => string,
-	): { old: number; next: number } | null {
-		// A content pack's global field (YRT's mana) lives in data.globalValues
-		// as a numeric string, held to the range its declaration gives.
-		const global = findGlobalField(key);
-		const gv = data.globalValues ?? {};
-		const rec = data as unknown as Record<string, number>;
-		const old = global ? counterValue(global, fieldValue(global, gv)) : (rec[key] ?? 0);
-		const range = global ? { min: 0, max: global.maxValue ?? Infinity } : undefined;
-		const change = changeResource(key, old, delta, data, range);
-		if (!change || (change.next === old && !change.capped)) return null;
-		const { next } = change;
-		if (next !== old) {
-			if (global) data.globalValues = { ...gv, [key]: String(next) };
-			else rec[key] = next;
+		if (!activeChar || !activeData) return;
+		if (field.type === 'markdown') {
+			if (field.scope === 'party') setPartyFields({ [field.id]: value });
+			else activeData.fields = { ...(activeData.fields ?? {}), [field.id]: value };
+			return;
 		}
-		const label = global?.label ?? key.charAt(0).toUpperCase() + key.slice(1);
-		appendLog(title(label), resourceLine(label, old, delta, change));
-		// Supply is party-wide — broadcast to every character.
-		if (key === 'supply' && next !== old) setPartySupply(next);
-		return { old, next };
+		changeValue({ kind: 'character', id: activeChar.id }, field.id, { to: value });
 	}
-
-	function applyResourceChange(key: string, delta: number) {
-		if (!activeData) return;
-		const change = applyResourceTo(activeData, key, delta, charTitle);
-		// Floor cascade — resource just landed at its minimum this change.
-		if (!change || change.next === change.old || delta >= 0) return;
-		const floorRule = FLOOR_RULES.find((r) => r.resource === key && change.next === r.floor);
-		if (floorRule) {
-			const entryId = crypto.randomUUID();
-			const charId = activeCharId ?? '';
-			appendLog(
-				floorRule.logTitle,
-				bindCommandLinks(floorRule.logHtml({ charId }), entryId),
-				entryId,
-			);
-		}
-	}
-
-	function applyDebilityToggle(key: string, value: number) {
-		if (!activeData) return;
-		const data = activeData;
-		const rec = data as unknown as Record<string, boolean>;
-		if (rec[key] === undefined) return;
-		const active = value === 1;
-		if (rec[key] !== active) {
-			rec[key] = active;
-			const label = key.charAt(0).toUpperCase() + key.slice(1);
-			appendLog(
-				charTitle('Debilities'),
-				`<div>${label}: <strong>${active ? 'Marked' : 'Cleared'}</strong></div>`,
-			);
-			// Cascade — marking a debility lowers the momentum cap.
-			if (active) {
-				const newMax = maxMomentum(data);
-				const resetVal = momentumReset(data);
-				if (data.momentum > newMax) {
-					const cappedFrom = data.momentum;
-					const entryId = crypto.randomUUID();
-					const charId = activeCharId ?? '';
-					const html = bindCommandLinks(
-						`<p>Max momentum reduced to <strong>${newMax}</strong>. ` +
-							commandLinkHtml(`Reduce momentum to ${newMax}`, `/momentum=${newMax}`, {
-								charId,
-							}) +
-							` (currently ${cappedFrom}). Reset value is now <strong>${resetVal}</strong>.</p>`,
-						entryId,
-					);
-					appendLog(DEBILITY_MOMENTUM_TITLE, html, entryId);
-				}
-			}
-		}
-	}
-
-	function applyResetTrack(key: string) {
-		if (!activeData) return;
-		const rec = activeData as unknown as Record<string, number>;
-		const old = rec[key] ?? 0;
-		if (old !== 0) {
-			rec[key] = 0;
-			const label = key.charAt(0).toUpperCase() + key.slice(1);
-			appendLog(charTitle(label), `<div>${label}: ${old} → <strong>0</strong> (−${old})</div>`);
-		}
-	}
-
-	/**
-	 * Set (not add) a field to an absolute value, for a log link that sets
-	 * one (initiative, a resource). A resource is held to its range
-	 * (setResource), and a value the range cuts says so in the log line,
-	 * `Health: 4 → 5 (= 9, max 5)`, even when nothing moves. Supply, being
-	 * party-wide, is shared with the party.
-	 */
-	function applySetTo(
-		data: CharacterData,
-		key: string,
-		value: number,
-		title: (label: string) => string,
-	) {
-		const rec = data as unknown as Record<string, number>;
-		const old = rec[key] ?? 0;
-		const next = setResource(key, value, data);
-		if (next === old && next === value) return;
-		if (next !== old) rec[key] = next;
-		const label = key.charAt(0).toUpperCase() + key.slice(1);
-		const display =
-			key === 'initiative'
-				? `${INITIATIVE_LABELS[old] ?? old} → <strong>${INITIATIVE_LABELS[next] ?? next}</strong>`
-				: `${old} → <strong>${next}</strong>`;
-		const num = (n: number) => (n < 0 ? `−${-n}` : String(n));
-		const cut =
-			next === value ? '' : ` (= ${num(value)}, ${value > next ? 'max' : 'min'} ${num(next)})`;
-		appendLog(title(label), `<div>${label}: ${display}${cut}</div>`);
-		if (key === 'supply' && next !== old) setPartySupply(next);
-	}
-
-	function applySet(key: string, value: number) {
-		if (activeData) applySetTo(activeData, key, value, charTitle);
-	}
-
-	// Dedicated initiative applier — enforces the 0|1|2 enum at the action-bus
-	// edge so a bad value from a caller can't corrupt the field. The log line
-	// is the same shape applySet(key='initiative') emits, so switching between
-	// the two produces indistinguishable history.
-	const INITIATIVE_LABELS: Record<number, string> = { 0: 'None', 1: 'Character', 2: 'Foe' };
-	function applyInitiative(value: number) {
-		if (!activeData) return;
-		if (value !== 0 && value !== 1 && value !== 2) return;
-		const rec = activeData as unknown as Record<string, number>;
-		const old = rec.initiative ?? 0;
-		if (old !== value) {
-			rec.initiative = value;
-			appendLog(
-				charTitle('Initiative'),
-				`<div>Initiative: ${INITIATIVE_LABELS[old] ?? old} → <strong>${INITIATIVE_LABELS[value]}</strong></div>`,
-			);
-		}
-	}
-
-	// Apply a LogAction to an arbitrary character's plain data object.
-	// Used for non-active characters whose actions can't go through the
-	// activeData fast path. Cascades (floor rules, debility momentum cap,
-	// supply sync) are intentionally skipped — the primary field mutation
-	// and log entry are what matter for historical log-link clicks.
-	const _INITIATIVE_NAMES: Record<number, string> = { 0: 'None', 1: 'Character', 2: 'Foe' };
-	function applyActionToData(
-		data: Record<string, unknown>,
-		action: LogAction,
-		charName: string,
-	): void {
-		const title = (label: string) => `${charName || 'Character'} — ${label}`;
-		if (action.type === 'resource') {
-			applyResourceTo(data as unknown as CharacterData, action.key, action.value, title);
-		} else if (action.type === 'debility') {
-			const rec = data as unknown as Record<string, boolean>;
-			if (rec[action.key] === undefined) return;
-			const active = (action.value as number) === 1;
-			if (rec[action.key] !== active) {
-				rec[action.key] = active;
-				const label = action.key.charAt(0).toUpperCase() + action.key.slice(1);
-				appendLog(
-					title('Debilities'),
-					`<div>${label}: <strong>${active ? 'Marked' : 'Cleared'}</strong></div>`,
-				);
-			}
-		} else if (action.type === 'reset-track') {
-			const rec = data as unknown as Record<string, number>;
-			const old = rec[action.key] ?? 0;
-			if (old !== 0) {
-				rec[action.key] = 0;
-				const label = action.key.charAt(0).toUpperCase() + action.key.slice(1);
-				appendLog(title(label), `<div>${label}: ${old} → <strong>0</strong> (−${old})</div>`);
-			}
-		} else if (action.type === 'set') {
-			applySetTo(data as unknown as CharacterData, action.key, action.value, title);
-		} else if (action.type === 'initiative') {
-			const next = action.value;
-			if (next !== 0 && next !== 1 && next !== 2) return;
-			const rec = data as unknown as Record<string, number>;
-			const old = rec.initiative ?? 0;
-			if (old !== next) {
-				rec.initiative = next;
-				appendLog(
-					title('Initiative'),
-					`<div>Initiative: ${_INITIATIVE_NAMES[old] ?? old} → <strong>${_INITIATIVE_NAMES[next]}</strong></div>`,
-				);
-			}
-		}
-	}
-
-	// ── Action bus drain — Endure Harm's Apply and a burn's momentum reset
-	//     call triggerAction({ type, key, value, charId }) and we consume them
-	//     here. (Log links are commands now: #lib/commands/.) Active character
-	//     uses the fast reactive path; non-active characters are updated
-	//     directly in the store and persisted. ─────────────────────────────
-	$effect(() => {
-		getActionNonce();
-		// Active character fast path — mutations via activeData are reactive.
-		if (activeCharId) {
-			const actions = drainActions(activeCharId);
-			for (const action of actions) {
-				if (action.type === 'resource') applyResourceChange(action.key, action.value);
-				else if (action.type === 'debility') applyDebilityToggle(action.key, action.value);
-				else if (action.type === 'reset-track') applyResetTrack(action.key);
-				else if (action.type === 'set') applySet(action.key, action.value);
-				else if (action.type === 'initiative') applyInitiative(action.value);
-			}
-		}
-		// Non-active characters — drain their queued actions and persist.
-		for (const char of getCharacters()) {
-			if (char.id === activeCharId) continue;
-			const actions = drainActions(char.id);
-			if (!actions.length) continue;
-			const data = $state.snapshot(char.data) as Record<string, unknown>;
-			for (const action of actions) {
-				applyActionToData(data, action, char.name);
-			}
-			persistCharacterNow(char.id, { name: char.name, data });
-		}
-	});
 
 	/** Open the asset dialog in edit mode for an owned asset. Snapshots the
 	 *  live asset's abilities/rarity and clones it into a draft; the dialog
@@ -777,14 +490,13 @@
 		if (!activeData) return;
 		activeData.vows = (activeData.vows ?? []).filter((v) => v.id !== id);
 	}
-	/** Forsaking a vow logs it with a link to Endure Stress at the vow's rank. */
-	function logForsakeVow(vow: Vow) {
-		const entryId = crypto.randomUUID();
-		const html = bindCommandLinks(forsakeVowHtml(vow), entryId, {
-			charId: activeCharId ?? undefined,
-			vowId: vow.id,
-		});
-		appendLog(charTitle('Vow'), html, entryId);
+	/** Forsaking a vow, through the change pipeline: its rule logs it with a
+	 *  link to Endure Stress at the vow's rank. The status itself isn't
+	 *  logged, as it never was. */
+	function forsakeVow(vow: Vow) {
+		if (!activeChar) return;
+		const ref = { kind: 'vow', charId: activeChar.id, id: vow.id } as const;
+		changeValue(ref, 'status', { to: 'forsaken' }, { quiet: true });
 	}
 
 	// ── New-character dialog ──────────────────────────────────────────────
@@ -1120,12 +832,7 @@
 							</div>
 						{:else if activeCard === 'core'}
 							<div class="ca-card-section">
-								<SheetCore
-									charId={activeChar.id}
-									data={d}
-									onmomentumreset={() =>
-										applyResourceChange('momentum', momentumReset(d) - d.momentum)}
-								/>
+								<SheetCore charId={activeChar.id} data={d} />
 							</div>
 						{:else if activeCard === 'details'}
 							<!-- Fields the core rules and extensions add to the character
@@ -1136,7 +843,7 @@
 							</div>
 						{:else if activeCard === 'vows'}
 							<div class="ca-card-section">
-								<SheetVows data={d} onremove={removeVow} onforsake={logForsakeVow} />
+								<SheetVows data={d} onremove={removeVow} onforsake={forsakeVow} />
 							</div>
 						{:else if activeCard === 'assets'}
 							<div class="ca-card-section">

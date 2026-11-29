@@ -4,14 +4,9 @@ A change to a value (a character's health, a foe's Vanquished, a vow's
 status) goes through one pipeline, which writes it and then runs what
 follows from it. The pipeline is `apps/web/src/lib/changes/pipeline.ts`.
 The built-in rules are in `apps/web/src/lib/changes/rules.ts`, and both are
-pure. Their wiring to the stores is in `commands/run.svelte.ts`, where the
-command runner uses it for every command and log link that changes a value.
-
-The sheet, the Foes area and the Moves dialog still write some values
-themselves and apply their own copies of these rules (the action queue in
-`log.svelte.ts` among them); moving them onto the pipeline is the next step.
-Until then, the Foes area's Status runs the `fight-ends` rule through
-`endFightIfOver()`.
+pure. Their wiring to the stores is in `commands/run.svelte.ts`. Every
+command and log link that changes a value goes through it, and so does
+every control on screen that changes a value with rules (below).
 
 ## A change, step by step
 
@@ -20,7 +15,8 @@ Until then, the Foes area's Status runs the `fight-ends` rule through
 1. Write the value through the value registry (`commands/values.ts`).
 2. Run every rule that looks at it, in the order of the rule list.
 3. Log the change's line, with the rules' notes on it: "Touched: Prime →
-   Pure; cleared Animal (was Lynx)".
+   Pure; cleared Animal (was Lynx)". A `quiet` change logs no line of its
+   own unless a rule noted something on it.
 4. Save its owner. A party value (supply, a party field) is shared with
    every character instead, with any party fields a rule cleared.
 5. For each rule in turn: write its entries (offers, their links bound to
@@ -28,8 +24,9 @@ Until then, the Foes area's Status runs the `fight-ends` rule through
 
 A **follow-up** is a change a rule makes itself, such as momentum brought
 down to its new top. It goes through the same steps, rules included, so a
-chain follows itself. It's logged as its own entry and saved. Two guards
-keep a chain finite:
+chain follows itself. It's logged as its own entry, its line as the command
+setting the value would write it, then the rule's reason: "Momentum: 10 → 9
+(max 9)". It's saved too. Two guards keep a chain finite:
 
 - Each value changes at most once per change a person makes. A follow-up
   to a value already changed is skipped, so a cycle stops.
@@ -55,11 +52,36 @@ interface Rule<Ctx> {
 }
 // RuleResult: notes (on the change's line), party (fields every character
 // takes), changedOwn, entries (offers), then (follow-ups).
+// FollowUp: { owner, key, to, why? } — `why` goes after its line.
 ```
 
 A rule may tidy the owner's own data in place when what it did belongs on
 the change's own line, as `hidden-fields` clears fields. Anything else is an
 entry or a follow-up.
+
+## Changes made on screen
+
+`changeValue(owner, key, { to } | { by }, { quiet })` in
+`commands/run.svelte.ts` makes a control's change as the command would:
+the same operators (`planSet` or `planChange`), so the same range and log
+line, then `applyChange`. The owner is a character, a vow or a foe, by id,
+looked up in the stores.
+
+| Control                                      | Change                                 | Logged                                   |
+| -------------------------------------------- | -------------------------------------- | ---------------------------------------- |
+| The sheet's momentum, health, spirit, supply | `{ to }`                               | quiet                                    |
+| The sheet's momentum reset                   | `{ by }`                               | yes                                      |
+| The sheet's initiative                       | `{ to }`                               | quiet                                    |
+| The sheet's debilities                       | `{ to }`                               | yes                                      |
+| A character field (Details tab)              | `{ to }`                               | yes (a notes field isn't a change)       |
+| A vow's Forsake                              | `status` `{ to: 'forsaken' }`          | quiet: the rule's Endure Stress entry is |
+| The Foes area's Status                       | `vanquished` `{ to }`                  | quiet: `fight-ends`' entries are         |
+| Endure Harm's Apply (Moves dialog)           | `{ by }` to the resource, and momentum | yes                                      |
+| A burn's momentum reset (log)                | `{ by }`                               | yes                                      |
+| The fight tutorial setting initiative        | `{ to }`                               | yes                                      |
+
+A value with no rules (experience, a track, a foe's progress) is still bound
+to its control directly.
 
 ## The built-in rules
 

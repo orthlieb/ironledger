@@ -122,7 +122,7 @@ Moves dialog reads it for moves that require initiative (Strike's
 Initiative ends with the fight. When the last foe in it is vanquished (every
 foe in the Foes area marked Vanquished, by its Status or by
 `/foe.vanquished++`), every character's initiative goes back to None, saved
-and logged as "Kael — Initiative / Initiative: Character → None (the fight is
+and logged as "Kael — Initiative / Initiative: Me → None (the fight is
 over)" (the `fight-ends` rule, [change-rules.md](change-rules.md)). Deleting a foe
 doesn't end the fight, so a foe can be swapped for another mid-fight without
 losing initiative; marking a foe Active again doesn't bring it back.
@@ -228,19 +228,28 @@ A `$effect` in CharactersArea snapshots the active character's `data` deeply, so
 
 ---
 
-## Action Bus Integration
+## Changes and their rules
 
-CharactersArea consumes the action bus from `log.svelte.ts`. The Moves dialog (Endure Harm's Apply), LogPanel (a burn's momentum reset) and the tutorials queue actions with `triggerAction()`; log links don't use it any more — they are commands (`#lib/commands/`), which write values themselves (an asset purchase's XP cost is a `/xp-=n` link).
+The sheet's controls for a value that has rules change it through the change
+pipeline, as a command does ([change-rules.md](change-rules.md)):
+`changeValue()` in `commands/run.svelte.ts`. The value is held to the same
+range, its rules run, and it's saved at once.
 
-A `$effect` reads `getActionNonce()` and drains queued actions via `drainActions(charId)`. Handles:
+| Control                              | Logged                                         | Rules that can follow                                                    |
+| ------------------------------------ | ---------------------------------------------- | ------------------------------------------------------------------------ |
+| Momentum, health, spirit, supply (±) | no, as before                                  | supply shared with the party; at a floor, Desperate or Supply: Exhausted |
+| Momentum's reset                     | "Momentum: 6 → 2 (−4)"                         | none                                                                     |
+| Initiative                           | no, as before                                  | none                                                                     |
+| A debility                           | "Kael — Wounded / Wounded: Marked"             | momentum above its new top brought down to it, logged "(max 9)"          |
+| A character field (Details)          | "Touched: Prime → Pure"                        | hidden fields cleared and abilities held, noted on the line; party share |
+| A vow's Forsake (on its card)        | no; the rule's "Forsook the iron vow" entry is | Endure Stress at the vow's rank (an offer)                               |
 
-- **Resource changes** (`type: 'resource'`): Applies delta to momentum, health, spirit, supply, mana, xp, bonds, or failures with proper clamping (e.g., momentum -6 to maxMomentum, health/spirit/supply 0-5, xp 0-30; `resourceRange()` in `character.ts`).
-- **Debility toggles** (`type: 'debility'`): Sets debility flags (wounded, shaken, etc.) to the specified value.
-- **Track resets** (`type: 'reset-track'`), **absolute sets** (`type: 'set'`) and **initiative** (`type: 'initiative'`, 0 / 1 / 2).
-
-Actions for the active character apply through the live data (with the floor and debility cascades); actions queued for another character are applied to a snapshot of its data and saved at once.
-
-The bus uses the nonce-queue-drain pattern to ensure mutations happen inside Svelte's reactive context (`$effect`), not from external callbacks.
+A control that isn't logged still logs what follows from it (a quiet change,
+`quiet` on `Planned`). Experience, the stats, the Bonds and Failures tracks,
+a vow's progress and a notes field have no rules and are written to the live
+character directly. Endure Harm's Apply (the Moves dialog) and a burn's
+momentum reset (the log) make their changes the same way; there is no action
+queue.
 
 ---
 

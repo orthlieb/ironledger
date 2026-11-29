@@ -227,7 +227,7 @@ test.describe('End the Fight', () => {
 				.toBe(true);
 			// The only foe vanquished: the fight is over, and Bjorn's initiative with it.
 			await expect(page.locator('.log-entry', { hasText: 'Bjorn — Initiative' })).toContainText(
-				'Initiative: Character → None (the fight is over)',
+				'Initiative: Me → None (the fight is over)',
 			);
 			await expect.poll(() => storedInitiative(page)).toEqual({ Bjorn: 0 });
 		});
@@ -305,7 +305,7 @@ test.describe('The end of a fight', () => {
 		await vanquish(page);
 		// Every foe vanquished: the fight is over, for every character.
 		await expect(page.locator('.log-entry', { hasText: 'Astrid — Initiative' })).toContainText(
-			'Initiative: Character → None (the fight is over)',
+			'Initiative: Me → None (the fight is over)',
 		);
 		await expect(page.locator('.log-entry', { hasText: 'Bjorn — Initiative' })).toContainText(
 			'Initiative: Foe → None (the fight is over)',

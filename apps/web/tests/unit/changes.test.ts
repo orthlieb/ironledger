@@ -5,7 +5,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import {
 	applyChange,
-	applyFollowUps,
 	MAX_DEPTH,
 	ruleCycle,
 	type ChangeIO,
@@ -13,18 +12,15 @@ import {
 	type Rule,
 	type Value,
 } from '../../src/lib/changes/pipeline.js';
-import {
-	CORE_RULES,
-	fightEndFollowUps,
-	initiativeEndedHtml,
-	type RuleContext,
-} from '../../src/lib/changes/rules.js';
+import { CORE_RULES, type RuleContext } from '../../src/lib/changes/rules.js';
+import { planSet } from '../../src/lib/commands/change.js';
 import {
 	findValue,
 	type Catalogue,
 	type CharacterOwner,
 	type FoeOwner,
 	type Owner,
+	type ValueSpec,
 	type VowOwner,
 } from '../../src/lib/commands/values.js';
 import { logTitle } from '../../src/lib/commands/resolve.js';
@@ -95,12 +91,7 @@ function planned(owner: Owner, key: string, to: Value, wanted?: number): Planned
 	};
 }
 
-const follow = (owner: Owner, key: string, to: Value) => ({
-	owner,
-	key,
-	to,
-	line: (from: Value) => `<div>${key}: ${from} → ${to}</div>`,
-});
+const follow = (owner: Owner, key: string, to: Value, why?: string) => ({ owner, key, to, why });
 
 // ---------------------------------------------------------------------------
 // The pipeline
@@ -182,6 +173,54 @@ describe('applyChange', () => {
 		warn.mockRestore();
 	});
 
+	it('logs a follow-up as the command setting it would, then why', () => {
+		const kael = char('Kael', { momentum: 5 });
+		const s = stores([kael]);
+		const rules: Rule<null>[] = [
+			{
+				id: 'a',
+				keys: ['wounded'],
+				apply: () => ({ then: [follow(kael, 'momentum', 4, '(why)')] }),
+			},
+		];
+		applyChange(planned(kael, 'wounded', 1), rules, null, s.io);
+		expect(s.log[1]).toEqual({
+			title: 'Kael — Momentum',
+			html: '<div>Momentum: 5 → <strong>4</strong> (why)</div>',
+		});
+	});
+
+	it('quiet: its own line isn’t logged, what follows from it is', () => {
+		const kael = char('Kael', { momentum: 5 });
+		const s = stores([kael]);
+		const rules: Rule<null>[] = [
+			{
+				id: 'a',
+				keys: ['wounded'],
+				apply: () => ({
+					entries: [{ title: 'Offer', html: '' }],
+					then: [follow(kael, 'momentum', 4)],
+				}),
+			},
+		];
+		applyChange({ ...planned(kael, 'wounded', 1), quiet: true }, rules, null, s.io);
+		expect(s.log.map((e) => e.title)).toEqual(['Offer', 'Kael — Momentum']);
+		expect(kael.data.wounded).toBe(true);
+		expect(s.saved).toEqual(['Kael', 'Kael']);
+	});
+
+	it('quiet, with a rule’s note on its line: the line is logged', () => {
+		const kael = char('Kael', { health: 5 });
+		const s = stores([kael]);
+		const rules: Rule<null>[] = [
+			{ id: 'note', keys: ['health'], apply: () => ({ notes: ['hurt'] }) },
+		];
+		applyChange({ ...planned(kael, 'health', 3), quiet: true }, rules, null, s.io);
+		expect(s.log).toEqual([
+			{ title: 'Kael — Health', html: '<div>Health: 5 → <strong>3</strong>; hurt</div>' },
+		]);
+	});
+
 	it('shares a party value with every character, and skips a follow-up already so', () => {
 		const kael = char('Kael', { supply: 5, momentum: 2 });
 		const s = stores([kael]);
@@ -227,6 +266,10 @@ function context(chars: CharacterOwner[], foes: FoeOwner[]): RuleContext {
 	};
 }
 
+/** A character's initiative ending with the fight, as it's logged. */
+const ended = (from: string) =>
+	`<div>Initiative: ${from} → <strong>None</strong> (the fight is over)</div>`;
+
 describe('fight-ends', () => {
 	it('the last foe vanquished: every character’s initiative ends, logged and saved', () => {
 		const astrid = char('Astrid', { initiative: 1 });
@@ -239,14 +282,11 @@ describe('fight-ends', () => {
 		applyChange(planned(two, 'vanquished', 1), CORE_RULES, ctx, s.io);
 		expect(s.log).toEqual([
 			{ title: 'Raider Two — Vanquished', html: '<div>Vanquished: 0 → <strong>1</strong></div>' },
-			{ title: 'Astrid — Initiative', html: initiativeEndedHtml('me') },
-			{ title: 'Bjorn — Initiative', html: initiativeEndedHtml('foe') },
+			{ title: 'Astrid — Initiative', html: ended('Me') },
+			{ title: 'Bjorn — Initiative', html: ended('Foe') },
 		]);
 		expect([astrid, bjorn, bryn].map((c) => c.data.initiative)).toEqual([0, 0, 0]);
 		expect(s.saved).toEqual(['Raider Two', 'Astrid', 'Bjorn']);
-		expect(initiativeEndedHtml('me')).toBe(
-			'<div>Initiative: Character → <strong>None</strong> (the fight is over)</div>',
-		);
 	});
 
 	it('a foe still in the fight: initiative stays', () => {
@@ -257,16 +297,6 @@ describe('fight-ends', () => {
 		applyChange(planned(one, 'vanquished', 1), CORE_RULES, context([astrid], [one, two]), s.io);
 		expect(s.log).toHaveLength(1);
 		expect(astrid.data.initiative).toBe(1);
-	});
-
-	it('the Foes area’s Status ends it the same way (applyFollowUps)', () => {
-		const astrid = char('Astrid', { initiative: 2 });
-		const one = foe('Raider One', true);
-		const s = stores([astrid, one]);
-		const ctx = context([astrid], [one]);
-		applyFollowUps(fightEndFollowUps(ctx), 'fight-ends', CORE_RULES, ctx, s.io);
-		expect(s.log).toEqual([{ title: 'Astrid — Initiative', html: initiativeEndedHtml('foe') }]);
-		expect(astrid.data.initiative).toBe(0);
 	});
 });
 
@@ -325,5 +355,39 @@ describe('forsaken-vow', () => {
 		applyChange(planned(owner, 'status', 'forsaken'), CORE_RULES, context([kael], []), s.io);
 		expect(s.log.map((e) => e.title)).toEqual(['Kael — Avenge Bjorn', 'Kael — Vow']);
 		expect(s.log[1]!.html).toContain('Forsook the iron vow <strong>Avenge Bjorn</strong>');
+	});
+});
+
+describe('planSet', () => {
+	it('sets a value exactly, as = does: a track in ticks, a list by its id', () => {
+		const kael = char('Kael', { bonds: 0 });
+		const bonds = planSet(findValue(kael, 'bonds', cat)!, 6);
+		expect(bonds).toMatchObject({ ok: true, from: 0, to: 6 });
+		const ini = planSet(findValue(kael, 'initiative', cat)!, 'foe');
+		expect(ini).toMatchObject({ ok: true, from: 'none', to: 'foe' });
+		expect(ini.ok && ini.line).toBe('<div>Initiative: None → <strong>Foe</strong></div>');
+	});
+
+	it('holds a number to its range, and says so', () => {
+		const kael = char('Kael', { health: 4 });
+		const r = planSet(findValue(kael, 'health', cat)!, 9);
+		expect(r).toMatchObject({ ok: true, to: 5 });
+		expect(r.ok && r.line).toContain('(= 9, max 5)');
+	});
+
+	it('clears a list with an empty value (`=""`), its options or not', () => {
+		let animal = 'lynx';
+		const spec: ValueSpec = {
+			key: 'animal',
+			label: 'Animal',
+			kind: 'list',
+			writable: true,
+			options: [{ id: 'lynx', label: 'Lynx' }],
+			get: () => animal,
+			set: (v) => void (animal = String(v)),
+		};
+		const r = planSet(spec, '');
+		expect(r).toMatchObject({ ok: true, from: 'lynx', to: '', nothing: false });
+		expect(r.ok && r.line).toBe('<div>Animal: Lynx → <strong>—</strong></div>');
 	});
 });

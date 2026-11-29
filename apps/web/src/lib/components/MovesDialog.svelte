@@ -48,14 +48,19 @@
 	} from '#lib/moveStore.svelte.js';
 	import { movePreconditionFailure } from '#lib/preconditions.js';
 	import { applyInitiativeDowngrade } from '#lib/initiativeDowngrade.js';
-	import { appendLog, bindCommandLinks, triggerAction } from '#lib/log.svelte.js';
+	import { appendLog, bindCommandLinks } from '#lib/log.svelte.js';
 	import {
 		commandLinkHtml,
 		linkVerb,
 		readCommandLink,
 		type LinkBinding,
 	} from '#lib/commands/links.js';
-	import { companionHealth, runLink, reportCommandResult } from '#lib/commands/run.svelte.js';
+	import {
+		changeValue,
+		companionHealth,
+		runLink,
+		reportCommandResult,
+	} from '#lib/commands/run.svelte.js';
 	import { renderRich } from '#lib/dsl.js';
 	import { getActiveFoeId, getActiveExpeditionId } from '#lib/activeContext.svelte.js';
 	import { untrack } from 'svelte';
@@ -346,14 +351,16 @@
 			if (r.ok) harmApplied = true;
 			return;
 		}
+		// The character's: down to 0, and the rest off momentum, as the move
+		// says. Two changes, each logged and through the rules (a typed
+		// `/health-=harm` offers the rest as a link instead).
 		const resource = selectedMove?.id === 'move/endure-stress' ? 'spirit' : 'health';
 		const curVal = resourceValue(resource) ?? 0;
 		const resourceLoss = Math.min(harmValue, curVal);
 		const overflow = Math.max(0, harmValue - curVal);
-		if (resourceLoss > 0)
-			triggerAction({ charId: ctx.charId, type: 'resource', key: resource, value: -resourceLoss });
-		if (overflow > 0)
-			triggerAction({ charId: ctx.charId, type: 'resource', key: 'momentum', value: -overflow });
+		const who = { kind: 'character', id: ctx.charId } as const;
+		if (resourceLoss > 0) changeValue(who, resource, { by: -resourceLoss });
+		if (overflow > 0) changeValue(who, 'momentum', { by: -overflow });
 		harmApplied = true;
 	}
 

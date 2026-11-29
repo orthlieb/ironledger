@@ -6,8 +6,8 @@
  * Status are sub-tabs INSIDE the area's stage (.ca-tab buttons).
  */
 import { test, expect } from '@playwright/test';
-import { resetCharacters } from './helpers/reset';
-import { selectCharacterByName, waitForArea } from './helpers/home';
+import { getTestToken, resetAll, resetCharacters, seedCharacter } from './helpers/reset';
+import { selectCharacterByName, settleHome, waitForArea } from './helpers/home';
 import { waitForSave } from './helpers/saves';
 
 const CHAR_AREA = '.home-area--characters';
@@ -759,5 +759,57 @@ test.describe('Characters area (v2)', () => {
 			await expect(page.locator('.confirm-modal')).not.toBeVisible({ timeout: 5_000 });
 		}
 		await expect(page.locator(`${CHAR_AREA} .ca-empty`)).toBeVisible({ timeout: 5_000 });
+	});
+});
+
+// ── The sheet's changes and their rules ─────────────────────────────────────
+// The Core tab's debilities and resources change through the change pipeline
+// (docs/change-rules.md), so the rules a command runs run on the sheet too.
+
+test.describe('The sheet’s changes go through their rules', () => {
+	test.beforeEach(async ({ page }) => {
+		const tok = await getTestToken();
+		await resetAll(tok);
+		await seedCharacter('Kael', tok, { momentum: 10, supply: 1 });
+		await page.goto('/home');
+		await waitForArea(page, 'characters', { settle: true });
+		await settleHome(page);
+	});
+	test.afterAll(async () => {
+		await resetAll(await getTestToken());
+	});
+
+	const stored = async (page: import('@playwright/test').Page) => {
+		const list = (await page.evaluate(async () =>
+			(await fetch('/api/characters', { credentials: 'include' })).json(),
+		)) as Array<{ data: { momentum: number; wounded: boolean; supply: number } }>;
+		return list[0]!.data;
+	};
+
+	test('marking a debility logs it, and momentum comes down to its new top', async ({ page }) => {
+		const core = page.locator(`${CHAR_AREA} [data-tour="char-debilities"]`);
+		await core.locator('.debility-btn', { hasText: /^Wounded$/ }).click();
+		await expect(page.locator('.log-entry', { hasText: 'Kael — Wounded' })).toContainText(
+			'Wounded: Marked',
+		);
+		await expect(page.locator('.log-entry', { hasText: 'Kael — Momentum' })).toContainText(
+			'Momentum: 10 → 9 (max 9)',
+		);
+		await expect(page.locator(`${CHAR_AREA} .mt-val`)).toHaveText('9');
+		await expect
+			.poll(async () => {
+				const d = await stored(page);
+				return [d.wounded, d.momentum];
+			})
+			.toEqual([true, 9]);
+	});
+
+	test('supply taken to 0 on the sheet offers what comes next, with no line of its own', async ({
+		page,
+	}) => {
+		await page.locator(`${CHAR_AREA} button[aria-label="Decrease Supply"]`).click();
+		await expect(page.locator('.log-entry', { hasText: 'Supply: Exhausted' })).toBeVisible();
+		await expect(page.locator('.log-entry', { hasText: 'Kael — Supply' })).toHaveCount(0);
+		await expect.poll(async () => (await stored(page)).supply).toBe(0);
 	});
 });

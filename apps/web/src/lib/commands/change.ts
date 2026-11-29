@@ -70,6 +70,12 @@ export function planChange(
 	}
 }
 
+/** Work out setting `spec` to an exact value, as `=` with it would: a
+ *  control's value on screen, a rule's follow-up. A track's is in ticks. */
+export function planSet(spec: ValueSpec, to: number | string): ChangeResult {
+	return planChange(spec, '=', spec.kind === 'track' ? `${to}t` : String(to), undefined, true);
+}
+
 // ── True/false ───────────────────────────────────────────────────────────
 
 const TRUE_WORDS = ['true', 'yes', 'on'];
@@ -149,6 +155,8 @@ function choiceChange(spec: ValueSpec, op: Op, operand: string, quoted: boolean)
 	const from = String(spec.get());
 	let to: string;
 	if (spec.kind === 'text') to = typed;
+	// `=""` clears a list (the Animal back to none).
+	else if (!typed) to = '';
 	else {
 		const id = matchOption(spec, typed);
 		if (id !== null) to = id;
