@@ -101,6 +101,14 @@ jobs:
       - name: Unit tests (web)
         run: npm test --workspace=apps/web
 
+      # The change pipeline (apps/web/src/lib/changes/: the pipeline, the
+      # rules, a change made on screen) has a test for every condition: its
+      # own tests (tests/unit/change*.test.ts) must cover every statement and
+      # branch of it. One left untested fails here, naming its lines. See
+      # docs/change-rules.md → Tests.
+      - name: Change pipeline coverage (100%)
+        run: npm run test:changes --workspace=apps/web
+
       - name: Setup test database roles
         env:
           PGPASSWORD: testpassword

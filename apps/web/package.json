@@ -23,6 +23,7 @@
 		"test": "vitest run",
 		"test:watch": "vitest",
 		"test:coverage": "vitest run --coverage",
+		"test:changes": "vitest run tests/unit/change --coverage --coverage.include='src/lib/changes/**' --coverage.thresholds.100 --coverage.reporter=text",
 		"test:e2e": "playwright test",
 		"test:e2e:ui": "playwright test --ui"
 	},

@@ -126,12 +126,14 @@ has a test: `changes.test.ts` (the pipeline, its guards and `ruleCycle`),
 `changeRules.test.ts` (each rule, through `applyChange` with all of them, as
 the app runs them) and `changeScreen.test.ts` (`planScreenChange`), with
 their fixtures in `changesFixtures.ts`. Together they cover every statement
-and branch of `src/lib/changes/`:
+and branch of `src/lib/changes/`, and CI holds them to it:
 
 ```
-cd apps/web && npx vitest run tests/unit/change --coverage \
-  --coverage.include='src/lib/changes/**' --coverage.reporter=text
+npm run test:changes --workspace=apps/web
 ```
 
-A new rule comes with a test for each way it can go, and that run stays at
-100%.
+runs those tests (`tests/unit/change*`) with coverage of `src/lib/changes/`
+at a threshold of 100%. Anything less fails the "Change pipeline coverage
+(100%)" step of CI / Test & Build, naming the lines left untested. A new
+rule comes with a test for each way it can go; a new test file for the
+pipeline is named `change….test.ts`, so the run picks it up.
