@@ -18,13 +18,18 @@
 	import minusSvg from '#icons/minus-solid.svg?raw';
 	import { isSourceEnabled } from '#lib/expansionStore.svelte.js';
 	import { tooltip } from '#lib/actions/tooltip.js';
+	import { changeValue } from '#lib/commands/run.svelte.js';
 
 	let {
 		vow = $bindable(),
+		charId,
 		onDelete,
 		onForsake,
 	}: {
 		vow: Vow;
+		/** Whose vow: its progress and menace are changed (and logged) as
+		 *  theirs, through the change pipeline. */
+		charId: string;
 		onDelete: () => void;
 		/** Once the user confirms forsaking, the parent makes the change
 		 *  (status → forsaken), whose rule logs it with an Endure Stress link.
@@ -74,6 +79,11 @@
 	}
 	function cancelForsake() {
 		vow.status = prevStatus;
+	}
+
+	/** A ± on its progress (in ticks) or menace, logged as the command's. */
+	function step(key: 'progress' | 'menace', by: number) {
+		changeValue({ kind: 'vow', charId, id: vow.id }, key, { by });
 	}
 </script>
 
@@ -172,14 +182,14 @@
 							<span>Menace</span>
 							<button
 								class="adj-btn"
-								onclick={() => (vow.menace = Math.max(0, vow.menace - 1))}
+								onclick={() => step('menace', -1)}
 								disabled={vow.menace <= 0}
 								aria-label="Decrease menace">{@html minusSvg}</button
 							>
 							<span class="menace-val" class:menace-high={vow.menace >= 7}>{vow.menace}</span>
 							<button
 								class="adj-btn"
-								onclick={() => (vow.menace = Math.min(10, vow.menace + 1))}
+								onclick={() => step('menace', 1)}
 								disabled={vow.menace >= 10}
 								aria-label="Increase menace">{@html plusSvg}</button
 							>
@@ -202,7 +212,8 @@
 				<div style="--track-inner-bg: var(--bg-inset); display: contents">
 					<ProgressTrackPanel
 						label="Progress"
-						bind:value={vow.ticks}
+						value={vow.ticks}
+						onchange={(old, next) => step('progress', next - old)}
 						step={VOW_MARK_TICKS[vow.difficulty]}
 						showStep
 						dangerCount={isSourceEnabled('delve') ? vow.menace : 0}

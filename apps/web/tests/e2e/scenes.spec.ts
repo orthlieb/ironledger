@@ -208,6 +208,11 @@ test.describe('Expeditions area (v2) — Scene Challenge', () => {
 		await boxes.nth(2).click();
 		await expect(page.locator(`${EXP_AREA} .countdown-box.filled`)).toHaveCount(2);
 		await expect(page.locator(`${EXP_AREA} .countdown-readout`)).toHaveText('2/4');
+
+		// Each step is logged as /scene.countdown would log it.
+		const steps = page.locator('.log-entry', { hasText: 'Running out of time — Countdown' });
+		await expect(steps.filter({ hasText: 'Countdown: 0 → 3 (+3)' })).toHaveCount(1);
+		await expect(steps.filter({ hasText: 'Countdown: 3 → 2 (−1)' })).toHaveCount(1);
 	});
 
 	test('scenes are non-map-spatial — the header map "+" button is hidden', async ({ page }) => {

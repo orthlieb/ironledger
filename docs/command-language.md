@@ -242,6 +242,7 @@ it, so operators don't apply.
 | Expedition progress                         | `/journey.progress++`, `/site.progress++`, `/scene.progress++`                         |
 | Scene countdown                             | `/scene.countdown++`                                                                   |
 | Vanquish, complete, reopen                  | `/foe.vanquished++`, `/journey.complete++`, `/foe.vanquished--`                        |
+| A YRT foe's escalating harm or defense      | `/foe.harm++`, `/foe.defense++`                                                        |
 | Site theme or domain                        | `/site.theme` (opens the picker), `/site.theme=Ancient`                                |
 | Vow progress, menace, status                | `/Avenge Bjorn.progress++`, `/Avenge Bjorn.menace++`, `/Avenge Bjorn.status=fulfilled` |
 | Open a move or an oracle                    | `/move face danger`, `/oracle region`                                                  |
@@ -463,24 +464,26 @@ position in the string.
 
 ### Built in
 
-| Name                                                                                          | Belongs to                     | Values                                | Writable |
-| --------------------------------------------------------------------------------------------- | ------------------------------ | ------------------------------------- | -------- |
-| `momentum`                                                                                    | character                      | −6 to max (10, less one per debility) | yes      |
-| `health`, `spirit`                                                                            | character                      | 0–5                                   | yes      |
-| `supply`                                                                                      | party                          | 0–5, shared by every character        | yes      |
-| `xp`                                                                                          | character                      | 0–30                                  | yes      |
-| `edge`, `heart`, `iron`, `shadow`, `wits`                                                     | character                      | 0–4                                   | yes      |
-| `bonds`, `failures`                                                                           | character                      | track, 0–40 ticks                     | yes      |
-| `wounded`, `shaken`, `unprepared`, `encumbered`, `maimed`, `corrupted`, `cursed`, `tormented` | character                      | true/false                            | yes      |
-| `initiative`                                                                                  | character                      | `none`, `me`, `foe`                   | yes      |
-| `progress`                                                                                    | foe, journey, site, scene, vow | track, 0–40 ticks, by its rank        | yes      |
-| `vanquished`                                                                                  | foe                            | true/false                            | yes      |
-| `complete`                                                                                    | journey, site, scene           | true/false                            | yes      |
-| `countdown`                                                                                   | scene                          | 0–4 segments                          | yes      |
-| `menace`                                                                                      | vow                            | 0–10                                  | yes      |
-| `status`                                                                                      | vow                            | `active`, `fulfilled`, `forsaken`     | yes      |
-| `theme`, `domain`                                                                             | site                           | list (Delve)                          | yes      |
-| `vowCount`, `assetCount`, `companionCount`, `rarityCount`                                     | character                      | counts                                | no       |
+| Name                                                                                          | Belongs to                        | Values                                | Writable |
+| --------------------------------------------------------------------------------------------- | --------------------------------- | ------------------------------------- | -------- |
+| `momentum`                                                                                    | character                         | −6 to max (10, less one per debility) | yes      |
+| `health`, `spirit`                                                                            | character                         | 0–5                                   | yes      |
+| `supply`                                                                                      | party                             | 0–5, shared by every character        | yes      |
+| `xp`                                                                                          | character                         | 0–30                                  | yes      |
+| `edge`, `heart`, `iron`, `shadow`, `wits`                                                     | character                         | 0–4                                   | yes      |
+| `bonds`, `failures`                                                                           | character                         | track, 0–40 ticks                     | yes      |
+| `wounded`, `shaken`, `unprepared`, `encumbered`, `maimed`, `corrupted`, `cursed`, `tormented` | character                         | true/false                            | yes      |
+| `initiative`                                                                                  | character                         | `none`, `me`, `foe`                   | yes      |
+| `progress`                                                                                    | foe, journey, site, scene, vow    | track, 0–40 ticks, by its rank        | yes      |
+| `vanquished`                                                                                  | foe                               | true/false                            | yes      |
+| `harm`                                                                                        | a YRT foe whose harm escalates    | 1 to its rank plus one (at most 5)    | yes      |
+| `defense`                                                                                     | a YRT foe whose defense escalates | 0 to a mark of progress less one      | yes      |
+| `complete`                                                                                    | journey, site, scene              | true/false                            | yes      |
+| `countdown`                                                                                   | scene                             | 0–4 segments                          | yes      |
+| `menace`                                                                                      | vow                               | 0–10                                  | yes      |
+| `status`                                                                                      | vow                               | `active`, `fulfilled`, `forsaken`     | yes      |
+| `theme`, `domain`                                                                             | site                              | list (Delve)                          | yes      |
+| `vowCount`, `assetCount`, `companionCount`, `rarityCount`                                     | character                         | counts                                | no       |
 
 Setting a vow's `status` to `forsaken` (typed, or by a link) also writes what
 the vow card's Forsake writes: "Forsook the iron vow **Avenge Bjorn**

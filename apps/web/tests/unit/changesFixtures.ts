@@ -12,6 +12,7 @@ import {
 	type AssetOwner,
 	type Catalogue,
 	type CharacterOwner,
+	type ExpeditionOwner,
 	type FoeOwner,
 	type Owner,
 	type VowOwner,
@@ -23,6 +24,7 @@ import {
 	type AssetDefinition,
 	type CharacterData,
 	type FoeEncounter,
+	type Scene,
 	type Vow,
 } from '../../src/lib/types.js';
 
@@ -94,7 +96,14 @@ export const cat: Catalogue = {
 	globals: [],
 	findAsset: (id) => ASSETS.find((a) => a.id === id),
 	assets: ASSETS,
-	foe: () => ({ name: 'Raider', rank: 'Dangerous', ticksPerMark: 8, harm: 2 }),
+	// An Amber-touched foe (YRT) escalates: harm to 3, defense to 7.
+	foe: (enc) => ({
+		name: 'Raider',
+		rank: 'Dangerous',
+		ticksPerMark: 8,
+		harm: 2,
+		...(enc.foeId === 'yrt/amber' ? { escalates: { harm: 3, defense: 7 } } : {}),
+	}),
 };
 
 export function char(id: string, data: Partial<CharacterData> = {}): CharacterOwner {
@@ -118,6 +127,24 @@ export function foe(id: string, vanquished = false): FoeOwner {
 		vanquished,
 	};
 	return { kind: 'foe', id, name: id, enc };
+}
+
+/** A scene: a Dangerous one (8 ticks a mark) with its countdown. */
+export function scene(id: string, over: Partial<Scene> = {}): ExpeditionOwner {
+	const exp: Scene = {
+		id,
+		type: 'scene',
+		name: id,
+		objective: '',
+		consequences: '',
+		difficulty: 'dangerous',
+		ticks: 0,
+		countdownFilled: 0,
+		notes: '',
+		complete: false,
+		...over,
+	};
+	return { kind: 'scene', id, name: id, exp };
 }
 
 /** A vow of a character's, added to its vows. */

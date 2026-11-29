@@ -2,18 +2,22 @@
 	/**
 	 * The character sheet's Vows tab: a VowCard per vow, or, with none, a
 	 * prompt toward the header's + Vow. `data` is the live character: a vow's
-	 * edits land on it directly. Deleting and forsaking go to the parent,
-	 * which logs them.
+	 * edits land on it directly, but its progress and menace ± go through
+	 * the change pipeline as `charId`'s, and are logged. Deleting and
+	 * forsaking go to the parent, which logs them.
 	 */
 	import VowCard from '#lib/components/VowCard.svelte';
 	import type { CharacterData, Vow } from '#lib/types.js';
 	import linkSvg from '#icons/link-solid.svg?raw';
 
 	let {
+		charId,
 		data: cd,
 		onremove,
 		onforsake,
 	}: {
+		/** The character's id. */
+		charId: string;
 		/** The live character data. */
 		data: CharacterData;
 		onremove: (vowId: string) => void;
@@ -36,6 +40,7 @@
 		{#each cd.vows ?? [] as vow, i (vow.id)}
 			<VowCard
 				bind:vow={cd.vows[i]}
+				{charId}
 				onDelete={() => onremove(vow.id)}
 				onForsake={() => onforsake(cd.vows[i])}
 			/>

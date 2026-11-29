@@ -50,7 +50,7 @@ import { appendLog, sessionLog } from '#lib/log.svelte.js';
 import { renderNote, escHtml } from '#lib/markdown.js';
 import { rollDie, animateDice, type DiceSpec } from '#lib/dice.js';
 import { getEndId, getStartId, hasSection, setEnd, setStart } from '#lib/sectionStore.svelte.js';
-import type { CharacterData, FoeEncounter } from '#lib/types.js';
+import type { CharacterData, Expedition, FoeEncounter } from '#lib/types.js';
 
 // ---------------------------------------------------------------------------
 // The world, from the stores
@@ -73,6 +73,17 @@ export function foeTicksPerMark(enc: FoeEncounter): number {
 		: per;
 }
 
+/** A YRT foe's escalating harm at its highest: its rank's, plus one, to 5. */
+export function escalatingHarmMax(enc: FoeEncounter): number {
+	return Math.min(enc.effectiveRank + 1, 5);
+}
+
+/** A YRT foe's escalating defense at its highest: a mark of progress less
+ *  one, so a hit still marks a tick. */
+export function escalatingDefenseMax(enc: FoeEncounter): number {
+	return (FOE_RANKS[enc.effectiveRank]?.progressPerHit ?? 8) - 1;
+}
+
 /** The catalogue a command reads: the enabled packs' fields and the assets. */
 export function liveCatalogue(): Catalogue {
 	return {
@@ -84,11 +95,22 @@ export function liveCatalogue(): Catalogue {
 		assets: getAssets(),
 		foe: (enc) => {
 			const r = FOE_RANKS[enc.effectiveRank];
+			const def = findFoe(enc.foeId);
+			const harm = foeExtraFlag(def, 'yrt', 'escalates');
+			const defense = foeExtraFlag(def, 'yrt', 'escalatesDefense');
 			return {
 				name: encounterName(enc),
 				rank: r?.label ?? 'Unranked',
 				ticksPerMark: foeTicksPerMark(enc),
 				harm: r?.harm ?? 0,
+				...(harm || defense
+					? {
+							escalates: {
+								...(harm ? { harm: escalatingHarmMax(enc) } : {}),
+								...(defense ? { defense: escalatingDefenseMax(enc) } : {}),
+							},
+						}
+					: {}),
 			};
 		},
 	};
@@ -127,6 +149,11 @@ function foeOwner(enc: FoeEncounter): FoeOwner {
 	return { kind: 'foe', id: enc.id, name: encounterName(enc), enc };
 }
 
+/** A stored journey, site or scene as a command's owner. */
+function expeditionOwner(exp: Expedition): ExpeditionOwner {
+	return { kind: exp.type, id: exp.id, name: exp.name?.trim() || `New ${exp.type}`, exp };
+}
+
 /** Everything a command resolves against, read from the stores. Call it in
  *  a reactive context to follow them. A link's binding stands in for what's
  *  active: the entry's character, foe and expedition, the vow or companion
@@ -135,12 +162,7 @@ function foeOwner(enc: FoeEncounter): FoeOwner {
 export function buildWorld(bind?: LinkBinding): World {
 	const characters = getCharacters().map(characterOwner);
 	const foes = getEncounters().map(foeOwner);
-	const expeditions: ExpeditionOwner[] = getExpeditions().map((exp) => ({
-		kind: exp.type,
-		id: exp.id,
-		name: exp.name?.trim() || `New ${exp.type}`,
-		exp,
-	}));
+	const expeditions = getExpeditions().map(expeditionOwner);
 	const ctx = preconditionContext();
 	const data = getActiveDiceCtx()?.data;
 	// A link reaches a move or an oracle whatever packs are on (a saved log
@@ -284,12 +306,12 @@ function runChange(p: Extract<Plan, { kind: 'change' }>, quiet = false): RunResu
 export type { OwnerRef, ScreenChange } from '#lib/changes/screen.js';
 
 /**
- * Change one value from a control on screen (the sheet, the Foes area, the
- * Moves dialog, a burn's momentum reset), as the command would: held to its
- * range, logged as the command logs it, and through the change pipeline,
- * rules and all (#lib/changes/screen.ts, docs/change-rules.md). `quiet`: its
- * own line isn't logged (the sheet's ± never were), but what follows from it
- * is. False when nothing changed.
+ * Change one value from a control on screen (a ±, the sheet, the Foes area,
+ * an expedition, the Moves dialog, a burn's momentum reset), as the command
+ * would: held to its range, logged as the command logs it, and through the
+ * change pipeline, rules and all (#lib/changes/screen.ts,
+ * docs/change-rules.md). `quiet`: its own line isn't logged (initiative),
+ * but what follows from it is. False when nothing changed.
  */
 export function changeValue(
 	ref: OwnerRef,
@@ -300,6 +322,7 @@ export function changeValue(
 	const p = planScreenChange(ref, key, change, opts, {
 		characters: getCharacters().map(characterOwner),
 		foes: getEncounters().map(foeOwner),
+		expeditions: getExpeditions().map(expeditionOwner),
 		cat: liveCatalogue(),
 	});
 	if (!p) return false;

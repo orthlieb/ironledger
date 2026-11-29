@@ -6,7 +6,9 @@
 	 * asset whose requirement no longer holds stays, faded, with the reason
 	 * on hover. An empty sheet gets a prompt toward the header's + Asset.
 	 *
-	 * `data` is the live character: a counter's ± lands on it directly.
+	 * `data` is the live character. A counter's ± goes through the change
+	 * pipeline as `charId`'s, and is logged as the command's ("Health: 3 → 2
+	 * (−1)"); a global counter (Mana) is the character's own.
 	 */
 	import { tooltip } from '#lib/actions/tooltip.js';
 	import { findAsset, findRaritiesForAsset, getGlobalCounterDef } from '#lib/assetStore.svelte.js';
@@ -15,6 +17,7 @@
 	import { firstPreconditionFailure } from '#lib/preconditions.js';
 	import { assetIcon } from '#lib/iconRegistry.js';
 	import { assetCategoryColor } from '#lib/assetCategories.js';
+	import { changeValue } from '#lib/commands/run.svelte.js';
 	import type { AssetDefinition, CharacterAsset, CharacterData } from '#lib/types.js';
 	import gemSvg from '#icons/gem-solid.svg?raw';
 	import swordSvg from '#icons/sword-solid.svg?raw';
@@ -34,9 +37,12 @@
 	import iconGolem from '#icons/rock-golem.svg?raw';
 
 	let {
+		charId,
 		data: cd,
 		onopen,
 	}: {
+		/** The character's id. */
+		charId: string;
 		/** The live character data. */
 		data: CharacterData;
 		/** A chit was clicked: open that asset (the event's target is the chit). */
@@ -93,29 +99,15 @@
 		return { iconSvg, label: eff.label ?? field.label, value, max };
 	}
 
-	/** Apply a counter delta directly to the live character. Used by the chit
-	 *  ± buttons in the assets tab (asset counters never cost XP, so the
-	 *  snapshot/diff machinery doesn't apply here — these mutations are
-	 *  immediate). Routes to globalValues for global:true fields, otherwise
-	 *  to the asset's customValues. */
+	/** A chit's ± on its counter, through the change pipeline: a global
+	 *  counter (Mana) is the character's, any other the asset's. */
 	function bumpAssetCounter(asset: CharacterAsset, delta: number) {
-		const def = findAsset(asset.assetId);
-		const field = (def?.customFields ?? []).find((f) => f.type === 'counter');
-		if (!def || !field) return;
-		const cur = assetCounter(asset, cd.globalValues);
-		if (!cur) return;
-		const next = Math.max(0, Math.min(cur.max, cur.value + delta));
-		if (next === cur.value) return;
-		if (field.global) {
-			cd.globalValues = { ...(cd.globalValues ?? {}), [field.id]: String(next) };
-		} else {
-			const arr = (cd.assets ?? []) as CharacterAsset[];
-			cd.assets = arr.map((a) =>
-				a.assetId === asset.assetId
-					? { ...a, customValues: { ...(a.customValues ?? {}), [field.id]: String(next) } }
-					: a,
-			);
-		}
+		const field = (findAsset(asset.assetId)?.customFields ?? []).find((f) => f.type === 'counter');
+		if (!field) return;
+		const ref = field.global
+			? ({ kind: 'character', id: charId } as const)
+			: ({ kind: 'asset', charId, id: asset.assetId } as const);
+		changeValue(ref, field.id, { by: delta });
 	}
 
 	/** Why an owned asset can't be used now (its preconditions fail, e.g. a

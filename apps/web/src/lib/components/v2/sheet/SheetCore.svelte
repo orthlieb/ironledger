@@ -8,13 +8,13 @@
 	 * field asks to apply the change, which is logged. The note button at the
 	 * end of each track opens its notes (Bonds Formed, Lessons Learned).
 	 *
-	 * Initiative, momentum, health, spirit, supply and the debilities are
-	 * changed through the change pipeline (changeValue), so their rules run:
-	 * a debility marked brings momentum down to its new top, supply is the
-	 * party's, a resource at its floor says what comes next. A debility and
-	 * the momentum reset are logged; a ± and initiative aren't, as they
-	 * never were. Experience and the tracks are bound to `data`, the live
-	 * character, directly; the parent's autosave sees them.
+	 * Initiative, the vitals, experience, the debilities and the Bonds and
+	 * Failures tracks are changed through the change pipeline (changeValue),
+	 * so their rules run: a debility marked brings momentum down to its new
+	 * top, supply is the party's, a resource at its floor says what comes
+	 * next. Each ± is logged as the command would log it ("Health: 4 → 3
+	 * (−1)"), as are a debility and the momentum reset; initiative isn't,
+	 * as it never was.
 	 */
 	import StatControl from '#lib/components/StatControl.svelte';
 	import ResourceTile from '#lib/components/ResourceTile.svelte';
@@ -51,9 +51,9 @@
 	} = $props();
 
 	const me = $derived({ kind: 'character', id: charId } as const);
-	/** A ± or initiative: its rules run, its own line isn't logged. */
-	function quietly(key: string, to: number | string) {
-		changeValue(me, key, { to }, { quiet: true });
+	/** A ±, by what it moved the value: logged as `/health-=1` would be. */
+	function step(key: string, from: number, to: number) {
+		changeValue(me, key, { by: to - from });
 	}
 
 	// The notes behind the Bonds and Failures note buttons.
@@ -225,7 +225,8 @@
 		ariaLabel="Initiative"
 		labels="always"
 		value={(cd.initiative as number) ?? 0}
-		onchange={(v) => quietly('initiative', INITIATIVE[v]?.id ?? 'none')}
+		onchange={(v) =>
+			changeValue(me, 'initiative', { to: INITIATIVE[v]?.id ?? 'none' }, { quiet: true })}
 		options={[
 			{ value: 0, text: 'None', label: 'No initiative', tone: 'neutral' },
 			{
@@ -300,7 +301,7 @@
 			resetVal={momentumReset(cd)}
 			maxVal={maxMomentum(cd)}
 			tooltipText="Your overall advantage or disadvantage on the quest. Build it up through good rolls and smart choices, then burn it at a crucial moment to force a better outcome."
-			onchange={(_old, next) => quietly('momentum', next)}
+			onchange={(old, next) => step('momentum', old, next)}
 			onreset={() => changeValue(me, 'momentum', { by: momentumReset(cd) - cd.momentum })}
 		/>
 		<ResourceTile
@@ -310,7 +311,7 @@
 			max={5}
 			icon={iconHealth}
 			tooltip="Physical condition and readiness"
-			onchange={(_old, next) => quietly('health', next)}
+			onchange={(old, next) => step('health', old, next)}
 		/>
 		<ResourceTile
 			label="Spirit"
@@ -319,7 +320,7 @@
 			max={5}
 			icon={iconSpirit}
 			tooltip="Mental fortitude and morale"
-			onchange={(_old, next) => quietly('spirit', next)}
+			onchange={(old, next) => step('spirit', old, next)}
 		/>
 		<ResourceTile
 			label="Supply"
@@ -328,15 +329,16 @@
 			max={5}
 			icon={iconSupply}
 			tooltip="Available provisions and resources"
-			onchange={(_old, next) => quietly('supply', next)}
+			onchange={(old, next) => step('supply', old, next)}
 		/>
 		<ResourceTile
 			label="Experience"
-			bind:value={cd.xp}
+			value={cd.xp}
 			color="var(--color-xp)"
 			max={30}
 			icon={iconStar}
 			tooltip="Accumulated experience that can be spent on assets and other enhancements."
+			onchange={(old, next) => step('xp', old, next)}
 		/>
 	</div>
 </div>
@@ -358,7 +360,11 @@
 <div class="ca-tracks-wrapper" data-tour="char-tracks">
 	<div class="ca-side-label">Tracks</div>
 	<div class="ca-tracks-row">
-		<ProgressTrackPanel label="Bonds" bind:value={cd.bonds}>
+		<ProgressTrackPanel
+			label="Bonds"
+			value={cd.bonds}
+			onchange={(old, next) => step('bonds', old, next)}
+		>
 			{#snippet trailing()}
 				{@render trackNotesButton(
 					'Bonds Formed',
@@ -369,7 +375,11 @@
 			{/snippet}
 		</ProgressTrackPanel>
 		{#if isSourceEnabled('delve')}
-			<ProgressTrackPanel label="Failures" bind:value={cd.failures}>
+			<ProgressTrackPanel
+				label="Failures"
+				value={cd.failures}
+				onchange={(old, next) => step('failures', old, next)}
+			>
 				{#snippet trailing()}
 					{@render trackNotesButton(
 						'Lessons Learned',

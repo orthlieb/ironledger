@@ -347,3 +347,49 @@ test.describe('The end of a fight', () => {
 		await expect.poll(() => storedInitiative(page)).toEqual({ Astrid: 0, Bjorn: 0 });
 	});
 });
+
+// ── A ± on a foe is logged ──────────────────────────────────────────────────
+
+test.describe('A foe’s ±', () => {
+	test.beforeEach(async () => {
+		const tok = await getTestToken();
+		await resetAll(tok);
+		await setExpansions({ yrt: true });
+		await seedCharacter('Bjorn', tok);
+		await seedFoeEncounter({ name: 'Raider', foeId: 'ironsworn/raider' }, tok);
+	});
+	test.afterAll(async () => {
+		await resetFoes();
+		await resetExpansions();
+	});
+
+	async function open(page: Page) {
+		await page.goto('/home');
+		await waitForArea(page, 'foes', { settle: true });
+		await settleHome(page);
+	}
+	const entry = (page: Page, title: string) =>
+		page.locator('.log-entry', { hasText: title }).first();
+
+	test('marking progress is logged as /foe.progress++ would be', async ({ page }) => {
+		await open(page);
+		await page.locator(`${FOE_AREA} button[aria-label="Mark progress (+8 ticks)"]`).click();
+		await expect(entry(page, 'Raider — Progress')).toContainText(
+			'Progress: 0 boxes → 2 boxes (+1 mark)',
+		);
+		await page.locator(`${FOE_AREA} button[aria-label="Unmark progress (−8 ticks)"]`).click();
+		await expect(entry(page, 'Raider — Progress')).toContainText(
+			'Progress: 2 boxes → 0 boxes (−1 mark)',
+		);
+	});
+
+	test('a YRT foe’s escalating harm is logged', async ({ page }) => {
+		const tok = await getTestToken();
+		await resetFoes();
+		await seedFoeEncounter({ name: 'Sea Hare', foeId: 'yrt/necrotic-sea-hare' }, tok);
+		await open(page);
+		await page.locator(`${FOE_AREA} button[aria-label="Increase harm"]`).click();
+		await expect(entry(page, 'Sea Hare — Harm')).toContainText('Harm: 1 → 2 (+1)');
+		await expect(page.locator(`${FOE_AREA} .fa-harm-val`)).toHaveText('2');
+	});
+});

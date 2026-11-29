@@ -22,7 +22,11 @@
 	} from '#lib/encounterStore.svelte.js';
 	import LoadingSpinner from '#lib/components/LoadingSpinner.svelte';
 	import { setActiveFoeId } from '#lib/activeContext.svelte.js';
-	import { changeValue } from '#lib/commands/run.svelte.js';
+	import {
+		changeValue,
+		escalatingDefenseMax,
+		escalatingHarmMax,
+	} from '#lib/commands/run.svelte.js';
 	import { createDebouncedSave } from '#lib/debouncedSave.js';
 	import { initialSelection, rememberSelection } from '#lib/rememberedSelection.js';
 	import { tooltip } from '#lib/actions/tooltip.js';
@@ -201,34 +205,28 @@
 
 	// Escalating harm (YRT extension)
 	const currentHarm = $derived(activeEnc?.currentHarm ?? 1);
-	const harmCap = $derived(activeEnc ? Math.min(activeEnc.effectiveRank + 1, 5) : 1);
-	function increaseHarm() {
-		update({ currentHarm: Math.min(harmCap, currentHarm + 1) });
-	}
-	function decreaseHarm() {
-		update({ currentHarm: Math.max(1, currentHarm - 1) });
-	}
+	const harmCap = $derived(activeEnc ? escalatingHarmMax(activeEnc) : 1);
 
 	// Escalating defense (YRT extension)
-	const defenseCap = $derived(
-		activeEnc ? (FOE_RANKS[activeEnc.effectiveRank]?.progressPerHit ?? 8) - 1 : 0,
-	);
+	const defenseCap = $derived(activeEnc ? escalatingDefenseMax(activeEnc) : 0);
 	const currentDefense = $derived(activeEnc?.currentDefense ?? 0);
 	const progressTickVal = $derived(
 		foeExtraFlag(activeDef, 'yrt', 'escalatesDefense')
 			? (rankInfo?.progressPerHit ?? 1) - currentDefense
 			: (rankInfo?.progressPerHit ?? 0),
 	);
-	function increaseDefense() {
-		update({ currentDefense: Math.min(defenseCap, currentDefense + 1) });
-	}
-	function decreaseDefense() {
-		update({ currentDefense: Math.max(0, currentDefense - 1) });
+
+	/** A ± on the foe's progress (in ticks), harm or defense: through the
+	 *  change pipeline, logged as the command's ("Progress: 1 box → 2 boxes
+	 *  (+1 mark)"). */
+	function step(key: 'progress' | 'harm' | 'defense', by: number) {
+		if (!activeEnc) return;
+		changeValue({ kind: 'foe', id: activeEnc.id }, key, { by });
 	}
 
 	// Progress track
-	function handleTrackChange(_old: number, next: number) {
-		update({ ticks: next });
+	function handleTrackChange(old: number, next: number) {
+		step('progress', next - old);
 	}
 
 	function imageUrl(def: FoeDef): string {
@@ -456,7 +454,7 @@
 										<div class="fa-escalate-ctrl">
 											<button
 												class="fa-adj-btn"
-												onclick={decreaseHarm}
+												onclick={() => step('harm', -1)}
 												disabled={currentHarm <= 1}
 												aria-label="Decrease harm">−</button
 											>
@@ -465,7 +463,7 @@
 											>
 											<button
 												class="fa-adj-btn"
-												onclick={increaseHarm}
+												onclick={() => step('harm', 1)}
 												disabled={currentHarm >= harmCap}
 												aria-label="Increase harm">+</button
 											>
@@ -486,14 +484,14 @@
 										<div class="fa-escalate-ctrl">
 											<button
 												class="fa-adj-btn"
-												onclick={decreaseDefense}
+												onclick={() => step('defense', -1)}
 												disabled={currentDefense <= 0}
 												aria-label="Decrease defense">−</button
 											>
 											<span class="fa-harm-val">{currentDefense}</span>
 											<button
 												class="fa-adj-btn"
-												onclick={increaseDefense}
+												onclick={() => step('defense', 1)}
 												disabled={currentDefense >= defenseCap}
 												aria-label="Increase defense">+</button
 											>

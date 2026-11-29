@@ -64,9 +64,13 @@ entry or a follow-up.
 
 `changeValue(owner, key, { to } | { by }, { quiet })` in
 `commands/run.svelte.ts` makes a control's change as the command would.
-`planScreenChange` (`changes/screen.ts`) finds the owner, a character, a
-vow or a foe, by id among the stores', and plans the change with the same
-operators (`planSet` or `planChange`), so the same range and log line.
+`planScreenChange` (`changes/screen.ts`) finds the owner (a character, a
+foe, a journey, site or scene, or a character's vow or asset) by id among
+the stores', and plans the change with the same operators (`planSet` or
+`planChange`), so the same range and log line. A ± passes `{ by }`, what it
+moved the value, so its line reads as `/health-=1`'s: "Health: 5 → 4 (−1)".
+A track's `by` is in ticks, written as marks when it makes whole marks, else
+boxes, else ticks (`amountText`): "Progress: 0 boxes → 2 boxes (+1 mark)".
 `changeValue` hands it to `applyChange`. Nothing to change (no such owner
 or value, a change by 0, a value already so) is no change; a value the
 control asked for that it can't take is warned in the console.
@@ -77,21 +81,27 @@ and a rule's follow-up set it (`appWritable` in `commands/change.ts`). A
 value worked out from the owner (`vowCount` and the other counts,
 `computed`) nothing sets.
 
-| Control                                      | Change                                 | Logged                                   |
-| -------------------------------------------- | -------------------------------------- | ---------------------------------------- |
-| The sheet's momentum, health, spirit, supply | `{ to }`                               | quiet                                    |
-| The sheet's momentum reset                   | `{ by }`                               | yes                                      |
-| The sheet's initiative                       | `{ to }`                               | quiet                                    |
-| The sheet's debilities                       | `{ to }`                               | yes                                      |
-| A character field (Details tab)              | `{ to }`                               | yes (a notes field isn't a change)       |
-| A vow's Forsake                              | `status` `{ to: 'forsaken' }`          | quiet: the rule's Endure Stress entry is |
-| The Foes area's Status                       | `vanquished` `{ to }`                  | quiet: `fight-ends`' entries are         |
-| Endure Harm's Apply (Moves dialog)           | `{ by }` to the resource, and momentum | yes                                      |
-| A burn's momentum reset (log)                | `{ by }`                               | yes                                      |
-| The fight tutorial setting initiative        | `{ to }`                               | yes                                      |
+| Control                                                         | Change                                 | Logged                                   |
+| --------------------------------------------------------------- | -------------------------------------- | ---------------------------------------- |
+| The sheet's ± on momentum, health, spirit, supply, experience   | `{ by }`                               | yes                                      |
+| The sheet's Bonds and Failures tracks (± or a box)              | `{ by }` in ticks                      | yes                                      |
+| The sheet's momentum reset                                      | `{ by }`                               | yes                                      |
+| The sheet's initiative                                          | `{ to }`                               | quiet                                    |
+| The sheet's debilities                                          | `{ to }`                               | yes                                      |
+| A character field (Details tab)                                 | `{ to }`                               | yes (a notes field isn't a change)       |
+| An asset's counter ± (Assets tab; Mana is the character's)      | `{ by }`                               | yes                                      |
+| A vow's progress (± or a box) and menace ±                      | `{ by }`                               | yes                                      |
+| A vow's Forsake                                                 | `status` `{ to: 'forsaken' }`          | quiet: the rule's Endure Stress entry is |
+| The Foes area's progress (± or a box), a YRT foe's harm/defense | `{ by }`                               | yes                                      |
+| The Foes area's Status                                          | `vanquished` `{ to }`                  | quiet: `fight-ends`' entries are         |
+| An expedition's progress (± or a box), a scene's countdown      | `{ by }`                               | yes                                      |
+| Endure Harm's Apply (Moves dialog)                              | `{ by }` to the resource, and momentum | yes                                      |
+| A burn's momentum reset (log)                                   | `{ by }`                               | yes                                      |
+| The fight tutorial setting initiative                           | `{ to }`                               | yes                                      |
 
-A value with no rules (experience, a track, a foe's progress) is still bound
-to its control directly.
+Every ± is logged. What stays quiet is a choice whose control shows it and
+was never logged (initiative, a foe's Status, a vow's Forsake), and what
+follows from it is still logged.
 
 ## The built-in rules
 

@@ -83,8 +83,15 @@ export interface Catalogue {
 	/** Every asset definition, to say "Edda has no Hawk" of one she lacks. */
 	assets?: AssetDefinition[];
 	/** A foe's name, its rank's label, ticks per mark (its rank, less a YRT
-	 *  foe's escalating defense) and harm. */
-	foe(enc: FoeEncounter): { name: string; rank: string; ticksPerMark: number; harm: number };
+	 *  foe's escalating defense) and harm; a YRT foe's escalating harm's top
+	 *  and its defense's, when it has them. */
+	foe(enc: FoeEncounter): {
+		name: string;
+		rank: string;
+		ticksPerMark: number;
+		harm: number;
+		escalates?: { harm?: number; defense?: number };
+	};
 }
 
 // ---------------------------------------------------------------------------
@@ -378,11 +385,22 @@ export function valuesOf(owner: Owner, cat: Catalogue): ValueSpec[] {
 		case 'character':
 			return characterValues(owner, cat);
 		case 'foe': {
-			const f = cat.foe(owner.enc);
-			return [
-				trackProp(owner.enc, 'ticks', 'progress', 'Progress', f.ticksPerMark, f.rank),
-				boolProp(owner.enc, 'vanquished', 'vanquished', 'Vanquished'),
+			const { enc } = owner;
+			const f = cat.foe(enc);
+			const out = [
+				trackProp(enc, 'ticks', 'progress', 'Progress', f.ticksPerMark, f.rank),
+				boolProp(enc, 'vanquished', 'vanquished', 'Vanquished'),
 			];
+			// A YRT foe's harm and defense, rising on a miss (from 1 and 0).
+			const top = f.escalates;
+			if (top?.harm !== undefined)
+				out.push({
+					...numberProp(enc, 'currentHarm', 'harm', 'Harm', 1, top.harm),
+					get: () => enc.currentHarm ?? 1,
+				});
+			if (top?.defense !== undefined)
+				out.push(numberProp(enc, 'currentDefense', 'defense', 'Defense', 0, top.defense));
+			return out;
 		}
 		case 'journey':
 		case 'site':

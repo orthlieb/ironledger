@@ -843,11 +843,16 @@
 							</div>
 						{:else if activeCard === 'vows'}
 							<div class="ca-card-section">
-								<SheetVows data={d} onremove={removeVow} onforsake={forsakeVow} />
+								<SheetVows
+									charId={activeChar.id}
+									data={d}
+									onremove={removeVow}
+									onforsake={forsakeVow}
+								/>
 							</div>
 						{:else if activeCard === 'assets'}
 							<div class="ca-card-section">
-								<SheetAssets data={d} onopen={openAssetDialog} />
+								<SheetAssets charId={activeChar.id} data={d} onopen={openAssetDialog} />
 							</div>
 						{/if}
 					</div>

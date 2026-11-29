@@ -763,14 +763,38 @@ test.describe('Characters area (v2)', () => {
 });
 
 // ── The sheet's changes and their rules ─────────────────────────────────────
-// The Core tab's debilities and resources change through the change pipeline
-// (docs/change-rules.md), so the rules a command runs run on the sheet too.
+// The sheet's debilities, resources, tracks, vows and asset counters change
+// through the change pipeline (docs/change-rules.md), so the rules a command
+// runs run on the sheet too, and each ± is logged as the command logs it.
 
 test.describe('The sheet’s changes go through their rules', () => {
 	test.beforeEach(async ({ page }) => {
 		const tok = await getTestToken();
 		await resetAll(tok);
-		await seedCharacter('Kael', tok, { momentum: 10, supply: 1 });
+		await seedCharacter('Kael', tok, {
+			momentum: 10,
+			health: 5,
+			supply: 1,
+			xp: 9,
+			bonds: 0,
+			vows: [
+				{
+					id: 'v1',
+					name: 'Avenge Bjorn',
+					difficulty: 'dangerous',
+					ticks: 0,
+					menace: 0,
+					threat: '',
+				},
+			],
+			assets: [
+				{
+					assetId: 'companion/hawk',
+					abilities: [true, false, false],
+					customValues: { 'companion-name': 'Ash', health: '3' },
+				},
+			],
+		});
 		await page.goto('/home');
 		await waitForArea(page, 'characters', { settle: true });
 		await settleHome(page);
@@ -804,12 +828,39 @@ test.describe('The sheet’s changes go through their rules', () => {
 			.toEqual([true, 9]);
 	});
 
-	test('supply taken to 0 on the sheet offers what comes next, with no line of its own', async ({
-		page,
-	}) => {
+	test('supply taken to 0 on the sheet is logged, and offers what comes next', async ({ page }) => {
 		await page.locator(`${CHAR_AREA} button[aria-label="Decrease Supply"]`).click();
+		await expect(page.locator('.log-entry', { hasText: 'Kael — Supply' })).toContainText(
+			'Supply: 1 → 0 (−1)',
+		);
 		await expect(page.locator('.log-entry', { hasText: 'Supply: Exhausted' })).toBeVisible();
-		await expect(page.locator('.log-entry', { hasText: 'Kael — Supply' })).toHaveCount(0);
 		await expect.poll(async () => (await stored(page)).supply).toBe(0);
+	});
+
+	test('every ± on the Core tab is logged as its command would be', async ({ page }) => {
+		const entry = (title: string) => page.locator('.log-entry', { hasText: title }).first();
+		await page.locator(`${CHAR_AREA} button[aria-label="Decrease Health"]`).click();
+		await expect(entry('Kael — Health')).toContainText('Health: 5 → 4 (−1)');
+		await page.locator(`${CHAR_AREA} button[aria-label="Decrease Momentum"]`).click();
+		await expect(entry('Kael — Momentum')).toContainText('Momentum: 10 → 9 (−1)');
+		await page.locator(`${CHAR_AREA} button[aria-label="Increase Experience"]`).click();
+		await expect(entry('Kael — Experience')).toContainText('Experience: 9 → 10 (+1)');
+		const bonds = page.locator(`${CHAR_AREA} [data-tour="char-tracks"] .ptp-group`).first();
+		await bonds.locator('button[aria-label="Increase"]').click();
+		await expect(entry('Kael — Bonds')).toContainText('Bonds: 0 boxes → 1 tick (+1 tick)');
+	});
+
+	test('a vow’s progress and an asset’s counter: logged too', async ({ page }) => {
+		const entry = (title: string) => page.locator('.log-entry', { hasText: title }).first();
+		await switchCharTab(page, 'Vows');
+		await page
+			.locator(`${CHAR_AREA} .vow-card button[aria-label="Mark progress (+8 ticks)"]`)
+			.click();
+		await expect(entry('Kael — Avenge Bjorn')).toContainText(
+			'Progress: 0 boxes → 2 boxes (+1 mark)',
+		);
+		await switchCharTab(page, 'Assets');
+		await page.locator(`${CHAR_AREA} button[aria-label="Decrease Health"]`).click();
+		await expect(entry('Kael — Ash')).toContainText('Health: 3 → 2 (−1)');
 	});
 });
