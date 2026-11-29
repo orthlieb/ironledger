@@ -471,14 +471,15 @@ of selectable items with slots unlocked per ability (`cantrips` /
 
 Each ability object:
 
-| Field     | Type            | Required | Description                                                                                                                                                                                                                                                            |
-| --------- | --------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `enabled` | boolean         | yes      | `true` if the ability starts checked when the asset is first acquired (see [Auto-Enabled Abilities](#auto-enabled-abilities))                                                                                                                                          |
-| `text`    | string (md+DSL) | yes      | Ability description: markdown + the link DSL, with each move it names written as a `move:` link (see [Move Links in Ability Text](#move-links-in-ability-text)).                                                                                                       |
-| `name`    | string          | no       | Named ability (companions only, e.g., `"Scout"`, `"Bonded"`)                                                                                                                                                                                                           |
-| `moves`   | string[]        | no       | The moves the `text` links, as full ids (`"move/strike"`), in order of first appearance, without repeats. Omitted when the text links none. The Move dialog's **Relevant Assets** panel reads it. Nothing checks it against the text, so keep the two in step by hand. |
-| `log`     | string (md+DSL) | no       | What the ability does to the character once, as one-time log links: written to the asset's log entry when the ability is marked. See [Ability log links](#ability-log-links-log).                                                                                      |
-| `free`    | boolean         | no       | `true` when the rules grant the ability rather than selling it, so marking it costs no XP (Oathbreaker's third ability, at redemption); the card tags it _No XP_. See [Cost formula](#cost-formula).                                                                   |
+| Field        | Type            | Required | Description                                                                                                                                                                                                                                                                                                                                                              |
+| ------------ | --------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `enabled`    | boolean         | yes      | `true` if the ability starts checked when the asset is first acquired (see [Auto-Enabled Abilities](#auto-enabled-abilities))                                                                                                                                                                                                                                            |
+| `text`       | string (md+DSL) | yes      | Ability description: markdown + the link DSL, with each move it names written as a `move:` link (see [Move Links in Ability Text](#move-links-in-ability-text)).                                                                                                                                                                                                         |
+| `name`       | string          | no       | Named ability (companions only, e.g., `"Scout"`, `"Bonded"`)                                                                                                                                                                                                                                                                                                             |
+| `moves`      | string[]        | no       | The moves the `text` links, as full ids (`"move/strike"`), in order of first appearance, without repeats. Omitted when the text links none. The Move dialog's **Relevant Assets** panel reads it. Nothing checks it against the text, so keep the two in step by hand.                                                                                                   |
+| `log`        | string (md+DSL) | no       | What the ability does to the character once, as one-time log links: written to the asset's log entry when the ability is marked. See [Ability log links](#ability-log-links-log).                                                                                                                                                                                        |
+| `free`       | boolean         | no       | `true` when the rules grant the ability rather than selling it, so marking it costs no XP (Oathbreaker's third ability, at redemption); the card tags it _No XP_. See [Cost formula](#cost-formula).                                                                                                                                                                     |
+| `counterMax` | object          | no       | While the ability is marked, a counter of the asset's own tops out here instead of at its `maxValue`, by the counter's id: Awakening's "Your simulacrum has 6 health" is `{ "health": 6 }`. Several marked: the highest. Unmarked, a counter above its top comes down to it, logged "Health: 6 → 3 (max 3)" (see [change-rules.md](change-rules.md#asset-counter-tops)). |
 
 ### Move Links in Ability Text
 
@@ -698,7 +699,7 @@ The `customFields` array on an asset definition declares interactive controls re
 | `position`    | `"top"` \| `"bottom"` | no       | `"top"` (default) renders before the preamble; `"bottom"` renders after abilities                                                                                                                                                                                                                                                                                                                                                 |
 | `default`     | string \| number      | no       | Initial value when the asset is first added                                                                                                                                                                                                                                                                                                                                                                                       |
 | `placeholder` | string                | no       | Hint text for `string` fields                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `maxValue`    | number \| number[]    | no       | `counter` only. Max pip count. Array form maps per-ability: the effective max is the value at the index of the highest enabled ability (e.g. `[3, 6, 6]`)                                                                                                                                                                                                                                                                         |
+| `maxValue`    | number                | no       | `counter` only. Max pip count, a whole number 1 or more. An ability can raise it while marked (`counterMax` on the ability)                                                                                                                                                                                                                                                                                                       |
 | `icon`        | string                | no       | `counter` only. Canonical icon name shown in the header badge. See [Counter Icons](#counter-icons).                                                                                                                                                                                                                                                                                                                               |
 | `writable`    | boolean               | no       | `false`: commands and log links can show the value but not change it (the card still edits it). Default `true`.                                                                                                                                                                                                                                                                                                                   |
 | `field`       | string                | no       | Instead of declaring the field: refer to a `global` field declared in `extension.json` (`{ "field": "mana", "position": "bottom" }`). The field's type, label, range, default, icon and `writable` come from that one declaration; the asset gives only its placement. The value is the character's, shared by every asset that refers to it. See [command-language.md → Declaring fields](command-language.md#declaring-fields). |
@@ -807,18 +808,27 @@ The companion name is stored in `customValues["companion-name"]` and health in `
 }
 ```
 
-**Ritual with array counter (Awakening — simulacrum health rises with abilities):**
+**Ritual whose counter an ability raises (Awakening — the simulacrum has 6 health with its second ability):**
 
 ```json
 {
   "id": "ritual/awakening",
+  "abilities": [
+    { "enabled": true, "text": "When you create a simulacrum, …" },
+    {
+      "enabled": false,
+      "text": "Your simulacrum has 6 health.",
+      "counterMax": { "health": 6 }
+    },
+    { "enabled": false, "text": "When you perform this ritual, …" }
+  ],
   "customFields": [
     {
       "id": "health",
       "type": "counter",
       "label": "Health",
       "position": "bottom",
-      "maxValue": [3, 6, 6],
+      "maxValue": 3,
       "default": 3,
       "icon": "rock-golem"
     }

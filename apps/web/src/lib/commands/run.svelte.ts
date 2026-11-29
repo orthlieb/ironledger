@@ -32,9 +32,9 @@ import {
 	setPartySupply,
 } from '#lib/characterStore.svelte.js';
 import { getEncounters, flushEncountersToApi } from '#lib/encounterStore.svelte.js';
-import { applyChange, characterOf, type ChangeIO } from '#lib/changes/pipeline.js';
+import { applyChange, applyFollowUps, characterOf, type ChangeIO } from '#lib/changes/pipeline.js';
 import { planScreenChange, type OwnerRef, type ScreenChange } from '#lib/changes/screen.js';
-import { CORE_RULES, type RuleContext } from '#lib/changes/rules.js';
+import { CORE_RULES, counterCapFollowUps, type RuleContext } from '#lib/changes/rules.js';
 import { getExpeditions, persistExpeditionsNow } from '#lib/expeditionStore.svelte.js';
 import { getNpcs, persistNpcsNow } from '#lib/npcStore.svelte.js';
 import {
@@ -339,6 +339,25 @@ export function changeValue(ref: OwnerRef, key: string, change: ScreenChange): b
 	if (!p) return false;
 	applyChange(p, CORE_RULES, ruleContext(), changeIO);
 	return true;
+}
+
+/**
+ * A character's asset counters held to their tops, after its abilities
+ * changed (the asset dialog's OK): a counter above its top (an ability that
+ * raised it unmarked) comes down, logged "Health: 6 → 3 (max 3)", through
+ * the change pipeline.
+ */
+export function capAssetCounters(charId: string): void {
+	const c = getCharacters().find((x) => x.id === charId);
+	if (!c) return;
+	const cat = liveCatalogue();
+	applyFollowUps(
+		counterCapFollowUps(characterOwner(c), cat),
+		'asset-counter-caps',
+		CORE_RULES,
+		ruleContext(),
+		changeIO,
+	);
 }
 
 /** Roll dice and log them, each group with its dice and sum. */

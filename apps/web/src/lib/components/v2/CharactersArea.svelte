@@ -96,7 +96,12 @@
 	import { appendLog, bindCommandLinks } from '#lib/log.svelte.js';
 	import { renderRich } from '#lib/dsl.js';
 	import { commandLinkHtml, readCommandLink } from '#lib/commands/links.js';
-	import { changeValue, runLink, reportCommandResult } from '#lib/commands/run.svelte.js';
+	import {
+		capAssetCounters,
+		changeValue,
+		runLink,
+		reportCommandResult,
+	} from '#lib/commands/run.svelte.js';
 	import { type Vow, type VowDifficulty } from '#lib/types.js';
 	import iconGearSvg from '#icons/gear-solid.svg?raw';
 	import gemSvg from '#icons/gem-solid.svg?raw';
@@ -356,7 +361,8 @@
 
 	/** OK / Add — diff the draft against the snapshot, log the consolidated
 	 *  XP cost (if any) and the `log` of each newly marked ability, persist
-	 *  draft → live, then set each counter its pips changed, logged. */
+	 *  draft → live, bring a counter above its (now lower) top down to it,
+	 *  then set each counter its pips changed, logged. */
 	function commitAssetDialog() {
 		if (!dialogDraft || !activeData || !activeChar) return;
 
@@ -393,7 +399,7 @@
 				const to = draft[f.id];
 				if (was === undefined) delete draft[f.id];
 				else draft[f.id] = was;
-				return { id: f.id, global, to };
+				return { id: f.id, global, was, to };
 			});
 
 		// Persist draft → live
@@ -423,9 +429,13 @@
 			);
 		}
 
-		// Then the counters it changed, each logged (one the same is no change).
+		// An ability unmarked may have lowered a counter's top: one above it
+		// comes down, logged "(max 3)".
+		capAssetCounters(activeChar.id);
+
+		// Then the counters its pips changed, each logged.
 		for (const c of counters) {
-			if (c.to === undefined) continue;
+			if (c.to === undefined || c.to === c.was) continue;
 			const ref = c.global
 				? ({ kind: 'character', id: activeChar.id } as const)
 				: ({ kind: 'asset', charId: activeChar.id, id: dialogDraft.assetId } as const);

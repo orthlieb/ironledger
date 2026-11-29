@@ -404,11 +404,6 @@ describe('reconcileGlobalValues', () => {
 		expect(reconcileGlobalValues({ mana: '10' }, manaOnly)).toEqual({ mana: '10' });
 	});
 
-	it('does not clamp array-typed maxValue (depends on per-asset abilities)', () => {
-		const arrayMax = new Map([['ticks', { maxValue: [3, 6, 9] }]]);
-		expect(reconcileGlobalValues({ ticks: '12' }, arrayMax)).toEqual({ ticks: '12' });
-	});
-
 	it('handles a missing maxValue (counter with no cap)', () => {
 		const uncapped = new Map([['mana', {}]]);
 		expect(reconcileGlobalValues({ mana: '99' }, uncapped)).toEqual({ mana: '99' });
@@ -621,68 +616,6 @@ describe('buildGlobalCounterRegistry', () => {
 			onMismatch,
 		);
 		expect(onMismatch).toHaveBeenCalledTimes(2);
-	});
-
-	it('compares array-typed maxValue structurally', () => {
-		const onMismatch = vi.fn();
-		buildGlobalCounterRegistry(
-			[
-				asset('a/1', [
-					{
-						id: 'rage',
-						type: 'counter',
-						label: 'Rage',
-						maxValue: [3, 6, 9],
-						default: 0,
-						icon: 'sword',
-						global: true,
-					},
-				]),
-				asset('a/2', [
-					{
-						id: 'rage',
-						type: 'counter',
-						label: 'Rage',
-						maxValue: [3, 6, 9],
-						default: 0,
-						icon: 'sword',
-						global: true,
-					},
-				]),
-			],
-			onMismatch,
-		);
-		expect(onMismatch).not.toHaveBeenCalled();
-
-		const onMismatch2 = vi.fn();
-		buildGlobalCounterRegistry(
-			[
-				asset('a/1', [
-					{
-						id: 'rage',
-						type: 'counter',
-						label: 'Rage',
-						maxValue: [3, 6, 9],
-						default: 0,
-						icon: 'sword',
-						global: true,
-					},
-				]),
-				asset('a/2', [
-					{
-						id: 'rage',
-						type: 'counter',
-						label: 'Rage',
-						maxValue: [3, 7, 9],
-						default: 0,
-						icon: 'sword',
-						global: true,
-					},
-				]),
-			],
-			onMismatch2,
-		);
-		expect(onMismatch2).toHaveBeenCalledOnce();
 	});
 
 	it('does not call onMismatch for non-conflicting assets', () => {

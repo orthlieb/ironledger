@@ -7,6 +7,7 @@
 	 * All fonts are var(--font-ui) (Roboto) per design spec.
 	 */
 	import type { CharacterAsset, AssetDefinition } from '#lib/types.js';
+	import { counterTop } from '#lib/commands/values.js';
 	import { findRaritiesForAsset, getGlobalCounterDef } from '#lib/assetStore.svelte.js';
 	import { computeAssetXpDiff } from '#lib/character.js';
 	import { assetIcon } from '#lib/iconRegistry.js';
@@ -270,20 +271,10 @@
 		return cf.global ? (getGlobalCounterDef(cf.id) ?? cf) : cf;
 	}
 
-	/**
-	 * Resolve effective maxValue for a counter field. If maxValue is an array, use the value
-	 * at the index of the highest currently-enabled ability.
-	 */
+	/** A counter's top: a global one's, as declared; the asset's own, raised
+	 *  while a marked ability says so (`counterMax`; counterTop). */
 	function getEffectiveMax(cf: import('#lib/types.js').CustomFieldDef): number {
-		const eff = effectiveCf(cf);
-		const mv = eff.maxValue;
-		if (mv === undefined) return 0;
-		if (typeof mv === 'number') return mv;
-		let lastEnabled = 0;
-		for (let i = 0; i < asset.abilities.length; i++) {
-			if (asset.abilities[i]) lastEnabled = i;
-		}
-		return (mv as number[])[Math.min(lastEnabled, (mv as number[]).length - 1)];
+		return cf.global ? (effectiveCf(cf).maxValue ?? 0) : counterTop(cf, asset, definition);
 	}
 
 	/** All asset prose renders through the shared `renderRich` (markdown formatting

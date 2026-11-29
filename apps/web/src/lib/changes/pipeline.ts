@@ -130,6 +130,20 @@ export function applyChange<Ctx>(
 	write(p, undefined, run, 0);
 }
 
+/** Make the changes a rule asks for when no value a person changed set it
+ *  off (an asset's abilities changed in its dialog): each through the
+ *  rules, logged and saved, as any follow-up is. */
+export function applyFollowUps<Ctx>(
+	then: readonly FollowUp[],
+	rule: string,
+	rules: readonly Rule<Ctx>[],
+	ctx: Ctx,
+	io: ChangeIO,
+): void {
+	const run: Run<Ctx> = { rules, ctx, io, seen: new Set() };
+	for (const f of then) follow(f, rule, run, 1);
+}
+
 function write<Ctx>(p: Planned, rule: string | undefined, run: Run<Ctx>, depth: number): void {
 	const { io } = run;
 	const fields = characterOf(p.owner)?.data.fields;

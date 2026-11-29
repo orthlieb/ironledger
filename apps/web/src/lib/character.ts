@@ -292,9 +292,7 @@ export const STARTING_XP = 9;
  *   • Drops counter ids no asset declares (orphans from an older catalogue).
  *   • Drops non-numeric values (corrupted exports).
  *   • Clamps numeric values to [0, canonical maxValue] when the canonical
- *     definition provides a fixed-number maxValue. Array-typed maxValue is
- *     left unclamped (it depends on per-asset ability state we don't have
- *     at import time).
+ *     definition has one.
  *
  * Returns a new object — the input is not mutated. Pass an empty knownIds
  * set (or call it before the catalogue loads) and the function will return
@@ -302,7 +300,7 @@ export const STARTING_XP = 9;
  */
 export function reconcileGlobalValues(
 	values: Record<string, string> | undefined,
-	knownDefs: Map<string, { maxValue?: number | number[] }>,
+	knownDefs: Map<string, { maxValue?: number }>,
 ): Record<string, string> {
 	if (!values) return {};
 	// If we don't know any global counters (catalogue not loaded), pass
@@ -316,7 +314,7 @@ export function reconcileGlobalValues(
 		const n = Number(raw);
 		if (!Number.isFinite(n)) continue;
 		let clamped = Math.max(0, Math.floor(n));
-		if (typeof def.maxValue === 'number') clamped = Math.min(clamped, def.maxValue);
+		if (def.maxValue !== undefined) clamped = Math.min(clamped, def.maxValue);
 		out[id] = String(clamped);
 	}
 	return out;
@@ -394,7 +392,7 @@ function coerceImportedShape(data: Record<string, unknown>): void {
  */
 export function reconcileImportedCharacter(
 	entry: { name?: unknown; data?: Record<string, unknown> },
-	counterDefs: Map<string, { maxValue?: number | number[] }>,
+	counterDefs: Map<string, { maxValue?: number }>,
 	findField: (id: string) => ResolvedField | undefined,
 ): Record<string, unknown> {
 	const data = entry.data ?? {};

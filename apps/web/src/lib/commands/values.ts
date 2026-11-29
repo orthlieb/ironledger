@@ -389,17 +389,18 @@ export function vowStatus(v: Vow): VowStatus {
 	return v.status ?? (v.fulfilled ? 'fulfilled' : 'active');
 }
 
-/** A counter's top on an asset: a number, or one per ability level (the
- *  highest marked ability's). */
-function assetCounterMax(cf: CustomFieldDef, asset: CharacterAsset): number {
-	const mv = cf.maxValue;
-	if (mv === undefined) return Infinity;
-	if (typeof mv === 'number') return mv;
-	let last = 0;
-	asset.abilities.forEach((on, i) => {
-		if (on) last = i;
-	});
-	return mv[Math.min(last, mv.length - 1)] ?? Infinity;
+/** A counter's top on an asset: its `maxValue` (none, no top), or higher
+ *  while an ability that raises it (`counterMax`) is marked: Awakening's
+ *  health is 3, 6 with its second ability. */
+export function counterTop(
+	cf: CustomFieldDef,
+	asset: CharacterAsset,
+	def: AssetDefinition | undefined,
+): number {
+	const raised = (def?.abilities ?? [])
+		.filter((_ab, i) => asset.abilities[i])
+		.map((ab) => ab.counterMax?.[cf.id] ?? 0);
+	return Math.max(cf.maxValue ?? Infinity, ...raised);
 }
 
 /** An owner's values. */
@@ -509,7 +510,7 @@ export function valuesOf(owner: Owner, cat: Catalogue): ValueSpec[] {
 					const g = cat.globals.find((x) => x.id === cf.id) ?? {
 						...cf,
 						default: String(cf.default ?? ''),
-						maxValue: typeof cf.maxValue === 'number' ? cf.maxValue : undefined,
+						maxValue: cf.maxValue,
 					};
 					return stringField(
 						character.data,
@@ -520,12 +521,13 @@ export function valuesOf(owner: Owner, cat: Catalogue): ValueSpec[] {
 				}
 				const spec = stringField(asset, 'customValues', cf as never, cf.options ?? []);
 				if (cf.type === 'counter') {
-					const max = assetCounterMax(cf, asset);
 					const raw = () => asset.customValues?.[cf.id] ?? String(cf.default ?? '0');
 					return {
 						...spec,
-						max,
-						get: () => Math.max(0, Math.min(max, Math.floor(Number(raw())) || 0)),
+						max: counterTop(cf, asset, def),
+						// As stored: when the top falls (an ability unmarked) the
+						// value is brought down to it, logged (counterCapFollowUps).
+						get: () => Math.max(0, Math.floor(Number(raw())) || 0),
 					};
 				}
 				return spec;

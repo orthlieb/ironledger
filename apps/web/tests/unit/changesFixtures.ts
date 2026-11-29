@@ -82,13 +82,15 @@ export const shield = {
 	category: 'Path',
 } as AssetDefinition;
 /** An asset whose abilities follow Touched (one on Prime, two on Second)
- *  and the Animal (one with none). */
+ *  and the Animal (one with none), with Claws: 2, 4 while its second
+ *  ability is marked (`counterMax`). */
 export const varou = {
 	id: 'touched/varou',
 	name: 'Varou',
 	category: 'Touched',
-	abilities: [{}, {}, {}],
+	abilities: [{}, { counterMax: { claws: 4 } }, {}],
 	abilityMaxByField: { touched: { prime: 1, second: 2 }, animal: { '': 1 } },
+	customFields: [{ id: 'claws', type: 'counter', label: 'Claws', maxValue: 2, default: 2 }],
 } as unknown as AssetDefinition;
 const ASSETS = [hawk, shield, varou];
 

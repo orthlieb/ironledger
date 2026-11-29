@@ -882,6 +882,35 @@ test.describe('The sheet’s changes go through their rules', () => {
 		await expect(page.locator(`${CHAR_AREA} .ca-asset-card-tile-val`)).toHaveText('1/3');
 	});
 
+	test('unmarking Awakening’s 6 health ability brings its health down to 3, logged', async ({
+		page,
+	}) => {
+		const tok = await getTestToken();
+		await resetAll(tok);
+		await seedCharacter('Kael', tok, {
+			assets: [
+				{
+					assetId: 'ritual/awakening',
+					abilities: [true, true, false],
+					customValues: { health: '6' },
+				},
+			],
+		});
+		await page.reload();
+		await waitForArea(page, 'characters', { settle: true });
+		await switchCharTab(page, 'Assets');
+		const chit = page.locator(`${CHAR_AREA} .ca-asset-card`, { hasText: 'Awakening' });
+		await expect(chit.locator('.ca-asset-card-tile-val')).toHaveText('6/6');
+		await chit.locator('.ca-asset-card-main').click();
+		const dialog = page.locator('.ca-asset-dialog').last();
+		await dialog.locator('.ability-row').nth(1).locator('.ability-check').click();
+		await dialog.getByRole('button', { name: 'OK' }).click();
+		await expect(page.locator('.log-entry', { hasText: 'Kael — Awakening' }).first()).toContainText(
+			'Health: 6 → 3 (max 3)',
+		);
+		await expect(chit.locator('.ca-asset-card-tile-val')).toHaveText('3/3');
+	});
+
 	test('a vow’s status is logged', async ({ page }) => {
 		const entry = page.locator('.log-entry', { hasText: 'Kael — Avenge Bjorn' }).first();
 		await switchCharTab(page, 'Vows');

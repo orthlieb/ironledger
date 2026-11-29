@@ -2,14 +2,15 @@
 // Iron Ledger — the built-in rules (docs/change-rules.md)
 //
 // What follows from a change, in the order they run: a hidden field
-// cleared, a debility lowering momentum's top, a resource's floor, the end
-// of a fight, a forsaken vow's Endure Stress, a companion's leftover harm.
+// cleared (and an asset counter above its fallen top brought down), a
+// debility lowering momentum's top, a resource's floor, the end of a fight,
+// a forsaken vow's Endure Stress, a companion's leftover harm.
 // Pure: what a rule reads of the stores comes in through RuleContext.
 // =============================================================================
 
 import type { AssetOwner, Catalogue, CharacterOwner, VowOwner } from '#lib/commands/values.js';
-import { DEBILITIES } from '#lib/commands/values.js';
-import { ownerLabel } from '#lib/commands/resolve.js';
+import { DEBILITIES, valuesOf } from '#lib/commands/values.js';
+import { assetOwners, ownerLabel } from '#lib/commands/resolve.js';
 import {
 	clearedFieldNotes,
 	clearHiddenFields,
@@ -42,7 +43,9 @@ type CoreRule = Rule<RuleContext>;
 
 /** A field change: the `clearWhenHidden` fields it hides or shows are
  *  cleared (chains too), and assets' abilities held to the new value. On
- *  the change's own line: "Touched: Prime → Pure; cleared Animal (was Lynx)". */
+ *  the change's own line: "Touched: Prime → Pure; cleared Animal (was Lynx)".
+ *  An ability unmarked may lower a counter's top: a counter above it comes
+ *  down (follow-ups, counterCapFollowUps). */
 const hiddenFields: CoreRule = {
 	id: 'hidden-fields',
 	owners: ['character'],
@@ -69,9 +72,25 @@ const hiddenFields: CoreRule = {
 				cleared.filter((x) => x.field.scope === 'party').map((x) => [x.field.id, x.field.default]),
 			),
 			changedOwn: cleared.some((x) => x.field.scope !== 'party'),
+			then: counterCapFollowUps(ch, ctx.cat),
 		};
 	},
 };
+
+/**
+ * Each of a character's asset counters above its top, brought down to it:
+ * an ability that raised the top (`counterMax`, Awakening's "6 health") was
+ * unmarked. Logged "Health: 6 → 3 (max 3)". The asset dialog makes them
+ * when its abilities change (applyFollowUps), and `hidden-fields` when it
+ * unmarks abilities.
+ */
+export function counterCapFollowUps(ch: CharacterOwner, cat: Catalogue): FollowUp[] {
+	return assetOwners(ch, cat).flatMap((a) =>
+		valuesOf(a, cat)
+			.filter((v) => v.kind === 'number' && Number(v.get()) > Number(v.max))
+			.map((v) => ({ owner: a, key: v.key, to: Number(v.max), why: `(max ${v.max})` })),
+	);
+}
 
 // ---------------------------------------------------------------------------
 // Momentum, health, spirit, supply

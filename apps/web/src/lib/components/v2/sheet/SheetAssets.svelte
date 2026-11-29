@@ -18,6 +18,7 @@
 	import { assetIcon } from '#lib/iconRegistry.js';
 	import { assetCategoryColor } from '#lib/assetCategories.js';
 	import { changeValue } from '#lib/commands/run.svelte.js';
+	import { counterTop } from '#lib/commands/values.js';
 	import type { AssetDefinition, CharacterAsset, CharacterData } from '#lib/types.js';
 	import gemSvg from '#icons/gem-solid.svg?raw';
 	import swordSvg from '#icons/sword-solid.svg?raw';
@@ -66,10 +67,10 @@
 	};
 
 	// Find the first `counter` custom field on the asset (e.g. Mana for
-	// Compulsion, Health for a companion) and return its short label plus
-	// the current value resolved against the effective max — accounting for
-	// per-ability-level maxValue arrays. Returns null when the asset has no
-	// counter so the card just shows its category.
+	// Compulsion, Health for a companion) and return its short label, its
+	// value and its top (raised while an ability with `counterMax` is
+	// marked: counterTop). Returns null when the asset has no counter so the
+	// card just shows its category.
 	function assetCounter(
 		asset: CharacterAsset,
 		globalValues?: Record<string, string>,
@@ -86,15 +87,7 @@
 		const raw = store?.[field.id];
 		const dflt = typeof eff.default === 'number' ? eff.default : 0;
 		const value = raw != null && raw !== '' ? Number(raw) : dflt;
-		let max: number;
-		if (typeof eff.maxValue === 'number') {
-			max = eff.maxValue;
-		} else {
-			let lastEnabled = 0;
-			for (let i = 0; i < asset.abilities.length; i++) if (asset.abilities[i]) lastEnabled = i;
-			const arr = eff.maxValue as number[];
-			max = arr[Math.min(lastEnabled, arr.length - 1)] ?? 0;
-		}
+		const max = field.global ? eff.maxValue : counterTop(field, asset, def);
 		const iconSvg = (eff.icon && COUNTER_ICONS[eff.icon]) || iconHeart;
 		return { iconSvg, label: eff.label ?? field.label, value, max };
 	}

@@ -6,7 +6,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { applyChange, type Planned } from '../../src/lib/changes/pipeline.js';
-import { CORE_RULES } from '../../src/lib/changes/rules.js';
+import { CORE_RULES, counterCapFollowUps } from '../../src/lib/changes/rules.js';
 import type { CharacterOwner, FoeOwner } from '../../src/lib/commands/values.js';
 import {
 	assetOf,
@@ -106,6 +106,46 @@ describe('hidden-fields', () => {
 			'; cleared Animal (was Lynx); unmarked 2 abilities on Varou</div>',
 		);
 		expect(kael.data.assets[0]!.abilities).toEqual([true, false, false]);
+	});
+
+	it('an ability it unmarks lowers a counter’s top: one above it comes down, logged', () => {
+		// Claws 4, while the second ability raises its top from 2.
+		const kael = char('Kael', { fields: { touched: 'second' } });
+		assetOf(kael, varou, { claws: '4' });
+		const s = run(planned(kael, 'touched', 'prime'), [kael]);
+		expect(s.log[1]).toEqual({
+			title: 'Kael — Varou',
+			html: '<div>Claws: 4 → <strong>2</strong> (max 2)</div>',
+		});
+		expect(kael.data.assets[0]!.customValues!.claws).toBe('2');
+		// The asset saved (its character, in the app).
+		expect(s.saved).toEqual(['Kael', 'touched/varou']);
+	});
+});
+
+describe('counterCapFollowUps', () => {
+	it('a counter above its top: brought down to it; at or below: nothing', () => {
+		const kael = char('Kael');
+		const a = assetOf(kael, varou, { claws: '4' });
+		expect(counterCapFollowUps(kael, context([kael]).cat)).toEqual([]);
+		a.asset.abilities = [true, false, true];
+		expect(counterCapFollowUps(kael, context([kael]).cat)).toEqual([
+			{
+				owner: expect.objectContaining({ id: 'touched/varou' }),
+				key: 'claws',
+				to: 2,
+				why: '(max 2)',
+			},
+		]);
+	});
+
+	it('another value of an asset (no top, not a counter), or no asset: nothing', () => {
+		const kael = char('Kael');
+		expect(counterCapFollowUps(kael, context([kael]).cat)).toEqual([]);
+		assetOf(kael, hawk, { health: '9' });
+		assetOf(kael, shield);
+		// Hawk's health is held at 3, but above it on a save from elsewhere: down.
+		expect(counterCapFollowUps(kael, context([kael]).cat).map((f) => f.to)).toEqual([3]);
 	});
 });
 

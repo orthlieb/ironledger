@@ -10,6 +10,7 @@ import {
 	applyChange,
 	characterOf,
 	MAX_DEPTH,
+	applyFollowUps,
 	ruleCycle,
 	type Change,
 	type Rule,
@@ -400,6 +401,46 @@ describe('applyChange: what stops a follow-up', () => {
 		expect(kael.data.bonds).toBe(0);
 		expect(warn).toHaveBeenCalledOnce();
 		expect(warn.mock.calls[0]![0]).toContain('chain: a chain of changes stopped at depth 8');
+	});
+});
+
+// ---------------------------------------------------------------------------
+// applyFollowUps
+// ---------------------------------------------------------------------------
+
+describe('applyFollowUps: a rule’s changes with no change of a person’s behind them', () => {
+	it('each through the rules, logged with why, saved; one value once', () => {
+		const kael = char('Kael', { momentum: 5, health: 5 });
+		const s = stores([kael]);
+		const rules: Rule<null>[] = [
+			{ id: 'note', keys: ['momentum'], apply: (c) => ({ notes: [`by ${c.rule}`] }) },
+		];
+		applyFollowUps(
+			[
+				follow(kael, 'momentum', 3, '(max 3)'),
+				follow(kael, 'momentum', 2),
+				follow(kael, 'health', 4),
+			],
+			'caps',
+			rules,
+			null,
+			s.io,
+		);
+		expect(s.log).toEqual([
+			{
+				title: 'Kael — Momentum',
+				html: '<div>Momentum: 5 → <strong>3</strong> (max 3); by caps</div>',
+			},
+			{ title: 'Kael — Health', html: '<div>Health: 5 → <strong>4</strong></div>' },
+		]);
+		expect(kael.data.momentum).toBe(3);
+		expect(s.saved).toEqual(['Kael', 'Kael']);
+	});
+
+	it('none: nothing', () => {
+		const s = stores([]);
+		applyFollowUps([], 'caps', [], null, s.io);
+		expect(s.log).toEqual([]);
 	});
 });
 

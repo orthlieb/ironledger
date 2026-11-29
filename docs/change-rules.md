@@ -110,14 +110,35 @@ NPCs.
 
 They run in this order:
 
-| Rule                        | Looks at                         | Does                                                                                                                                                                                                                    |
-| --------------------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `hidden-fields`             | a character's field              | Clears the `clearWhenHidden` fields the change hides or shows, and holds assets' abilities to the new value (notes on the line; see [character-fields.md](character-fields.md#a-hidden-fields-value))                   |
-| `debility-caps-momentum`    | a debility marked                | Brings momentum above the new top down to it (follow-up)                                                                                                                                                                |
-| `resource-floors`           | momentum, health, spirit, supply | Health or spirit taken past 0: lose the rest from momentum. Further at the floor: Face a Setback, Face Death, Face Desolation, Out of Supply. Reaching it: Desperate, Supply exhausted (offers, from `cascadeRules.ts`) |
-| `fight-ends`                | a foe vanquished                 | No foe left in the fight: every character's initiative back to none (follow-ups; see [character-sheet.md](character-sheet.md#initiative))                                                                               |
-| `forsaken-vow`              | a vow's status to forsaken       | Endure Stress at the vow's rank (offer)                                                                                                                                                                                 |
-| `companion-health-overflow` | a companion's health past 0      | The rest from momentum (offer)                                                                                                                                                                                          |
+| Rule                        | Looks at                         | Does                                                                                                                                                                                                                                                                                                  |
+| --------------------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `hidden-fields`             | a character's field              | Clears the `clearWhenHidden` fields the change hides or shows, and holds assets' abilities to the new value (notes on the line; see [character-fields.md](character-fields.md#a-hidden-fields-value)); an asset counter above its now lower top comes down (follow-ups; [below](#asset-counter-tops)) |
+| `debility-caps-momentum`    | a debility marked                | Brings momentum above the new top down to it (follow-up)                                                                                                                                                                                                                                              |
+| `resource-floors`           | momentum, health, spirit, supply | Health or spirit taken past 0: lose the rest from momentum. Further at the floor: Face a Setback, Face Death, Face Desolation, Out of Supply. Reaching it: Desperate, Supply exhausted (offers, from `cascadeRules.ts`)                                                                               |
+| `fight-ends`                | a foe vanquished                 | No foe left in the fight: every character's initiative back to none (follow-ups; see [character-sheet.md](character-sheet.md#initiative))                                                                                                                                                             |
+| `forsaken-vow`              | a vow's status to forsaken       | Endure Stress at the vow's rank (offer)                                                                                                                                                                                                                                                               |
+| `companion-health-overflow` | a companion's health past 0      | The rest from momentum (offer)                                                                                                                                                                                                                                                                        |
+
+### Asset counter tops
+
+An asset counter's top is its `maxValue`, or higher while an ability that
+says so is marked (`counterMax`; `counterTop` in `commands/values.ts`):
+Awakening's health is 3, 6 with "Your simulacrum has 6 health". Its value
+reads as stored, so when the top falls the value has to be brought down to
+it, or the sheet shows "6/3" and marking the ability again brings the 6
+back. `counterCapFollowUps` (`changes/rules.ts`) gives a follow-up for each
+of a character's asset counters above its top, logged "Kael — Awakening /
+Health: 6 → 3 (max 3)". Abilities aren't values, so no change sets it off;
+two places make them:
+
+- the asset dialog's OK (`capAssetCounters` in `commands/run.svelte.ts`,
+  through `applyFollowUps`, as rule `asset-counter-caps`), after the draft's
+  abilities go live and before its pips' changes;
+- `hidden-fields`, after it unmarks abilities (Touched lowered).
+
+`applyFollowUps(then, rule, rules, ctx, io)` makes follow-ups with no
+person's change behind them: each through the rules, guarded as any
+follow-up is.
 
 ## Tests
 

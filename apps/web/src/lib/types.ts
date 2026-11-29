@@ -485,7 +485,8 @@ export interface CustomFieldDef {
 	// string
 	placeholder?: string;
 	// counter
-	maxValue?: number | number[]; // array = per-ability-level
+	/** The most pips; an ability may raise it while marked (`counterMax`). */
+	maxValue?: number;
 	icon?: string;
 	/** One value per character, shared by every asset with this field: a
 	 *  reference to a global field (mana), resolved by the API. */
@@ -509,6 +510,10 @@ export interface AssetAbility {
 	/** The rules grant the ability rather than sell it: marking it costs no
 	 *  XP (Oathbreaker's third, at redemption). */
 	free?: boolean;
+	/** While it's marked, a counter of the asset tops out here instead of at
+	 *  its `maxValue`, by the counter's id: Awakening's "Your simulacrum has
+	 *  6 health" is `{ "health": 6 }`. */
+	counterMax?: Record<string, number>;
 }
 
 export interface AssetDefinition {
