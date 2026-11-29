@@ -140,6 +140,15 @@ two places make them:
 person's change behind them: each through the rules, guarded as any
 follow-up is.
 
+An asset's picks (Cantrip's cantrips) are held to its slots the same way,
+at the same two places: the slots are what its marked abilities give
+(`selectionSlots`), and the picks past them go, the last made first
+(`trimSelections` in `character.ts`). Picks aren't a value, so it isn't a
+follow-up: the asset dialog notes it in the asset's entry ("Dropped
+Mute/Amplify and Freshen/Spoil: 2 cantrips left."), and `hidden-fields` on
+the field's line ("unmarked 2 abilities on Varou (dropped Prowl and
+Stalk)").
+
 ## Tests
 
 Every condition in the pipeline, the built-in rules and a change on screen

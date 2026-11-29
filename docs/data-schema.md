@@ -467,7 +467,9 @@ Yrt's assets use a few more fields, read by `AssetCard` and documented in
 of selectable items with slots unlocked per ability (`cantrips` /
 `cantripSlots`, or the generic `selectableItems` / `selectableSlots` /
 `selectableLabel`) and a ritual's difficulty factors (`inspectionFactors` /
-`inspectionExample`).
+`inspectionExample`). Picks past the slots, when an ability that gave some is
+unmarked, are dropped, the last first (`trimSelections` in `character.ts`;
+see [change-rules.md → Asset counter tops](change-rules.md#asset-counter-tops)).
 
 Each ability object:
 

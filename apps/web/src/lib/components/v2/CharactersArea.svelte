@@ -74,7 +74,10 @@
 		hydrateCharacterInPlace,
 		computeAssetXpDiff,
 		abilityLogsToWrite,
+		listNames,
+		selectionSlots,
 		STARTING_XP,
+		trimSelections,
 	} from '#lib/character.js';
 	import hornedHelmSvg from '#icons/horned-helm.svg?raw';
 	import { appIcon } from '#lib/liveryIcons.js';
@@ -385,6 +388,11 @@
 			mode: dialogMode,
 		});
 
+		// Picks past the slots left (an ability that gave Cantrip slots
+		// unmarked) go, the last made first, noted in the entry below.
+		const dropped = trimSelections(dialogDraft, def);
+		const label = String(def?.selectableLabel ?? (def?.cantrips ? 'cantrips' : 'picks'));
+
 		// The counters the dialog's pips set (a companion's health, Mana): each
 		// goes live as it was, then is set through the change pipeline, so it's
 		// logged as `/hawk.health=2` would be and its rules run.
@@ -410,10 +418,10 @@
 		}
 		activeData.globalValues = dialogGlobals;
 
-		// One consolidated log entry: the XP link for the total, then each
-		// newly marked ability's one-time links (docs/data-schema.md →
-		// Ability log links). Nothing due and nothing to log: no entry.
-		if (totalCost > 0 || abilityLogs.length > 0) {
+		// One consolidated log entry: the XP link for the total, each newly
+		// marked ability's one-time links (docs/data-schema.md → Ability log
+		// links), the picks dropped. Nothing due and nothing to log: no entry.
+		if (totalCost > 0 || abilityLogs.length > 0 || dropped.length > 0) {
 			const action = dialogMode === 'add' ? 'added' : 'modified';
 			const entryId = crypto.randomUUID();
 			const xpLink =
@@ -422,9 +430,13 @@
 			const logs = abilityLogs.map(
 				(md) => `<div class="asset-ability-log">${renderRich(md)}</div>`,
 			);
+			const slots = selectionSlots(dialogDraft, def);
+			const trim = dropped.length
+				? `<div>Dropped ${escHtml(listNames(dropped))}: ${slots} ${escHtml(label.toLowerCase())} left.</div>`
+				: '';
 			appendLog(
 				charTitle('Assets'),
-				bindCommandLinks(head + logs.join(''), entryId, { charId: activeChar.id }),
+				bindCommandLinks(head + logs.join('') + trim, entryId, { charId: activeChar.id }),
 				entryId,
 			);
 		}

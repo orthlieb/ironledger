@@ -83,13 +83,20 @@ export const shield = {
 } as AssetDefinition;
 /** An asset whose abilities follow Touched (one on Prime, two on Second)
  *  and the Animal (one with none), with Claws: 2, 4 while its second
- *  ability is marked (`counterMax`). */
+ *  ability is marked (`counterMax`), and a pick a marked ability. */
 export const varou = {
 	id: 'touched/varou',
 	name: 'Varou',
 	category: 'Touched',
 	abilities: [{}, { counterMax: { claws: 4 } }, {}],
 	abilityMaxByField: { touched: { prime: 1, second: 2 }, animal: { '': 1 } },
+	// A pick a marked ability: Howl, Prowl, Stalk.
+	cantrips: [
+		{ key: 'howl', name: 'Howl' },
+		{ key: 'prowl', name: 'Prowl' },
+		{ key: 'stalk', name: 'Stalk' },
+	],
+	cantripSlots: [1, 1, 1],
 	customFields: [{ id: 'claws', type: 'counter', label: 'Claws', maxValue: 2, default: 2 }],
 } as unknown as AssetDefinition;
 const ASSETS = [hawk, shield, varou];

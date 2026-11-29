@@ -9,7 +9,7 @@
 	import type { CharacterAsset, AssetDefinition } from '#lib/types.js';
 	import { counterTop } from '#lib/commands/values.js';
 	import { findRaritiesForAsset, getGlobalCounterDef } from '#lib/assetStore.svelte.js';
-	import { computeAssetXpDiff } from '#lib/character.js';
+	import { computeAssetXpDiff, selectionSlots } from '#lib/character.js';
 	import { assetIcon } from '#lib/iconRegistry.js';
 	import { assetCategoryColor } from '#lib/assetCategories.js';
 	import { isSourceEnabled } from '#lib/expansionStore.svelte.js';
@@ -203,13 +203,10 @@
 	const selectableItems = $derived(
 		((definition.selectableItems ?? definition.cantrips) as SelectableItem[] | undefined) ?? [],
 	);
-	const selectableSlots = $derived(
-		((definition.selectableSlots ?? definition.cantripSlots) as number[] | undefined) ?? [],
-	);
 	const selectableLabel = $derived((definition.selectableLabel as string | undefined) ?? 'Known');
-	const totalSlots = $derived(
-		selectableSlots.reduce((sum, slots, i) => sum + (asset.abilities[i] ? slots : 0), 0),
-	);
+	// Picks past the slots (an ability that gave some unmarked) are dropped
+	// on OK, the last made first (trimSelections), and logged.
+	const totalSlots = $derived(selectionSlots(asset, definition));
 	const knownKeys = $derived(asset.selections ?? []);
 
 	// ── Description field (extended narrative for some Yrt rituals) ──────────

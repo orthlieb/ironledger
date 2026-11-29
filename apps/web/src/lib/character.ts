@@ -42,12 +42,51 @@ export function momentumReset(d: CharacterData): number {
 	return 0;
 }
 
+/** A selectable list's pool (Cantrip's `cantrips`, or `selectableItems`). */
+function selectableItems(def: AssetDefinition): { key: string; name: string }[] {
+	return (
+		((def.selectableItems ?? def.cantrips) as { key: string; name: string }[] | undefined) ?? []
+	);
+}
+
+/** How many picks an asset's selectable list holds: the slots each marked
+ *  ability gives (`selectableSlots`, Cantrip's `cantripSlots`: 2 a
+ *  marked ability). 0 for an asset with no list. */
+export function selectionSlots(asset: CharacterAsset, def: AssetDefinition | undefined): number {
+	const slots = ((def?.selectableSlots ?? def?.cantripSlots) as number[] | undefined) ?? [];
+	return slots.reduce((sum, n, i) => sum + (asset.abilities[i] ? n : 0), 0);
+}
+
+/**
+ * An asset's picks (cantrips) held to its slots, after an ability that gave
+ * some was unmarked: the picks past them go, the last made first. Changes
+ * `asset.selections` in place; returns the names it dropped ("Light"), for
+ * the log. An asset with no list is left be.
+ */
+export function trimSelections(asset: CharacterAsset, def: AssetDefinition | undefined): string[] {
+	const picks = asset.selections ?? [];
+	if (!def || !selectableItems(def).length) return [];
+	const slots = selectionSlots(asset, def);
+	if (picks.length <= slots) return [];
+	asset.selections = picks.slice(0, slots);
+	const items = selectableItems(def);
+	return picks.slice(slots).map((k) => items.find((x) => x.key === k)?.name ?? k);
+}
+
+/** Names as a sentence lists them: "A", "A and B", "A, B and C". */
+export function listNames(names: string[]): string {
+	return names.length < 2
+		? (names[0] ?? '')
+		: `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+}
+
 /**
  * After a field an asset's ability limit follows changes (a Touched asset's
  * `abilityMaxByField.touched`), unmark the abilities above the new limit,
- * keeping the first ones. No XP comes back, as when an ability is unmarked
- * by hand. Returns what it unmarked, for the log line ("unmarked 1 ability
- * on Varou"). An asset that keeps its own value for the field is left be.
+ * keeping the first ones, and drop the picks (cantrips) past the slots
+ * left. No XP comes back, as when an ability is unmarked by hand. Returns
+ * what it did, for the log line ("unmarked 1 ability on Varou (dropped
+ * Light)"). An asset that keeps its own value for the field is left be.
  */
 export function capAbilitiesForField(
 	data: CharacterData,
@@ -74,7 +113,11 @@ export function capAbilitiesForField(
 		});
 		if (dropped) {
 			a.abilities = next;
-			notes.push(`unmarked ${dropped} ${dropped === 1 ? 'ability' : 'abilities'} on ${def.name}`);
+			const gone = trimSelections(a, def);
+			notes.push(
+				`unmarked ${dropped} ${dropped === 1 ? 'ability' : 'abilities'} on ${def.name}` +
+					(gone.length ? ` (dropped ${listNames(gone)})` : ''),
+			);
 		}
 	}
 	return notes;

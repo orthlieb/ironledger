@@ -108,6 +108,14 @@ describe('hidden-fields', () => {
 		expect(kael.data.assets[0]!.abilities).toEqual([true, false, false]);
 	});
 
+	it('the picks past the slots it leaves go too, the last first, noted', () => {
+		const kael = char('Kael', { fields: { touched: 'second' } });
+		assetOf(kael, varou).asset.selections = ['howl', 'prowl', 'stalk'];
+		const s = run(planned(kael, 'touched', 'prime'), [kael]);
+		expect(s.log[0]!.html).toContain('; unmarked 2 abilities on Varou (dropped Prowl and Stalk)');
+		expect(kael.data.assets[0]!.selections).toEqual(['howl']);
+	});
+
 	it('an ability it unmarks lowers a counter’s top: one above it comes down, logged', () => {
 		// Claws 4, while the second ability raises its top from 2.
 		const kael = char('Kael', { fields: { touched: 'second' } });

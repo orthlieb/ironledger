@@ -6,7 +6,14 @@
  * Status are sub-tabs INSIDE the area's stage (.ca-tab buttons).
  */
 import { test, expect } from '@playwright/test';
-import { getTestToken, resetAll, resetCharacters, seedCharacter } from './helpers/reset';
+import {
+	getTestToken,
+	resetAll,
+	resetCharacters,
+	resetExpansions,
+	seedCharacter,
+	setExpansions,
+} from './helpers/reset';
 import { selectCharacterByName, settleHome, waitForArea } from './helpers/home';
 import { waitForSave } from './helpers/saves';
 
@@ -909,6 +916,48 @@ test.describe('The sheet’s changes go through their rules', () => {
 			'Health: 6 → 3 (max 3)',
 		);
 		await expect(chit.locator('.ca-asset-card-tile-val')).toHaveText('3/3');
+	});
+
+	test('unmarking a Cantrip ability drops the picks past its slots, the last first, logged', async ({
+		page,
+	}) => {
+		const tok = await getTestToken();
+		await resetAll(tok);
+		await setExpansions({ yrt: true }, tok);
+		await seedCharacter('Kael', tok, {
+			assets: [
+				{
+					assetId: 'ritual/yrt-cantrip',
+					abilities: [true, true, false],
+					selections: ['tidy-clean', 'mark-unmark', 'mute-amplify', 'freshen-spoil'],
+				},
+			],
+		});
+		try {
+			await page.reload();
+			await waitForArea(page, 'characters', { settle: true });
+			await switchCharTab(page, 'Assets');
+			const open = async () => {
+				await page
+					.locator(`${CHAR_AREA} .ca-asset-card`, { hasText: 'Cantrip' })
+					.locator('.ca-asset-card-main')
+					.click();
+				const dialog = page.locator('.ca-asset-dialog').last();
+				await expect(dialog).toBeVisible({ timeout: 5_000 });
+				return dialog;
+			};
+			let dialog = await open();
+			await expect(dialog.locator('.selections-tally')).toHaveText('4/4');
+			await dialog.locator('.ability-row').nth(1).locator('.ability-check').click();
+			await dialog.getByRole('button', { name: 'OK' }).click();
+			await expect(page.locator('.log-entry', { hasText: 'Kael — Assets' }).first()).toContainText(
+				'Dropped Mute/Amplify and Freshen/Spoil: 2 cantrips left.',
+			);
+			dialog = await open();
+			await expect(dialog.locator('.selections-tally')).toHaveText('2/2');
+		} finally {
+			await resetExpansions(tok);
+		}
 	});
 
 	test('a vow’s status is logged', async ({ page }) => {

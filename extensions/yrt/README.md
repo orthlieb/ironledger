@@ -122,7 +122,7 @@ Some Yrt ritual assets include a cantrip system: minor magical effects that don'
 | `cantrips[].desc` | string            | Short description of the effect                                                                                                                                                                                                                        |
 | `cantripSlots`    | array of numbers  | Number of cantrip slots unlocked per ability tier (e.g., `[2, 2, 2]` = 2 slots per ability, 6 total when all marked)                                                                                                                                   |
 
-The character selects cantrips from the pool to fill their available slots. Unlocking more abilities opens more slots.
+The character selects cantrips from the pool to fill their available slots. Unlocking more abilities opens more slots. Unmarking one (in the asset dialog, or a Touched level lowered) drops the picks past the slots left, the last picked first, logged: "Dropped Mute/Amplify and Freshen/Spoil: 2 cantrips left."
 
 **Preamble / postamble / description placement for Ritual assets:**
 
