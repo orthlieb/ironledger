@@ -113,7 +113,8 @@ a track whose rank isn't set.
 one tick with none. Showing a track gives boxes and ticks:
 `/foe` → "Wolf (Dangerous foe): 3 boxes, 2 ticks".
 
-**Harm** is the harm of the foe by its rank, Troublesome 1 to Epic 5. It's
+**Harm** is the harm of the foe by its rank, Troublesome 1 to Epic 5, or,
+for a YRT foe whose harm escalates, its `harm` as it stands (from 1). It's
 an amount, written after `+=` or `-=`: `/health-=harm`. Typed, it's the
 active foe's; in a log link, the foe the entry was made against.
 

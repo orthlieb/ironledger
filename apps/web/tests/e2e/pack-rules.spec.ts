@@ -62,6 +62,13 @@ test.describe('A content pack’s rules', () => {
 		await expect(page.locator('.log-entry', { hasText: 'Escalating Defense' })).toHaveCount(0);
 		await offer.locator('a.cmd-link[data-cmd="/foe.harm++"]').click();
 		await expect(page.locator('.cb-status')).toHaveText('Sea Hare: Harm 1 → 2');
+
+		// Endure Harm against it now deals its harm as it stands (2), not its
+		// rank's (Troublesome: 1).
+		await page.keyboard.press('Escape');
+		await bar.fill('/move endure-harm');
+		await bar.press('Enter');
+		await expect(page.locator(`${DIALOG} .md-harm-val`)).toHaveText('2', { timeout: 5_000 });
 	});
 
 	test('the sample pack’s: momentum reaching 10 raises Resolve, logged with the rule’s title', async ({

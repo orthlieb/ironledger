@@ -20,7 +20,7 @@
 	import { getActiveFoeId, getActiveExpeditionId } from '#lib/activeContext.svelte.js';
 	import { getEncounters } from '#lib/encounterStore.svelte.js';
 	import { getExpeditions } from '#lib/expeditionStore.svelte.js';
-	import { FOE_RANKS, findFoe } from '#lib/foeStore.svelte.js';
+	import { encounterHarm, findFoe } from '#lib/foeStore.svelte.js';
 	import type { PreconditionContext } from '#lib/preconditions.js';
 	import swordSvg from '#icons/sharp-axe.svg?raw';
 	import iconMoves from '#icons/person-running-solid.svg?raw';
@@ -82,7 +82,7 @@
 			expeditionName: exp?.name,
 			foeName,
 			initiative: activeDiceCtx?.data?.initiative,
-			foeHarm: enc ? FOE_RANKS[enc.effectiveRank]?.harm : undefined,
+			foeHarm: enc ? encounterHarm(enc) : undefined,
 		};
 	});
 

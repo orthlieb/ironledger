@@ -24,8 +24,9 @@
 //   • FOE_NATURE_COLORS       — nature → CSS hex colour
 // =============================================================================
 
-import type { FoeDef, FoeNature, CatalogueSource } from '#lib/types.js';
+import type { FoeDef, FoeEncounter, FoeNature, CatalogueSource } from '#lib/types.js';
 import { getExtensions, isSourceEnabled } from '#lib/expansionStore.svelte.js';
+import { foeHarm } from '#lib/foeExtras.js';
 import { fetchCatalogue } from '#lib/catalogueFetch.js';
 
 // ---------------------------------------------------------------------------
@@ -187,6 +188,12 @@ export function getVisibleFoeSources(): CatalogueSource[] {
 /** Look up a single foe definition by id. Never filtered. */
 export function findFoe(id: string): FoeDef | undefined {
 	return _foes.find((f) => f.id === id);
+}
+
+/** The harm a foe encounter deals: its rank's, or an escalating foe's
+ *  current harm (foeExtras.ts's foeHarm). */
+export function encounterHarm(enc: FoeEncounter): number {
+	return foeHarm(enc, findFoe(enc.foeId), FOE_RANKS[enc.effectiveRank]?.harm ?? 0);
 }
 
 /**

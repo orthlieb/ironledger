@@ -17,8 +17,8 @@ Tracks active combat encounters (foes). Each encounter record links to a foe def
   quantity:        'solo' | 'pack' | 'horde',
   ticks:           number,   // 0-40 progress track
   vanquished:      boolean,
-  currentHarm?:    number,   // escalating harm level (1–rank); only when the foe
-                             // def carries extras.yrt.escalates
+  currentHarm?:    number,   // escalating harm (1 to rank + 1, at most 5); only
+                             // when the foe def carries extras.yrt.escalates
   currentDefense?: number,   // escalating defense level; only when the foe def
                              // carries extras.yrt.escalatesDefense
                              // absent = full cap (FOE_RANKS[effectiveRank].progressPerHit)
@@ -126,6 +126,7 @@ The foe's harm starts at 1 and increases on each Miss. Cap = effective rank + 1 
 - **−** button decreases harm (on Strong Hit recovering)
 - Current value stored as `enc.currentHarm` (absent = 1)
 - Pill shows `Harm: N ↑` in italic red when active
+- It's the harm the foe deals: Endure Harm's amount in the Moves dialog, the harm links in a move's outcome and `/health-=harm` all read it instead of the rank's (`encounterHarm` in `foeStore.svelte.ts`)
 
 See [Yrt extension docs § Escalating Harm](../extensions/yrt/README.md#escalating-harm-yrt-extension) for full spec.
 

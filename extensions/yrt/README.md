@@ -273,9 +273,9 @@ Some Yrt foes inflict harm that starts low and worsens the longer the character 
 
 #### Encounter runtime state
 
-| Field         | Type   | Description                                                                                                      |
-| ------------- | ------ | ---------------------------------------------------------------------------------------------------------------- |
-| `currentHarm` | number | Current harm level in ticks. Stored on `FoeEncounter`. Absent = `1`. Persisted with the character via auto-save. |
+| Field         | Type   | Description                                                                                             |
+| ------------- | ------ | ------------------------------------------------------------------------------------------------------- |
+| `currentHarm` | number | Current harm level. Stored on `FoeEncounter`. Absent = `1`. Persisted with the character via auto-save. |
 
 #### Harm cap by effective rank
 
@@ -292,6 +292,7 @@ The Foes area (`FoesArea.svelte`) derives the escalation ceiling from the encoun
 #### Game mechanic
 
 - Harm starts at **1** regardless of rank.
+- It's the harm the foe deals: Endure Harm against it in the Moves dialog starts at `currentHarm`, and a move's harm links and `/health-=harm` take it, not the rank's harm.
 - On a **Miss** where the fiction calls for **Endure Harm**, the GM increases `currentHarm` by 1 using the + button (up to the rank cap). After any miss against such a foe, YRT's `escalating-harm` rule (extension.json `rules`) offers it in the log: "Escalating Harm / Sea Hare’s harm escalates on a miss where the fiction calls for Endure Harm: +1 harm", the link running `/foe.harm++`.
 - On a **Strong Hit when Enduring Harm**, the player may narrate shaking the foe loose: the GM decreases `currentHarm` by 1 using the − button.
 - The counter resets to 1 only when the foe is fully removed **and** the contact site treated. Killing the creature while attached does not reset: use the − button to reflect partial treatment.

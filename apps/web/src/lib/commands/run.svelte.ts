@@ -66,7 +66,7 @@ import { getActiveDiceCtx } from '#lib/diceContext.svelte.js';
 import { findAsset, getAssets } from '#lib/assetStore.svelte.js';
 import { characterFieldGroups, findCharacterField } from '#lib/characterFields.svelte.js';
 import { isSourceEnabled, getExtensions } from '#lib/expansionStore.svelte.js';
-import { FOE_RANKS, findFoe, resolveFoeName } from '#lib/foeStore.svelte.js';
+import { FOE_RANKS, encounterHarm, findFoe, resolveFoeName } from '#lib/foeStore.svelte.js';
 import { foeExtraFlag } from '#lib/foeExtras.js';
 import { getMoves, getVisibleMoves } from '#lib/moveStore.svelte.js';
 import { getOracles, getVisibleOracles } from '#lib/oracleStore.svelte.js';
@@ -127,7 +127,7 @@ export function liveCatalogue(): Catalogue {
 				name: encounterName(enc),
 				rank: r?.label ?? 'Unranked',
 				ticksPerMark: foeTicksPerMark(enc),
-				harm: r?.harm ?? 0,
+				harm: encounterHarm(enc),
 				...(harm || defense
 					? {
 							escalates: {
@@ -158,7 +158,7 @@ function preconditionContext(): PreconditionContext {
 		expeditionName: exp?.name,
 		foeName: enc ? encounterName(enc) : undefined,
 		initiative: dice?.data?.initiative,
-		foeHarm: enc ? FOE_RANKS[enc.effectiveRank]?.harm : undefined,
+		foeHarm: enc ? encounterHarm(enc) : undefined,
 	};
 }
 

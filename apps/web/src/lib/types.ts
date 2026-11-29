@@ -201,8 +201,8 @@ export interface FoeEncounter {
 	notes: string;
 	customName: string; // if '', display foeDef.name
 	vanquished: boolean;
-	/** Current escalating harm level (ticks). Only meaningful when the foe def
-	 *  carries `extras.yrt.escalates`. */
+	/** Current escalating harm: the harm the foe deals (absent = 1). Only
+	 *  meaningful when the foe def carries `extras.yrt.escalates`. */
 	currentHarm?: number;
 	/** Current escalating-defense (shield) level. Only meaningful when the foe
 	 *  def carries `extras.yrt.escalatesDefense`. Absent = 0 (no shield yet).
