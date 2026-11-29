@@ -20,6 +20,7 @@ import type {
 	CustomFieldDef,
 	Expedition,
 	FoeEncounter,
+	Npc,
 	Vow,
 	VowStatus,
 } from '#lib/types.js';
@@ -32,7 +33,15 @@ import { counterValue, type ResolvedField } from '#lib/characterFieldsCore.js';
 // Owners
 // ---------------------------------------------------------------------------
 
-export type OwnerKind = 'character' | 'foe' | 'journey' | 'site' | 'scene' | 'vow' | 'asset';
+export type OwnerKind =
+	| 'character'
+	| 'foe'
+	| 'journey'
+	| 'site'
+	| 'scene'
+	| 'vow'
+	| 'asset'
+	| 'npc';
 
 export interface CharacterOwner {
 	kind: 'character';
@@ -71,7 +80,17 @@ export interface AssetOwner {
 	def: AssetDefinition | undefined;
 	character: CharacterOwner;
 }
-export type Owner = CharacterOwner | FoeOwner | ExpeditionOwner | VowOwner | AssetOwner;
+/** An NPC (the Connections area's). Its status is changed on screen; commands
+ *  don't name NPCs. */
+export interface NpcOwner {
+	kind: 'npc';
+	id: string;
+	name: string;
+	npc: Npc;
+}
+export type Owner = CharacterOwner | FoeOwner | ExpeditionOwner | VowOwner | AssetOwner | NpcOwner;
+/** An owner a command can name: every kind but an NPC. */
+export type NamedOwner = Exclude<Owner, NpcOwner>;
 
 /** What the registry needs from the catalogue. */
 export interface Catalogue {
@@ -159,6 +178,10 @@ const VOW_STATUS: ValueOption[] = [
 	{ id: 'active', label: 'Active' },
 	{ id: 'fulfilled', label: 'Fulfilled' },
 	{ id: 'forsaken', label: 'Forsaken' },
+];
+const NPC_STATUS: ValueOption[] = [
+	{ id: 'alive', label: 'Alive' },
+	{ id: 'deceased', label: 'Deceased' },
 ];
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const asOptions = (labels: readonly string[]): ValueOption[] =>
@@ -462,6 +485,22 @@ export function valuesOf(owner: Owner, cat: Catalogue): ValueSpec[] {
 				},
 			];
 		}
+		case 'npc': {
+			const n = owner.npc;
+			return [
+				{
+					key: 'status',
+					label: 'Status',
+					kind: 'list',
+					writable: true,
+					options: NPC_STATUS,
+					get: () => (n.deceased ? 'deceased' : 'alive'),
+					set: (v) => {
+						n.deceased = v === 'deceased';
+					},
+				},
+			];
+		}
 		case 'asset': {
 			const { asset, def, character } = owner;
 			return (def?.customFields ?? []).map((cf) => {
@@ -609,6 +648,8 @@ export function ownerRows(owner: Owner, cat: Catalogue): ValueRow[] {
 			return valuesOf(owner, cat)
 				.filter((v) => v.kind !== 'notes')
 				.map(valueRow);
+		case 'npc':
+			return valuesOf(owner, cat).map(valueRow);
 	}
 }
 
@@ -621,6 +662,7 @@ export const KIND_NOUN: Record<OwnerKind, string> = {
 	scene: 'scene',
 	vow: 'vow',
 	asset: 'asset',
+	npc: 'NPC',
 };
 
 /** What naming an owner shows: "Wolf (Dangerous foe): 3 boxes, 2 ticks". */
@@ -654,5 +696,7 @@ export function showOwner(owner: Owner, cat: Catalogue): string {
 			const given = owner.given ? ` (${owner.given})` : '';
 			return `${owner.name}${given}${vals.length ? `: ${vals.map(showValue).join(' · ')}` : ''}`;
 		}
+		case 'npc':
+			return `${owner.name} (NPC): ${owner.npc.deceased ? 'deceased' : 'alive'}`;
 	}
 }

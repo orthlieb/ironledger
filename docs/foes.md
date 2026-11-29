@@ -92,7 +92,7 @@ The Foes area (`apps/web/src/lib/components/v2/FoesArea.svelte`) shows one encou
 - **Header** — the switcher (`Combobox`) lists the encounters, each with its foe's nature glyph and colour, and its **+ New foe…** action opens FoePickerDialog. The gear opens `FoeOptionsDialog` (rename — the encounter's `customName` — and delete).
 - **Core** tab:
   - Pill row: nature → rank → quantity → harm (↑ italic when escalating) → progress (↓ italic when defense active)
-  - **Active** / **Vanquished** status toggle. Vanquishing the last foe still active ends the fight: every character's initiative goes back to None, logged (see [character-sheet.md](character-sheet.md#initiative))
+  - **Active** / **Vanquished** status toggle, logged as `/foe.vanquished++` would be ("Raider — Vanquished / Vanquished: Yes"). Vanquishing the last foe still active ends the fight: every character's initiative goes back to None, logged (see [character-sheet.md](character-sheet.md#initiative))
   - 10-box progress track (`ProgressTrackPanel`); its +/− buttons mark `progressPerHit − currentDefense` ticks and stay enabled by track state alone (defense only changes the step). A ± or a box is logged as `/foe.progress` would log it: "Raider — Progress / Progress: 0 boxes → 2 boxes (+1 mark)"
   - **Escalating Harm** row (− / value / + / cap) when `foeExtraFlag(foeDef, 'yrt', 'escalates')` — tracks `currentHarm`, the foe's `harm` value (`/foe.harm++`), logged "Harm: 1 → 2 (+1)"
   - **Escalating Defense** row (− / value / + / cap) when `foeExtraFlag(foeDef, 'yrt', 'escalatesDefense')` — tracks `currentDefense`, the foe's `defense` value (`/foe.defense++`), logged the same way

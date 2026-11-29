@@ -352,6 +352,9 @@ test.describe('Data persistence across logout / login (v2)', () => {
 		await expect(deceased).toBeVisible({ timeout: 5_000 });
 		await deceased.click();
 		await expect(deceased).toHaveAttribute('aria-checked', 'true');
+		await expect(
+			page.locator('.log-entry', { hasText: 'Deceased Persist NPC — Status' }).first(),
+		).toContainText('Status: Alive → Deceased');
 
 		await page.waitForTimeout(2000);
 		await logout(page);

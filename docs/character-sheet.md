@@ -236,23 +236,22 @@ command does ([change-rules.md](change-rules.md)): `changeValue()` in
 `commands/run.svelte.ts`. The value is held to the same range, its rules
 run, it's saved at once, and every ± is logged as its command would be.
 
-| Control                                       | Logged                                                        | Rules that can follow                                                    |
-| --------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Momentum, health, spirit, supply (±)          | "Kael — Health / Health: 5 → 4 (−1)"                          | supply shared with the party; at a floor, Desperate or Supply: Exhausted |
-| Experience (±)                                | "Experience: 9 → 10 (+1)"                                     | none                                                                     |
-| Bonds, Failures (± or a box)                  | "Bonds: 0 boxes → 1 tick (+1 tick)"                           | none                                                                     |
-| Momentum's reset                              | "Momentum: 6 → 2 (−4)"                                        | none                                                                     |
-| Initiative                                    | "Kael — Initiative / Initiative: None → Me"                   | none                                                                     |
-| A debility                                    | "Kael — Wounded / Wounded: Marked"                            | momentum above its new top brought down to it, logged "(max 9)"          |
-| A character field (Details)                   | "Touched: Prime → Pure"                                       | hidden fields cleared and abilities held, noted on the line; party share |
-| A vow's progress (± or a box), its menace (±) | "Kael — Avenge Bjorn / Progress: 0 boxes → 2 boxes (+1 mark)" | none                                                                     |
-| A vow's Forsake (on its card)                 | no; the rule's "Forsook the iron vow" entry is                | Endure Stress at the vow's rank (an offer)                               |
-| An asset's counter (±, Assets tab)            | "Kael — Ash / Health: 3 → 2 (−1)"; Mana is Kael's             | a companion's health past 0: the rest from momentum (an offer)           |
-| An asset's counter (pips, asset dialog)       | on OK, as a set: "Kael — Ash / Health: 3 → 1"; ✕ discards     | the same                                                                 |
+| Control                                       | Logged                                                              | Rules that can follow                                                    |
+| --------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Momentum, health, spirit, supply (±)          | "Kael — Health / Health: 5 → 4 (−1)"                                | supply shared with the party; at a floor, Desperate or Supply: Exhausted |
+| Experience (±)                                | "Experience: 9 → 10 (+1)"                                           | none                                                                     |
+| Bonds, Failures (± or a box)                  | "Bonds: 0 boxes → 1 tick (+1 tick)"                                 | none                                                                     |
+| Momentum's reset                              | "Momentum: 6 → 2 (−4)"                                              | none                                                                     |
+| Initiative                                    | "Kael — Initiative / Initiative: None → Me"                         | none                                                                     |
+| A debility                                    | "Kael — Wounded / Wounded: Marked"                                  | momentum above its new top brought down to it, logged "(max 9)"          |
+| A character field (Details)                   | "Touched: Prime → Pure"                                             | hidden fields cleared and abilities held, noted on the line; party share |
+| A vow's progress (± or a box), its menace (±) | "Kael — Avenge Bjorn / Progress: 0 boxes → 2 boxes (+1 mark)"       | none                                                                     |
+| A vow's status (on its card)                  | "Status: Active → Fulfilled"; Forsaken, then "Forsook the iron vow" | Forsaken: Endure Stress at the vow's rank (an offer)                     |
+| An asset's counter (±, Assets tab)            | "Kael — Ash / Health: 3 → 2 (−1)"; Mana is Kael's                   | a companion's health past 0: the rest from momentum (an offer)           |
+| An asset's counter (pips, asset dialog)       | on OK, as a set: "Kael — Ash / Health: 3 → 1"; ✕ discards           | the same                                                                 |
 
-A control that isn't logged still logs what follows from it (a quiet change,
-`quiet` on `Planned`). The stats (logged when their draft is applied) and a
-notes field are written to the live character directly. Endure Harm's Apply
+The stats (logged when their draft is applied) and a notes field are written
+to the live character directly. Endure Harm's Apply
 (the Moves dialog) and a burn's momentum reset (the log) make their changes
 the same way; there is no action queue.
 

@@ -531,7 +531,10 @@ test.describe('Characters area (v2)', () => {
 			'aria-checked',
 			'true',
 		);
-		// The forsake wrote a log entry with an Endure Stress link.
+		// The forsake is logged, then its entry with an Endure Stress link.
+		await expect(
+			page.locator('.log-entry', { hasText: 'Status: Active → Forsaken' }).first(),
+		).toBeVisible({ timeout: 3_000 });
 		await expect(
 			page.locator('.entry-body a.cmd-link[data-cmd^="/move endure-stress"]').first(),
 		).toBeVisible({ timeout: 3_000 });
@@ -877,6 +880,16 @@ test.describe('The sheet’s changes go through their rules', () => {
 		await dialog.getByRole('button', { name: 'OK' }).click();
 		await expect(ashEntries.first()).toContainText('Health: 3 → 1');
 		await expect(page.locator(`${CHAR_AREA} .ca-asset-card-tile-val`)).toHaveText('1/3');
+	});
+
+	test('a vow’s status is logged', async ({ page }) => {
+		const entry = page.locator('.log-entry', { hasText: 'Kael — Avenge Bjorn' }).first();
+		await switchCharTab(page, 'Vows');
+		const vow = page.locator(`${CHAR_AREA} .vow-card`).first();
+		await vow.getByRole('radio', { name: 'Mark fulfilled' }).click();
+		await expect(entry).toContainText('Status: Active → Fulfilled');
+		await vow.getByRole('radio', { name: 'Mark active' }).click();
+		await expect(entry).toContainText('Status: Fulfilled → Active');
 	});
 
 	test('a vow’s progress and an asset’s counter: logged too', async ({ page }) => {

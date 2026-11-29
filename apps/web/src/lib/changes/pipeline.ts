@@ -28,10 +28,6 @@ export interface Planned {
 	wanted?: number;
 	title: string;
 	line: string;
-	/** Its own line isn't logged, unless a rule notes something on it: a
-	 *  control on screen that never logged its value (the sheet's ±). What
-	 *  follows from it is. */
-	quiet?: boolean;
 }
 
 /** A change, written: what the rules see. */
@@ -144,8 +140,7 @@ function write<Ctx>(p: Planned, rule: string | undefined, run: Run<Ctx>, depth: 
 		.map((r) => ({ id: r.id, ...(r.apply(change, run.ctx) ?? {}) }));
 
 	const notes = results.flatMap((r) => r.notes ?? []);
-	if (!p.quiet || notes.length)
-		io.log(p.title, notes.length ? after(p.line, `; ${notes.join('; ')}`) : p.line);
+	io.log(p.title, notes.length ? after(p.line, `; ${notes.join('; ')}`) : p.line);
 
 	const party: Record<string, string> = Object.assign({}, ...results.map((r) => r.party ?? {}));
 	if (p.spec.party) {

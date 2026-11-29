@@ -3,7 +3,7 @@
 // on screen)
 //
 // A control's change (a ±, the sheet's, the Foes area's, an expedition's,
-// the Moves dialog's, a burn's momentum reset) worked out as the command
+// an NPC's, the Moves dialog's, a burn's momentum reset) worked out as the command
 // would: its owner found by id among the stores', its value by key, then the
 // command's operators, so it's held to the same range and logged with the
 // same line. Pure: commands/run.svelte.ts hands it the stores and makes the
@@ -15,6 +15,7 @@ import type {
 	CharacterOwner,
 	ExpeditionOwner,
 	FoeOwner,
+	NpcOwner,
 	Owner,
 	ValueSpec,
 } from '#lib/commands/values.js';
@@ -31,7 +32,8 @@ export type OwnerRef =
 	| { kind: 'expedition'; id: string }
 	| { kind: 'vow'; charId: string; id: string }
 	/** An asset of a character's, by its id (`companion/hawk`). */
-	| { kind: 'asset'; charId: string; id: string };
+	| { kind: 'asset'; charId: string; id: string }
+	| { kind: 'npc'; id: string };
 
 /** A control's change: to a value, or by an amount (a track's in ticks). */
 export type ScreenChange = { to: Value } | { by: number };
@@ -41,6 +43,7 @@ export interface Stores {
 	characters: CharacterOwner[];
 	foes: FoeOwner[];
 	expeditions: ExpeditionOwner[];
+	npcs: NpcOwner[];
 	cat: Catalogue;
 }
 
@@ -53,6 +56,8 @@ export function findOwner(ref: OwnerRef, s: Stores): Owner | undefined {
 			return s.foes.find((f) => f.id === ref.id);
 		case 'expedition':
 			return s.expeditions.find((e) => e.id === ref.id);
+		case 'npc':
+			return s.npcs.find((n) => n.id === ref.id);
 		case 'vow': {
 			const ch = s.characters.find((c) => c.id === ref.charId);
 			return ch && vowOwners(ch).find((v) => v.id === ref.id);
@@ -80,14 +85,12 @@ export function amountText(spec: ValueSpec, n: number): string {
  * commands can't change (`writable: false`) a control can. Null when there's
  * nothing to change: no such owner or value, a change by 0, a value already
  * so, or one the value can't take (warned: a control asked for what its
- * value can't hold, a count say). `quiet`: its own line isn't logged (a
- * choice a control shows itself, a foe's Status).
+ * value can't hold, a count say).
  */
 export function planScreenChange(
 	ref: OwnerRef,
 	key: string,
 	change: ScreenChange,
-	{ quiet = false }: { quiet?: boolean },
 	s: Stores,
 ): Planned | null {
 	const owner = findOwner(ref, s);
@@ -113,6 +116,5 @@ export function planScreenChange(
 		wanted: r.wanted,
 		title: logTitle(owner, spec),
 		line: r.line,
-		quiet,
 	};
 }

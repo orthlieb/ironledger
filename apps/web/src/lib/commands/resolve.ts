@@ -37,6 +37,7 @@ import {
 	type CharacterOwner,
 	type ExpeditionOwner,
 	type FoeOwner,
+	type NamedOwner,
 	type Owner,
 	type OwnerKind,
 	type ValueSpec,
@@ -245,7 +246,7 @@ export function companionOwners(ch: CharacterOwner, cat: Catalogue): AssetOwner[
 
 /** Everything a typed name can stand for, in list order: characters, foes,
  *  expeditions, and the active character's vows and assets. */
-export function namedOwners(w: World): Owner[] {
+export function namedOwners(w: World): NamedOwner[] {
 	const ch = activeCharacter(w);
 	return [
 		...w.characters,
@@ -274,6 +275,7 @@ const NOUN: Record<OwnerKind, string> = {
 	scene: 'a scene',
 	vow: 'a vow',
 	asset: 'an asset',
+	npc: 'an NPC',
 };
 
 /** The owners of one kind, in their list's order: what `#n` counts in. */
@@ -285,6 +287,8 @@ function kindList(w: World, kind: QualifierKind): Owner[] {
  *  if needed; then `kind:Name`; then `kind:Name#n`. `valueKey` narrows
  *  the field as resolution does (only owners with that value count). */
 export function ownerRef(o: Owner, w: World, valueKey?: string): string {
+	// Commands don't name NPCs: just its name.
+	if (o.kind === 'npc') return quoteName(o.name);
 	const name = o.kind === 'asset' ? o.given || o.name : o.name;
 	const keyword = isReserved(name, w);
 	const plain = quoteName(name, keyword);

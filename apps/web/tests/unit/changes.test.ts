@@ -137,35 +137,6 @@ describe('applyChange: the log line', () => {
 		applyChange({ ...planned(kael, 'health', 3), line: 'Health: 3' }, rules, null, s.io);
 		expect(s.log[0]!.html).toBe('Health: 3; hurt');
 	});
-
-	it('quiet: its own line isn’t logged, what follows from it is', () => {
-		const kael = char('Kael', { momentum: 5 });
-		const s = stores([kael]);
-		const rules: Rule<null>[] = [
-			{
-				id: 'a',
-				keys: ['wounded'],
-				apply: () => ({
-					entries: [{ title: 'Offer', html: '' }],
-					then: [follow(kael, 'momentum', 4)],
-				}),
-			},
-		];
-		applyChange({ ...planned(kael, 'wounded', 1), quiet: true }, rules, null, s.io);
-		expect(s.log.map((e) => e.title)).toEqual(['Offer', 'Kael — Momentum']);
-		expect(kael.data.wounded).toBe(true);
-		expect(s.saved).toEqual(['Kael', 'Kael']);
-	});
-
-	it('quiet, with a rule’s note on its line: the line is logged', () => {
-		const kael = char('Kael', { health: 5 });
-		const s = stores([kael]);
-		const rules: Rule<null>[] = [{ id: 'note', apply: () => ({ notes: ['hurt'] }) }];
-		applyChange({ ...planned(kael, 'health', 3), quiet: true }, rules, null, s.io);
-		expect(s.log).toEqual([
-			{ title: 'Kael — Health', html: '<div>Health: 5 → <strong>3</strong>; hurt</div>' },
-		]);
-	});
 });
 
 // ---------------------------------------------------------------------------

@@ -14,6 +14,7 @@ import {
 	type CharacterOwner,
 	type ExpeditionOwner,
 	type FoeOwner,
+	type NpcOwner,
 	type Owner,
 	type VowOwner,
 } from '../../src/lib/commands/values.js';
@@ -145,6 +146,16 @@ export function scene(id: string, over: Partial<Scene> = {}): ExpeditionOwner {
 		...over,
 	};
 	return { kind: 'scene', id, name: id, exp };
+}
+
+/** An NPC, alive. */
+export function npc(id: string): NpcOwner {
+	return {
+		kind: 'npc',
+		id,
+		name: id,
+		npc: { id, name: id, role: '', goal: '', descriptor: '', notes: '' } as NpcOwner['npc'],
+	};
 }
 
 /** A vow of a character's, added to its vows. */

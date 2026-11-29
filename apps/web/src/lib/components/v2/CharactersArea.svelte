@@ -515,13 +515,12 @@
 		if (!activeData) return;
 		activeData.vows = (activeData.vows ?? []).filter((v) => v.id !== id);
 	}
-	/** Forsaking a vow, through the change pipeline: its rule logs it with a
-	 *  link to Endure Stress at the vow's rank. The status itself isn't
-	 *  logged, as it never was. */
+	/** Forsaking a vow, through the change pipeline: logged as
+	 *  `/vow.status=forsaken` would be, then its rule's entry with a link to
+	 *  Endure Stress at the vow's rank. */
 	function forsakeVow(vow: Vow) {
 		if (!activeChar) return;
-		const ref = { kind: 'vow', charId: activeChar.id, id: vow.id } as const;
-		changeValue(ref, 'status', { to: 'forsaken' }, { quiet: true });
+		changeValue({ kind: 'vow', charId: activeChar.id, id: vow.id }, 'status', { to: 'forsaken' });
 	}
 
 	// ── New-character dialog ──────────────────────────────────────────────

@@ -233,12 +233,15 @@ test.describe('Expeditions area (v2)', () => {
 		await markComplete.click();
 		await expect(markComplete).toHaveAttribute('aria-checked', 'true');
 		await expect(locked).toHaveAttribute('inert', '');
+		// Logged as /journey.complete++ would be.
+		await expect(page.locator('.log-entry', { hasText: 'Complete: Yes' }).first()).toBeVisible();
 		expect(await page.locator(`${EXP_AREA} .ea-tab[disabled]`).count()).toBeGreaterThan(0);
 
 		// The status radio itself is still clickable → reactivate → fields re-enable.
 		await markActive.click();
 		await expect(markActive).toHaveAttribute('aria-checked', 'true');
 		expect(await locked.getAttribute('inert')).toBeNull();
+		await expect(page.locator('.log-entry', { hasText: 'Complete: No' }).first()).toBeVisible();
 		expect(await page.locator(`${EXP_AREA} .ea-tab[disabled]`).count()).toBe(0);
 
 		// Let the active state persist (1.5 s auto-save debounce) so this test

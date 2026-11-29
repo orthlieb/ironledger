@@ -15,7 +15,14 @@ import type { Plan, World, MoveRef, OracleRef } from './resolve.js';
 import { companionOwners, logTitle, ownerLabel, plan as planCommand } from './resolve.js';
 import type { CompanionHealth } from '#lib/moveRoll.js';
 import { bindCommandLinks, type LinkBinding } from './links.js';
-import type { Catalogue, CharacterOwner, ExpeditionOwner, FoeOwner, Owner } from './values.js';
+import type {
+	Catalogue,
+	CharacterOwner,
+	ExpeditionOwner,
+	FoeOwner,
+	NpcOwner,
+	Owner,
+} from './values.js';
 import { findValue } from './values.js';
 import type { CharacterFull } from '#lib/api.js';
 import {
@@ -29,6 +36,7 @@ import { applyChange, characterOf, type ChangeIO } from '#lib/changes/pipeline.j
 import { planScreenChange, type OwnerRef, type ScreenChange } from '#lib/changes/screen.js';
 import { CORE_RULES, type RuleContext } from '#lib/changes/rules.js';
 import { getExpeditions, persistExpeditionsNow } from '#lib/expeditionStore.svelte.js';
+import { getNpcs, persistNpcsNow } from '#lib/npcStore.svelte.js';
 import {
 	getActiveCharacterId,
 	getActiveExpeditionId,
@@ -50,7 +58,7 @@ import { appendLog, sessionLog } from '#lib/log.svelte.js';
 import { renderNote, escHtml } from '#lib/markdown.js';
 import { rollDie, animateDice, type DiceSpec } from '#lib/dice.js';
 import { getEndId, getStartId, hasSection, setEnd, setStart } from '#lib/sectionStore.svelte.js';
-import type { CharacterData, Expedition, FoeEncounter } from '#lib/types.js';
+import type { CharacterData, Expedition, FoeEncounter, Npc } from '#lib/types.js';
 
 // ---------------------------------------------------------------------------
 // The world, from the stores
@@ -154,6 +162,11 @@ function expeditionOwner(exp: Expedition): ExpeditionOwner {
 	return { kind: exp.type, id: exp.id, name: exp.name?.trim() || `New ${exp.type}`, exp };
 }
 
+/** A stored NPC as an owner (a change on screen; commands don't name NPCs). */
+function npcOwner(npc: Npc): NpcOwner {
+	return { kind: 'npc', id: npc.id, name: npc.name?.trim() || 'Unnamed NPC', npc };
+}
+
 /** Everything a command resolves against, read from the stores. Call it in
  *  a reactive context to follow them. A link's binding stands in for what's
  *  active: the entry's character, foe and expedition, the vow or companion
@@ -235,6 +248,8 @@ function save(owner: Owner): void {
 	const ch = characterOf(owner);
 	if (ch) flushCharacterToApi(ch.id);
 	else if (owner.kind === 'foe') void flushEncountersToApi();
+	else if (owner.kind === 'npc')
+		persistNpcsNow().catch((err) => console.error('[commands] NPC save failed', err));
 	else
 		persistExpeditionsNow().catch((err) => console.error('[commands] expedition save failed', err));
 }
@@ -306,23 +321,19 @@ function runChange(p: Extract<Plan, { kind: 'change' }>, quiet = false): RunResu
 export type { OwnerRef, ScreenChange } from '#lib/changes/screen.js';
 
 /**
- * Change one value from a control on screen (a ±, the sheet, the Foes area,
- * an expedition, the Moves dialog, a burn's momentum reset), as the command
- * would: held to its range, logged as the command logs it, and through the
- * change pipeline, rules and all (#lib/changes/screen.ts,
- * docs/change-rules.md). `quiet`: its own line isn't logged (a foe's
- * Status), but what follows from it is. False when nothing changed.
+ * Change one value from a control on screen (a ±, a status, the sheet, the
+ * Foes area, an expedition, an NPC, the Moves dialog, a burn's momentum
+ * reset), as the command would: held to its range, logged as the command
+ * logs it, and through the change pipeline, rules and all
+ * (#lib/changes/screen.ts, docs/change-rules.md). False when nothing
+ * changed.
  */
-export function changeValue(
-	ref: OwnerRef,
-	key: string,
-	change: ScreenChange,
-	opts: { quiet?: boolean } = {},
-): boolean {
-	const p = planScreenChange(ref, key, change, opts, {
+export function changeValue(ref: OwnerRef, key: string, change: ScreenChange): boolean {
+	const p = planScreenChange(ref, key, change, {
 		characters: getCharacters().map(characterOwner),
 		foes: getEncounters().map(foeOwner),
 		expeditions: getExpeditions().map(expeditionOwner),
+		npcs: getNpcs().map(npcOwner),
 		cat: liveCatalogue(),
 	});
 	if (!p) return false;

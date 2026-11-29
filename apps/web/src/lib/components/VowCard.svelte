@@ -61,6 +61,8 @@
 	// Remember the pre-forsake state so cancelling the warning dialog reverts it.
 	let prevStatus = $state<VowStatus>('active');
 
+	/** Active or Fulfilled: through the change pipeline, logged ("Status:
+	 *  Active → Fulfilled"). Forsaken asks first; the parent makes it. */
 	function onStatusChange(next: VowStatus) {
 		if (next === 'forsaken') {
 			// Commit optimistically so the radio stays controlled, then confirm.
@@ -69,7 +71,7 @@
 			forsakeDialogRef?.open();
 			return;
 		}
-		vow.status = next;
+		changeValue({ kind: 'vow', charId, id: vow.id }, 'status', { to: next });
 	}
 	function confirmForsake() {
 		// Back to what it was, so the parent's change sees it change.

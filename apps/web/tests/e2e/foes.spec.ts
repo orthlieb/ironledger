@@ -383,6 +383,12 @@ test.describe('A foe’s ±', () => {
 		);
 	});
 
+	test('the Status is logged as /foe.vanquished++ would be', async ({ page }) => {
+		await open(page);
+		await page.locator(`${FOE_AREA} [role="radio"][aria-label="Mark vanquished"]`).click();
+		await expect(entry(page, 'Raider — Vanquished')).toContainText('Vanquished: Yes');
+	});
+
 	test('a YRT foe’s escalating harm is logged', async ({ page }) => {
 		const tok = await getTestToken();
 		await resetFoes();

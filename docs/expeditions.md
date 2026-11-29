@@ -68,7 +68,7 @@ Notes fields are click-to-edit **markdown** (`MarkdownNotes`, rendered by `rende
 
 ### Journey
 
-- **Core** — type and difficulty pills (difficulty is chosen in the New Journey dialog), the Active / Complete status toggle, the 10-box progress track with +/- buttons (`ProgressTrackPanel`), and the map chips (one per campaign-map marker linked to it)
+- **Core** — type and difficulty pills (difficulty is chosen in the New Journey dialog), the Active / Complete status toggle (logged as `/journey.complete++` would be: "Complete: Yes"), the 10-box progress track with +/- buttons (`ProgressTrackPanel`), and the map chips (one per campaign-map marker linked to it)
 - **Description** — Summary (`shortDescription`, shown on its map marker's card) and Detailed description (`notes`), with the portrait floated right
 
 ### Site

@@ -309,14 +309,14 @@ Portraits are **not** inlined in the entity JSON. `PortraitUploader` uploads the
 
 ## Components
 
-| Component               | File                                                         | Purpose                                                                                                             |
-| ----------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| CommunitiesArea         | `lib/components/v2/CommunitiesArea.svelte`                   | The Connections area: switcher, New dialogs, the tabs, every write and save                                         |
-| PlaceCore               | `lib/components/v2/connections/PlaceCore.svelte`             | A settlement's or landmark's Core tab: region (inherited when nested), Lodestar fields, trouble roll, Contains, Map |
-| NpcCore                 | `lib/components/v2/connections/NpcCore.svelte`               | An NPC's Core tab: status, the character oracles' fields, relationship, location                                    |
-| WithinField             | `lib/components/v2/connections/WithinField.svelte`           | The Within picker both Core tabs show, with its jump to the container                                               |
-| ConnectionDescription   | `lib/components/v2/connections/ConnectionDescription.svelte` | The Description (Background for an NPC) tab: summary, portrait, description                                         |
-| ConnectionOptionsDialog | `lib/components/ConnectionOptionsDialog.svelte`              | Rename and delete an entry                                                                                          |
+| Component               | File                                                         | Purpose                                                                                                                                  |
+| ----------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| CommunitiesArea         | `lib/components/v2/CommunitiesArea.svelte`                   | The Connections area: switcher, New dialogs, the tabs, every write and save                                                              |
+| PlaceCore               | `lib/components/v2/connections/PlaceCore.svelte`             | A settlement's or landmark's Core tab: region (inherited when nested), Lodestar fields, trouble roll, Contains, Map                      |
+| NpcCore                 | `lib/components/v2/connections/NpcCore.svelte`               | An NPC's Core tab: status (logged: "Torvald — Status / Status: Alive → Deceased"), the character oracles' fields, relationship, location |
+| WithinField             | `lib/components/v2/connections/WithinField.svelte`           | The Within picker both Core tabs show, with its jump to the container                                                                    |
+| ConnectionDescription   | `lib/components/v2/connections/ConnectionDescription.svelte` | The Description (Background for an NPC) tab: summary, portrait, description                                                              |
+| ConnectionOptionsDialog | `lib/components/ConnectionOptionsDialog.svelte`              | Rename and delete an entry                                                                                                               |
 
 ## Stores
 

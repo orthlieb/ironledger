@@ -10,9 +10,9 @@
 	 *   - Map, a chip per marker that points at it (journeys and sites).
 	 *
 	 * `onupdate` patches the expedition (ExpeditionsArea saves it). The
-	 * progress track and a scene's countdown go through the change pipeline
-	 * instead, and are logged as the command's ("Progress: 1 box → 2 boxes
-	 * (+1 mark)").
+	 * status, the progress track and a scene's countdown go through the
+	 * change pipeline instead, and are logged as the command's ("Complete:
+	 * Yes", "Progress: 1 box → 2 boxes (+1 mark)").
 	 */
 	import MarkdownNotes from '#lib/components/MarkdownNotes.svelte';
 	import ProgressTrackPanel from '#lib/components/ProgressTrackPanel.svelte';
@@ -87,7 +87,10 @@
 		ariaLabel="Expedition status"
 		labels="always"
 		value={exp.complete ? 'complete' : 'active'}
-		onchange={(v) => onupdate({ complete: v === 'complete' })}
+		onchange={(v) =>
+			changeValue({ kind: 'expedition', id: exp.id }, 'complete', {
+				to: v === 'complete' ? 1 : 0,
+			})}
 		options={[
 			{ value: 'active', icon: locationSvg, text: 'Active', label: 'Mark active', tone: 'warn' },
 			{ value: 'complete', icon: checkSvg, text: 'Complete', label: 'Mark complete', tone: 'go' },

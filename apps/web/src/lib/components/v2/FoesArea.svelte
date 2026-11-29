@@ -161,17 +161,13 @@
 		return () => _save.flush();
 	});
 
-	/** The Status: through the change pipeline, so vanquishing the last foe
-	 *  in the fight ends it, and initiative with it (the `fight-ends` rule).
-	 *  Not logged itself, as it never was. */
+	/** The Status: through the change pipeline, logged as
+	 *  `/foe.vanquished++` would be ("Vanquished: Yes"), so vanquishing the
+	 *  last foe in the fight ends it, and initiative with it (the
+	 *  `fight-ends` rule). */
 	function setVanquished(vanquished: boolean) {
 		if (!activeEnc) return;
-		changeValue(
-			{ kind: 'foe', id: activeEnc.id },
-			'vanquished',
-			{ to: vanquished ? 1 : 0 },
-			{ quiet: true },
-		);
+		changeValue({ kind: 'foe', id: activeEnc.id }, 'vanquished', { to: vanquished ? 1 : 0 });
 	}
 
 	async function confirmDeleteFoe() {
