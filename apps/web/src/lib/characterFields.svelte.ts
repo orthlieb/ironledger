@@ -12,7 +12,12 @@
 // =============================================================================
 
 import type { CharacterFieldDef, ExtensionInfo } from '#lib/types.js';
-import { getExtensions, isSourceEnabled, resolveOracleKey } from '#lib/expansionStore.svelte.js';
+import {
+	getExtensions,
+	isSourceEnabled,
+	oracleKeysFor,
+	resolveOracleKey,
+} from '#lib/expansionStore.svelte.js';
 import { getOracles } from '#lib/oracleStore.svelte.js';
 import {
 	clearHiddenFields,
@@ -49,7 +54,7 @@ function sheetFields(e: ExtensionInfo): CharacterFieldDef[] {
 export function allCharacterFields(): ResolvedField[] {
 	const oracles = getOracles();
 	return getExtensions().flatMap((e) =>
-		sheetFields(e).map((f) => resolveField(f, e.id, oracles, resolveOracleKey)),
+		sheetFields(e).map((f) => resolveField(f, e.id, oracles, resolveOracleKey, oracleKeysFor)),
 	);
 }
 
@@ -73,7 +78,9 @@ export function characterFieldGroups(): FieldGroup[] {
 		.map((e) => ({
 			source: e.id,
 			heading: e.fieldsHeading === false ? null : (e.fieldsHeading ?? e.name),
-			fields: sheetFields(e).map((f) => resolveField(f, e.id, oracles, resolveOracleKey)),
+			fields: sheetFields(e).map((f) =>
+				resolveField(f, e.id, oracles, resolveOracleKey, oracleKeysFor),
+			),
 		}));
 }
 

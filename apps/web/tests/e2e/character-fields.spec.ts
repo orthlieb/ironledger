@@ -11,6 +11,8 @@
  * higher. Older characters get their values from the Touched asset and the
  * background New Character wrote. Import tidies the values and moves an older
  * export's into them, on Replace too, and the Markdown export lists them.
+ * Switching YRT off hides its fields and clears none of them: Region of
+ * origin still reads its YRT region, and they come back as they were.
  */
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
@@ -23,6 +25,7 @@ import {
 	setExpansions,
 } from './helpers/reset';
 import { settleHome, selectCharacterByName, createCharacter } from './helpers/home';
+import { openSettings } from './helpers/settings';
 
 const CHAR_AREA = '.home-area--characters';
 const field = (page: Page, id: string) => page.locator(`[data-tour="char-field-${id}"]`);
@@ -239,6 +242,49 @@ test('Sheet: Animal hides for a Pure character, and a change is logged', async (
 	// Saved so: still empty after a reload.
 	await openSheet(page, 'Pura');
 	await expect(field(page, 'touchedAnimal').locator('input')).toHaveValue('');
+});
+
+test('Switching YRT off hides its fields and clears nothing: they come back as they were', async ({
+	page,
+}) => {
+	await seedCharacter('Vexa', undefined, {
+		fields: { origin: 'oray-hills', religion: 'puritan', touched: 'prime', touchedAnimal: 'Lynx' },
+	});
+	await openSheet(page, 'Vexa');
+	await expect(field(page, 'religion').locator('.bui-select-trigger')).toHaveText('Puritan');
+
+	/** YRT on or off in Settings → Expansions, saved to the account. */
+	const yrt = async (state: 'On' | 'Off') => {
+		await openSettings(page, 'Expansions');
+		await Promise.all([
+			page.waitForResponse(
+				(r) => r.url().includes('/api/session/extensions') && r.request().method() === 'PATCH',
+			),
+			page
+				.locator('.sd-row', { has: page.locator('.sd-label', { hasText: /^YRT$/i }) })
+				.locator('.sd-seg-btn', { hasText: new RegExp(`^${state}$`, 'i') })
+				.click(),
+		]);
+		await page.keyboard.press('Escape');
+	};
+
+	// Off: Religion, Touched and Animal hide. Region of origin is the core
+	// rules', but its value is one of YRT's regions: it still reads so.
+	await yrt('Off');
+	for (const id of ['religion', 'touched', 'touchedAnimal'])
+		await expect(field(page, id)).toHaveCount(0);
+	await expect(field(page, 'origin').locator('.bui-select-trigger')).toHaveText('Oray Hills');
+	// And on a fresh load with YRT off.
+	await openSheet(page, 'Vexa');
+	await expect(field(page, 'origin').locator('.bui-select-trigger')).toHaveText('Oray Hills');
+	await expect(field(page, 'religion')).toHaveCount(0);
+
+	// On again: every value as it was.
+	await yrt('On');
+	await expect(field(page, 'religion').locator('.bui-select-trigger')).toHaveText('Puritan');
+	await expect(field(page, 'touched').locator('.bui-select-trigger')).toHaveText('Prime');
+	await expect(field(page, 'touchedAnimal').locator('input')).toHaveValue('Lynx');
+	await expect(field(page, 'origin').locator('.bui-select-trigger')).toHaveText('Oray Hills');
 });
 
 test('Sheet: an Animal kept while Pure is cleared as Touched comes back', async ({ page }) => {

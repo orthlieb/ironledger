@@ -50,8 +50,14 @@ oracle: Barrier Islands, Ragged Coast, The Hinterlands and so on. YRT already
 supersedes that oracle (`"supersedesOracles": { "region": "yrtRegion" }`),
 and a field's options and rolls both go through supersession, so with YRT on
 the same field lists and rolls YRT's 25 regions. Turning YRT on or off
-changes the list; a character whose stored region isn't in it shows the
-stored id until a region is picked again.
+changes the list, and clears nothing: a character's region from the other
+list is kept, and still reads by its label ("Oray Hills" with YRT off), on
+the sheet, in logs and in the Markdown export, until another is picked. A
+field keeps the options of its lists not in use now as `otherOptions`
+(`resolveField`, with `oracleKeysFor` naming every oracle that can stand for
+its own); the sheet's dropdown shows the kept value at the top of its list.
+YRT's own fields (Religion, Touched, Animal) hide while YRT is off, their
+values kept, and come back as they were.
 
 YRT adds three more:
 

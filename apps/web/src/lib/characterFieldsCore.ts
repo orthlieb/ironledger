@@ -25,6 +25,10 @@ export interface FieldOption {
 export interface ResolvedField extends CharacterFieldDef {
 	source: string;
 	options: FieldOption[];
+	/** The options it would have from its other lists, those not in use now:
+	 *  with YRT off, Region of origin's YRT regions. A value picked from one
+	 *  is kept, and still shows by its label. */
+	otherOptions?: FieldOption[];
 }
 
 type Values = Record<string, string> | undefined;
@@ -74,14 +78,25 @@ export function fieldOptions(
 		.filter((o) => o.id);
 }
 
-/** Resolve a declaration against the loaded oracles. */
+/** Resolve a declaration against the loaded oracles. `listKeys`: every
+ *  oracle that can supply an `optionsFrom` oracle's options, whichever packs
+ *  are on (the key, and what each pack supersedes it with); those not in use
+ *  now give `otherOptions`. */
 export function resolveField(
 	def: CharacterFieldDef,
 	source: string,
 	oracles: OracleFile[],
 	resolveKey: (key: string) => string = (k) => k,
+	listKeys: (key: string) => string[] = (k) => [k],
 ): ResolvedField {
-	return { ...def, source, options: fieldOptions(def, oracles, resolveKey) };
+	const field: ResolvedField = { ...def, source, options: fieldOptions(def, oracles, resolveKey) };
+	const from = def.options ? undefined : def.optionsFrom;
+	if (!from || !isChoice(def)) return field;
+	const inUse = resolveKey(from.oracle);
+	const otherOptions = listKeys(from.oracle)
+		.filter((k) => k !== inUse)
+		.flatMap((k) => fieldOptions(def, oracles, () => k));
+	return otherOptions.length ? { ...field, otherOptions } : field;
 }
 
 /** The character's value for a field: what's stored, else the default. */
@@ -117,7 +132,12 @@ export function fieldNumber(field: ResolvedField, value: string): number {
  *  id when no option matches, a renamed oracle row), a count, on or off, or
  *  the text itself. */
 export function valueLabel(field: ResolvedField, value: string): string {
-	if (isChoice(field)) return field.options.find((o) => o.id === value)?.label ?? value;
+	if (isChoice(field))
+		return (
+			field.options.find((o) => o.id === value)?.label ??
+			field.otherOptions?.find((o) => o.id === value)?.label ??
+			value
+		);
 	if (field.type === 'counter') return String(counterValue(field, value));
 	if (field.type === 'switch') return value === '1' ? 'on' : 'off';
 	return value;

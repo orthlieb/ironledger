@@ -86,6 +86,23 @@ describe('field declarations', () => {
 		).toBe('barrier-islands');
 	});
 
+	it('keeps a value from a list not in use now, by its label: YRT’s region with YRT off', () => {
+		// Both region lists can supply origin's options (oracleKeysFor).
+		const keys = (k: string) => (k === 'region' ? ['region', 'yrtRegion'] : [k]);
+		const off = resolveField(declared('base')[0]!, 'base', oracles, (k) => k, keys);
+		expect(off.options.map((o) => o.id)).not.toContain('oray-hills');
+		expect(valueLabel(off, 'oray-hills')).toBe('Oray Hills');
+		expect(optionIndex(off, 'oray-hills')).toBe(-1);
+		// With YRT on, an Ironlands region the same way.
+		const on = resolveField(declared('base')[0]!, 'base', oracles, yrtOn, keys);
+		expect(valueLabel(on, 'barrier-islands')).toBe('Barrier Islands');
+		expect(valueLabel(on, 'oray-hills')).toBe('Oray Hills');
+		// A value from no list is shown as it's stored.
+		expect(valueLabel(off, 'atlantis')).toBe('atlantis');
+		// A field with one list keeps no others.
+		expect(resolveField(declared('base')[0]!, 'base', oracles).otherOptions).toBeUndefined();
+	});
+
 	it("builds origin (YRT's regions, through the supersession) and religion options", () => {
 		expect(field('origin').options).toHaveLength(25);
 		expect(field('origin').options[0]).toMatchObject({ id: 'piscis', label: 'Piscis' });
