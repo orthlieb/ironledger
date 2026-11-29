@@ -131,6 +131,23 @@ test.describe('A content pack’s rules', () => {
 			timeout: 8_000,
 		});
 		await expect(page.locator('.log-entry', { hasText: 'Tomb Walker — Defense' })).toHaveCount(2);
+
+		// At its cap (Dangerous: 7) a miss leaves it, and logs nothing.
+		await page.keyboard.press('Escape');
+		await bar.fill('/foe.defense=7');
+		await bar.press('Enter');
+		await expect(page.locator('.cb-status')).toHaveText('Tomb Walker: Defense 2 → 7');
+		await expect(page.locator('.log-entry', { hasText: 'Tomb Walker — Defense' })).toHaveCount(3);
+		const entries = await page.locator('.log-entry').count();
+		await makeCamp([1, 9, 9]);
+		// The roll's entry, and no other.
+		await expect(page.locator('.log-entry')).toHaveCount(entries + 1, { timeout: 8_000 });
+		await expect(page.locator('.log-entry', { hasText: 'Tomb Walker — Defense' })).toHaveCount(3);
+		await expect(
+			foes.locator('.fa-escalate-row', { hasText: 'Defense' }).locator('.fa-harm-val'),
+		).toHaveText('7');
+		await bar.fill('/foe.defense=2');
+		await bar.press('Enter');
 		await page.keyboard.press('Escape');
 
 		// A mark of progress is now 6 ticks, not 8: typed, and on the card.
