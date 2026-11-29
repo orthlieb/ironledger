@@ -45,6 +45,16 @@ test.describe('A content pack’s rules', () => {
 		await loadDice(page);
 		await openHome(page);
 
+		// Its card says it escalates, the rule in a tooltip; it has no defense to.
+		const foes = page.locator('.home-area--foes');
+		const badge = foes.locator('[data-escalation="harm"]');
+		await expect(badge).toHaveText('Escalating harm ↑');
+		await badge.hover();
+		await expect(page.locator('.js-tooltip')).toContainText(
+			'On a miss where the fiction calls for Endure Harm, it rises by 1',
+		);
+		await expect(foes.locator('[data-escalation="defense"]')).toHaveCount(0);
+
 		const bar = page.locator('.cb-input');
 		await bar.fill('/move make-camp');
 		await bar.press('Enter');
@@ -95,13 +105,17 @@ test.describe('A content pack’s rules', () => {
 		}
 		await makeCamp([1, 9, 9]);
 
+		// Its card says it escalates; it has no harm to.
+		const foes = page.locator('.home-area--foes');
+		await expect(foes.locator('[data-escalation="defense"]')).toHaveText('Escalating defense ↓');
+		await expect(foes.locator('[data-escalation="harm"]')).toHaveCount(0);
+
 		// Every miss raises it, by itself: no link to click, the rule's title
 		// as the reason.
 		const raised = page.locator('.log-entry', { hasText: 'Tomb Walker — Defense' }).first();
 		await expect(raised).toContainText('Defense: 0 → 1 (Escalating Defense)', { timeout: 8_000 });
 		// Its harm doesn't escalate: no offer for it.
 		await expect(page.locator('.log-entry', { hasText: 'Escalating Harm' })).toHaveCount(0);
-		const foes = page.locator('.home-area--foes');
 		await expect(
 			foes.locator('.fa-escalate-row', { hasText: 'Defense' }).locator('.fa-harm-val'),
 		).toHaveText('1');

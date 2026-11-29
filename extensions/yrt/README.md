@@ -297,6 +297,7 @@ The Foes area (`FoesArea.svelte`) derives the escalation ceiling from the encoun
 - On a **Strong Hit when Enduring Harm**, the player may narrate shaking the foe loose: the GM decreases `currentHarm` by 1 using the − button.
 - The counter resets to 1 only when the foe is fully removed **and** the contact site treated. Killing the creature while attached does not reset: use the − button to reflect partial treatment.
 - The Harm badge in the pills row shows the current value (`Harm: N ↑`) in italic red while escalation is active, distinguishing it from the static harm badge on non-escalating foes.
+- An **Escalating harm ↑** badge says the foe escalates, its tooltip the rule. It shows on the foe's card, in the foe picker and in the foe roll, where the foe's harm reads `1 ↑`.
 
 ---
 
@@ -356,6 +357,7 @@ Max defense = `progressPerHit − 1`, ensuring ticks per mark never drop below 1
 - To recover, press **−** to decrease `currentDefense` by 1 (minimum 0).
 - Ticks per **Mark Progress** = `progressPerHit − currentDefense` (minimum 1). As defense grows, each progress mark puts in fewer ticks.
 - The pill row shows `Progress: N ↓` in italic blue when `currentDefense > 0`, where N is the current ticks-per-mark value.
+- An **Escalating defense ↓** badge says the foe escalates, its tooltip the rule, on the foe's card, in the foe picker and in the foe roll.
 - Defense resets to 0 when the foe is defeated or the encounter ends.
 
 ---

@@ -32,6 +32,38 @@ export function foeExtraFlag(def: FoeDef | undefined | null, ext: string, key: s
 	return !!foeExtra(def, ext, key);
 }
 
+/** A foe's escalating mechanic (YRT): the badge that names it, and its rule,
+ *  the badge's tooltip. */
+export interface FoeEscalation {
+	kind: 'harm' | 'defense';
+	label: string;
+	rule: string;
+}
+
+/** The escalating mechanics' rules, as the YRT bestiary gives them
+ *  (extensions/yrt/reference-notes/bestiary-intro.md). */
+export const ESCALATION_RULES: Record<FoeEscalation['kind'], string> = {
+	harm:
+		'Escalating harm: its harm starts at 1. On a miss where the fiction calls for Endure Harm, ' +
+		'it rises by 1 (the log offers +1 harm), up to its rank plus one (at most 5). ' +
+		'On a strong hit as you Endure Harm, you may lower it by 1.',
+	defense:
+		'Escalating defense: its armor builds on every miss. Its defense starts at 0 and rises ' +
+		'by 1 on each miss, by itself, up to a mark of progress less one tick. ' +
+		'Each point takes a tick off every mark of progress.',
+};
+
+/** The escalating mechanics a foe has (YRT's `escalates`, `escalatesDefense`),
+ *  harm first. */
+export function foeEscalations(def: FoeDef | undefined | null): FoeEscalation[] {
+	const out: FoeEscalation[] = [];
+	if (foeExtraFlag(def, 'yrt', 'escalates'))
+		out.push({ kind: 'harm', label: 'Escalating harm', rule: ESCALATION_RULES.harm });
+	if (foeExtraFlag(def, 'yrt', 'escalatesDefense'))
+		out.push({ kind: 'defense', label: 'Escalating defense', rule: ESCALATION_RULES.defense });
+	return out;
+}
+
 /** The harm a foe deals (Endure Harm's): its rank's (`rankHarm`), but a YRT
  *  foe whose harm escalates deals its current harm, from 1, as its card's
  *  Harm badge shows. */
@@ -41,4 +73,11 @@ export function foeHarm(
 	rankHarm: number,
 ): number {
 	return foeExtraFlag(def, 'yrt', 'escalates') ? (enc.currentHarm ?? 1) : rankHarm;
+}
+
+/** A foe's harm as a pill shows it before the fight: its rank's, or an
+ *  escalating foe's, from 1, marked ↑ ("1 ↑"). */
+export function harmPill(def: FoeDef | undefined | null, rankHarm: number): string {
+	const harm = foeHarm({}, def, rankHarm);
+	return foeExtraFlag(def, 'yrt', 'escalates') ? `${harm} ↑` : String(harm);
 }

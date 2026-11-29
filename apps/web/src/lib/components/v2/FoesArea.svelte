@@ -41,12 +41,13 @@
 		resolveFoeName,
 	} from '#lib/foeStore.svelte.js';
 	import { foePortraitUrl, UNKNOWN_FOE_PORTRAIT } from '#lib/foePortrait.js';
-	import { foeExtraFlag } from '#lib/foeExtras.js';
+	import { ESCALATION_RULES, foeExtraFlag } from '#lib/foeExtras.js';
 	import { foeIcon } from '#lib/iconRegistry.js';
 	import type { FoeEncounter, FoeDef, FoeQuantity } from '#lib/types.js';
 
 	import ProgressTrackPanel from '#lib/components/ProgressTrackPanel.svelte';
 	import FoePickerDialog from '#lib/components/FoePickerDialog.svelte';
+	import FoeEscalationBadges from '#lib/components/FoeEscalationBadges.svelte';
 	import FoeOptionsDialog from '#lib/components/FoeOptionsDialog.svelte';
 	import Lightbox from '#lib/components/Lightbox.svelte';
 	import iconGearSvg from '#icons/gear-solid.svg?raw';
@@ -404,6 +405,7 @@
 											>Progress: {rankInfo.progressPerHit}</span
 										>
 									{/if}
+									<FoeEscalationBadges def={activeDef} />
 								</div>
 
 								<!-- Status toggle — Active / Vanquished. -->
@@ -448,9 +450,7 @@
 								<!-- Escalating harm -->
 								{#if foeExtraFlag(activeDef, 'yrt', 'escalates')}
 									<div class="fa-escalate-row">
-										<span
-											class="fa-escalate-label"
-											use:tooltip={"This foe's attack increases every time a miss happens in combat."}
+										<span class="fa-escalate-label" use:tooltip={ESCALATION_RULES.harm}
 											>Escalating Harm</span
 										>
 										<div class="fa-escalate-ctrl">
@@ -471,16 +471,14 @@
 											>
 											<span class="fa-harm-cap">/ {harmCap}</span>
 										</div>
-										<span class="fa-escalate-hint">Increase for every miss.</span>
+										<span class="fa-escalate-hint">Up on a miss where you Endure Harm.</span>
 									</div>
 								{/if}
 
 								<!-- Escalating defense -->
 								{#if foeExtraFlag(activeDef, 'yrt', 'escalatesDefense')}
 									<div class="fa-escalate-row">
-										<span
-											class="fa-escalate-label"
-											use:tooltip={"This foe's defence increases every time a miss happens in combat."}
+										<span class="fa-escalate-label" use:tooltip={ESCALATION_RULES.defense}
 											>Escalating Defense</span
 										>
 										<div class="fa-escalate-ctrl">
@@ -499,7 +497,7 @@
 											>
 											<span class="fa-harm-cap">/ {defenseCap}</span>
 										</div>
-										<span class="fa-escalate-hint">Increase for every miss.</span>
+										<span class="fa-escalate-hint">Rises by itself on every miss.</span>
 									</div>
 								{/if}
 							{:else}
