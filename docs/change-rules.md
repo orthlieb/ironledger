@@ -151,6 +151,31 @@ Mute/Amplify and Freshen/Spoil: 2 cantrips left."), and `hidden-fields` on
 the field's line ("unmarked 2 abilities on Varou (dropped Prowl and
 Stalk)").
 
+## Content packs' rules
+
+An extension adds rules in its extension.json (`rules`; the format is in
+[extensions.md → Rules](extensions.md#rules--rules--supersedesrules)), and
+replaces built-in or other packs' ones (`supersedesRules`).
+`#lib/changes/packRules.ts` makes them:
+
+- **Change rules** (`on: "change"`) become the pipeline's rules, after the
+  built-in ones (`withPackRules`): each looks at its `owner`'s values that
+  its `if` names, and acts when a change makes the `if` true that wasn't
+  before (read with the changed value as it was, then as it is).
+- **Roll rules** (`on: "roll"`) run after a roll (`runRollRules` in
+  `commands/run.svelte.ts`, from the Moves dialog's action and progress
+  rolls and a burn's new outcome): their `if` reads the outcome, the move,
+  the roller and `foe.*` (`rollResults`).
+
+Either kind offers (an entry, logged as a rule's entries are) or does: its
+`do` commands are planned against the stores as it's bound
+(`RuleContext.followUps`) and made as follow-ups, through the rules, with
+its title as their reason. `commands/run.svelte.ts`'s `activeRules()` is
+the built-in rules with the enabled packs', in pack order; every place a
+change is made uses it. The build checks a pack's rules, and the cycle
+check (`ruleCycle`, `CORE_RULE_SHAPES` in `@ironledger/shared`) covers the
+built-in rules and every pack's together.
+
 ## Tests
 
 Every condition in the pipeline, the built-in rules and a change on screen

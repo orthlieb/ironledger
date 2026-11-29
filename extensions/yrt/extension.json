@@ -69,5 +69,21 @@
   "infoLink": {
     "label": "YRT",
     "url": "http://yrt.iron-ledger.org"
-  }
+  },
+  "rules": [
+    {
+      "id": "escalating-harm",
+      "on": "roll",
+      "if": "miss & foe.escalates",
+      "title": "Escalating Harm",
+      "offer": "{foe}’s harm escalates on a miss where the fiction calls for Endure Harm: [+1 harm](/foe.harm++)."
+    },
+    {
+      "id": "escalating-defense",
+      "on": "roll",
+      "if": "miss & foe.escalatesDefense",
+      "title": "Escalating Defense",
+      "offer": "{foe}’s armor consolidates on a miss: [+1 defense](/foe.defense++)."
+    }
+  ]
 }

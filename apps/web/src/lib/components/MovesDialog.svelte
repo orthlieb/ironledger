@@ -59,6 +59,7 @@
 		changeValue,
 		companionHealth,
 		runLink,
+		runRollRules,
 		reportCommandResult,
 	} from '#lib/commands/run.svelte.js';
 	import { renderRich } from '#lib/dsl.js';
@@ -558,6 +559,17 @@
 			appendLog(BURN_MOMENTUM_TITLE, bindCommandLinks(burnHtml, burnEntryId), burnEntryId);
 		}
 
+		// The content packs' roll rules (YRT's escalating foes on a miss).
+		runRollRules({
+			moveId: selectedMove.id,
+			kind: 'action',
+			hits1,
+			hits2,
+			match: isMatch,
+			charId: ctx.charId,
+			bind: entryBinding(),
+		});
+
 		rolling = false;
 	}
 
@@ -620,6 +632,15 @@
 		]);
 		if (!eh1 && !eh2) void playMissScream();
 		appendLog(resolveTitle(selectedMove), html, entryId);
+		runRollRules({
+			moveId: selectedMove.id,
+			kind: 'progress',
+			hits1: eh1,
+			hits2: eh2,
+			match: isMatch,
+			charId: ctx?.charId,
+			bind: entryBinding(),
+		});
 
 		rolling = false;
 	}

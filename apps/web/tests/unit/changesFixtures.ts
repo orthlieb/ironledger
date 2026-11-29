@@ -270,5 +270,6 @@ export function context(
 		findField: (id) => fields.find((f) => f.id === id),
 		characters: () => chars,
 		foes: () => foes.map((f) => f.enc),
+		followUps: () => [],
 	};
 }

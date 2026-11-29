@@ -73,7 +73,8 @@ export interface Rule<Ctx> {
 	/** The changes it looks at, by owner kind and value key (absent: any). */
 	owners?: readonly OwnerKind[];
 	keys?: readonly string[];
-	/** The keys its follow-ups write, for the cycle check (ruleCycle). */
+	/** The keys its follow-ups write, for the cycle check (ruleCycle in
+	 *  @ironledger/shared). */
 	writes?: readonly string[];
 	/** What follows from one change. It may tidy the owner's own data in
 	 *  place when the result belongs on the change's line (a hidden field
@@ -210,35 +211,4 @@ function follow<Ctx>(f: FollowUp, rule: string, run: Run<Ctx>, depth: number): v
 function after(line: string, text: string): string {
 	const t = escHtml(text);
 	return line.endsWith('</div>') ? `${line.slice(0, -'</div>'.length)}${t}</div>` : line + t;
-}
-
-/**
- * A cycle among rules' follow-ups, as the rule ids around it, or null. A
- * rule's follow-ups reach every rule that looks at a key it writes (one
- * that looks at any key, too). An offer isn't a follow-up: a cycle through
- * one waits on a person, so it can't spin.
- */
-export function ruleCycle<Ctx>(rules: readonly Rule<Ctx>[]): string[] | null {
-	const next = (r: Rule<Ctx>) =>
-		rules.filter((s) => (r.writes ?? []).some((k) => !s.keys || s.keys.includes(k)));
-	const state = new Map<string, 'open' | 'done'>();
-	const path: string[] = [];
-	const visit = (r: Rule<Ctx>): string[] | null => {
-		if (state.get(r.id) === 'done') return null;
-		if (state.get(r.id) === 'open') return [...path.slice(path.indexOf(r.id)), r.id];
-		state.set(r.id, 'open');
-		path.push(r.id);
-		for (const s of next(r)) {
-			const found = visit(s);
-			if (found) return found;
-		}
-		path.pop();
-		state.set(r.id, 'done');
-		return null;
-	};
-	for (const r of rules) {
-		const found = visit(r);
-		if (found) return found;
-	}
-	return null;
 }

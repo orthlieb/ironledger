@@ -128,6 +128,28 @@ export interface CategoryDef {
   order?: number;
 }
 
+/**
+ * A rule a content pack adds to the change pipeline (docs/extensions.md →
+ * Rules). `on: "change"`: when a value of an `owner` changes and its `if`
+ * goes from false to true. `on: "roll"`: after a roll whose `if` holds (it
+ * reads the outcome, the move, the roller's values and `foe.*`). It either
+ * offers (`offer`: a log entry, markdown with command links, the default)
+ * or does (`do`: value commands made at once, through the rules).
+ */
+export interface PackRuleDef {
+  /** Unique in its pack, kebab-case; known as `<pack>/<id>`. */
+  id: string;
+  on: 'change' | 'roll';
+  /** A change rule's owner: whose values its `if` reads. */
+  owner?: 'character' | 'foe' | 'journey' | 'site' | 'scene' | 'vow' | 'asset';
+  if: string;
+  /** The offer's log title, and a `do` change's reason; the pack's name if
+   *  left out. `{character}`, `{foe}` and `{name}` (the owner's) fill in. */
+  title?: string;
+  offer?: string;
+  do?: string[];
+}
+
 /** Public metadata for one registered extension (served at /catalogue/extensions). */
 export interface ExtensionInfo {
   id: string;
@@ -169,6 +191,12 @@ export interface ExtensionInfo {
   /** The heading over its party and character fields on the sheet: left
    *  out, the extension's `name`; text, that text; `false`, no heading. */
   fieldsHeading?: string | false;
+  /** Rules it adds to the change pipeline, in the order they run (after
+   *  the built-in ones and earlier packs'). Checked by gen-extensions-manifest. */
+  rules?: PackRuleDef[];
+  /** Rules it replaces while on, by id: a built-in one's (`fight-ends`) or
+   *  another pack's (`yrt/escalating-harm`). */
+  supersedesRules?: string[];
 }
 
 /** One choice of a dropdown or radio character field. */
@@ -419,3 +447,4 @@ export interface SystemStatus {
 // the build-time content checker can import it from source.
 export * from './condition.js';
 export * from './command.js';
+export * from './rules.js';

@@ -32,7 +32,13 @@ import {
 	setPartySupply,
 } from '#lib/characterStore.svelte.js';
 import { getEncounters, flushEncountersToApi } from '#lib/encounterStore.svelte.js';
-import { applyChange, applyFollowUps, characterOf, type ChangeIO } from '#lib/changes/pipeline.js';
+import {
+	applyChange,
+	applyFollowUps,
+	characterOf,
+	type ChangeIO,
+	type FollowUp,
+} from '#lib/changes/pipeline.js';
 import { planScreenChange, type OwnerRef, type ScreenChange } from '#lib/changes/screen.js';
 import {
 	CORE_RULES,
@@ -40,6 +46,12 @@ import {
 	fightEndFollowUps,
 	type RuleContext,
 } from '#lib/changes/rules.js';
+import {
+	rollResults,
+	withPackRules,
+	type PackRules,
+	type PackRuleSource,
+} from '#lib/changes/packRules.js';
 import { getExpeditions, persistExpeditionsNow } from '#lib/expeditionStore.svelte.js';
 import { getNpcs, persistNpcsNow } from '#lib/npcStore.svelte.js';
 import {
@@ -283,7 +295,40 @@ function ruleContext(): RuleContext {
 		findField: findCharacterField,
 		characters: () => getCharacters().map(characterOwner),
 		foes: getEncounters,
+		followUps: commandFollowUps,
 	};
+}
+
+/** A pack rule's `do` command as the changes it makes, planned against the
+ *  stores as it's bound (`/foe.harm++` on the rule's foe). A value already
+ *  so is no change; a command that can't run is warned and makes none. */
+function commandFollowUps(cmd: string, bind: LinkBinding): FollowUp[] {
+	const p = planCommand(cmd, buildWorld(bind));
+	const one = (c: Extract<Plan, { kind: 'change' }>): FollowUp[] =>
+		c.nothing ? [] : [{ owner: c.owner, key: c.spec.key, to: c.to }];
+	if (p.kind === 'change') return one(p);
+	if (p.kind === 'changes') return p.changes.flatMap(one);
+	console.warn(`[rules] "${cmd}": ${'message' in p ? p.message : `a ${p.kind}, not a change`}`);
+	return [];
+}
+
+/** The enabled packs that add or replace rules, in pack order. */
+function packRuleSources(): PackRuleSource[] {
+	return getExtensions()
+		.filter((e) => isSourceEnabled(e.id) && (e.rules?.length || e.supersedesRules?.length))
+		.sort((a, b) => a.order - b.order)
+		.map((e) => ({
+			pack: e.id,
+			name: e.name,
+			rules: e.rules,
+			supersedesRules: e.supersedesRules,
+		}));
+}
+
+/** The rules running now: the built-in ones (but those a pack replaces),
+ *  then the enabled packs' (#lib/changes/packRules.ts). */
+function activeRules(): PackRules {
+	return withPackRules(CORE_RULES, packRuleSources());
 }
 
 /** The change pipeline's way into the stores. */
@@ -315,7 +360,7 @@ function runChange(p: Extract<Plan, { kind: 'change' }>, quiet = false): RunResu
 	// The plan was made against the stores a moment ago; take the live value
 	// again in case something moved since.
 	const spec = findValue(p.owner, p.spec.key, liveCatalogue()) ?? p.spec;
-	applyChange({ ...p, spec }, CORE_RULES, ruleContext(), changeIO);
+	applyChange({ ...p, spec }, activeRules().change, ruleContext(), changeIO);
 	return { ok: true, message: p.summary };
 }
 
@@ -342,7 +387,7 @@ export function changeValue(ref: OwnerRef, key: string, change: ScreenChange): b
 		cat: liveCatalogue(),
 	});
 	if (!p) return false;
-	applyChange(p, CORE_RULES, ruleContext(), changeIO);
+	applyChange(p, activeRules().change, ruleContext(), changeIO);
 	return true;
 }
 
@@ -359,7 +404,7 @@ export function capAssetCounters(charId: string): void {
 	applyFollowUps(
 		counterCapFollowUps(characterOwner(c), cat),
 		'asset-counter-caps',
-		CORE_RULES,
+		activeRules().change,
 		ruleContext(),
 		changeIO,
 	);
@@ -373,7 +418,48 @@ export function capAssetCounters(charId: string): void {
  */
 export function endFightIfOver(): void {
 	const ctx = ruleContext();
-	applyFollowUps(fightEndFollowUps(ctx), 'fight-ends', CORE_RULES, ctx, changeIO);
+	applyFollowUps(fightEndFollowUps(ctx), 'fight-ends', activeRules().change, ctx, changeIO);
+}
+
+/**
+ * After a roll is logged (an action or progress roll, a burn's new
+ * outcome): the enabled packs' roll rules whose `if` holds offer their
+ * entries, bound as the roll's links are, and make their `do` changes,
+ * through the rules (docs/extensions.md → Rules). The foe is the one the
+ * roll was made against, or the active one, while it's in the fight.
+ */
+export function runRollRules(roll: {
+	moveId: string;
+	kind: 'action' | 'progress';
+	hits1: boolean;
+	hits2: boolean;
+	match: boolean;
+	charId?: string;
+	bind: LinkBinding;
+}): void {
+	const rules = activeRules();
+	if (!rules.roll.length) return;
+	const c = roll.charId ? getCharacters().find((x) => x.id === roll.charId) : undefined;
+	const foeId = roll.bind.foeId ?? getActiveFoeId();
+	const enc = foeId ? getEncounters().find((e) => e.id === foeId && !e.vanquished) : undefined;
+	const ctx = ruleContext();
+	const done = rollResults(
+		rules.roll,
+		{
+			...roll,
+			roller: c && characterOwner(c),
+			foe: enc && foeOwner(enc),
+			foeExtras: enc && findFoe(enc.foeId)?.extras,
+			bind: {
+				...roll.bind,
+				...(roll.charId ? { charId: roll.charId } : {}),
+				...(enc ? { foeId: enc.id } : {}),
+			},
+		},
+		ctx,
+	);
+	for (const e of done.entries) changeIO.log(e.title, e.html, e.bind);
+	for (const t of done.then) applyFollowUps(t.followUps, t.rule, rules.change, ctx, changeIO);
 }
 
 /** Roll dice and log them, each group with its dice and sum. */

@@ -1,0 +1,85 @@
+/**
+ * pack-rules.spec.ts — a content pack's rules (docs/extensions.md → Rules),
+ * end to end: from extension.json through the manifest and the API to the
+ * change pipeline and the rolls.
+ *
+ *   - A roll rule that offers: YRT's escalating harm, on a miss against an
+ *     Amber-touched foe, offers "+1 harm"; clicking it raises the foe's harm.
+ *   - A change rule that does: the sample pack's, momentum reaching 10
+ *     raises Resolve, logged with the rule's title as its reason.
+ */
+import { test, expect, type Page } from '@playwright/test';
+import {
+	getTestToken,
+	resetAll,
+	resetExpansions,
+	seedCharacter,
+	seedFoeEncounter,
+	setExpansions,
+} from './helpers/reset';
+import { settleHome } from './helpers/home';
+import { loadDice, queueDice } from './helpers/dice';
+
+const CHAR_AREA = '.home-area--characters';
+const DIALOG = '.moves-dialog';
+
+async function openHome(page: Page) {
+	await page.goto('/home');
+	await expect(page.locator(`${CHAR_AREA} .ca-tabs`)).toBeVisible({ timeout: 12_000 });
+	await settleHome(page);
+}
+
+test.describe('A content pack’s rules', () => {
+	test.afterAll(async () => {
+		await resetExpansions();
+	});
+
+	test('YRT’s escalating harm: a miss against an Amber-touched foe offers +1 harm', async ({
+		page,
+	}) => {
+		const tok = await getTestToken();
+		await resetAll(tok);
+		await setExpansions({ yrt: true }, tok);
+		await seedCharacter('Bjorn', tok, { supply: 3 });
+		await seedFoeEncounter({ name: 'Sea Hare', foeId: 'yrt/necrotic-sea-hare' }, tok);
+		await loadDice(page);
+		await openHome(page);
+
+		const bar = page.locator('.cb-input');
+		await bar.fill('/move make-camp');
+		await bar.press('Enter');
+		await expect(page.locator(DIALOG)).toBeVisible({ timeout: 5_000 });
+		// A miss: action die 1 + supply 3 = 4 against 9 and 9.
+		await queueDice(page, [1, 9, 9]);
+		await page.locator(`${DIALOG} [data-tour="move-roll"]`).click();
+
+		const offer = page.locator('.log-entry', { hasText: 'Escalating Harm' }).first();
+		await expect(offer).toContainText(
+			'Sea Hare’s harm escalates on a miss where the fiction calls for Endure Harm',
+			{ timeout: 8_000 },
+		);
+		// The Sea Hare's defense doesn't escalate: no offer for it.
+		await expect(page.locator('.log-entry', { hasText: 'Escalating Defense' })).toHaveCount(0);
+		await offer.locator('a.cmd-link[data-cmd="/foe.harm++"]').click();
+		await expect(page.locator('.cb-status')).toHaveText('Sea Hare: Harm 1 → 2');
+	});
+
+	test('the sample pack’s: momentum reaching 10 raises Resolve, logged with the rule’s title', async ({
+		page,
+	}) => {
+		const tok = await getTestToken();
+		await resetAll(tok);
+		await setExpansions({ sample: true }, tok);
+		await seedCharacter('Kael', tok, { momentum: 9, fields: { sampleResolve: '2' } });
+		await openHome(page);
+
+		await page.locator(`${CHAR_AREA} button[aria-label="Increase Momentum"]`).click();
+		await expect(page.locator('.log-entry', { hasText: 'Kael — Momentum' }).first()).toContainText(
+			'Momentum: 9 → 10 (+1)',
+		);
+		await expect(page.locator('.log-entry', { hasText: 'Kael — Resolve' }).first()).toContainText(
+			'Resolve: 2 → 3 (Full momentum)',
+		);
+		// Its `if` was already true: up again from 9, no second raise.
+	});
+});

@@ -41,6 +41,8 @@ interface ManifestEntry {
   infoLink?: { label: string; url: string };
   fields?: Array<{ id: string; scope?: string; writable?: boolean }>;
   fieldsHeading?: string | false;
+  rules?: Array<{ id: string; on: string }>;
+  supersedesRules?: string[];
   provides?: Record<string, string[]>;
   root?: string;
 }
@@ -178,6 +180,26 @@ describe('toPublicExtension — /catalogue/extensions contract', () => {
     expect(byId.base?.fieldsHeading).toBe(false);
     expect(byId.delve?.fieldsHeading).toBe(false);
     expect(byId.lodestar?.fieldsHeading).toBe(false);
+  });
+
+  it('forwards rules and supersedesRules verbatim', () => {
+    // A dropped rule is a pack's behaviour gone quietly: YRT's escalating
+    // foes would offer nothing on a miss.
+    const project = (entries: Array<{ id: string; rules?: unknown; supersedesRules?: unknown }>) =>
+      Object.fromEntries(entries.map((e) => [e.id, [e.rules ?? null, e.supersedesRules ?? null]]));
+    expect(project(publicList)).toEqual(project(manifest.extensions));
+    const byId = Object.fromEntries(publicList.map((e) => [e.id, e]));
+    expect(byId.yrt?.rules?.map((r) => `${r.on} ${r.id}`)).toEqual([
+      'roll escalating-harm',
+      'roll escalating-defense',
+    ]);
+    expect(byId.sample?.rules?.map((r) => `${r.on} ${r.id}`)).toEqual([
+      'change sworn-offer',
+      'change momentum-resolve',
+      'roll twist-offer',
+      'roll face-danger-miss',
+    ]);
+    expect(byId.base?.rules).toBeUndefined();
   });
 });
 

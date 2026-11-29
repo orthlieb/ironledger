@@ -280,14 +280,17 @@ async function main() {
   const assetById = new Map();
   for (const { data } of assets)
     for (const a of data.assets ?? []) if (a.id) assetById.set(a.id, a);
-  // Every content pack's party, character and global fields.
+  // Every content pack's party, character and global fields, and its rules.
   const fields = new Map();
+  const packs = [];
   const extRootDir = path.join(ROOT, 'extensions');
   if (existsSync(extRootDir))
     for (const e of await readdir(extRootDir)) {
       const f = path.join(extRootDir, e, 'extension.json');
       if (!existsSync(f)) continue;
-      for (const fd of JSON.parse(await readFile(f, 'utf8')).fields ?? []) fields.set(fd.id, fd);
+      const data = JSON.parse(await readFile(f, 'utf8'));
+      for (const fd of data.fields ?? []) fields.set(fd.id, fd);
+      packs.push({ file: path.relative(ROOT, f), data });
     }
   const cat = {
     moveIds,
@@ -381,6 +384,15 @@ async function main() {
             reason: 'a whole number, 1 or more (an ability raises it with counterMax)',
           });
       record(file, a.id, errs);
+    }
+
+  // A pack rule's offer: an entry with links to click, checked as a move's
+  // outcome is (docs/extensions.md → Rules).
+  for (const { file, data } of packs)
+    for (const r of data.rules ?? []) {
+      const errs = [];
+      scanText(r.offer, cat, { strayHtml: false }, errs);
+      record(file, `rule ${r.id}`, errs);
     }
 
   // Oracles — validate any DSL token in a value (scheme + target checks).

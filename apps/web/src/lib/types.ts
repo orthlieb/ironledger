@@ -3,6 +3,9 @@
 // Mirrors the YRT character model (stored as JSONB in PostgreSQL)
 // =============================================================================
 
+import type { PackRuleDef } from '@ironledger/shared';
+export type { PackRuleDef };
+
 export type VowDifficulty = 'troublesome' | 'dangerous' | 'formidable' | 'extreme' | 'epic';
 
 /** A vow's lifecycle state. Active → in progress; Fulfilled → completed;
@@ -103,6 +106,11 @@ export interface ExtensionInfo {
 	/** The heading over its party and character fields: left out, `name`;
 	 *  text, that text; `false`, none. */
 	fieldsHeading?: string | false;
+	/** Rules it adds to the change pipeline (#lib/changes/packRules.ts,
+	 *  docs/extensions.md → Rules). Mirrors ExtensionInfo in @ironledger/shared. */
+	rules?: PackRuleDef[];
+	/** Rules it replaces while on, by id (`fight-ends`, `yrt/escalating-harm`). */
+	supersedesRules?: string[];
 }
 
 /** One choice of a dropdown or radio character field. */

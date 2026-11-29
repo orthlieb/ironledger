@@ -11,11 +11,11 @@ import {
 	characterOf,
 	MAX_DEPTH,
 	applyFollowUps,
-	ruleCycle,
 	type Change,
 	type Rule,
 } from '../../src/lib/changes/pipeline.js';
 import { CORE_RULES } from '../../src/lib/changes/rules.js';
+import { CORE_RULE_SHAPES, ruleCycle } from '@ironledger/shared';
 import { planSet } from '../../src/lib/commands/change.js';
 import { findValue, type ValueSpec } from '../../src/lib/commands/values.js';
 import {
@@ -449,34 +449,27 @@ describe('applyFollowUps: a rule’s changes with no change of a person’s behi
 // ---------------------------------------------------------------------------
 
 describe('ruleCycle', () => {
-	const apply = () => undefined;
-
 	it('none among no rules, or rules that write nothing', () => {
 		expect(ruleCycle([])).toBeNull();
-		expect(
-			ruleCycle([
-				{ id: 'a', apply },
-				{ id: 'b', keys: ['health'], apply },
-			]),
-		).toBeNull();
+		expect(ruleCycle([{ id: 'a' }, { id: 'b', keys: ['health'] }])).toBeNull();
 	});
 
 	it('finds one between two rules, and a rule that looks at every key reaching itself', () => {
 		expect(
 			ruleCycle([
-				{ id: 'x', keys: ['health'], writes: ['spirit'], apply },
-				{ id: 'y', keys: ['spirit'], writes: ['health'], apply },
+				{ id: 'x', keys: ['health'], writes: ['spirit'] },
+				{ id: 'y', keys: ['spirit'], writes: ['health'] },
 			]),
 		).toEqual(['x', 'y', 'x']);
-		expect(ruleCycle([{ id: 'any', writes: ['momentum'], apply }])).toEqual(['any', 'any']);
+		expect(ruleCycle([{ id: 'any', writes: ['momentum'] }])).toEqual(['any', 'any']);
 	});
 
 	it('names a cycle from where it starts, past the rules that lead to it', () => {
 		expect(
 			ruleCycle([
-				{ id: 'a', keys: ['health'], writes: ['spirit'], apply },
-				{ id: 'b', keys: ['spirit'], writes: ['supply'], apply },
-				{ id: 'c', keys: ['supply'], writes: ['spirit'], apply },
+				{ id: 'a', keys: ['health'], writes: ['spirit'] },
+				{ id: 'b', keys: ['spirit'], writes: ['supply'] },
+				{ id: 'c', keys: ['supply'], writes: ['spirit'] },
 			]),
 		).toEqual(['b', 'c', 'b']);
 	});
@@ -484,16 +477,27 @@ describe('ruleCycle', () => {
 	it('two ways to one rule (a diamond) isn’t a cycle', () => {
 		expect(
 			ruleCycle([
-				{ id: 'top', keys: ['health'], writes: ['spirit', 'supply'], apply },
-				{ id: 'left', keys: ['spirit'], writes: ['momentum'], apply },
-				{ id: 'right', keys: ['supply'], writes: ['momentum'], apply },
-				{ id: 'bottom', keys: ['momentum'], apply },
+				{ id: 'top', keys: ['health'], writes: ['spirit', 'supply'] },
+				{ id: 'left', keys: ['spirit'], writes: ['momentum'] },
+				{ id: 'right', keys: ['supply'], writes: ['momentum'] },
+				{ id: 'bottom', keys: ['momentum'] },
 			]),
 		).toBeNull();
 	});
 
 	it('finds none in the built-in rules', () => {
 		expect(ruleCycle(CORE_RULES)).toBeNull();
+	});
+
+	it('the built-in rules’ shapes, as the content checker knows them, are CORE_RULES’', () => {
+		expect(CORE_RULE_SHAPES).toEqual(
+			CORE_RULES.map((r) => ({
+				id: r.id,
+				owners: r.owners,
+				...(r.keys ? { keys: r.keys } : {}),
+				...(r.writes ? { writes: r.writes } : {}),
+			})),
+		);
 	});
 });
 

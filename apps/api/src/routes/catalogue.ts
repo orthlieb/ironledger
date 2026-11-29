@@ -121,6 +121,10 @@ interface ExtensionManifestEntry {
    *  @ironledger/shared, kept loose here. */
   fields?: Array<Record<string, unknown>>;
   fieldsHeading?: string | false;
+  /** Rules it adds to the change pipeline, and those it replaces
+   *  (docs/extensions.md → Rules); checked by gen-extensions-manifest. */
+  rules?: Array<Record<string, unknown>>;
+  supersedesRules?: string[];
   /** Repo-relative content root (e.g. `apps/api/data` or `extensions/yrt`). */
   root: string;
   /** Content files this extension provides, relative to `root`. */
@@ -146,6 +150,10 @@ export interface PublicExtension {
   infoLink?: { label: string; url: string };
   fields?: Array<Record<string, unknown>>;
   fieldsHeading?: string | false;
+  /** Rules it adds to the change pipeline, and those it replaces
+   *  (docs/extensions.md → Rules); checked by gen-extensions-manifest. */
+  rules?: Array<Record<string, unknown>>;
+  supersedesRules?: string[];
 }
 
 /**
@@ -181,6 +189,8 @@ export function toPublicExtension(e: ExtensionManifestEntry): PublicExtension {
     // YRT character loses its Touched level and the Touched assets' gate.
     ...(e.fields?.length ? { fields: e.fields } : {}),
     ...(e.fieldsHeading !== undefined ? { fieldsHeading: e.fieldsHeading } : {}),
+    ...(e.rules?.length ? { rules: e.rules } : {}),
+    ...(e.supersedesRules?.length ? { supersedesRules: e.supersedesRules } : {}),
   };
 }
 

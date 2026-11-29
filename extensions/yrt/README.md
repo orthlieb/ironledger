@@ -292,7 +292,7 @@ The Foes area (`FoesArea.svelte`) derives the escalation ceiling from the encoun
 #### Game mechanic
 
 - Harm starts at **1** regardless of rank.
-- On a **Miss** where the fiction calls for **Endure Harm**, the GM increases `currentHarm` by 1 using the + button (up to the rank cap).
+- On a **Miss** where the fiction calls for **Endure Harm**, the GM increases `currentHarm` by 1 using the + button (up to the rank cap). After any miss against such a foe, YRT's `escalating-harm` rule (extension.json `rules`) offers it in the log: "Escalating Harm / Sea Hare’s harm escalates on a miss where the fiction calls for Endure Harm: +1 harm", the link running `/foe.harm++`.
 - On a **Strong Hit when Enduring Harm**, the player may narrate shaking the foe loose: the GM decreases `currentHarm` by 1 using the − button.
 - The counter resets to 1 only when the foe is fully removed **and** the contact site treated. Killing the creature while attached does not reset: use the − button to reflect partial treatment.
 - The Harm badge in the pills row shows the current value (`Harm: N ↑`) in italic red while escalation is active, distinguishing it from the static harm badge on non-escalating foes.
@@ -351,7 +351,7 @@ Max defense = `progressPerHit − 1`, ensuring ticks per mark never drop below 1
 #### Game mechanic
 
 - Defense starts at **0** (no armor).
-- On a **Miss**, press **+** to increase `currentDefense` by 1 (armor consolidates).
+- On a **Miss**, press **+** to increase `currentDefense` by 1 (armor consolidates). After any miss against such a foe, YRT's `escalating-defense` rule offers it in the log, a link running `/foe.defense++`.
 - To recover, press **−** to decrease `currentDefense` by 1 (minimum 0).
 - Ticks per **Mark Progress** = `progressPerHit − currentDefense` (minimum 1). As defense grows, each progress mark puts in fewer ticks.
 - The pill row shows `Progress: N ↓` in italic blue when `currentDefense > 0`, where N is the current ticks-per-mark value.

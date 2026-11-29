@@ -22,7 +22,12 @@
 		sessionLog,
 	} from '#lib/log.svelte.js';
 	import { bindCommandLinks, readCommandLink, spendCommandLink } from '#lib/commands/links.js';
-	import { changeValue, runLink, reportCommandResult } from '#lib/commands/run.svelte.js';
+	import {
+		changeValue,
+		runLink,
+		runRollRules,
+		reportCommandResult,
+	} from '#lib/commands/run.svelte.js';
 	import { logOrder } from '#lib/logOrderStore.svelte.js';
 	import type { DiceCtx } from '#lib/diceContext.svelte.js';
 	import { headingText } from '#lib/fontStore.svelte.js';
@@ -270,8 +275,21 @@
 			undefined,
 			roll,
 		);
+		// The new outcome: momentum cancels each challenge die it beats.
+		const hits1 = data.momentum > roll.c1 || roll.actionScore > roll.c1;
+		const hits2 = data.momentum > roll.c2 || roll.actionScore > roll.c2;
 		changeValue({ kind: 'character', id: roll.charId }, 'momentum', {
 			by: momentumReset(data) - data.momentum,
+		});
+		// The content packs' roll rules, on the outcome that stands now.
+		runRollRules({
+			moveId: roll.moveId,
+			kind: 'action',
+			hits1,
+			hits2,
+			match: roll.c1 === roll.c2,
+			charId: roll.charId,
+			bind: { charId: roll.charId, ...roll.bind },
 		});
 	}
 

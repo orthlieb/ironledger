@@ -456,6 +456,22 @@
           "icon": "mana"
         }
       ],
+      "rules": [
+        {
+          "id": "escalating-harm",
+          "on": "roll",
+          "if": "miss & foe.escalates",
+          "title": "Escalating Harm",
+          "offer": "{foe}’s harm escalates on a miss where the fiction calls for Endure Harm: [+1 harm](/foe.harm++)."
+        },
+        {
+          "id": "escalating-defense",
+          "on": "roll",
+          "if": "miss & foe.escalatesDefense",
+          "title": "Escalating Defense",
+          "offer": "{foe}’s armor consolidates on a miss: [+1 defense](/foe.defense++)."
+        }
+      ],
       "root": "extensions/yrt",
       "provides": {
         "assets": [
@@ -616,6 +632,42 @@
           "if": "sampleSworn",
           "clearWhenHidden": true,
           "tooltip": "Shown while Sworn; turning Sworn off clears it (Notes keep theirs)."
+        }
+      ],
+      "rules": [
+        {
+          "id": "sworn-offer",
+          "on": "change",
+          "owner": "character",
+          "if": "sampleSworn",
+          "title": "{name} is sworn",
+          "offer": "Bind it with iron: [Swear an Iron Vow](/move swear-an-iron-vow)."
+        },
+        {
+          "id": "momentum-resolve",
+          "on": "change",
+          "owner": "character",
+          "if": "momentum >= 10",
+          "title": "Full momentum",
+          "do": [
+            "/sampleResolve++"
+          ]
+        },
+        {
+          "id": "twist-offer",
+          "on": "roll",
+          "if": "strong & match",
+          "title": "A positive twist",
+          "offer": "Something unexpected and good: [Ask the Oracle](/move ask-the-oracle)."
+        },
+        {
+          "id": "face-danger-miss",
+          "on": "roll",
+          "if": "miss & move/face-danger",
+          "title": "Resolve falters",
+          "do": [
+            "/sampleResolve--"
+          ]
         }
       ],
       "root": "extensions/sample",

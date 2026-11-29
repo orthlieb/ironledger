@@ -33,6 +33,7 @@ import {
 } from '#lib/cascadeRules.js';
 import { forsakeVowHtml } from '#lib/vows.js';
 import type { FollowUp, Rule, RuleEntry } from './pipeline.js';
+import type { LinkBinding } from '#lib/commands/links.js';
 
 /** What the rules read of the stores. */
 export interface RuleContext {
@@ -41,6 +42,10 @@ export interface RuleContext {
 	findField(id: string): ResolvedField | undefined;
 	characters(): CharacterOwner[];
 	foes(): readonly { vanquished: boolean }[];
+	/** A pack rule's `do` command (`/foe.harm++`) as the changes it makes,
+	 *  against what it's bound to; nothing if it changes nothing or can't
+	 *  run (warned). */
+	followUps(cmd: string, bind: LinkBinding): FollowUp[];
 }
 
 type CoreRule = Rule<RuleContext>;
