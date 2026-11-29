@@ -79,8 +79,10 @@ test('The asset field types: a dropdown, a radio, a counter, a switch, text and 
 	// Notes waits for Sworn.
 	await expect(field(page, 'sampleNotes')).toHaveCount(0);
 	await field(page, 'sampleSworn').getByRole('checkbox').click();
-	// As `/sampleSworn++` logs it (a switch, like a debility: its new state).
-	await expect(page.locator('.log-entry').first()).toContainText('Sworn: On');
+	// As `/sampleSworn++` logs it (a switch, like a debility: its new state),
+	// then the sample pack's `sworn-offer` rule logs its offer after it.
+	await expect(page.locator('.log-entry').first()).toContainText('Sampla is sworn');
+	await expect(page.locator('.log-entry').nth(1)).toContainText('Sworn: On');
 	await expect(field(page, 'sampleNotes')).toBeVisible();
 
 	await field(page, 'sampleEpithet').locator('input').fill('Iron');
