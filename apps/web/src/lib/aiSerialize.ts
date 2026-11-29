@@ -12,9 +12,6 @@
 //     <s class="resource-spent">). Unstruck links are alternatives the player
 //     did NOT take — drop those items entirely. Keep struck items and any
 //     narrative <li> that has no action link at all.
-//   • A roll whose momentum was burned keeps its old outcome, struck through
-//     (.roll-superseded); the burn's own entry has the outcome that stands,
-//     so the old one is left out.
 // =============================================================================
 
 import type { LogEntry } from './log.svelte.js';
@@ -68,10 +65,8 @@ function tidy(s: string): string {
 export function entryBodyToPrompt(html: string, doc: Document): string {
 	const tmp = inertBody(html, doc);
 
-	// Drop dialog-only decorations (they're hidden in the log anyway), and a
-	// roll's outcome a burn replaced, with its note: the burn's entry, which
-	// follows, has the outcome that stands.
-	tmp.querySelectorAll('.dialog-only, .roll-superseded, .roll-burned').forEach((n) => n.remove());
+	// Drop dialog-only decorations (they're hidden in the log anyway).
+	tmp.querySelectorAll('.dialog-only').forEach((n) => n.remove());
 
 	// For each <li>: if it has an unstruck action link AND no strike marker, drop it.
 	// (An <li> with BOTH a link and a strike is an edge case — keep the strike wins.)

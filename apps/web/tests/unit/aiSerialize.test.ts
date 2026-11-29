@@ -144,14 +144,6 @@ describe('entryBodyToPrompt', () => {
 		expect(out).not.toContain('-2 health');
 	});
 
-	it('drops a roll’s outcome a burn replaced, and its note: the burn’s entry has the outcome', () => {
-		const html =
-			'<div class="roll-line">1d6 [3] = 5 vs 2d10 [7] [3]</div>' +
-			'<div class="roll-burned">↯ Momentum burned: a Strong Hit now.</div>' +
-			'<div class="roll-superseded"><div class="roll-outcome-weak"><strong>Weak Hit</strong></div></div>';
-		expect(entryBodyToPrompt(html, document)).toBe('1d6 [3] = 5 vs 2d10 [7] [3]');
-	});
-
 	it('drops elements marked .dialog-only', () => {
 		const html = '<div>Kept.</div><div class="dialog-only">Hidden.</div>';
 		const out = entryBodyToPrompt(html, doc);

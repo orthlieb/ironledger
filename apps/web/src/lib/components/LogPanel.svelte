@@ -9,7 +9,7 @@
 	 * Notes are attached per-entry and persist to localStorage.
 	 * Clearing the log requires confirmation via a native dialog (irreversible).
 	 */
-	import { burnedRollHtml, burnMomentumOffer, isBurned, moveOutcomeBlock } from '#lib/moveRoll.js';
+	import { burnHtml, burnMomentumOffer, isBurned, moveOutcomeBlock } from '#lib/moveRoll.js';
 	import { inertBody } from '#lib/inertHtml.js';
 	import {
 		type LogEntry,
@@ -236,15 +236,15 @@
 	// ---------------------------------------------------------------------------
 
 	/** Burn momentum on a roll: a new entry with the roll's lines, the burn
-	 *  and the new outcome (its links bound as the roll's were); the roll's
-	 *  own outcome struck through, its links inert, with a note of what it
-	 *  became. Then momentum back to its reset, logged as a change. */
+	 *  and the new outcome, its links bound as the roll's were. The roll's
+	 *  own entry is left as it was. Then momentum back to its reset, logged
+	 *  as a change. */
 	function burnMomentum(entry: LogEntry) {
 		const roll = entry.roll;
 		if (!roll || !ctx) return;
 		const data = ctx.data;
 		const move = findMove(roll.moveId);
-		const burned = burnedRollHtml({
+		const html = burnHtml({
 			html: entry.html,
 			momentum: data.momentum,
 			reset: momentumReset(data),
@@ -262,11 +262,10 @@
 						})
 					: '',
 		});
-		updateLogEntryHtml(entry.id, burned.rollHtml);
 		const burnId = crypto.randomUUID();
 		appendLog(
 			`${entry.title}: momentum burned`,
-			bindCommandLinks(burned.burnHtml, burnId, { charId: roll.charId, ...roll.bind }),
+			bindCommandLinks(html, burnId, { charId: roll.charId, ...roll.bind }),
 			burnId,
 			undefined,
 			roll,
@@ -1134,19 +1133,9 @@
 	.entry-body :global(.roll-cancel) {
 		color: var(--color-danger, #ef4444);
 	}
-	.entry-body :global(.roll-burn),
-	.entry-body :global(.roll-burned) {
+	.entry-body :global(.roll-burn) {
 		color: var(--color-momentum, #60a5fa);
 		font-weight: 600;
-	}
-	/* A roll's outcome a burn replaced: still there to read, dimmed, its
-	   heading struck through. A link taken in it keeps its own strike; one
-	   not taken is inert (.rule-disabled), so the two still read apart. */
-	.entry-body :global(.roll-superseded) {
-		opacity: 0.6;
-	}
-	.entry-body :global(.roll-superseded > [class^='roll-outcome']) {
-		text-decoration: line-through;
 	}
 
 	/* Move outcome text (embedded in log entries from moves) */

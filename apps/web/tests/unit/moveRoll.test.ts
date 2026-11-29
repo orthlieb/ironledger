@@ -10,10 +10,9 @@ import type { MoveDefinition } from '@ironledger/shared';
 import {
 	actionRollHtml,
 	askOracleHtml,
-	burnedRollHtml,
+	burnHtml,
 	burnMomentumHtml,
 	burnMomentumOffer,
-	inertLinks,
 	isBurned,
 	d100Faces,
 	moveLogTitle,
@@ -222,16 +221,15 @@ describe('burn momentum', () => {
 	});
 });
 
-describe('burning momentum: a new entry, the roll’s outcome struck', () => {
+describe('burning momentum: its own entry', () => {
 	const lines = '<div class="roll-line">1d6 [3] + iron[2] = 5 vs 2d10 [7] [3]</div>';
-	/** A weak hit (5 against 7 and 3), a link taken in it and one not. */
+	/** A weak hit (5 against 7 and 3). */
 	const roll =
 		lines +
 		'<div class="roll-outcome-weak"><strong>Weak Hit</strong></div>' +
-		'<div class="move-outcome"><s class="resource-spent">-1 supply</s> or ' +
-		'<a class="cmd-link" data-cmd="/momentum--" data-entry-id="r1" data-link="1">-1 momentum</a></div>';
-	const burn = (over: Partial<Parameters<typeof burnedRollHtml>[0]> = {}) =>
-		burnedRollHtml({
+		'<div class="move-outcome">Weak Hit text</div>';
+	const burn = (over: Partial<Parameters<typeof burnHtml>[0]> = {}) =>
+		burnHtml({
 			html: roll,
 			momentum: 8,
 			reset: 2,
@@ -242,10 +240,8 @@ describe('burning momentum: a new entry, the roll’s outcome struck', () => {
 			...over,
 		});
 
-	it('the burn’s entry: the roll’s lines, the burn, and the new outcome as a roll to it reads', () => {
-		const b = burn();
-		expect(b.outcome).toBe('Strong Hit');
-		expect(b.burnHtml).toBe(
+	it('the roll’s lines, the burn, and the new outcome as a roll to it reads', () => {
+		expect(burn()).toBe(
 			lines +
 				'<div class="roll-burn">↯ Burned momentum (8 → reset 2). Challenge dice [7] [3] cancelled.</div>' +
 				'<div class="roll-outcome-strong"><strong>Strong Hit</strong></div>' +
@@ -253,45 +249,22 @@ describe('burning momentum: a new entry, the roll’s outcome struck', () => {
 		);
 	});
 
-	it('the roll’s entry keeps its lines and its outcome, struck, the live links inert, a taken one still taken', () => {
-		const b = burn();
-		expect(b.rollHtml).toBe(
-			lines +
-				'<div class="roll-burned">↯ Momentum burned: a <strong>Strong Hit</strong> now, in the entry that follows.</div>' +
-				'<div class="roll-superseded"><div class="roll-outcome-weak"><strong>Weak Hit</strong></div>' +
-				'<div class="move-outcome"><s class="resource-spent">-1 supply</s> or ' +
-				'<span class="rule-disabled">-1 momentum</span></div></div>',
-		);
-		expect(b.rollHtml).not.toContain('cmd-link');
-	});
-
-	it('both challenge dice cancelled; a match’s note on the new outcome', () => {
+	it('one challenge die cancelled; both, with a match’s note on the new outcome', () => {
+		expect(burn({ momentum: 6 })).toContain('Challenge die [3] cancelled.');
 		const miss = burn({ actionScore: 1, c1: 4, c2: 4, momentum: 6 });
-		expect(miss.burnHtml).toContain('Challenge dice [4] [4] cancelled.');
-		expect(miss.burnHtml).toContain('with a match!');
-		expect(miss.burnHtml).toContain('class="roll-match-note"');
+		expect(miss).toContain('Challenge dice [4] [4] cancelled.');
+		expect(miss).toContain('with a match!');
+		expect(miss).toContain('class="roll-match-note"');
 	});
 
-	it('a move with no text for the new outcome, and a roll with no outcome to strike', () => {
-		const b = burn({ html: lines, outcome: () => '' });
-		expect(b.burnHtml.endsWith('<strong>Strong Hit</strong></div>')).toBe(true);
-		expect(b.rollHtml).toBe(
-			lines +
-				'<div class="roll-burned">↯ Momentum burned: a <strong>Strong Hit</strong> now, in the entry that follows.</div>',
-		);
+	it('a move with no text for the new outcome; a roll with no outcome line', () => {
+		expect(burn({ outcome: () => '' }).endsWith('<strong>Strong Hit</strong></div>')).toBe(true);
+		expect(burn({ html: lines }).startsWith(`${lines}<div class="roll-burn">`)).toBe(true);
 	});
 
-	it('once burned, never again: the roll and the burn both say so', () => {
-		const b = burn();
+	it('once burned, never again: a burn is marked; the roll it was made on isn’t touched', () => {
 		expect(isBurned(roll)).toBe(false);
-		expect(isBurned(b.rollHtml)).toBe(true);
-		expect(isBurned(b.burnHtml)).toBe(true);
-	});
-
-	it('inertLinks: each command link’s text, inert', () => {
-		expect(inertLinks('<a class="cmd-link" data-cmd="/x">a</a>, <a class="cmd-link">b</a>')).toBe(
-			'<span class="rule-disabled">a</span>, <span class="rule-disabled">b</span>',
-		);
+		expect(isBurned(burn())).toBe(true);
 	});
 });
 

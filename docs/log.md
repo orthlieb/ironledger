@@ -120,26 +120,19 @@ moment passed.
 
 #### Burning momentum
 
-A burn adds to the log; it doesn't rewrite the roll. `burnedRollHtml`
-(`#lib/moveRoll.ts`), from LogPanel's `burnMomentum`, writes two things:
+A burn adds to the log; it leaves the roll's entry as it was. `burnHtml`
+(`#lib/moveRoll.ts`), from LogPanel's `burnMomentum`, writes a new entry,
+"Kael — Face Danger (Edge): momentum burned": the roll's dice line again,
+"↯ Burned momentum (8 → reset 2). Challenge dice [7] [3] cancelled.", and
+the new outcome, its text and links built and bound as the roll's were
+(`moveOutcomeBlock`). It carries the roll's `roll` data, so the story
+preface still finds its foe and expedition. The offer's link is struck
+through, as any clicked link is, and momentum goes back to its reset,
+logged as a change.
 
-- **A new entry**, "Kael — Face Danger (Edge): momentum burned": the roll's
-  dice line again, "↯ Burned momentum (8 → reset 2). Challenge dice [7] [3]
-  cancelled.", and the new outcome, its text and links built and bound as
-  the roll's were (`moveOutcomeBlock`). It carries the roll's `roll` data,
-  so the story preface still finds its foe and expedition.
-- **The roll's entry, updated:** a note, "↯ Momentum burned: a **Strong
-  Hit** now, in the entry that follows.", and its old outcome kept, dimmed
-  under a struck-through heading (`.roll-superseded`). A link already clicked
-  in it stays struck as taken; the others go inert (`.rule-disabled`), so the
-  old outcome can't be acted on and the two still read apart.
-
-Then momentum goes back to its reset, logged as a change. A roll and its burn
-are both marked burned in their HTML (`roll-burned`, `roll-burn`;
-`isBurned`), which outlasts a reload: `/burn` on either says momentum is
-already burned. The AI story leaves the struck outcome and its note out
-(`aiSerialize.ts`); the Markdown export keeps them, as the log shows them. A link can't make something active, write a note, mark a story
-section or open help.
+A burn is marked in its HTML (`roll-burn`; `isBurned`), and it's the
+newest roll once made, so `/burn` after it says momentum is already burned,
+across a reload too.
 
 Links saved before links were commands (`resource-link`, `progress-link`,
 `move-link`, …) do nothing now: their text stays, styled as plain text.

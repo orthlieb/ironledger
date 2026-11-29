@@ -328,13 +328,13 @@ test.describe('Command bar — the command language', () => {
 		const offer = page.locator(`.log-entry[data-entry-id="${offerId}"]`);
 		await expect(offer.locator('a.cmd-link')).toHaveCount(0);
 		await expect(offer.locator('s.resource-spent')).toHaveText('burn momentum');
-		// The burn is its own entry; the roll's outcome is struck.
+		// The burn is its own entry; the roll's is left as it was.
 		await expect(
 			page.locator('.log-entry', { hasText: 'Strike: momentum burned' }).locator('.roll-burn'),
 		).toBeVisible();
 		await expect(
-			page.locator(`.log-entry[data-entry-id="${rollId}"] .roll-superseded`),
-		).toContainText('Miss');
+			page.locator(`.log-entry[data-entry-id="${rollId}"] .roll-outcome-miss`),
+		).toBeVisible();
 		await expect.poll(async () => (await run(page, '/momentum')).textContent()).toBe('Momentum 2');
 		await expect(await run(page, '/burn')).toHaveText(
 			'Momentum is already burned on the newest roll.',

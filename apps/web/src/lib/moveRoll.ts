@@ -326,42 +326,22 @@ export function burnMomentumOffer(r: {
 	return { from: outcomeLabel(r.hits1, r.hits2), to: outcomeLabel(burn1, burn2) };
 }
 
-/** What a burn writes: the roll's entry as it now reads, and the burn's own. */
-export interface BurnedRoll {
-	/** The roll's entry: its lines, a note that momentum was burned, then its
-	 *  old outcome (`.roll-superseded`: dimmed, its heading struck), the links
-	 *  in it inert and a link already clicked still struck as taken. */
-	rollHtml: string;
-	/** The burn's entry, its links not yet bound: the roll's lines again, the
-	 *  burn, and the new outcome, as a roll to it would read. */
-	burnHtml: string;
-	/** The new outcome's label: "Weak Hit". */
-	outcome: string;
-}
-
-/** Every live command link in some HTML made inert text (`.rule-disabled`). */
-export function inertLinks(html: string): string {
-	return html.replace(
-		/<a class="cmd-link"[^>]*>([\s\S]*?)<\/a>/g,
-		'<span class="rule-disabled">$1</span>',
-	);
-}
-
-/** Whether a log entry is a burned roll, or a burn: once burned, never
- *  again (the marks are in its HTML, so they outlast a reload). */
+/** Whether a log entry is a burn of momentum (it carries the roll's data,
+ *  so it's the newest roll once made): a burn isn't burned again. An entry
+ *  rewritten by a burn before burns were their own entries is one too. */
 export function isBurned(html: string): boolean {
-	return /class="roll-burn(?:ed)?"/.test(html);
+	return html.includes('class="roll-burn"');
 }
 
 /**
- * Burn momentum on an action roll: momentum cancels each challenge die it
- * beats. The roll's entry keeps what it said, its outcome superseded and
- * a note saying what it became; the burn is a new entry, after it, with the
- * roll's lines, the burn and the new outcome (`outcome` builds the move's
- * text for it, as moveOutcomeBlock does for a roll).
+ * A burn of momentum on an action roll, as its own log entry (the roll's
+ * entry is left as it was): momentum cancels each challenge die it beats.
+ * The roll's lines again, the burn, and the new outcome, as a roll to it
+ * would read (`outcome` builds the move's text for it, as moveOutcomeBlock
+ * does for a roll); its links not yet bound.
  */
-export function burnedRollHtml(r: {
-	/** The roll's entry. */
+export function burnHtml(r: {
+	/** The roll's entry: its lines, before its outcome, are repeated. */
 	html: string;
 	momentum: number;
 	reset: number;
@@ -369,35 +349,24 @@ export function burnedRollHtml(r: {
 	c1: number;
 	c2: number;
 	outcome: (hits1: boolean, hits2: boolean) => string;
-}): BurnedRoll {
+}): string {
 	const cancel1 = r.momentum > r.c1;
 	const cancel2 = r.momentum > r.c2;
 	const hits1 = cancel1 || r.actionScore > r.c1;
 	const hits2 = cancel2 || r.actionScore > r.c2;
 	const isMatch = r.c1 === r.c2;
-	const label = outcomeLabel(hits1, hits2);
 
-	// The roll's lines: everything before its outcome.
 	const at = r.html.search(/<div class="roll-outcome/);
 	const lines = at >= 0 ? r.html.slice(0, at) : r.html;
-	const was = at >= 0 ? r.html.slice(at) : '';
-
 	const cancelled = [cancel1 && `[${r.c1}]`, cancel2 && `[${r.c2}]`].filter(Boolean);
-	const burnLine =
+	return (
+		lines +
 		`<div class="roll-burn">↯ Burned momentum (${r.momentum} → reset ${r.reset}). ` +
-		`Challenge ${cancelled.length > 1 ? 'dice' : 'die'} ${cancelled.join(' ')} cancelled.</div>`;
-	const note = `<div class="roll-burned">↯ Momentum burned: a <strong>${label}</strong> now, in the entry that follows.</div>`;
-
-	return {
-		rollHtml: lines + note + (was ? `<div class="roll-superseded">${inertLinks(was)}</div>` : ''),
-		burnHtml:
-			lines +
-			burnLine +
-			outcomeHeaderHtml(hits1, hits2, isMatch) +
-			matchNoteHtml(hits1, hits2, isMatch) +
-			r.outcome(hits1, hits2),
-		outcome: label,
-	};
+		`Challenge ${cancelled.length > 1 ? 'dice' : 'die'} ${cancelled.join(' ')} cancelled.</div>` +
+		outcomeHeaderHtml(hits1, hits2, isMatch) +
+		matchNoteHtml(hits1, hits2, isMatch) +
+		r.outcome(hits1, hits2)
+	);
 }
 
 /** The log entry that offers the burn: a `/burn` link bound to the roll
