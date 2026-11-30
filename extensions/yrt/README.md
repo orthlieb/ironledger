@@ -294,7 +294,7 @@ The Foes area (`FoesArea.svelte`) derives the escalation ceiling from the encoun
 - Harm starts at **1** regardless of rank.
 - It's the harm the foe deals: Endure Harm against it in the Moves dialog starts at `currentHarm`, and a move's harm links and `/health-=harm` take it, not the rank's harm.
 - On every **Miss**, `currentHarm` rises by 1, up to the rank cap. YRT's `escalating-harm` rule (extension.json `rules`) does it after any miss against such a foe, `/foe.harm++`, logged "Sea Hare — Harm: 1 → 2 (Escalating Harm)"; at its cap it stays. The **+** and **−** buttons adjust it by hand.
-- On a **Strong Hit when Enduring Harm**, the player may narrate shaking the foe loose: the GM decreases `currentHarm` by 1 using the − button.
+- On a **Strong Hit when Enduring Harm**, the player may narrate shaking the foe loose (for the Sea Hare, one of the swarm removed): `currentHarm` comes down by 1. YRT's `harm-shaken-loose` rule offers it in the log while harm is above 1: "Escalating Harm / Sea Hare: you shake one loose. −1 harm", the link running `/foe.harm--`. The − button lowers it by hand.
 - The counter resets to 1 only when the foe is fully removed **and** the contact site treated. Killing the creature while attached does not reset: use the − button to reflect partial treatment.
 - The Harm badge in the pills row shows the current value (`Harm: N ↑`) in italic red while escalation is active, distinguishing it from the static harm badge on non-escalating foes.
 - An **Escalating harm ↑** badge says the foe escalates, its tooltip the rule. It shows on the foe's card, in the foe picker and in the foe roll, where the foe's harm reads `1 ↑`.

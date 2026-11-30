@@ -5,6 +5,8 @@
  *
  *   - Roll rules that do: YRT's escalating harm and defense, on every miss
  *     against a foe that escalates, raise it by themselves, up to its cap.
+ *   - A roll rule that offers: YRT's, a strong hit on Endure Harm against
+ *     such a foe offers −1 harm (shake one loose), while harm is above 1.
  *   - A roll rule that offers: the sample pack's, a strong hit with a match
  *     offers Ask the Oracle.
  *   - A change rule that does: the sample pack's, momentum reaching 10
@@ -80,6 +82,34 @@ test.describe('A content pack’s rules', () => {
 		await bar.fill('/move endure-harm');
 		await bar.press('Enter');
 		await expect(page.locator(`${DIALOG} .md-harm-val`)).toHaveText('2', { timeout: 5_000 });
+
+		/** Endure Harm, rolled with iron: a strong hit (6 against 1 and 1). */
+		const endureStrong = async () => {
+			await page
+				.locator(`${DIALOG} .md-stat-row-btn`, {
+					has: page.locator('.md-sname', { hasText: /^iron$/ }),
+				})
+				.click();
+			await queueDice(page, [6, 1, 1]);
+			await page.locator(`${DIALOG} [data-tour="move-roll"]`).click();
+		};
+		const endured = page.locator('.log-entry', { hasText: 'Bjorn endures harm using Iron' });
+		const loose = page.locator('.log-entry', { hasText: 'you shake one loose' });
+
+		// A strong hit as you Endure Harm: you may shake one loose (one of the
+		// swarm removed), −1 harm offered.
+		await endureStrong();
+		await expect(loose).toHaveCount(1, { timeout: 8_000 });
+		await loose.first().locator('a.cmd-link[data-cmd="/foe.harm--"]').click();
+		await expect(page.locator('.cb-status')).toHaveText('Sea Hare: Harm 2 → 1');
+
+		// At 1, its least, a strong hit offers nothing more.
+		await page.keyboard.press('Escape');
+		await bar.fill('/move endure-harm');
+		await bar.press('Enter');
+		await endureStrong();
+		await expect(endured).toHaveCount(2, { timeout: 8_000 });
+		await expect(loose).toHaveCount(1);
 	});
 
 	test('YRT’s escalating defense: a miss raises its defense, and a mark is a tick less', async ({

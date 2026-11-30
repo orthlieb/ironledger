@@ -46,7 +46,7 @@ export const ESCALATION_RULES: Record<FoeEscalation['kind'], string> = {
 	harm:
 		'Escalating harm: its harm starts at 1 and rises by 1 on every miss, by itself, ' +
 		'up to its rank plus one (at most 5). ' +
-		'On a strong hit as you Endure Harm, you may lower it by 1.',
+		'On a strong hit as you Endure Harm, you may shake one loose: −1 harm (the log offers it).',
 	defense:
 		'Escalating defense: its armor builds on every miss. Its defense starts at 0 and rises ' +
 		'by 1 on each miss, by itself, up to a mark of progress less one tick. ' +
