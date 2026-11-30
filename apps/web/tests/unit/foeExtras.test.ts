@@ -11,6 +11,7 @@ import {
 	foeExtraFlag,
 	foeHarm,
 	harmPill,
+	harmRule,
 } from '../../src/lib/foeExtras.js';
 import type { FoeDef } from '../../src/lib/types.js';
 
@@ -56,6 +57,12 @@ describe('a foe’s escalating mechanics, as its badges name them', () => {
 	it('names none for a foe that doesn’t escalate, or no foe', () => {
 		expect(foeEscalations(def())).toEqual([]);
 		expect(foeEscalations(undefined)).toEqual([]);
+	});
+
+	it('puts the escalating-harm rule on the Harm badge of a foe that escalates', () => {
+		expect(harmRule(def({ yrt: { escalates: true } }))).toBe(ESCALATION_RULES.harm);
+		expect(harmRule(def({ yrt: { escalatesDefense: true } }))).toBe('');
+		expect(harmRule(undefined)).toBe('');
 	});
 
 	it('shows an escalating foe’s harm from 1, marked ↑, before the fight', () => {
