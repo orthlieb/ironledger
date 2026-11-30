@@ -44,6 +44,9 @@ const CULTURES = /** @type {Record<string, Culture>} */ (
 	)
 );
 
+/** The app's d6 (an SVG), injected by build-playground.mjs, for the dice buttons. */
+const D6 = /** @type {string} */ (/** @type {any} */ (globalThis).__SETTLEMENT_D6__ ?? '');
+
 const K = 2; // geometry at 2× while line weights stay put → finer hatching
 
 /**
@@ -467,11 +470,13 @@ function buildPanel() {
 	$('knobs').innerHTML =
 		html +
 		`<fieldset><legend>Colours</legend>
-		<label class="row" for="pal"><span>Palette</span><select autocomplete="off" id="pal">${Object.keys(
+		<div class="row roll"><label for="pal">Palette</label><select autocomplete="off" id="pal">${Object.keys(
 			PALETTES,
 		)
 			.map((p) => `<option>${p}</option>`)
-			.join('')}</select></label>${colours}
+			.join(
+				'',
+			)}</select><button class="dice" id="rollColours" aria-label="Roll the colours" title="Roll the colours (shift-click for the default)">${D6}</button></div>${colours}
 		<label class="row" for="flagFollow"><span>Flags follow marker</span><input type="checkbox" autocomplete="off" id="flagFollow"></label></fieldset>`;
 
 	for (const k of ALL_KNOBS) {
@@ -489,6 +494,59 @@ function buildPanel() {
 	$('pal').addEventListener('change', () =>
 		setPalette(/** @type {HTMLSelectElement} */ ($('pal')).value),
 	);
+	// The colours' d6: a rolled palette, which is no preset (the Palette menu
+	// goes blank), or, shift-clicked, the default (Parchment).
+	$('rollColours').addEventListener('click', (e) => {
+		const pal = /** @type {HTMLSelectElement} */ ($('pal'));
+		if (e.shiftKey) {
+			pal.value = 'Parchment';
+			setPalette('Parchment');
+		} else {
+			pal.value = '';
+			setPaletteColours(rollPalette());
+		}
+	});
+}
+
+/**
+ * A random palette, drawn the way the presets are: the marker (roofs) any
+ * hue, with an ink darkened from it and a flag across the wheel from it;
+ * pale stone walls, brown wood and earth, blue-grey water and a parchment
+ * halo, each varied within its own range.
+ * @returns {Record<string, string>}
+ */
+function rollPalette() {
+	const between = (/** @type {number} */ lo, /** @type {number} */ hi) =>
+		lo + Math.random() * (hi - lo);
+	const hue = Math.random() * 360;
+	return {
+		roof: hslHex(hue, between(30, 60), between(42, 62)),
+		wall: hslHex(between(30, 55), between(15, 40), between(85, 93)),
+		wood: hslHex(between(25, 42), between(25, 45), between(55, 70)),
+		earth: hslHex(between(22, 40), between(20, 38), between(38, 52)),
+		water: hslHex(between(180, 215), between(15, 35), between(58, 70)),
+		ink: hslHex(hue, between(8, 22), between(12, 20)),
+		flag: hslHex((hue + between(150, 210)) % 360, between(40, 65), between(30, 45)),
+		halo: hslHex(between(35, 50), between(30, 50), between(93, 96)),
+	};
+}
+
+/**
+ * An HSL colour as `#rrggbb`, as the colour inputs take it.
+ * @param {number} h hue, 0–360
+ * @param {number} s saturation, 0–100
+ * @param {number} l lightness, 0–100
+ */
+function hslHex(h, s, l) {
+	const a = (s / 100) * Math.min(l / 100, 1 - l / 100);
+	const channel = (/** @type {number} */ n) => {
+		const k = (n + h / 30) % 12;
+		const c = l / 100 - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+		return Math.round(c * 255)
+			.toString(16)
+			.padStart(2, '0');
+	};
+	return `#${channel(0)}${channel(8)}${channel(4)}`;
 }
 
 /** Grey each slider whose switch is off. */

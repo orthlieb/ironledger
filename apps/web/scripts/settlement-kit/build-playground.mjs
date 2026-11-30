@@ -35,6 +35,13 @@ const out =
 const ICONS = join(HERE, 'playground-icons');
 const BG = '#f4efe4'; // --bg below
 
+// The app's d6, for the dice buttons (roll a culture; roll the colours), as
+// the app's dice buttons.
+const d6 = readFileSync(
+	join(HERE, '..', '..', 'src', 'lib', 'icons', 'dice-d6-light.svg'),
+	'utf8',
+).replace('<svg', '<svg aria-hidden="true"');
+
 const { outputFiles } = await build({
 	entryPoints: [join(HERE, 'playground.mjs')],
 	bundle: true,
@@ -45,17 +52,15 @@ const { outputFiles } = await build({
 	// playground otherwise lands blank on iPhones running iOS 15.3 or older.
 	target: ['safari14', 'chrome90', 'firefox90'],
 	write: false,
-	// The culture plugins (dev-only sample included) become the presets.
+	// The culture plugins (dev-only sample included) become the presets; the
+	// d6 is the colours' roll button's (the panel is built in script).
 	banner: {
-		js: `globalThis.__SETTLEMENT_CULTURES__=${JSON.stringify(loadCultures({ includeDev: true }))};`,
+		js:
+			`globalThis.__SETTLEMENT_CULTURES__=${JSON.stringify(loadCultures({ includeDev: true }))};` +
+			`globalThis.__SETTLEMENT_D6__=${JSON.stringify(d6)};`,
 	},
 });
 const js = outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
-// The app's d6, for the roll-a-culture button (as the app's dice buttons).
-const d6 = readFileSync(
-	join(HERE, '..', '..', 'src', 'lib', 'icons', 'dice-d6-light.svg'),
-	'utf8',
-).replace('<svg', '<svg aria-hidden="true"');
 
 // The app's manifest, icons and theme colour, and (at the end of the body)
 // its service worker — the hosted copy only.
@@ -95,6 +100,7 @@ fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;padding:
 legend{font-weight:600;font-size:13px;padding:0 4px}
 .row{display:grid;grid-template-columns:110px 1fr 36px;gap:6px;align-items:center;font-size:12.5px;padding:2px 0}
 .row select{grid-column:2/4;padding:2px 6px}
+.row.roll select{grid-column:2}.row.roll .dice{justify-self:end}
 .row input[type=checkbox],.row input[type=color]{justify-self:start}
 .row input[type=color]{width:40px;height:24px;border:1px solid var(--line);border-radius:5px;padding:0;background:none}
 .row input[type=range]{width:100%}
