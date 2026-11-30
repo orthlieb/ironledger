@@ -654,7 +654,7 @@ The Gray lattice does more than hold the body together. Under impact stress it a
 **Rank:** 3, Formidable · **Nature:** Animal (Dire beetle)
 
 **Features:**
-- Beetle the size of a cart
+- Beetle anywhere from the size of a dog to the size of a cart
 - Broad, flat head edged like a spade
 - Heavy plates over back and head
 - A ridge of turned earth running ahead of it
@@ -669,13 +669,13 @@ The Gray lattice does more than hold the body together. Under impact stress it a
 - Take what it throws in its mandibles
 - Go back down when hurt, and come up elsewhere
 
-A tunnel skarab is a beetle the size of a cart, heavily plated and built to dig. Its head is broad and flat, edged like a spade, and its forelegs are toothed for shovelling. It hunts by feel. Every footfall on the ground above carries down to it, and it turns toward the heaviest.
+A tunnel skarab is a beetle anywhere from the size of a dog to the size of a cart, heavily plated and built to dig. Its head is broad and flat, edged like a spade, and its forelegs are toothed for shovelling. It hunts by feel. Every footfall on the ground above carries down to it, and it turns toward the heaviest.
 
 As it closes, a ridge of turned earth runs across the ground toward its prey. Then the ground breaks. It comes up under a horse or a man, throws them, and takes them in its mandibles. When it is hurt it goes back down and comes up somewhere else.
 
-In YRT the tunnel skarab is a dire beetle, like the acid skarab, and lives in the same country for the same reason: the blights, the runoff below them and the Malperm valleys. Teamsters on soft ground stop the wagons and stand still until the ridge turns away.
+In YRT the tunnel skarab is a dire beetle, like the acid skarab, and lives in the same country for the same reason: the blights, the runoff below them and the Malperm valleys. The nearer the source, the bigger they grow. A dog-sized skarab is Dangerous. A cart-sized one is Formidable. Teamsters on soft ground stop the wagons and stand still until the ridge turns away.
 
-The Altans of the Malperm work them. A skarab turns toward the heaviest footfall, and an Altan is heavy in the bone, so a drover walks ahead of it, stamping, and it follows him. Harnessed to a household's sledge, it hauls across scree.
+The Altans of the Malperm work them. A skarab turns toward the heaviest footfall, and an Altan is heavy in the bone, so a drover walks ahead of it, stamping, and it follows him. They harness the big ones. Hitched to a household's sledge, a cart-sized skarab hauls across scree.
 
 ## 20. Verdant Crawler
 
