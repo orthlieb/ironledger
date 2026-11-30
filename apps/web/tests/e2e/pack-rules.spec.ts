@@ -51,8 +51,9 @@ test.describe('A content pack’s rules', () => {
 
 		// Its card says it escalates, the rule in a tooltip; it has no defense to.
 		const foes = page.locator('.home-area--foes');
+		// Its Harm badge is the cue ("↑"), the rule its tooltip: no pill of its own.
 		const badge = foes.locator('[data-escalation="harm"]');
-		await expect(badge).toHaveText('Escalating harm ↑');
+		await expect(badge).toHaveText('Harm: 1 ↑');
 		await badge.hover();
 		await expect(page.locator('.js-tooltip')).toContainText('rises by 1 on every miss, by itself');
 		await expect(foes.locator('[data-escalation="defense"]')).toHaveCount(0);

@@ -297,7 +297,7 @@ The Foes area (`FoesArea.svelte`) derives the escalation ceiling from the encoun
 - On a **Strong Hit when Enduring Harm**, the player may narrate shaking the foe loose (for the Sea Hare, one of the swarm removed): `currentHarm` comes down by 1. YRT's `harm-shaken-loose` rule offers it in the log while harm is above 1: "Escalating Harm / Sea Hare: you shake one loose. −1 harm", the link running `/foe.harm--`. The − button lowers it by hand.
 - The counter resets to 1 only when the foe is fully removed **and** the contact site treated. Killing the creature while attached does not reset: use the − button to reflect partial treatment.
 - The Harm badge in the pills row shows the current value (`Harm: N ↑`) in italic red while escalation is active, distinguishing it from the static harm badge on non-escalating foes.
-- An **Escalating harm ↑** badge says the foe escalates, its tooltip the rule. It shows on the foe's card, in the foe picker and in the foe roll, where the foe's harm reads `1 ↑`.
+- The Harm badge's "↑" is the cue that harm escalates; hovering or tapping it shows the rule. In the foe picker and the foe roll the Harm pill reads `1 ↑`, with the same tooltip.
 
 ---
 

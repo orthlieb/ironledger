@@ -390,8 +390,10 @@
 										>
 									{/if}
 									{#if foeExtraFlag(activeDef, 'yrt', 'escalates')}
-										<span class="fa-badge fa-badge--harm fa-badge--escalating"
-											>Harm: {currentHarm} ↑</span
+										<span
+											class="fa-badge fa-badge--harm fa-badge--escalating"
+											data-escalation="harm"
+											use:tooltip={ESCALATION_RULES.harm}>Harm: {currentHarm} ↑</span
 										>
 									{:else}
 										<span class="fa-badge fa-badge--harm">Harm: {rankInfo.harm}</span>

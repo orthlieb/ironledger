@@ -75,6 +75,12 @@ export function foeHarm(
 	return foeExtraFlag(def, 'yrt', 'escalates') ? (enc.currentHarm ?? 1) : rankHarm;
 }
 
+/** The tooltip on a foe's Harm badge: the escalating-harm rule, for a foe
+ *  whose harm escalates (its "↑" is the cue); none otherwise. */
+export function harmRule(def: FoeDef | undefined | null): string {
+	return foeExtraFlag(def, 'yrt', 'escalates') ? ESCALATION_RULES.harm : '';
+}
+
 /** A foe's harm as a pill shows it before the fight: its rank's, or an
  *  escalating foe's, from 1, marked ↑ ("1 ↑"). */
 export function harmPill(def: FoeDef | undefined | null, rankHarm: number): string {

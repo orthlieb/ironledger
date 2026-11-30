@@ -36,7 +36,7 @@
 	import { pushDialog, popDialog, overlayZ, contentZ } from '#lib/dialogStack.svelte.js';
 	import DialogHeader from '#lib/components/DialogHeader.svelte';
 	import { tooltip } from '#lib/actions/tooltip.js';
-	import { harmPill } from '#lib/foeExtras.js';
+	import { harmPill, harmRule } from '#lib/foeExtras.js';
 	import FoeEscalationBadges from '#lib/components/FoeEscalationBadges.svelte';
 	import gripSvg from '#icons/grip-vertical-solid.svg?raw';
 	import chevronUpSvg from '#icons/chevron-up-solid.svg?raw';
@@ -450,7 +450,7 @@
 									<span class="fd-badge fd-badge--rank" style={rankBadgeStyle(effRank)}
 										>{rankInfo.label}</span
 									>
-									<span class="fd-stat-pill fd-stat-pill--harm"
+									<span class="fd-stat-pill fd-stat-pill--harm" use:tooltip={harmRule(confirmFoe)}
 										>Harm: {harmPill(confirmFoe, rankInfo.harm)}</span
 									>
 									<span class="fd-stat-pill fd-stat-pill--progress"

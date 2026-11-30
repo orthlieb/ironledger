@@ -35,7 +35,8 @@
 	import { appendLog } from '#lib/log.svelte.js';
 	import FoeImageCarousel from '#lib/components/FoeImageCarousel.svelte';
 	import FoeEscalationBadges from '#lib/components/FoeEscalationBadges.svelte';
-	import { harmPill } from '#lib/foeExtras.js';
+	import { harmPill, harmRule } from '#lib/foeExtras.js';
+	import { tooltip } from '#lib/actions/tooltip.js';
 
 	let {
 		title,
@@ -295,7 +296,7 @@
 									<span class="dd-badge dd-badge--rank" style={rankBadgeStyle(effRank)}
 										>{rankInfo.label}</span
 									>
-									<span class="dd-stat-pill dd-stat-pill--harm"
+									<span class="dd-stat-pill dd-stat-pill--harm" use:tooltip={harmRule(rolledFoe)}
 										>Harm: {harmPill(rolledFoe, rankInfo.harm)}</span
 									>
 									<span class="dd-stat-pill dd-stat-pill--progress"
