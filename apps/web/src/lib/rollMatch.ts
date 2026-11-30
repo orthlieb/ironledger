@@ -9,13 +9,18 @@
 // strong = both true, weak = exactly one true, miss = neither.
 // =============================================================================
 
+import { commandLinkHtml } from '#lib/commands/links.js';
+
+/** "Ask the Oracle", a link that opens the move. */
+const ASK = commandLinkHtml('Ask the Oracle', '/move ask-the-oracle');
+
 const STRONG_MATCH_NOTE =
 	'A positive twist: beyond the clear success, something unexpected and good ' +
-	'happens. Envision it, or Ask the Oracle.';
+	`happens. Envision it, or ${ASK}.`;
 
 const MISS_MATCH_NOTE =
 	'A dangerous turn: the miss brings a serious complication or a new threat. ' +
-	'Envision it, or Ask the Oracle.';
+	`Envision it, or ${ASK}.`;
 
 /**
  * HTML for the matched-dice explanatory note, or '' when no note applies

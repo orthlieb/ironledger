@@ -291,6 +291,13 @@ test.describe('Moves that act on a vow or a companion', () => {
 					}, id),
 				)
 				.toBe(stat);
+			// The 1s are a match: a positive twist, its Ask the Oracle a link
+			// that opens the oracles.
+			const ask = entry.locator('.roll-match-note a.cmd-link[data-cmd="/move ask-the-oracle"]');
+			await expect(ask).toHaveText('Ask the Oracle');
+			await page.keyboard.press('Escape');
+			await ask.click();
+			await expect(page.locator('.oracles-dialog')).toBeVisible({ timeout: 5_000 });
 		});
 	}
 });

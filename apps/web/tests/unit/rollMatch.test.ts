@@ -6,12 +6,17 @@ describe('matchNoteHtml', () => {
 		const html = matchNoteHtml(true, true, true);
 		expect(html).toContain('roll-match-note');
 		expect(html).toContain('positive twist');
+		// Ask the Oracle is a link that opens the move.
+		expect(html).toContain(
+			'<a class="cmd-link" data-cmd="/move ask-the-oracle" data-verb="move">Ask the Oracle</a>',
+		);
 	});
 
 	it('adds a dangerous-turn note on a miss + match', () => {
 		const html = matchNoteHtml(false, false, true);
 		expect(html).toContain('roll-match-note');
 		expect(html).toContain('dangerous turn');
+		expect(html).toContain('data-cmd="/move ask-the-oracle"');
 	});
 
 	it('adds NO note on a weak hit + match (no special rule in Ironsworn)', () => {
