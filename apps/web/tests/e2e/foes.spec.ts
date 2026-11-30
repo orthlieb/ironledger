@@ -86,6 +86,23 @@ test.describe('Foes area (v2)', () => {
 		expect(await foeCount(page)).toBe(before + 1);
 	});
 
+	test('the Simulacrum (Awakening’s, turned on its maker) is a Formidable horror', async ({
+		page,
+	}) => {
+		await openFoePicker(page);
+		await page.locator('.foe-dialog .fd-search-field input').fill('Simulacrum');
+		const tile = page.locator('.foe-dialog .fd-tile', { hasText: 'Simulacrum' });
+		await expect(tile).toHaveCount(1, { timeout: 8_000 });
+		await tile.click();
+		const pills = page.locator('.foe-dialog .fd-confirm-pills');
+		await expect(pills).toContainText('Horror');
+		await expect(pills).toContainText('Formidable');
+		await expect(pills).toContainText('Harm: 3');
+		await page.locator('.foe-dialog button:has-text("Add to Foes")').click();
+		await expect(page.locator('.foe-dialog')).not.toBeVisible({ timeout: 5_000 });
+		await expect(page.locator(`${FOE_AREA} .fa-pills-row`)).toContainText('Formidable');
+	});
+
 	test('a newly-added foe becomes active and shows its stage', async ({ page }) => {
 		if ((await foeCount(page)) === 0) await addFoe(page);
 		// Active foe → its stage tabs and the delete control render.
