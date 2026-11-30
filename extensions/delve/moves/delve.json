@@ -218,7 +218,7 @@
       "weak": "You have it, but your resources are diminished. Take [+1 momentum](/momentum++) and suffer [−1 supply](/supply--).",
       "miss": "You don't have it and the situation grows more perilous. [Pay the Price](/move pay-the-price).",
       "notes": "Use this when a specific item or resource is the deciding factor. If it makes narrative sense you'd have it, consider just narrating success instead of rolling.",
-      "preconditions": "character & site",
+      "preconditions": "character & site & supply >= 1",
       "source": "delve",
       "logTitle": "The party checks its gear"
     },

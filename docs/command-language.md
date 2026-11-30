@@ -428,6 +428,10 @@ The same values and owners as commands, with ids only:
 
 - A move's or an asset's `preconditions`: one expression.
 - A field's `if`: one expression; while it's false the field is hidden.
+- A condition span in a move's outcome text, `[text]{if="health > 0"}`:
+  checked against the roller at the roll; while it's false the text is
+  dimmed and its links inert
+  ([data-schema.md → Conditional options](data-schema.md#conditional-options-if)).
 
 ### Conversion from the object form
 

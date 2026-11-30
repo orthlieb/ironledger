@@ -180,6 +180,9 @@ function checkCondition(src, at, resolve) {
  * differently from one language, or one content pack's rename, to another,
  * so preconditions.ts matches ids only.
  */
+/** A condition span's condition in markdown text: `]{if="health > 0"}`. */
+const IF_SPAN = /\]\{if="([^"]*)"\}/g;
+
 function validatePreconditions(where, data, fields, assets) {
   const byName = new Map([...assets.values()].map((a) => [a.name, a.id]));
   /** An asset's own field, by the asset (or `self`'s) definition; one that
@@ -220,6 +223,10 @@ function validatePreconditions(where, data, fields, assets) {
     const self = typeof node.id === 'string' && assets.get(node.id) === node ? node : null;
     for (const [k, v] of Object.entries(node)) {
       if (k === 'preconditions') check(v, here, self);
+      // A condition span in text (`[text]{if="health > 0"}`): checked
+      // against the character as a move's preconditions are.
+      else if (typeof v === 'string')
+        for (const m of v.matchAll(IF_SPAN)) check(m[1], `${here}: ${k}, a condition span`, self);
       else walk(v, here);
     }
   };

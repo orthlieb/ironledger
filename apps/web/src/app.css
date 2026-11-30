@@ -1004,3 +1004,29 @@ blockquote {
 	fill: currentColor;
 	display: block;
 }
+
+/* A move option whose condition isn't met ([text]{if="…"}, dsl.ts's
+   markUnmetConditions): dimmed, its links inert. In the log (checked at the
+   roll) and the Moves dialog's preview alike. The reason follows an option
+   that's a whole line (`if-line`) or a block; a span within a sentence is
+   only dimmed, its words saying why. One inside a dimmed one isn't dimmed
+   twice, nor its reason shown. */
+.if-unmet {
+	opacity: 0.5;
+}
+.if-unmet .if-unmet {
+	opacity: 1;
+}
+.if-unmet a.cmd-link {
+	pointer-events: none;
+	cursor: default;
+	text-decoration: none;
+}
+.if-unmet.if-line::after,
+div.if-unmet::after {
+	content: ' — ' attr(data-unmet);
+	font-style: italic;
+}
+.if-unmet .if-unmet::after {
+	content: none;
+}

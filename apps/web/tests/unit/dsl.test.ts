@@ -20,6 +20,7 @@ import {
 	linkifyTemplate,
 	fillTemplate,
 	hasRollTemplate,
+	markUnmetConditions,
 	type RollFn,
 } from '../../src/lib/dsl.js';
 
@@ -168,11 +169,90 @@ describe('renderRich', () => {
 		);
 	});
 
+	it('renders a condition span with its condition, its links inside it', () => {
+		const html = renderRich(
+			'- [Shake it off: suffer [−1 momentum](/momentum--) for [+1 health](/health++).]{if="health > 0"}\n- Embrace the pain.',
+		);
+		// The whole list item: an option (its reason shows when unmet).
+		expect(html).toContain(
+			'<li><span class="if if-line" data-if="health &gt; 0">Shake it off: suffer ',
+		);
+		expect(html).toContain('data-cmd="/health++"');
+		expect(html).toContain('<li>Embrace the pain.</li>');
+		// Across lines, a block of its own, as a context span is.
+		expect(renderRich('[One\n- Two]{if="spirit > 0"}')).toBe(
+			'<div class="if if-line" data-if="spirit &gt; 0"><p>One</p><ul><li>Two</li></ul></div>',
+		);
+	});
+
+	it('marks a span within a sentence as such: only dimmed, no reason', () => {
+		expect(renderRich('Clear a [[wounded](/wounded--)]{if="wounded"} debility.')).toContain(
+			'Clear a <span class="if" data-if="wounded"><a class="cmd-link" data-cmd="/wounded--">wounded</a></span> debility.',
+		);
+	});
+
+	it('resolves a span inside another, innermost first', () => {
+		// A debility link's condition inside a conditional sentence…
+		const html = renderRich(
+			'Also suffer [−1 momentum](/momentum--). [If you are at 0 health, mark [[wounded](/wounded++)]{if="!wounded"} or roll.]{if="health == 0"}',
+		);
+		expect(html).toContain(
+			'<span class="if" data-if="health == 0">If you are at 0 health, mark <span class="if" data-if="!wounded"><a class="cmd-link" data-cmd="/wounded++">wounded</a></span> or roll.</span>',
+		);
+		// …and a condition in a log-only list.
+		expect(
+			renderRich('[\n- Mend: Clear a [[wounded](/wounded--)]{if="wounded"} debility.]{.log-only}'),
+		).toBe(
+			'<div class="log-only"><ul><li>Mend: Clear a <span class="if" data-if="wounded"><a class="cmd-link" data-cmd="/wounded--">wounded</a></span> debility.</li></ul></div>',
+		);
+	});
+
 	it('splits the paragraph round a block span written mid-line (Sojourn)', () => {
 		expect(renderRich('Choose one.[\n**Mend**\n- Clear it.]{.log-only} Then rest.')).toBe(
 			'<p>Choose one.</p>' +
 				'<div class="log-only"><p><strong>Mend</strong></p><ul><li>Clear it.</li></ul></div>' +
 				'<p> Then rest.</p>',
+		);
+	});
+});
+
+describe('markUnmetConditions', () => {
+	const html = renderRich('- [Shake it off: [+1 health](/health++).]{if="health > 0"}');
+
+	it('marks a span whose condition fails: dimmed, the reason with it', () => {
+		const seen: string[] = [];
+		const out = markUnmetConditions(html, (c) => {
+			seen.push(c);
+			return 'Requires Health > 0 (current: 0)';
+		});
+		// The condition as written, its escapes undone.
+		expect(seen).toEqual(['health > 0']);
+		expect(out).toContain(
+			'<span class="if if-line if-unmet" data-if="health &gt; 0" data-unmet="Requires Health &gt; 0 (current: 0)">',
+		);
+	});
+
+	it('leaves a span whose condition holds as it was', () => {
+		expect(markUnmetConditions(html, () => null)).toBe(html);
+	});
+
+	it('checks each of nested spans', () => {
+		const nested = renderRich(
+			'[If at 0 health, mark [[wounded](/wounded++)]{if="!wounded"}.]{if="health == 0"}',
+		);
+		const out = markUnmetConditions(nested, (c) =>
+			c === '!wounded' ? 'Requires no Wounded' : null,
+		);
+		// The outer span, a line of its own, holds: left as it was.
+		expect(out).toContain('<span class="if if-line" data-if="health == 0">');
+		expect(out).toContain(
+			'<span class="if if-unmet" data-if="!wounded" data-unmet="Requires no Wounded">',
+		);
+	});
+
+	it('marks a block span too', () => {
+		expect(markUnmetConditions(renderRich('[One\n- Two]{if="spirit > 0"}'), () => 'No')).toContain(
+			'<div class="if if-line if-unmet" data-if="spirit &gt; 0" data-unmet="No">',
 		);
 	});
 });

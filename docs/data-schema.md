@@ -18,6 +18,7 @@ For Yrt homebrew extensions (mana, Touched assets, cantrips, Yrt-specific oracle
   - [Links are commands](#links-are-commands)
   - [Moves that act on a vow or a companion (`choose`)](#moves-that-act-on-a-vow-or-a-companion-choose)
   - [Context-Aware Visibility (log-only / dialog-only)](#context-aware-visibility-log-only--dialog-only)
+  - [Conditional options (if)](#conditional-options-if)
   - [Match Text (strongMatch / weakMatch / missMatch)](#match-text-strongmatch--weakmatch--missmatch)
   - [Inline Tables](#inline-tables)
   - [Special Move Types](#special-move-types)
@@ -306,6 +307,86 @@ inlined in the outcome but wrapped in `log-only` so it only appears in the log.
 
 **In the move dialog:** "As above, but you must suffer −1 supply or −1 momentum (your choice)."
 **In the log:** "Your care is helpful. Clear wounded. Take +2 health. You must suffer −1 supply or −1 momentum (your choice)."
+
+### Conditional options (if)
+
+Some of a move's text applies only in some state of the character: Endure
+Harm's "Shake it off: If your health is greater than 0, …". Wrap that text
+in a **condition span** and the log dims it, at the roll, when it doesn't
+apply.
+
+#### The markup
+
+```
+[text]{if="condition"}
+```
+
+- **`text`**: any outcome text: a whole option, a sentence, a single link.
+  It may hold links (`[+1 health](/health++)`), **bold**, and other spans.
+  Across lines (a list) it renders as a block, as a context span does.
+- **`condition`**: written as a move's `preconditions` are
+  ([command-language.md → Conditions](command-language.md#conditions)),
+  and read the same way, of the character who rolled:
+  - a value compared: `health > 0`, `spirit == 0`, `supply >= 1`,
+    `momentum < 0` (`==`, `!=`, `>`, `>=`, `<`, `<=`)
+  - a debility or other true/false name: `wounded` (marked), `!wounded`
+    (not marked)
+  - a field, a stat, an asset id (`companion/hawk`: owned), joined with
+    `&`, `|`, `!` and parentheses.
+- In double quotes, so the condition can't itself hold a `"`.
+
+#### What it does
+
+| Where                                                     | When the condition holds | When it doesn't                                                                         |
+| --------------------------------------------------------- | ------------------------ | --------------------------------------------------------------------------------------- |
+| The log (a roll, a burn's new outcome)                    | as written               | dimmed; its links inert (a click does nothing); for a whole option, the reason after it |
+| The Moves dialog's preview                                | as written               | the same, for the character as they are now                                             |
+| Anywhere else the text renders (an asset card, an oracle) | as written               | as written: only a move's outcome is checked                                            |
+
+- **The reason** ("— Requires Health > 0 (current: 0)", from the same
+  messages as an unmet move requirement) follows a span that's a **whole
+  line**, an option of its own (a list item's whole text, or a block). A
+  span **within a sentence** is only dimmed: its own words say why
+  ("Clear a ~~wounded~~ debility").
+- **Checked once, at the roll.** The log is a record: the dimming stays as
+  it was when the move was rolled, whatever the character does after. (So
+  apply Endure Harm's harm before rolling, as the dialog sets it out.)
+- **Nesting:** a span can sit inside another, the innermost resolved first
+  (a debility link's condition inside a conditional sentence; a condition
+  inside a `{.log-only}` list). Each is checked; one inside a dimmed span
+  isn't dimmed twice or given a second reason.
+- **Whose state:** always the roller's. A condition can't name an ally
+  being healed or the companion a move chose (Heal's "If you (or the ally
+  under your care) have the wounded condition" stays plain text).
+
+#### Examples in the core moves
+
+| Move                         | Text                                                                                                                                                                           | Condition                                                                 |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| Endure Harm, strong hit      | `- [Shake it off: … [+1 health](/health++).]{if="health > 0"}`                                                                                                                 | the whole option                                                          |
+| Endure Stress, strong hit    | `- [Shake it off: … [+1 spirit](/spirit++).]{if="spirit > 0"}`                                                                                                                 | the whole option                                                          |
+| Endure Harm, miss            | `[If you are at 0 health, you must mark [[wounded](/wounded++)]{if="!wounded"} or [[maimed](/maimed++)]{if="!maimed"} (if currently unmarked) or roll on …]{if="health == 0"}` | the sentence, and inside it each debility link (dimmed if already marked) |
+| Endure Stress, miss          | the same with `spirit == 0`, `!shaken`, `!corrupted`                                                                                                                           |                                                                           |
+| Sojourn, strong and weak hit | `- Mend: Clear a [[wounded](/wounded--)]{if="wounded"} debility and take [+1 health](/health++).` (Hearten: `shaken`; Equip: `unprepared`)                                     | the debility link only: the +1 still applies                              |
+
+A condition on the **whole move** isn't a span: it's the move's
+`preconditions`, which greys the move out in the picker and refuses it on
+the command bar. Delve's Check Your Gear ("when … you have at least +1
+supply") has `"preconditions": "character & site & supply >= 1"`.
+
+#### Rendering and checking
+
+- `dsl.ts` renders a span as `<span class="if" data-if="…">` (or a `<div>`
+  across lines), `if-line` added for a whole line. `markUnmetConditions`
+  marks a failing one `if-unmet` with the reason in `data-unmet`; the roll
+  and a burn pass it `unmet` (`firstPreconditionFailure` on the roller), the
+  Moves dialog's preview the active character. The look is in `app.css`;
+  the log's click handler ignores a link in an `.if-unmet` span; the log's
+  sanitizer keeps `data-if` and `data-unmet`.
+- The manifest build checks each condition as it checks `preconditions`:
+  an unknown name, or a comparison a name can't take, fails the build.
+- `npm run lint:dsl` rejects a span whose attribute is neither `.log-only`,
+  `.dialog-only` nor `if="…"`.
 
 ### Match Text (strongMatch / weakMatch / missMatch)
 
