@@ -128,6 +128,12 @@ not raw HTML:
   `[label](roll:…)` blanks, filled by rolling another oracle.
 - **Context spans** `[…]{.log-only}` / `[…]{.dialog-only}` show text in only the
   log or only the dialog.
+- **Condition spans** `[…]{if="health > 0"}` mark an option that applies only
+  when its condition holds for the character: when it doesn't, at the roll, the
+  log dims it, its links inert, with the reason after it (the Moves dialog's
+  preview, for the character as they are). The condition is written as a
+  move's `preconditions` are, and the build checks it the same way. See
+  [data-schema.md → Conditional options](data-schema.md#conditional-options-if).
 - **Oracle substitution blanks** use the `roll:` scheme —
   `[Site Name](roll:siteName)`, `[roll again](roll:self?times=2)`. See
   [oracles.md → Template blanks](oracles.md#template-blanks--the-roll-dsl).

@@ -46,7 +46,7 @@
 		isTableRollMove,
 		hasRollableStats,
 	} from '#lib/moveStore.svelte.js';
-	import { movePreconditionFailure } from '#lib/preconditions.js';
+	import { firstPreconditionFailure, movePreconditionFailure } from '#lib/preconditions.js';
 	import { applyInitiativeDowngrade } from '#lib/initiativeDowngrade.js';
 	import { appendLog, bindCommandLinks } from '#lib/log.svelte.js';
 	import {
@@ -62,7 +62,7 @@
 		runRollRules,
 		reportCommandResult,
 	} from '#lib/commands/run.svelte.js';
-	import { renderRich } from '#lib/dsl.js';
+	import { markUnmetConditions, renderRich } from '#lib/dsl.js';
 	import { getActiveFoeId, getActiveExpeditionId } from '#lib/activeContext.svelte.js';
 	import { untrack } from 'svelte';
 	import { momentumReset } from '#lib/character.js';
@@ -283,6 +283,12 @@
 		return movePreconditionFailure(m.preconditions as string | undefined, ctx?.data, pctx);
 	}
 
+	/** Why a condition span's condition fails for the character, or null: an
+	 *  option that doesn't apply now is dimmed, in the preview and the log. */
+	function unmetFor(condition: string): string | null {
+		return ctx ? firstPreconditionFailure(condition, ctx.data, pctx) : null;
+	}
+
 	// ---------------------------------------------------------------------------
 	// Log text — the pure builders live in lib/moveRoll.ts
 	// ---------------------------------------------------------------------------
@@ -298,12 +304,15 @@
 	// Resolve harm links for display in the dialog outcome preview.
 	function displayHtml(html: string | undefined): string {
 		if (!html) return '';
-		return resolveHarmLinks(moveMd(selectedMove, html), {
-			moveId: selectedMove?.id,
-			foeHarm: effectiveHarm,
-			curHealth: resourceValue('health'),
-			curSpirit: resourceValue('spirit'),
-		});
+		return markUnmetConditions(
+			resolveHarmLinks(moveMd(selectedMove, html), {
+				moveId: selectedMove?.id,
+				foeHarm: effectiveHarm,
+				curHealth: resourceValue('health'),
+				curSpirit: resourceValue('spirit'),
+			}),
+			unmetFor,
+		);
 	}
 
 	// Trigger text, with Endure Harm/Stress harm-links resolved to the harm value
@@ -505,6 +514,7 @@
 				curHealth: resourceValue('health'),
 				curSpirit: resourceValue('spirit'),
 				stat,
+				unmet: unmetFor,
 			}),
 		);
 
@@ -620,6 +630,7 @@
 				foeHarm: effectiveHarm,
 				curHealth: resourceValue('health'),
 				curSpirit: resourceValue('spirit'),
+				unmet: unmetFor,
 			}),
 		);
 
@@ -680,6 +691,7 @@
 			foeHarm: effectiveHarm,
 			curHealth: resourceValue('health'),
 			curSpirit: resourceValue('spirit'),
+			unmet: unmetFor,
 		});
 		if (mana > 0) {
 			bodyHtml += `<div class="move-outcome">${commandLinkHtml(`-${mana} mana`, `/mana-=${mana}`)} committed.</div>`;

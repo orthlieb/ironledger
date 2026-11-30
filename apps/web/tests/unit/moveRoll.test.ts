@@ -357,6 +357,23 @@ describe('moveOutcomeBlock', () => {
 		expect(moveOutcomeBlock(other, true, false, { stat: 'edge' })).not.toContain('data-stat');
 	});
 
+	it('dims an option whose condition fails for the roller', () => {
+		const endure = move({
+			id: 'move/endure-harm',
+			strong:
+				'- [Shake it off: [+1 health](/health++).]{if="health > 0"}\n- Embrace the pain: [+1 momentum](/momentum++).',
+		});
+		const at = (health: number) =>
+			moveOutcomeBlock(endure, true, true, {
+				unmet: (c) =>
+					c === 'health > 0' && health <= 0 ? 'Requires Health > 0 (current: 0)' : null,
+			});
+		expect(at(0)).toContain('class="if if-unmet"');
+		expect(at(3)).not.toContain('if-unmet');
+		// No check given: the option as written.
+		expect(moveOutcomeBlock(endure, true, true)).not.toContain('if-unmet');
+	});
+
 	it('resolves harm links as resolveHarmLinks does, for its own move', () => {
 		const endure = move({
 			id: 'move/endure-harm',

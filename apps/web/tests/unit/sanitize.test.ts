@@ -93,6 +93,21 @@ describe('LOG_ATTRS — what a command link is bound to', () => {
 	expectAttr('data-stat', 'the column an /oracle link opens on');
 });
 
+describe('LOG_ATTRS — a condition span (dsl.ts)', () => {
+	expectAttr('data-if', 'the condition of an option the roll checked');
+	expectAttr('data-unmet', 'why it wasn’t met: shown after the dimmed option');
+
+	it('keeps a dimmed option as the roll wrote it', () => {
+		const html =
+			'<span class="if if-unmet" data-if="health &gt; 0" data-unmet="Requires Health &gt; 0 (current: 0)">Shake it off</span>';
+		const out = sanitizeLogHtml(html);
+		// Both attributes survive (DOMPurify writes `>` in them unescaped).
+		expect(out).toContain('class="if if-unmet"');
+		expect(out).toContain('data-if="health > 0"');
+		expect(out).toContain('data-unmet="Requires Health > 0 (current: 0)"');
+	});
+});
+
 // ---------------------------------------------------------------------------
 // Tier 2 — XSS / dangerous-content removal (output-based)
 // ---------------------------------------------------------------------------

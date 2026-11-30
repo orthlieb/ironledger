@@ -11,7 +11,7 @@
 
 import { commandLinkHtml } from './commands/links.js';
 import type { MoveDefinition } from '@ironledger/shared';
-import { renderRich } from '#lib/dsl.js';
+import { markUnmetConditions, renderRich } from '#lib/dsl.js';
 import { escHtml } from '#lib/markdown.js';
 import { actionScoreHtml } from '#lib/rules/actionScore.js';
 import { matchNoteHtml } from '#lib/rollMatch.js';
@@ -152,6 +152,9 @@ export function moveOutcomeHtml(m: MoveDefinition, hits1: boolean, hits2: boolea
 export interface OutcomeContext extends Omit<HarmContext, 'moveId'> {
 	/** The stat rolled: Delve the Depths' weak-hit oracle opens on its column. */
 	stat?: string;
+	/** Why a condition span's condition fails for the roller, or null if it
+	 *  holds: a failing one is dimmed (markUnmetConditions). */
+	unmet?: (condition: string) => string | null;
 }
 
 /**
@@ -170,6 +173,7 @@ export function moveOutcomeBlock(
 	let html = moveOutcomeHtml(m, hits1, hits2);
 	if (!html) return '';
 	html = resolveHarmLinks(html, { ...ctx, moveId: m.id });
+	if (ctx.unmet) html = markUnmetConditions(html, ctx.unmet);
 	if (ctx.stat && (m as Record<string, unknown>).tableType === 'delveDepths')
 		html = delveDepthsColumn(html, ctx.stat);
 	return `<div class="move-outcome">${html}</div>`;

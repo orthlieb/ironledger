@@ -43,6 +43,9 @@ const SPAN_CLASSES = new Set(['log-only', 'dialog-only']);
 
 const LINK = /\[([^[\]]+)\]\(([^)]*)\)/g; // [label](target)
 const SPAN = /\[([^\]]+)\]\{\.([\w-]+)\}/g; // [text]{.class}
+// Any span's attribute: `.class`, or `if="condition"` (a condition span; the
+// manifest build checks its condition, as it does a move's preconditions).
+const SPAN_ATTR = /\]\{([^}]*)\}/g;
 const HTML_TAG = /<[a-z][\w-]*(\s[^>]*)?>/i;
 // Executable content that must never appear in an extension SVG icon — icons are
 // inlined via `?raw` and rendered with {@html}, so a script or handler runs.
@@ -262,6 +265,13 @@ function scanText(text, cat, { strayHtml, self, verbsOnly }, errs) {
   for (const m of text.matchAll(SPAN)) {
     if (!SPAN_CLASSES.has(m[2]))
       errs.push({ token: m[0], reason: `unknown span class ".${m[2]}"` });
+  }
+  for (const m of text.matchAll(SPAN_ATTR)) {
+    if (/^\.[\w-]+$/.test(m[1]) || /^if="[^"]+"$/.test(m[1])) continue;
+    errs.push({
+      token: m[0],
+      reason: `a span takes {.log-only}, {.dialog-only} or {if="condition"}, e.g. {if="health > 0"}`,
+    });
   }
   if (strayHtml && HTML_TAG.test(text)) {
     errs.push({ token: text.match(HTML_TAG)[0], reason: `stray HTML in markdown content` });

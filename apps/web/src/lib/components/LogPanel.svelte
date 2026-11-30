@@ -10,6 +10,7 @@
 	 * Clearing the log requires confirmation via a native dialog (irreversible).
 	 */
 	import { burnHtml, burnMomentumOffer, isBurned, moveOutcomeBlock } from '#lib/moveRoll.js';
+	import { firstPreconditionFailure } from '#lib/preconditions.js';
 	import { inertBody } from '#lib/inertHtml.js';
 	import {
 		type LogEntry,
@@ -264,6 +265,7 @@
 							curHealth: data.health,
 							curSpirit: data.spirit,
 							stat: roll.stat,
+							unmet: (c) => firstPreconditionFailure(c, data),
 						})
 					: '',
 		});
@@ -474,7 +476,8 @@
 	function handleEntriesClick(e: Event) {
 		const target = e.target as HTMLElement;
 		const link = target.closest('a.cmd-link') as HTMLElement | null;
-		if (!link || link.closest('.resource-spent')) return;
+		// A spent link, or one in an option that didn't apply at the roll.
+		if (!link || link.closest('.resource-spent, .if-unmet')) return;
 		e.preventDefault();
 		const { cmd, bind, entryId, index } = readCommandLink(link);
 		const r = runLink(cmd, bind);

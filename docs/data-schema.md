@@ -18,6 +18,7 @@ For Yrt homebrew extensions (mana, Touched assets, cantrips, Yrt-specific oracle
   - [Links are commands](#links-are-commands)
   - [Moves that act on a vow or a companion (`choose`)](#moves-that-act-on-a-vow-or-a-companion-choose)
   - [Context-Aware Visibility (log-only / dialog-only)](#context-aware-visibility-log-only--dialog-only)
+  - [Conditional options (if)](#conditional-options-if)
   - [Match Text (strongMatch / weakMatch / missMatch)](#match-text-strongmatch--weakmatch--missmatch)
   - [Inline Tables](#inline-tables)
   - [Special Move Types](#special-move-types)
@@ -306,6 +307,33 @@ inlined in the outcome but wrapped in `log-only` so it only appears in the log.
 
 **In the move dialog:** "As above, but you must suffer −1 supply or −1 momentum (your choice)."
 **In the log:** "Your care is helpful. Clear wounded. Take +2 health. You must suffer −1 supply or −1 momentum (your choice)."
+
+### Conditional options (if)
+
+An option that applies only in some state of the character is wrapped in a
+condition span, `[…]{if="condition"}`. The condition is written as a move's
+`preconditions` are ([command-language.md → Conditions](command-language.md#conditions)):
+a stat, a resource, a debility, a field, an asset id, compared or not.
+
+```json
+{
+  "strong": "Choose one:\n- [Shake it off: If your health is greater than 0, suffer [−1 momentum](/momentum--) in exchange for [+1 health](/health++).]{if=\"health > 0\"}\n- Embrace the pain: Take [+1 momentum](/momentum++)."
+}
+```
+
+When the move is rolled, each condition is checked against the roller
+(`markUnmetConditions` in `dsl.ts`, given `unmet` by the roll and by a burn's
+new outcome). One that fails is dimmed in the log (`.if-unmet`), its links
+inert (a click does nothing), and the reason follows it: "Shake it off: …
+— Requires Health > 0 (current: 0)". One that holds reads as written. The
+Moves dialog's preview checks it against the character as they are now.
+The log records the state at the roll; it doesn't change when the
+character does. Endure Harm and Endure Stress use it for **Shake it off**
+(`health > 0`, `spirit > 0`).
+
+The manifest build checks each condition as it checks `preconditions`
+(an unknown name fails the build), and `npm run lint:dsl` rejects a span
+whose attribute is neither `.log-only`, `.dialog-only` nor `if="…"`.
 
 ### Match Text (strongMatch / weakMatch / missMatch)
 

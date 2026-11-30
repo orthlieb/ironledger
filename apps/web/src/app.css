@@ -1004,3 +1004,19 @@ blockquote {
 	fill: currentColor;
 	display: block;
 }
+
+/* A move option whose condition isn't met ([text]{if="…"}, dsl.ts's
+   markUnmetConditions): dimmed, its links inert, the reason after it. In the
+   log (checked at the roll) and the Moves dialog's preview alike. */
+.if-unmet {
+	opacity: 0.5;
+}
+.if-unmet a.cmd-link {
+	pointer-events: none;
+	cursor: default;
+	text-decoration: none;
+}
+.if-unmet::after {
+	content: ' — ' attr(data-unmet);
+	font-style: italic;
+}

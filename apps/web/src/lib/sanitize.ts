@@ -63,6 +63,10 @@ export const LOG_ATTRS = [
 	'data-harm',
 	'data-roll-entry-id',
 	'data-stat',
+
+	// ── A condition span ([text]{if="health > 0"}, dsl.ts) ─────────────────
+	'data-if', // its condition
+	'data-unmet', // why it wasn't met at the roll: shown after the dimmed option
 ];
 
 export function sanitizeLogHtml(html: string | null | undefined): string {

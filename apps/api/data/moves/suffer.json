@@ -17,7 +17,7 @@
           "desc": "Enduring with grit and fortitude"
         }
       ],
-      "strong": "Choose one:\n- Shake it off: If your health is greater than 0, suffer [−1 momentum](/momentum--) in exchange for [+1 health](/health++).\n- Embrace the pain: Take [+1 momentum](/momentum++).",
+      "strong": "Choose one:\n- [Shake it off: If your health is greater than 0, suffer [−1 momentum](/momentum--) in exchange for [+1 health](/health++).]{if=\"health > 0\"}\n- Embrace the pain: Take [+1 momentum](/momentum++).",
       "weak": "You press on. No additional penalty.",
       "miss": "Also suffer [−1 momentum](/momentum--). If you are at 0 health, you must mark [wounded](/wounded++) or [maimed](/maimed++) (if currently unmarked) or roll on the [Endure Extreme Harm oracle](/oracle endureExtremeHarm).",
       "notes": "Triggered every time you take harm — not just in combat. If health hits 0 on a miss, mark Wounded or Maimed (if unmarked) or roll on the Endure Extreme Harm oracle. Debilities lower your max momentum and momentum reset. This is how characters die.",
@@ -99,7 +99,7 @@
           "desc": "Enduring stress with inner resolve"
         }
       ],
-      "strong": "Choose one:\n- Shake it off: If your spirit is greater than 0, suffer [−1 momentum](/momentum--) in exchange for [+1 spirit](/spirit++).\n- Embrace the darkness: Take [+1 momentum](/momentum++).",
+      "strong": "Choose one:\n- [Shake it off: If your spirit is greater than 0, suffer [−1 momentum](/momentum--) in exchange for [+1 spirit](/spirit++).]{if=\"spirit > 0\"}\n- Embrace the darkness: Take [+1 momentum](/momentum++).",
       "weak": "You press on.",
       "miss": "Also suffer [−1 momentum](/momentum--). If you are at 0 spirit, you must mark [shaken](/shaken++) or [corrupted](/corrupted++) (if currently unmarked) or roll on the [Endure Extreme Stress oracle](/oracle endureExtremeStress).",
       "notes": "The spirit equivalent of Endure Harm. Roll +heart or +spirit, whichever is higher. If spirit hits 0 on a miss, mark Shaken or Corrupted (if unmarked) or roll on the Endure Extreme Stress oracle.",

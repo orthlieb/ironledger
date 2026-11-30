@@ -257,6 +257,49 @@ test.describe('Moves that act on a vow or a companion', () => {
 		await expect.poll(() => healths(page)).toEqual([['2', '2'], 3]);
 	});
 
+	test('Endure Harm at 0 health dims Shake it off, its links inert; Embrace the pain stays', async ({
+		page,
+	}) => {
+		await loadDice(page);
+		await openHome(page);
+		const bar = page.locator('.cb-input');
+		await bar.fill('/health=0');
+		await bar.press('Enter');
+		await expect(page.locator('.cb-status')).toHaveText('Health 3 → 0');
+
+		await openMove(page, 'endure-harm');
+		// The dialog's preview dims it for the character as they are.
+		await expect(page.locator(`${DIALOG} .md-outcome-text .if-unmet`)).toContainText(
+			'Shake it off',
+		);
+		await page
+			.locator(`${DIALOG} .md-stat-row-btn`, {
+				has: page.locator('.md-sname', { hasText: /^iron$/ }),
+			})
+			.click();
+		// A strong hit: 6 + iron against 1 and 1.
+		await queueDice(page, [6, 1, 1]);
+		await page.locator(`${DIALOG} [data-tour="move-roll"]`).click();
+		const entry = page.locator('.log-entry', { hasText: 'Bjorn endures harm using Iron' });
+		await expect(entry).toHaveCount(1, { timeout: 8_000 });
+
+		// In the log, checked at the roll: dimmed, the reason with it.
+		const unmet = entry.locator('.if-unmet');
+		await expect(unmet).toHaveCount(1);
+		await expect(unmet).toContainText('Shake it off');
+		await expect(unmet).toHaveAttribute('data-unmet', /Health/);
+		// Its +1 health does nothing, even clicked straight on.
+		await page.keyboard.press('Escape');
+		await unmet.locator('a.cmd-link[data-cmd="/health++"]').dispatchEvent('click');
+		await expect(page.locator('.log-entry', { hasText: 'Health: 0 → 1' })).toHaveCount(0);
+		await expect.poll(async () => (await bjorn(page)).health, { timeout: 8_000 }).toBe(0);
+		// Embrace the pain isn't conditional: its link works.
+		const embrace = entry.locator('a.cmd-link[data-cmd="/momentum++"]').last();
+		await expect(embrace.locator('xpath=ancestor::*[contains(@class,"if-unmet")]')).toHaveCount(0);
+		await embrace.click();
+		await expect(page.locator('.cb-status')).toHaveText('Momentum 2 → 3');
+	});
+
 	// One move from each of three categories, each rolled with a stat other
 	// than the first one offered.
 	for (const [move, stat, title] of [
@@ -293,6 +336,8 @@ test.describe('Moves that act on a vow or a companion', () => {
 				.toBe(stat);
 			// The 1s are a match: a positive twist, its Ask the Oracle a link
 			// that opens the oracles.
+			// Health 3: no option is dimmed.
+			await expect(entry.locator('.if-unmet')).toHaveCount(0);
 			const ask = entry.locator('.roll-match-note a.cmd-link[data-cmd="/move ask-the-oracle"]');
 			await expect(ask).toHaveText('Ask the Oracle');
 			await page.keyboard.press('Escape');

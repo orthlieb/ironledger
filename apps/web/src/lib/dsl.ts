@@ -5,14 +5,17 @@
 // (docs/command-language.md → Log links): `[take +1 momentum](/momentum++)`
 // renders as a command link, which the log binds to its entry and runs on a
 // click (#lib/commands/links.ts). `[text]{.class}` tags a span (e.g.
-// `.log-only`). Oracle values also take `[label](roll:…)` blanks, filled by
-// rolling another oracle (below); those aren't links.
+// `.log-only`), and `[text]{if="health > 0"}` makes one a condition: checked
+// against the character when a move is rolled (markUnmetConditions), it's
+// dimmed, its links inert, when it isn't met. Oracle values also take
+// `[label](roll:…)` blanks, filled by rolling another oracle (below); those
+// aren't links.
 //
 // The old link schemes (`resource:`, `progress:`, `move:`, …) are gone: the
 // content linter rejects them, and an old one renders as its plain text.
 // =============================================================================
 
-import { renderNote, renderInline } from './markdown.js';
+import { escHtml, renderNote, renderInline } from './markdown.js';
 import { commandLinkHtml } from './commands/links.js';
 
 export interface DslRef {
@@ -60,7 +63,7 @@ const P1 = '';
 // Label forbids `[` too, so an OUTER `[…]{.class}` span's bracket can't be
 // swallowed into a link label when the span wraps a `[label](href)` link.
 const LINK = /\[([^[\]]+)\]\(([^)]+)\)/g; // [label](href)
-const SPAN = /\[([^\]]+)\]\{\.([\w-]+)\}/g; // [text]{.class}
+const SPAN = /\[([^\]]+)\]\{(?:\.([\w-]+)|if="([^"]+)")\}/g; // [text]{.class}, [text]{if="cond"}
 /** Display-context spans an author may tag: `log-only` (log entries only),
  *  `dialog-only` (the move/asset dialog only). Keep in sync with lint-dsl.mjs. */
 const SPAN_CLASSES = new Set(['log-only', 'dialog-only']);
@@ -80,10 +83,11 @@ function renderRichWith(md: string | undefined, format: (s: string) => string): 
 	// lines (a list of choices, Make Camp's on a weak hit), a block of its
 	// own, set apart from the paragraph it was written in below.
 	const blocks: string[] = [];
-	s = s.replace(SPAN, (m, text: string, cls: string) => {
-		if (!SPAN_CLASSES.has(cls)) return m;
-		if (!text.includes('\n')) return protect(`<span class="${cls}">${renderInline(text)}</span>`);
-		const mark = protect(`<div class="${cls}">${renderNote(text.trim())}</div>`);
+	s = s.replace(SPAN, (m, text: string, cls: string | undefined, cond: string | undefined) => {
+		if (cls && !SPAN_CLASSES.has(cls)) return m;
+		const attrs = cond ? `class="if" data-if="${escHtml(cond)}"` : `class="${cls}"`;
+		if (!text.includes('\n')) return protect(`<span ${attrs}>${renderInline(text)}</span>`);
+		const mark = protect(`<div ${attrs}>${renderNote(text.trim())}</div>`);
 		blocks.push(mark);
 		return mark;
 	});
@@ -229,4 +233,33 @@ export function fillTemplate(
 		return rollRef(refKey, label, count, dash, isSelf);
 	});
 	return { filled, lines };
+}
+
+/** A condition span's opening tag as renderRich writes it. */
+const IF_OPEN = /<(span|div) class="if" data-if="([^"]*)">/g;
+
+/** An attribute's text, its escapes undone. */
+function unescAttr(s: string): string {
+	return s
+		.replace(/&quot;/g, '"')
+		.replace(/&gt;/g, '>')
+		.replace(/&lt;/g, '<')
+		.replace(/&amp;/g, '&');
+}
+
+/**
+ * Each condition span (`[text]{if="health > 0"}`) whose condition fails,
+ * marked: `unmet(condition)` says why it fails (a requirement's message,
+ * "Requires Health > 0 (current: 0)"), or null when it holds. A failing span
+ * gets `if-unmet` and the reason in `data-unmet`: dimmed, its links inert,
+ * the reason shown after it (app.css; the log ignores a click in one).
+ */
+export function markUnmetConditions(
+	html: string,
+	unmet: (condition: string) => string | null,
+): string {
+	return html.replace(IF_OPEN, (m, tag: string, cond: string) => {
+		const why = unmet(unescAttr(cond));
+		return why ? `<${tag} class="if if-unmet" data-if="${cond}" data-unmet="${escHtml(why)}">` : m;
+	});
 }
