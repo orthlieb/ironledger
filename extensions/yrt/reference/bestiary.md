@@ -87,7 +87,7 @@ _Foes: Tomb Walker._
 **Rank:** 2, Dangerous · **Nature:** Animal (Dire beetle)
 
 **Features:**
-- Beetle the size of a pony
+- Beetle anywhere from the size of a cat to the size of a pony
 - Black, glossy carapace
 - Mandibles like shears
 - Twin glands in the tail that spray a boiling caustic
@@ -103,13 +103,13 @@ _Foes: Tomb Walker._
 
 > **Escalating Harm** (YRT): harm rises on each miss, capped at its rank plus one.
 
-Acid skarabs live under soft ground: ploughland, river silt, the margins of fields. A skarab lies a hand's depth down with its back level under the soil and waits for the ground above it to shake. It is a beetle the size of a pony, black and glossy, with mandibles like shears.
+Acid skarabs live under soft ground: ploughland, river silt, the margins of fields. A skarab lies a hand's depth down with its back level under the soil and waits for the ground above it to shake. It is a black, glossy beetle with mandibles like shears, anywhere from the size of a cat to the size of a pony.
 
 Its weapon is at the other end. Two glands in the tail empty into a hard-walled chamber, and the mixture boils as it forms. The skarab swings its tail round and sprays it, scalding and caustic, at whatever is in front of it. Bombardier beetles do the same at the size of a fingernail.
 
 The spray sticks. It soaks into cloth and goes on burning the skin under it until it is washed off. A man who takes a dose and keeps fighting is burned worse with every exchange.
 
-In YRT the acid skarab is a dire beetle. A beetle this size can't breathe through its own body, and the Azure in it carries the air it would otherwise lack. So acid skarabs live within reach of a blight.
+In YRT the acid skarab is a dire beetle. No beetle the size of a cat can breathe through its own body, and the Azure in it carries the air it would otherwise lack. So acid skarabs live within reach of a blight, and the nearer the blight, the bigger they grow. A cat-sized skarab is Troublesome. A pony-sized one is Dangerous.
 
 ## 2. Bloater
 
