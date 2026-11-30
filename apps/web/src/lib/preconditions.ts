@@ -60,7 +60,8 @@ export interface PreconditionContext {
 	hasFoe?: boolean;
 	/** 0 = none, 1 = the character has initiative (`me`), 2 = the foe has it */
 	initiative?: number;
-	/** Harm dealt by the active foe per hit (from FOE_RANKS). Used to resolve harm-links at roll time. */
+	/** Harm dealt by the active foe per hit (its rank's, or an escalating
+	 *  foe's as it stands: encounterHarm). Used to resolve harm-links at roll time. */
 	foeHarm?: number;
 	/** Ritual assets owned by the active character that have difficulty factors. */
 	ritualAssets?: RitualInfo[];

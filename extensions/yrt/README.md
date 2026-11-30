@@ -252,7 +252,7 @@ Some Yrt foes inflict harm that starts low and worsens the longer the character 
 | `escalates`                | boolean | When `true`, the foe's harm is variable. The Foes area's Core tab adds an Escalating Harm +/− counter, and its Harm badge reads `Harm: N ↑`. |
 | `escalatingHarm`           | object  | _(Optional)_ Metadata documenting escalation rules for reference. Not read by the app at runtime: the UI derives caps from `effectiveRank`.  |
 | `escalatingHarm.startHarm` | number  | Starting harm value (always `1`).                                                                                                            |
-| `escalatingHarm.trigger`   | string  | Narrative trigger key (e.g., `"miss-endure-harm"`).                                                                                          |
+| `escalatingHarm.trigger`   | string  | Narrative trigger key (e.g., `"miss"`).                                                                                                      |
 | `escalatingHarm.rankCaps`  | object  | Maps rank number → maximum harm (e.g., `{ "1": 2, "2": 3, "3": 4, "4": 5, "5": 5 }`).                                                        |
 | `escalatingHarm.removal`   | string  | Prose description of how to remove the foe and reset escalation.                                                                             |
 
@@ -264,7 +264,7 @@ Some Yrt foes inflict harm that starts low and worsens the longer the character 
   "rank": 1,
   "escalatingHarm": {
     "startHarm": 1,
-    "trigger": "miss-endure-harm",
+    "trigger": "miss",
     "rankCaps": { "1": 2, "2": 3, "3": 4, "4": 5, "5": 5 },
     "removal": "Sustained heat, concentrated Luminous mana, or saturated salt solution."
   }
@@ -273,9 +273,9 @@ Some Yrt foes inflict harm that starts low and worsens the longer the character 
 
 #### Encounter runtime state
 
-| Field         | Type   | Description                                                                                                      |
-| ------------- | ------ | ---------------------------------------------------------------------------------------------------------------- |
-| `currentHarm` | number | Current harm level in ticks. Stored on `FoeEncounter`. Absent = `1`. Persisted with the character via auto-save. |
+| Field         | Type   | Description                                                                                             |
+| ------------- | ------ | ------------------------------------------------------------------------------------------------------- |
+| `currentHarm` | number | Current harm level. Stored on `FoeEncounter`. Absent = `1`. Persisted with the character via auto-save. |
 
 #### Harm cap by effective rank
 
@@ -292,10 +292,12 @@ The Foes area (`FoesArea.svelte`) derives the escalation ceiling from the encoun
 #### Game mechanic
 
 - Harm starts at **1** regardless of rank.
-- On a **Miss** where the fiction calls for **Endure Harm**, the GM increases `currentHarm` by 1 using the + button (up to the rank cap). After any miss against such a foe, YRT's `escalating-harm` rule (extension.json `rules`) offers it in the log: "Escalating Harm / Sea Hare’s harm escalates on a miss where the fiction calls for Endure Harm: +1 harm", the link running `/foe.harm++`.
+- It's the harm the foe deals: Endure Harm against it in the Moves dialog starts at `currentHarm`, and a move's harm links and `/health-=harm` take it, not the rank's harm.
+- On every **Miss**, `currentHarm` rises by 1, up to the rank cap. YRT's `escalating-harm` rule (extension.json `rules`) does it after any miss against such a foe, `/foe.harm++`, logged "Sea Hare — Harm: 1 → 2 (Escalating Harm)"; at its cap it stays. The **+** and **−** buttons adjust it by hand.
 - On a **Strong Hit when Enduring Harm**, the player may narrate shaking the foe loose: the GM decreases `currentHarm` by 1 using the − button.
 - The counter resets to 1 only when the foe is fully removed **and** the contact site treated. Killing the creature while attached does not reset: use the − button to reflect partial treatment.
 - The Harm badge in the pills row shows the current value (`Harm: N ↑`) in italic red while escalation is active, distinguishing it from the static harm badge on non-escalating foes.
+- An **Escalating harm ↑** badge says the foe escalates, its tooltip the rule. It shows on the foe's card, in the foe picker and in the foe roll, where the foe's harm reads `1 ↑`.
 
 ---
 
@@ -351,10 +353,11 @@ Max defense = `progressPerHit − 1`, ensuring ticks per mark never drop below 1
 #### Game mechanic
 
 - Defense starts at **0** (no armor).
-- On a **Miss**, press **+** to increase `currentDefense` by 1 (armor consolidates). After any miss against such a foe, YRT's `escalating-defense` rule offers it in the log, a link running `/foe.defense++`.
+- On a **Miss**, `currentDefense` rises by 1 (armor consolidates): each mark of progress is a tick less. YRT's `escalating-defense` rule (extension.json `rules`) does it after any miss against such a foe, `/foe.defense++`, logged "Tomb Walker: Defense 0 → 1 (Escalating Defense)"; at its max it stays. The **+** button raises it by hand.
 - To recover, press **−** to decrease `currentDefense` by 1 (minimum 0).
 - Ticks per **Mark Progress** = `progressPerHit − currentDefense` (minimum 1). As defense grows, each progress mark puts in fewer ticks.
 - The pill row shows `Progress: N ↓` in italic blue when `currentDefense > 0`, where N is the current ticks-per-mark value.
+- An **Escalating defense ↓** badge says the foe escalates, its tooltip the rule, on the foe's card, in the foe picker and in the foe roll.
 - Defense resets to 0 when the foe is defeated or the encounter ends.
 
 ---

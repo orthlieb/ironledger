@@ -102,7 +102,8 @@ export interface Catalogue {
 	/** Every asset definition, to say "Edda has no Hawk" of one she lacks. */
 	assets?: AssetDefinition[];
 	/** A foe's name, its rank's label, ticks per mark (its rank, less a YRT
-	 *  foe's escalating defense) and harm; a YRT foe's escalating harm's top
+	 *  foe's escalating defense) and the harm it deals (its rank's, or a YRT
+	 *  foe's escalating harm as it stands); a YRT foe's escalating harm's top
 	 *  and its defense's, when it has them. */
 	foe(enc: FoeEncounter): {
 		name: string;

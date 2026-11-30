@@ -77,6 +77,16 @@
 		return optionIndex(other, fieldValue(other, values)) < 0 ? other : null;
 	}
 
+	/** A dropdown's options, and its value kept from a list not in use now
+	 *  (Region of origin's Oray Hills with YRT off): it shows, by its label,
+	 *  until another is picked. */
+	function selectOptions(f: ResolvedField, v: string) {
+		const opts = f.options.map((o) => ({ value: o.id, label: o.label }));
+		return v && !f.options.some((o) => o.id === v)
+			? [{ value: v, label: valueLabel(f, v) }, ...opts]
+			: opts;
+	}
+
 	function roll(f: ResolvedField) {
 		const r = rollCharacterField(f, values);
 		if (r) onset(f, r.value);
@@ -129,7 +139,7 @@
 									{:else if f.type === 'dropdown'}
 										<Select
 											value={v}
-											options={f.options.map((o) => ({ value: o.id, label: o.label }))}
+											options={selectOptions(f, v)}
 											placeholder="—"
 											ariaLabel={f.label}
 											onchange={(nv) => onset(f, nv)}

@@ -184,7 +184,7 @@ describe('toPublicExtension — /catalogue/extensions contract', () => {
 
   it('forwards rules and supersedesRules verbatim', () => {
     // A dropped rule is a pack's behaviour gone quietly: YRT's escalating
-    // foes would offer nothing on a miss.
+    // foes would no longer escalate on a miss.
     const project = (entries: Array<{ id: string; rules?: unknown; supersedesRules?: unknown }>) =>
       Object.fromEntries(entries.map((e) => [e.id, [e.rules ?? null, e.supersedesRules ?? null]]));
     expect(project(publicList)).toEqual(project(manifest.extensions));

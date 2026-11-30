@@ -234,6 +234,15 @@ export function suppressedOracleKeys(): Set<string> {
 	return out;
 }
 
+/** Every oracle that can stand for `key`, whichever extensions are on: the
+ *  key, then what each extension supersedes it with (`region`, `yrtRegion`).
+ *  A character field's value from a list not in use now still finds its
+ *  label in one of these. */
+export function oracleKeysFor(key: string): string[] {
+	const reps = _registry.map((e) => e.supersedesOracles?.[key]).filter((k): k is string => !!k);
+	return [key, ...new Set(reps)];
+}
+
 /** Resolve a possibly-superseded oracle key. Walks enabled extensions in
  *  manifest order (lower `order` wins) and returns the first replacement
  *  found, else the input. Consumers that used to write

@@ -354,7 +354,7 @@ flex-shrink: 0;
 
 ### Pill Order
 
-- **Foe** (`FoesArea`, Core tab): nature → rank → quantity → harm (↑ italic when escalating) → progress (↓ italic when defense active)
+- **Foe** (`FoesArea`, Core tab): nature → rank → quantity → harm (↑ italic when escalating) → progress (↓ italic when defense active) → escalation badges (`FoeEscalationBadges`: dashed, italic, the rule in a tooltip)
 - **Journey / Site / Scene** (`ExpeditionsArea`, Core tab): type → difficulty
 
 ### Placement

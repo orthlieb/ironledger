@@ -827,7 +827,8 @@
 		{/if}
 
 		<!-- Endure Harm/Stress: how much harm/stress this blow deals. Defaults to
-     the foe's rank; editable for "as appropriate to the situation". The
+     the foe's harm (its rank's, or an escalating foe's as it stands);
+     editable for "as appropriate to the situation". The
      Apply button commits it to the character; then roll. -->
 		{#if isEndureMove}
 			<div class="md-harm-row" data-tour="move-harm">
@@ -856,7 +857,7 @@
 				>
 					{harmApplied ? 'Applied ✓' : 'Apply'}
 				</button>
-				<span class="md-harm-hint">foe's rank, or as appropriate</span>
+				<span class="md-harm-hint">foe's harm, or as appropriate</span>
 			</div>
 		{/if}
 	{/if}

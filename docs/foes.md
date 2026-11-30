@@ -17,8 +17,8 @@ Tracks active combat encounters (foes). Each encounter record links to a foe def
   quantity:        'solo' | 'pack' | 'horde',
   ticks:           number,   // 0-40 progress track
   vanquished:      boolean,
-  currentHarm?:    number,   // escalating harm level (1–rank); only when the foe
-                             // def carries extras.yrt.escalates
+  currentHarm?:    number,   // escalating harm (1 to rank + 1, at most 5); only
+                             // when the foe def carries extras.yrt.escalates
   currentDefense?: number,   // escalating defense level; only when the foe def
                              // carries extras.yrt.escalatesDefense
                              // absent = full cap (FOE_RANKS[effectiveRank].progressPerHit)
@@ -91,7 +91,7 @@ The Foes area (`apps/web/src/lib/components/v2/FoesArea.svelte`) shows one encou
 
 - **Header** — the switcher (`Combobox`) lists the encounters, each with its foe's nature glyph and colour, and its **+ New foe…** action opens FoePickerDialog. The gear opens `FoeOptionsDialog` (rename — the encounter's `customName` — and delete). Deleting the last foe still in the fight ends it, as vanquishing it would (`endFightIfOver` in `commands/run.svelte.ts`): initiative back to None, logged.
 - **Core** tab:
-  - Pill row: nature → rank → quantity → harm (↑ italic when escalating) → progress (↓ italic when defense active)
+  - Pill row: nature → rank → quantity → harm (↑ italic when escalating) → progress (↓ italic when defense active) → an **Escalating harm ↑** / **Escalating defense ↓** badge per escalating mechanic (`FoeEscalationBadges`), its tooltip the rule (`ESCALATION_RULES` in `foeExtras.ts`); the foe picker's and the foe roll's pill rows show them too, and an escalating foe's harm there as "1 ↑"
   - **Active** / **Vanquished** status toggle, logged as `/foe.vanquished++` would be ("Raider — Vanquished / Vanquished: Yes"). Vanquishing the last foe still active ends the fight: every character's initiative goes back to None, logged (see [character-sheet.md](character-sheet.md#initiative))
   - 10-box progress track (`ProgressTrackPanel`); its +/− buttons mark `progressPerHit − currentDefense` ticks and stay enabled by track state alone (defense only changes the step). A ± or a box is logged as `/foe.progress` would log it: "Raider — Progress / Progress: 0 boxes → 2 boxes (+1 mark)"
   - **Escalating Harm** row (− / value / + / cap) when `foeExtraFlag(foeDef, 'yrt', 'escalates')` — tracks `currentHarm`, the foe's `harm` value (`/foe.harm++`), logged "Harm: 1 → 2 (+1)"
@@ -126,6 +126,7 @@ The foe's harm starts at 1 and increases on each Miss. Cap = effective rank + 1 
 - **−** button decreases harm (on Strong Hit recovering)
 - Current value stored as `enc.currentHarm` (absent = 1)
 - Pill shows `Harm: N ↑` in italic red when active
+- It's the harm the foe deals: Endure Harm's amount in the Moves dialog, the harm links in a move's outcome and `/health-=harm` all read it instead of the rank's (`encounterHarm` in `foeStore.svelte.ts`)
 
 See [Yrt extension docs § Escalating Harm](../extensions/yrt/README.md#escalating-harm-yrt-extension) for full spec.
 

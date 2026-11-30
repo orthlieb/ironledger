@@ -47,7 +47,7 @@ Two optional mechanics extend the base Ironsworn foe rules. They are additive: t
 
 ### Escalating Harm
 
-Some foes deal more harm as the encounter wears on. Harm starts at 1 and increases by 1 on each **Miss** (use the Escalating Harm spinner). The cap equals the foe's effective rank. On a **Strong Hit** while enduring harm, you may reduce the harm by one.
+Some foes deal more harm as the encounter wears on. Harm starts at 1 and increases by 1 on each **Miss**, by itself, noted in the log ("Harm: 1 → 2 (Escalating Harm)"); the Escalating Harm spinner adjusts it by hand. The cap is the foe's effective rank plus one, at most 5. On a **Strong Hit** while enduring harm, you may reduce the harm by one.
 
 | Rank            | Harm cap |
 | --------------- | -------- |
@@ -63,7 +63,7 @@ _Foes: Necrotic Sea Hare_
 
 Some foes carry a Gray-mana defense that builds up on each miss, making progress progressively harder to mark. Defense starts at **0** and increases by **1** on each Miss. As it builds, each progress mark puts in fewer ticks. You can always mark progress, but the more the armor consolidates, the less each mark counts.
 
-- **On a Miss**, press **+** on the Escalating Defense spinner to increase defense by 1.
+- **On a Miss**, defense rises by 1 by itself, noted in the log ("Defense: 0 → 1 (Escalating Defense)"). The Escalating Defense spinner's **+** and **−** adjust it by hand.
 - **You can still mark progress** at any time, but ticks per mark = `progressPerHit − currentDefense` (minimum 1).
 - The max defense = `progressPerHit − 1` for the foe's effective rank.
 

@@ -6,9 +6,11 @@ import type {
 	AssetDefinition,
 	CharacterData,
 	Expedition,
+	FoeDef,
 	FoeEncounter,
 } from '../../src/lib/types.js';
 import type { ResolvedField } from '../../src/lib/characterFieldsCore.js';
+import { foeHarm } from '../../src/lib/foeExtras.js';
 
 // ---------------------------------------------------------------------------
 // A world, by hand
@@ -19,6 +21,9 @@ const RANKS: Record<number, { label: string; tpm: number; harm: number }> = {
 	2: { label: 'Dangerous', tpm: 8, harm: 2 },
 	3: { label: 'Formidable', tpm: 4, harm: 3 },
 };
+
+/** An Amber-touched foe's definition: its harm escalates (YRT). */
+const AMBER = { extras: { yrt: { escalates: true } } } as unknown as FoeDef;
 
 const hawk: AssetDefinition = {
 	id: 'companion/hawk',
@@ -76,8 +81,9 @@ const cat: Catalogue = {
 			name: enc.customName,
 			rank: r.label,
 			ticksPerMark: r.tpm,
-			harm: r.harm,
-			// An Amber-touched foe (YRT): its harm and defense rise on a miss.
+			// An Amber-touched foe (YRT): its harm and defense rise on a miss,
+			// and it deals its harm as it stands.
+			harm: foeHarm(enc, enc.foeId === 'amber' ? AMBER : undefined, r.harm),
 			...(enc.foeId === 'amber'
 				? { escalates: { harm: enc.effectiveRank + 1, defense: r.tpm - 1 } }
 				: {}),
@@ -413,6 +419,11 @@ describe('a YRT foe’s escalating harm and defense', () => {
 	it('defense starts at 0 and rises to a mark less one', () => {
 		expect(says('/foe.defense++', amber())).toBe('Wolf: Defense 0 → 1');
 		expect(says('/foe.defense+=9', amber())).toBe('Wolf: Defense 0 → 7 (max 7)');
+	});
+
+	it('the harm it deals is its harm as it stands, not its rank’s', () => {
+		expect(says('/health-=harm', amber())).toBe('Health 4 → 3 (Wolf’s harm)');
+		expect(says('/health-=harm', amber({ currentHarm: 3 }))).toBe('Health 4 → 1 (Wolf’s harm)');
 	});
 
 	it('a foe that doesn’t escalate has neither', () => {
