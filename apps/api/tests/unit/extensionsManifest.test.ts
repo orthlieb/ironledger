@@ -112,9 +112,10 @@ describe('extensions.manifest.json', () => {
     // lodestar to 24. (yrt dropped its Settlement Condition oracle, 13 → 12, then
     // added Character: Religion, 12 → 13.)
     expect(oracleData).toHaveLength(94);
-    // 29 base + 29 delve + 22 yrt + 0 lodestar = 80. Previously 82; yrt dropped
-    // Amber Schemer + Blighted Guilder from the bestiary (24 → 22).
-    expect(foeData.flatMap((f) => f.foes)).toHaveLength(80);
+    // 30 base + 29 delve + 22 yrt + 0 lodestar = 81. Previously 82; yrt dropped
+    // Amber Schemer + Blighted Guilder from the bestiary (24 → 22), then base
+    // went 29 → 30 with the Simulacrum (Awakening's, turned on its maker).
+    expect(foeData.flatMap((f) => f.foes)).toHaveLength(81);
     expect(foeOverrides).toHaveLength(1);
     // Lodestar hides base End the Fight via a move override ("hide + add"):
     // with Lodestar enabled the Ironsworn move is removed, not merely disabled.

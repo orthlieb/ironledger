@@ -191,6 +191,7 @@ describe('toPublicExtension — /catalogue/extensions contract', () => {
     const byId = Object.fromEntries(publicList.map((e) => [e.id, e]));
     expect(byId.yrt?.rules?.map((r) => `${r.on} ${r.id}`)).toEqual([
       'roll escalating-harm',
+      'roll harm-shaken-loose',
       'roll escalating-defense',
     ]);
     expect(byId.sample?.rules?.map((r) => `${r.on} ${r.id}`)).toEqual([

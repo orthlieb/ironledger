@@ -79,6 +79,13 @@
       "do": ["/foe.harm++"]
     },
     {
+      "id": "harm-shaken-loose",
+      "on": "roll",
+      "if": "strong & move/endure-harm & foe.escalates & foe.harm > 1",
+      "title": "Escalating Harm",
+      "offer": "{foe}: you shake one loose. [−1 harm](/foe.harm--)"
+    },
+    {
       "id": "escalating-defense",
       "on": "roll",
       "if": "miss & foe.escalatesDefense",

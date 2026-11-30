@@ -329,6 +329,33 @@
       "source": "base"
     },
     {
+      "id": "ironsworn/simulacrum",
+      "name": "Simulacrum",
+      "images": ["simulacrum.webp"],
+      "icon": "rock-golem",
+      "rank": 3,
+      "nature": "Horror",
+      "features": [
+        "A rough figure of packed earth, stone, wood or bone, the height of a tall man or taller",
+        "Bound together with roots, rope and sinew; carved with its maker's marks",
+        "No face, only a hollow where one should be",
+        "Heavy, deliberate movements that shake the ground"
+      ],
+      "drives": [
+        "Do the will of the one who woke it",
+        "Once free of that will, destroy its maker",
+        "Return to the earth it was torn from"
+      ],
+      "tactics": [
+        "Batter and crush with tremendous strength",
+        "Shrug off blows that would fell a living foe",
+        "Stand between its maker and harm",
+        "Seize and hold, then grind down"
+      ],
+      "description": "A simulacrum is an effigy given unnatural life by the Awakening ritual. A mystic shapes it from what the land offers (earth, stone, wood, bone) and rouses a spirit of that place to fill it. It has no mind of its own, only the will its maker lends it. While that will holds, it is a tireless and mighty servant that wades into battle and breaks what stands in its way.\n\nYou will face one in one of two ways. A rival mystic may send theirs against you, and it will guard its maker and fight with the single purpose it was given. Or your own may run amok. The bond is fragile: when the maker's focus falters, the spirit remembers it was taken unwilling, and the simulacrum turns on the one who woke it with all the strength it lent them.\n\nEither way, it feels no pain and knows no mercy. Break it apart, or break its maker's hold on it, and the spirit sinks back into the earth.",
+      "source": "base"
+    },
+    {
       "id": "ironsworn/sodden",
       "name": "Sodden",
       "images": ["sodden.webp"],
