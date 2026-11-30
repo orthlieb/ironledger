@@ -379,7 +379,7 @@
           "escalates": true,
           "escalatingHarm": {
             "startHarm": 1,
-            "trigger": "miss-endure-harm",
+            "trigger": "miss",
             "rankCaps": {
               "1": 2,
               "2": 3,

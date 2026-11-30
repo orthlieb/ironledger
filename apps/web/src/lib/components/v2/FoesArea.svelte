@@ -471,7 +471,7 @@
 											>
 											<span class="fa-harm-cap">/ {harmCap}</span>
 										</div>
-										<span class="fa-escalate-hint">Up on a miss where you Endure Harm.</span>
+										<span class="fa-escalate-hint">Rises by itself on every miss.</span>
 									</div>
 								{/if}
 

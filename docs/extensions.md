@@ -311,11 +311,19 @@ declared.
   // On a roll: after an action or progress roll (or a burn's new outcome)
   // whose `if` holds. Offers an entry with links to click.
   {
+    "id": "twist-offer",
+    "on": "roll",
+    "if": "strong & match",
+    "title": "A positive twist",
+    "offer": "Something unexpected and good: [Ask the Oracle](/move ask-the-oracle)."
+  },
+  // Or does its commands at once: YRT's escalating foes, on every miss.
+  {
     "id": "escalating-harm",
     "on": "roll",
     "if": "miss & foe.escalates",
     "title": "Escalating Harm",
-    "offer": "{foe}’s harm escalates on a miss: [+1 harm](/foe.harm++)."
+    "do": ["/foe.harm++"]
   },
   // On a change: when a value of its owner changes and its `if` goes from
   // false to true. Does its commands at once.

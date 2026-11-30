@@ -47,7 +47,7 @@ Two optional mechanics extend the base Ironsworn foe rules. They are additive: t
 
 ### Escalating Harm
 
-Some foes deal more harm as the encounter wears on. Harm starts at 1 and increases by 1 on each **Miss** (use the Escalating Harm spinner). The cap equals the foe's effective rank. On a **Strong Hit** while enduring harm, you may reduce the harm by one.
+Some foes deal more harm as the encounter wears on. Harm starts at 1 and increases by 1 on each **Miss**, by itself, noted in the log ("Harm: 1 → 2 (Escalating Harm)"); the Escalating Harm spinner adjusts it by hand. The cap is the foe's effective rank plus one, at most 5. On a **Strong Hit** while enduring harm, you may reduce the harm by one.
 
 | Rank            | Harm cap |
 | --------------- | -------- |

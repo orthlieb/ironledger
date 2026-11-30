@@ -52,7 +52,7 @@ Two optional mechanics extend the base Ironsworn foe rules. They are additive: t
 
 ### Escalating Harm
 
-Some foes deal more harm as the encounter wears on. Harm starts at 1 and increases by 1 on each **Miss** (use the Escalating Harm spinner). The cap equals the foe's effective rank. On a **Strong Hit** while enduring harm, you may reduce the harm by one.
+Some foes deal more harm as the encounter wears on. Harm starts at 1 and increases by 1 on each **Miss**, by itself, noted in the log ("Harm: 1 → 2 (Escalating Harm)"); the Escalating Harm spinner adjusts it by hand. The cap is the foe's effective rank plus one, at most 5. On a **Strong Hit** while enduring harm, you may reduce the harm by one.
 
 | Rank            | Harm cap |
 | --------------- | -------- |
@@ -455,7 +455,7 @@ It is not the dead person. It is a plant-construct using a dead person as a pot.
 - Does not release voluntarily; must be physically removed or killed while attached
 - Releases a cloud of Black-laden ink when crowded
 
-> **Escalating Harm** (YRT): harm rises on each miss, capped by rank.
+> **Escalating Harm** (YRT): harm rises on each miss, capped at its rank plus one.
 
 The Necrotic Sea Hare is a post-Fall bottom-dweller found in contaminated waterways, silted canals, flooded ruins, and any water body close enough to a blight zone for Black mana to have worked into the substrate. It is small enough to hold in your hand and individually not very dangerous. The problem is that it does not stop.
 

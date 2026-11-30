@@ -44,8 +44,8 @@ export interface FoeEscalation {
  *  (extensions/yrt/reference-notes/bestiary-intro.md). */
 export const ESCALATION_RULES: Record<FoeEscalation['kind'], string> = {
 	harm:
-		'Escalating harm: its harm starts at 1. On a miss where the fiction calls for Endure Harm, ' +
-		'it rises by 1 (the log offers +1 harm), up to its rank plus one (at most 5). ' +
+		'Escalating harm: its harm starts at 1 and rises by 1 on every miss, by itself, ' +
+		'up to its rank plus one (at most 5). ' +
 		'On a strong hit as you Endure Harm, you may lower it by 1.',
 	defense:
 		'Escalating defense: its armor builds on every miss. Its defense starts at 0 and rises ' +

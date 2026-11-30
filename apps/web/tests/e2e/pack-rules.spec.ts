@@ -3,8 +3,10 @@
  * end to end: from extension.json through the manifest and the API to the
  * change pipeline and the rolls.
  *
- *   - A roll rule that offers: YRT's escalating harm, on a miss against an
- *     Amber-touched foe, offers "+1 harm"; clicking it raises the foe's harm.
+ *   - Roll rules that do: YRT's escalating harm and defense, on every miss
+ *     against a foe that escalates, raise it by themselves, up to its cap.
+ *   - A roll rule that offers: the sample pack's, a strong hit with a match
+ *     offers Ask the Oracle.
  *   - A change rule that does: the sample pack's, momentum reaching 10
  *     raises Resolve, logged with the rule's title as its reason.
  */
@@ -34,7 +36,7 @@ test.describe('A content pack’s rules', () => {
 		await resetExpansions();
 	});
 
-	test('YRT’s escalating harm: a miss against an Amber-touched foe offers +1 harm', async ({
+	test('YRT’s escalating harm: a miss against an Amber-touched foe raises its harm', async ({
 		page,
 	}) => {
 		const tok = await getTestToken();
@@ -50,9 +52,7 @@ test.describe('A content pack’s rules', () => {
 		const badge = foes.locator('[data-escalation="harm"]');
 		await expect(badge).toHaveText('Escalating harm ↑');
 		await badge.hover();
-		await expect(page.locator('.js-tooltip')).toContainText(
-			'On a miss where the fiction calls for Endure Harm, it rises by 1',
-		);
+		await expect(page.locator('.js-tooltip')).toContainText('rises by 1 on every miss, by itself');
 		await expect(foes.locator('[data-escalation="defense"]')).toHaveCount(0);
 
 		const bar = page.locator('.cb-input');
@@ -63,15 +63,16 @@ test.describe('A content pack’s rules', () => {
 		await queueDice(page, [1, 9, 9]);
 		await page.locator(`${DIALOG} [data-tour="move-roll"]`).click();
 
-		const offer = page.locator('.log-entry', { hasText: 'Escalating Harm' }).first();
-		await expect(offer).toContainText(
-			'Sea Hare’s harm escalates on a miss where the fiction calls for Endure Harm',
+		// Every miss raises it, by itself: the rule's title as the reason.
+		await expect(page.locator('.log-entry', { hasText: 'Sea Hare — Harm' }).first()).toContainText(
+			'Harm: 1 → 2 (Escalating Harm)',
 			{ timeout: 8_000 },
 		);
-		// The Sea Hare's defense doesn't escalate: no offer for it.
-		await expect(page.locator('.log-entry', { hasText: 'Escalating Defense' })).toHaveCount(0);
-		await offer.locator('a.cmd-link[data-cmd="/foe.harm++"]').click();
-		await expect(page.locator('.cb-status')).toHaveText('Sea Hare: Harm 1 → 2');
+		await expect(
+			foes.locator('.fa-escalate-row', { hasText: 'Harm' }).locator('.fa-harm-val'),
+		).toHaveText('2');
+		// The Sea Hare's defense doesn't escalate.
+		await expect(page.locator('.log-entry', { hasText: 'Sea Hare — Defense' })).toHaveCount(0);
 
 		// Endure Harm against it now deals its harm as it stands (2), not its
 		// rank's (Troublesome: 1).
@@ -157,6 +158,26 @@ test.describe('A content pack’s rules', () => {
 			'Tomb Walker: Progress 0 boxes → 1 box, 2 ticks',
 		);
 		await expect(foes.locator('.fa-badge--defense-progress')).toHaveText('Progress: 6 ↓');
+	});
+
+	test('the sample pack’s: a strong hit with a match offers Ask the Oracle', async ({ page }) => {
+		const tok = await getTestToken();
+		await resetAll(tok);
+		await setExpansions({ sample: true }, tok);
+		await seedCharacter('Kael', tok, { supply: 3 });
+		await loadDice(page);
+		await openHome(page);
+
+		const bar = page.locator('.cb-input');
+		await bar.fill('/move make-camp');
+		await bar.press('Enter');
+		await expect(page.locator(DIALOG)).toBeVisible({ timeout: 5_000 });
+		// A strong hit with a match: 6 + supply 3 = 9 against 2 and 2.
+		await queueDice(page, [6, 2, 2]);
+		await page.locator(`${DIALOG} [data-tour="move-roll"]`).click();
+		const offer = page.locator('.log-entry', { hasText: 'A positive twist' }).first();
+		await expect(offer).toContainText('Something unexpected and good', { timeout: 8_000 });
+		await expect(offer.locator('a.cmd-link[data-cmd="/move ask-the-oracle"]')).toBeVisible();
 	});
 
 	test('the sample pack’s: momentum reaching 10 raises Resolve, logged with the rule’s title', async ({

@@ -462,7 +462,9 @@
           "on": "roll",
           "if": "miss & foe.escalates",
           "title": "Escalating Harm",
-          "offer": "{foe}’s harm escalates on a miss where the fiction calls for Endure Harm: [+1 harm](/foe.harm++)."
+          "do": [
+            "/foe.harm++"
+          ]
         },
         {
           "id": "escalating-defense",
