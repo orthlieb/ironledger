@@ -53,12 +53,25 @@ export const ESCALATION_RULES: Record<FoeEscalation['kind'], string> = {
 		'Each point takes a tick off every mark of progress.',
 };
 
+/** The escalating-harm rule for a foe whose harm sticks (YRT's `harmSticks`,
+ *  the Acid Skarab's caustic): no strong hit shakes it loose. */
+export const HARM_STICKS_RULE =
+	'Escalating harm: its harm starts at 1 and rises by 1 on every miss, by itself, ' +
+	'up to its rank plus one (at most 5). ' +
+	'It sticks: a strong hit as you Endure Harm does not shake it loose. Its entry says what does.';
+
+/** The escalating-harm rule as it applies to this foe: the sticking kind for
+ *  one whose harm sticks, the usual one otherwise. */
+function harmRuleFor(def: FoeDef | undefined | null): string {
+	return foeExtraFlag(def, 'yrt', 'harmSticks') ? HARM_STICKS_RULE : ESCALATION_RULES.harm;
+}
+
 /** The escalating mechanics a foe has (YRT's `escalates`, `escalatesDefense`),
  *  harm first. */
 export function foeEscalations(def: FoeDef | undefined | null): FoeEscalation[] {
 	const out: FoeEscalation[] = [];
 	if (foeExtraFlag(def, 'yrt', 'escalates'))
-		out.push({ kind: 'harm', label: 'Escalating harm', rule: ESCALATION_RULES.harm });
+		out.push({ kind: 'harm', label: 'Escalating harm', rule: harmRuleFor(def) });
 	if (foeExtraFlag(def, 'yrt', 'escalatesDefense'))
 		out.push({ kind: 'defense', label: 'Escalating defense', rule: ESCALATION_RULES.defense });
 	return out;
@@ -76,9 +89,10 @@ export function foeHarm(
 }
 
 /** The tooltip on a foe's Harm badge: the escalating-harm rule, for a foe
- *  whose harm escalates (its "↑" is the cue); none otherwise. */
+ *  whose harm escalates (its "↑" is the cue), in its sticking form for one
+ *  whose harm sticks; none otherwise. */
 export function harmRule(def: FoeDef | undefined | null): string {
-	return foeExtraFlag(def, 'yrt', 'escalates') ? ESCALATION_RULES.harm : '';
+	return foeExtraFlag(def, 'yrt', 'escalates') ? harmRuleFor(def) : '';
 }
 
 /** A foe's harm as a pill shows it before the fight: its rank's, or an

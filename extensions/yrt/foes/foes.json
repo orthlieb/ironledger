@@ -22,6 +22,7 @@
       "extras": {
         "yrt": {
           "escalates": true,
+          "harmSticks": true,
           "escalatingHarm": {
             "startHarm": 1,
             "trigger": "miss",

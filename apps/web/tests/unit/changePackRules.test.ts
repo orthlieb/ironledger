@@ -310,6 +310,12 @@ describe('a roll rule', () => {
 			[true, true, false],
 		);
 		expect(holds('foe.escalates', facts({ foeExtras: undefined }))).toBe(false);
+		// `!` on a flag: YRT's shake-loose rule passes over a foe whose harm sticks.
+		const sticks = facts({ foeExtras: { sample: { escalates: true, harmSticks: true } } });
+		expect([
+			holds('foe.escalates & !foe.harmSticks'),
+			holds('foe.escalates & !foe.harmSticks', sticks),
+		]).toEqual([true, false]);
 		expect(holds('foe.progress', facts({ foe: undefined }))).toBe(false);
 		expect(holds('vow.progress')).toBe(false);
 	});
