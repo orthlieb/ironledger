@@ -115,7 +115,7 @@ describe('extensions.manifest.json', () => {
     // 30 base + 29 delve + 23 yrt + 0 lodestar = 82. Previously 82; yrt dropped
     // Amber Schemer + Blighted Guilder from the bestiary (24 → 22), then base
     // went 29 → 30 with the Simulacrum (Awakening's, turned on its maker), then
-    // yrt added the Axe Beak from the SRD 5.2 (22 → 23).
+    // yrt added the Murdo Bird, the SRD 5.2 axe beak (22 → 23).
     expect(foeData.flatMap((f) => f.foes)).toHaveLength(82);
     expect(foeOverrides).toHaveLength(1);
     // Lodestar hides base End the Fight via a move override ("hide + add"):

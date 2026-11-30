@@ -428,7 +428,7 @@ Foe editorial extras (`extras.yrt.natureNote` / `rework` / `caption`) live in
 
 ## Credits
 
-The Axe Beak foe adapts a creature from the System Reference Document 5.2
+The Murdo Bird foe adapts the axe beak from the System Reference Document 5.2
 ("SRD 5.2") by Wizards of the Coast LLC, available at
 <https://www.dndbeyond.com/srd>. The SRD 5.2 is licensed under the Creative
 Commons Attribution 4.0 International License
