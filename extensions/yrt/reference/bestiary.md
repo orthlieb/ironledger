@@ -675,6 +675,8 @@ As it closes, a ridge of turned earth runs across the ground toward its prey. Th
 
 In YRT the tunnel skarab is a dire beetle, like the acid skarab, and lives in the same country for the same reason: the blights, the runoff below them and the Malperm valleys. Teamsters on soft ground stop the wagons and stand still until the ridge turns away.
 
+The Altans of the Malperm work them. A skarab turns toward the heaviest footfall, and an Altan is heavy in the bone, so a drover walks ahead of it, stamping, and it follows him. Harnessed to a household's sledge, it hauls across scree.
+
 ## 20. Verdant Crawler
 
 ![A verdant crawler: a forest mammal overgrown with vine and root until the original animal became a chassis for the plant matter that now rides it.](../foes/images/verdant-crawler.webp)
