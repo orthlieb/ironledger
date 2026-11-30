@@ -405,7 +405,12 @@ and every culture knob. It's used three ways:
   page with every knob (`npm run build:settlement-playground -w
 apps/web`), also hosted at
   <https://orthlieb.github.io/ironledger/settlement-playground/>. Its presets are the culture plugins, baked in at build
-  time. **Import culture** loads a `cultures/<key>.json` file to tweak
+  time. The header's d6 rolls a culture (its knobs), and the Colours
+  panel's d6 rolls a palette: the marker any hue, with an ink darkened
+  from it and a flag across the colour wheel from it, the other roles
+  each varied within its own range (pale walls, brown wood and earth,
+  blue-grey water, a parchment halo). Shift-click either d6 for the
+  default. **Import culture** loads a `cultures/<key>.json` file to tweak
   (unknown or mistyped fields are ignored), and **Export culture**
   downloads the current knobs + colours as one, keeping the imported
   culture's key.

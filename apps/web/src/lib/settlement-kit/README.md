@@ -498,6 +498,12 @@ single-file tool: every Design knob + drawing option + colour role gets
 a live control, every piece and every tier re-renders in-page on each
 change. Each icon exports as SVG or PNG, and the current knobs + colours
 export as a `cultures/*.json` plugin ready to drop into an extension.
+Two d6 buttons roll: the header's a culture (`makeDesign` on a random
+seed), the Colours panel's a palette (`rollPalette` in `playground.mjs`:
+the marker any hue, the ink darkened from it, the flag across the wheel
+from it, the other roles each within its own range). Shift-click either
+for the default; a rolled palette leaves the Palette menu blank, as it's
+no preset.
 
 It's also published to GitHub Pages at
 <https://orthlieb.github.io/ironledger/settlement-playground/>. The
