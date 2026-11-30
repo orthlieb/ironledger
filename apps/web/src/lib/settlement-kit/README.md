@@ -343,15 +343,15 @@ seeds keep their looks.
 
 Seven recipe-only fields let a marker override the culture:
 
-| Recipe field | Effect                                                                                                                                                                      |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `walls`      | The ring-wall material (`'none'` — the default — `'stone'`, `'palisade'`, …). Never the culture's or the size's: a settlement has walls only when the recipe gives it them. |
-| `wallShape`  | `'round'` (the default) or `'square'` — a ring or square enclosure, and the layout packed to fit it. Never the culture's.                                                   |
-| `ground`     | What it stands on (`'none'`, a ground type, or `'water'`) — passed to `settlement()` / `building()`, never the culture's.                                                   |
-| `stilts`     | Wrap every inside-the-walls piece with `onStilts(...)` so the whole settlement sits on pilings — or, for a `building`, the building (bar its terrain; never the Wall).      |
-| `harbor`     | `true` adds a side harbour with pier + caravel.                                                                                                                             |
-| `ruin`       | `{ decay, burned? }` runs `ruinPlaced()` over the final list.                                                                                                               |
-| `building`   | A `BUILDINGS` key: `building()` draws that one piece instead of the settlement (the Buildings tab).                                                                         |
+| Recipe field | Effect                                                                                                                                                                                                                                                                                                      |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `walls`      | The ring-wall material (`'none'` — the default — `'stone'`, `'palisade'`, …). Never the culture's or the size's: a settlement has walls only when the recipe gives it them.                                                                                                                                 |
+| `wallShape`  | `'round'` (the default) or `'square'` — a ring or square enclosure, and the layout packed to fit it. Never the culture's. A square wall spreads its towers round it as a ring does (`SQUARE_TOWERS` in `pieces3d.js`): one at the back, two at the front-left and back-right corners, four on every corner. |
+| `ground`     | What it stands on (`'none'`, a ground type, or `'water'`) — passed to `settlement()` / `building()`, never the culture's.                                                                                                                                                                                   |
+| `stilts`     | Wrap every inside-the-walls piece with `onStilts(...)` so the whole settlement sits on pilings — or, for a `building`, the building (bar its terrain; never the Wall).                                                                                                                                      |
+| `harbor`     | `true` adds a side harbour with pier + caravel.                                                                                                                                                                                                                                                             |
+| `ruin`       | `{ decay, burned? }` runs `ruinPlaced()` over the final list.                                                                                                                                                                                                                                               |
+| `building`   | A `BUILDINGS` key: `building()` draws that one piece instead of the settlement (the Buildings tab).                                                                                                                                                                                                         |
 
 See CLAUDE.md ("Standing order — settlement-recipe override fields live
 in five places") for the plumbing contract when adding a new one.
