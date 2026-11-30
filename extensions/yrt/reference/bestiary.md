@@ -82,7 +82,32 @@ Some foes carry a Gray-mana defense that builds up on each miss, making progress
 
 _Foes: Tomb Walker._
 
-## 1. Bloater
+## 1. Axe Beak
+
+**Rank:** 2, Dangerous · **Nature:** Animal (Flightless hunting bird)
+
+**Features:**
+- Flightless bird taller than a man
+- Hooked beak as deep as a hatchet head
+- Long, heavy-boned legs
+- Drab brown plumage
+
+**Drives:**
+- Run down prey in the open
+- Hold a breeding ground
+
+**Tactics:**
+- Run prey to ground
+- Pin with a foot
+- Strike down with the beak, again and again
+
+Axe beaks hunt open country: grassland, scrub and the dry margins. They are flightless birds. They stand taller than a man on long, heavy legs, and the head is mostly beak, hooked at the tip and deep from top to bottom. The bird uses it the way a woodsman uses a hatchet. It strikes downward, hard and often.
+
+An axe beak runs its prey down. It outruns a man with ease. When it closes, it pins the prey under one foot and brings the beak down until the struggling stops. They hunt in pairs, one driving the prey and one waiting for it.
+
+In YRT the axe beak is an ordinary animal. Near a blight they come larger. Drovers crossing open ground keep the herd tight and a spear to hand.
+
+## 2. Bloater
 
 ![A bloater: a corpse soaked for years in Azure-leaking water, kept soft and intact by the mana load and still capable of a crude reflexive grasp.](../foes/images/bloater.webp)
 
@@ -114,7 +139,7 @@ A bloater does not pursue. It does not seek vengeance, does not regret its drown
 
 Bloaters break down eventually. Five to ten years is typical. The longest-lived examples are in deep, still water in pre-Fall ruins where the Azure leak is ongoing.
 
-## 2. Carrier
+## 3. Carrier
 
 ![A carrier: a living person bearing an Amber compulsion-seed surgically implanted at the base of the skull, keyed to a trigger they usually do not know they carry.](../foes/images/carrier.webp)
 
@@ -145,7 +170,7 @@ The implantation is illegal. The procedure is performed by a small number of bla
 
 The seed can be removed. The procedure is delicate, dangerous, and expensive. Conclave hospices in major cities will perform it for a substantial fee and without questions, on the understanding that the patient afterward becomes a Conclave informant for life.
 
-## 3. Carrion Mound
+## 4. Carrion Mound
 
 ![A carrion mound: Black slurry heaped with rotting organic matter, drifting slowly across the landscape and dissolving anything organic it touches into itself.](../foes/images/carrion-mound.webp)
 
@@ -175,7 +200,7 @@ Carrion-mounds form from leftover Black slurry: the same industrial-era disposal
 
 Over a season, a small slurry leak can produce a mound the size of a farm cart. Over a decade, one can become large enough to consume a small paddock and everything in it. The mound has no mind. It does not hunt. It does not retaliate when struck. Destroying a mound is possible but requires specific tools: Luminous warding disrupts the Black binding, or sustained intense heat burns off the organic content.
 
-## 4. Coldhusk
+## 5. Coldhusk
 
 ![A coldhusk stands motionless in the permafrost where it died, waiting to draw heat from anything warmer that wanders within its grip-radius.](../foes/images/coldhusk.webp)
 
@@ -204,7 +229,7 @@ In the far-north Luminous-rich permafrost, a corpse left exposed long enough beg
 
 A coldhusk does not pursue. It does not seek. It stands where it died (usually upright, often in the same posture it had at the moment of death) and waits. When something warm enters its grip-radius, it grasps. When the warm thing stops being warm, it lets go. This is why the same coldhusk can be encountered three times by three different travellers in the same year. It hasn't moved. They walked past it.
 
-## 5. Drowning Eye
+## 6. Drowning Eye
 
 ![A drowning eye: a vortex sustained by ruptured Azure and Luminous seeds from a lost shipment, still burning through its stockpile at the bottom of the sea.](../foes/images/drowning-eye.webp)
 
@@ -235,7 +260,7 @@ A drowning eye is what sailors call one of these vortices. It looks like a local
 
 The voices in the water are real, in the same sense that an echo's apparitions are real. Drowned sailors release a final burst of Amber-pattern activity that imprints on suspended particulates in the water. The vortex concentrates those particulates near its eye. A drowning eye exhausts itself; most last a year or two before the seeds are spent.
 
-## 6. Echo
+## 7. Echo
 
 ![An echo: an Amber imprint of a violent death, recorded into porous matter at the site and replayed whenever another nearby brain disturbs the field.](../foes/images/echo.webp)
 
@@ -265,7 +290,7 @@ An echo always shows the same fragment. The same three steps, the same turn, the
 
 Echoes fade. Most are gone within a generation. The strongest (a battle, a massacre, a single particularly violent death) can persist for centuries before they dissipate.
 
-## 7. Ember Kite
+## 8. Ember Kite
 
 ![An Ember Kite: a Crimson-saturated raptor whose feathers retain heat like a living forge, banking on thermals above a blight zone it has claimed as territory.](../foes/images/ember-kite.webp)
 
@@ -298,7 +323,7 @@ Ember Kites are territorial and predictable in range. A bonded pair will hold a 
 
 Conclave surveyors treat Ember Kite sightings as a reliable early indicator of Crimson contamination. The birds do not cause the blight; they only live where it already exists.
 
-## 8. Greatmask
+## 9. Greatmask
 
 ![A greatmask: the size of an old tree, keyed to a territory rather than a target, walked not by one elder but by a line of keepers passed down through generations.](../foes/images/greatmask.webp)
 
@@ -328,7 +353,7 @@ The mask is enormous, hand-carved by a Verdani elder over the course of months, 
 
 Because the Greatmask is intended to outlive any individual walker, the mask is not held by one elder; it is held by a line (typically a family or a small council), who pass the responsibility down through generations. As long as someone in the line is alive and accepts the role, the Greatmask remains active. A Greatmask is essentially impossible to defeat in combat. The only practical responses are: do not provoke it, leave the territory, or find the line of keepers and persuade them to stand it down.
 
-## 9. Locus
+## 10. Locus
 
 ![A Verdant locus: wood, soil, and root mass walking with the gradient of local mana flux, drawn toward higher concentrations without intent.](../foes/images/locus-azure.webp)
 
@@ -360,7 +385,7 @@ A locus is not sentient, not agentic, not motivated. It is a self-sustaining man
 
 The folk belief that loci are vestigial gods is understandable. The truth is the inverse: nature is what's left over after the loci have shaped the regions around themselves over centuries. Loci are very, very hard to destroy. The standard Conclave method is to disperse them by removing the underlying mana saturation: drain the wetland, quench the firebed, clear the contaminated grove.
 
-## 10. Mask Risen
+## 11. Mask Risen
 
 ![A mask risen shambles forward: leaves, soil, and small bones accreted by Verdant flow around an elven recognition-mask, walked by an elder handler from a distance.](../foes/images/mask-risen.webp)
 
@@ -392,7 +417,7 @@ The Verdant flow does the rest. Local biomass accretes around the mask: leaves, 
 
 The walker is the handler. They do not need to be physically present (the mask carries the recognition pattern and the local Verdant flow carries the energy), but they must be alive, and they must be reasonably close. When the walker dies, the Mask Risen falls inert. A Mask Risen cannot be permanently killed by physical means. The only way to stop one for good is to find and destroy the mask, or to find and stop the walker.
 
-## 11. Mire Form
+## 12. Mire Form
 
 ![A mire form rises from the peat: a plant-construct using a preserved body as a pot, mouth fixed open as the spore vent.](../foes/images/mire-form.webp)
 
@@ -424,7 +449,7 @@ A mire form is what happens when a preserved body sits in saturated Black-and-Ve
 
 It is not the dead person. It is a plant-construct using a dead person as a pot. The pod has a finite lifespan. Roughly every season, the host body fails and the pod releases a cloud of spores that try to find a fresher anchor nearby. A traveller pulled into the mud is not being murdered for revenge; they are being fertilized. The "silent scream" is mechanical: the Verdant lattice keeps the jaw open because that's the spore vent.
 
-## 12. Necrotic Sea Hare
+## 13. Necrotic Sea Hare
 
 ![A Necrotic Sea Hare, palm-sized and soft when fed, locked grey and rigid when it is not, indistinguishable from the shingle it is lying in.](../foes/images/necrotic-sea-hare.webp)
 
@@ -467,7 +492,7 @@ Removal requires getting clear of the water and treating the attachment site dir
 
 It cannot live on clean ground. It needs Black-fouled substrate under it. Dropped onto uncontaminated bottom a population will strip what is there, spoil what it cannot eat, and thin out within a few seasons for want of anything to hold it. Carried in with contaminated stone, it is permanent, because the stone is the habitat. Same creature, two entirely different infestations, and the difference is what is underneath rather than how many arrived.
 
-## 13. Puppet Bones
+## 14. Puppet Bones
 
 ![A puppet bones: a stripped skeleton with Gray-reinforced joints and a Crimson-fed control bead at the skull, remote-piloted by an illegal Amber handler up to two hundred paces away.](../foes/images/puppet-bones.webp)
 
@@ -499,7 +524,7 @@ From up to about two hundred paces away, the handler sees what the puppet sees a
 
 The setup is a death-sentence offence under Conclave law. Two-thirds of known examples are made by the same three or four black-market artificers, who rent them out for grave-robbing, intimidation, or assassination jobs where the handler wants plausible deniability. The Brotherhood does not use puppet bones (they consider them tasteless), but they have been known to hire puppeteers for wet work that needs to be blamed on someone else.
 
-## 14. Rotwell
+## 15. Rotwell
 
 ![A rotwell: a body of Black-saturated water with its tell-tale ring of dead vegetation, iridescent in bruise-purples and sickly greens rather than rainbow.](../foes/images/rotwell.webp)
 
@@ -527,7 +552,7 @@ Whatever the source, the result is the same. Black mana leaches into the water, 
 
 Rotwells can be remediated. The Conclave has a specific protocol involving Azure flush-and-dilute cycles followed by Luminous containment warding. Most rotwells are simply quarantined. A rotwell grows. Not quickly, but inexorably. Over a decade, an untreated rotwell can expand its killing radius by several paces, and the underground plume travels much further.
 
-## 15. The Tainted
+## 16. The Tainted
 
 ![The Tainted: Black corruption veining the skin of a habitual user of Spero-tainted seeds, prematurely aged and trailed by the small dead things that accumulate in their wake.](../foes/images/the-tainted.webp)
 
@@ -557,7 +582,7 @@ A user who casts with tainted seeds once or twice usually gets away with nothing
 
 A tainted person is still themselves, mostly. They remember who they are, they can hold a conversation, they pay their debts. But they have crossed a threshold, and they know it, and they cannot stop. A small number of Azure treatment programs exist at Conclave hospices, but they are expensive, long-duration, and have roughly a one-in-three success rate.
 
-## 16. Tomb Walker
+## 17. Tomb Walker
 
 ![A tomb walker: a living person inside a Gray-and-Azure life-support rig, iron-masked and lens-eyed, honouring an oath at a cost no sane person would pay.](../foes/images/tomb-walker.webp)
 
@@ -591,7 +616,7 @@ The host is alive. They breathe (the rig assists), their heart beats (mechanical
 
 The Gray lattice does more than hold the body together. Under impact stress it automatically redirects from structural support to a compressed outer field: a hardened shell that takes the brunt of each blow before it reaches the host. Each time the tomb walker survives, the remaining lattice compresses and redistributes. When the reserve finally runs dry and the field collapses, the host is fully exposed.
 
-## 17. Verdant Crawler
+## 18. Verdant Crawler
 
 ![A verdant crawler: a forest mammal overgrown with vine and root until the original animal became a chassis for the plant matter that now rides it.](../foes/images/verdant-crawler.webp)
 
@@ -620,7 +645,7 @@ A crawler is still alive in some sense: it eats (sunlight and soil), it moves (o
 
 Crawlers are drawn to cultivated land. The reason is mechanical: cultivated land is rich in worked soil and growth-ready conditions, which the crawler's Verdant lattice reads as ideal substrate. A crawler on the edge of a farm is not raiding. It is attempting to integrate the farm into its territory.
 
-## 18. Vow Walker
+## 19. Vow Walker
 
 ![A vow walker: a Luminous-shelled reliquary construct with Azure-lit joints and a Crimson vow-heart, bearing the ceramic death-mask of the oath-giver.](../foes/images/vow-walker.webp)
 
@@ -653,7 +678,7 @@ A vow walker is built to honour a final oath. When a senior Ecclesia figure face
 
 The Iron Wardens hold the operating Amber keys. Each vow walker has a designated handler from within the Wardens, and that handler is responsible for the construct's actions for the rest of their life. The Ecclesia's theological line is precise: they do not animate the dead; the construct is a reliquary, not a corpse. A vow walker can be destroyed. The shell is tough but not invulnerable; the Crimson core, once breached, ends the construct cleanly.
 
-## 19. War Pile
+## 20. War Pile
 
 ![A war pile: a pre-Fall AI bound in a Gray lattice, wearing whatever structural matter it has pulled together from an old battlefield.](../foes/images/war-pile.webp)
 
@@ -685,7 +710,7 @@ War-piles were built by the Unmade during the resource wars that followed the bl
 
 A war pile recharges by photosynthesis: the same Verdant–Crimson light-capture that Verdant Keepers use, scaled up across a large surface area. In darkness, a war pile sleeps. Drag a sleeping one into sunlight and it wakes up, takes stock, and tries to contact its command. Its command has been dead for centuries. It does not know this. What it does next depends on its standing orders. The pile builds itself, gathering structural mass the way a hermit crab gathers shells.
 
-## 20. The Whispering Stones
+## 21. The Whispering Stones
 
 ![The Whispering Stones: a broken pre-Fall communication relay whose Amber lattice still leaks fragmentary memory into anyone who lingers inside the perimeter.](../foes/images/the-whispering-stones.webp)
 
@@ -715,7 +740,7 @@ Inside the perimeter, the leakage interferes with the ordinary working of the hu
 
 The "knowledge for memory" exchange in the old folk tales is real, but mechanical. The stones don't think. They trade: your stable, recent memory traces for fragments of someone else's stored experience. Long-term exposure causes permanent personality drift. The Conclave catalogues every known site and posts wardens.
 
-## 21. Wisp Walker
+## 22. Wisp Walker
 
 ![A wisp walker: a self-organising cloud of Amber and Luminous particles, shaped into humanoid form by the observer's own neural pattern.](../foes/images/wisp-walker.webp)
 
@@ -745,7 +770,7 @@ The shape is not deliberate. The particles cohere along the line of strongest Am
 
 The "guidance" is the same effect. The cloud drifts toward warmth and motion. The observer interprets this as the wisp pointing somewhere and leading the way. They follow. The wisp continues drifting toward the next warm thing, which is usually deeper into the blight zone the wisp came from. Eventually the traveller is somewhere they should not be, and the wisp has dispersed because the local Amber concentration has equalised.
 
-## 22. Witherwind
+## 23. Witherwind
 
 ![A witherwind: a Luminous-and-Azure wild mana storm drifting along the thermal gradient toward warmth, its calm centre the point of strongest mana flux rather than shelter.](../foes/images/witherwind.webp)
 

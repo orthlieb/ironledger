@@ -1,6 +1,32 @@
 {
   "foes": [
     {
+      "id": "yrt/axe-beak",
+      "name": "Axe Beak",
+      "rank": 2,
+      "nature": "Animal",
+      "features": [
+        "Flightless bird taller than a man",
+        "Hooked beak as deep as a hatchet head",
+        "Long, heavy-boned legs",
+        "Drab brown plumage"
+      ],
+      "drives": ["Run down prey in the open", "Hold a breeding ground"],
+      "tactics": [
+        "Run prey to ground",
+        "Pin with a foot",
+        "Strike down with the beak, again and again"
+      ],
+      "description": "Axe beaks hunt open country: grassland, scrub and the dry margins. They are flightless birds. They stand taller than a man on long, heavy legs, and the head is mostly beak, hooked at the tip and deep from top to bottom. The bird uses it the way a woodsman uses a hatchet. It strikes downward, hard and often.\n\nAn axe beak runs its prey down. It outruns a man with ease. When it closes, it pins the prey under one foot and brings the beak down until the struggling stops. They hunt in pairs, one driving the prey and one waiting for it.\n\nIn YRT the axe beak is an ordinary animal. Near a blight they come larger. Drovers crossing open ground keep the herd tight and a spear to hand.",
+      "source": "yrt",
+      "extras": {
+        "yrt": {
+          "natureNote": "Flightless hunting bird",
+          "caption": "An axe beak: a flightless hunting bird taller than a man, beak raised to strike, on open grassland."
+        }
+      }
+    },
+    {
       "id": "yrt/bloater",
       "name": "Bloater",
       "images": ["bloater.webp"],

@@ -423,3 +423,14 @@ npm run gen:yrt-ref:check    # CI drift gate (fails if stale)
 Foe editorial extras (`extras.yrt.natureNote` / `rework` / `caption`) live in
 `foes.json` and flow into the bestiary. App-internal DSL links (`move:` /
 `oracle:` / …) are rendered as plain labels in the reference.
+
+---
+
+## Credits
+
+The Axe Beak foe adapts a creature from the System Reference Document 5.2
+("SRD 5.2") by Wizards of the Coast LLC, available at
+<https://www.dndbeyond.com/srd>. The SRD 5.2 is licensed under the Creative
+Commons Attribution 4.0 International License
+(<https://creativecommons.org/licenses/by/4.0/legalcode>). The YRT text is
+new; only the creature's name and concept come from the SRD.
