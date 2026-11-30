@@ -3213,10 +3213,31 @@ export function squareFootprint(rx, ry) {
 }
 
 /**
+ * Where a square wall's towers stand, by how many it has: the corners, the
+ * middle of the back wall (`back`) and of the sides (`left`, `right`). Like
+ * a ring's, they're spread round the whole wall, not filled in from the
+ * front: one stands at the back; two take the corners at either end of the
+ * wall as it's seen, the front left and the back right (a ring's two stand
+ * at its sides); three, the front corners and the back; four, every corner;
+ * then the middle of the back, then of both sides together.
+ * @type {string[][]}
+ */
+const SQUARE_TOWERS = [
+	[],
+	['back'],
+	['FL', 'BR'],
+	['FL', 'FR', 'back'],
+	['FL', 'FR', 'BL', 'BR'],
+	['FL', 'FR', 'BL', 'BR', 'back'],
+	['FL', 'FR', 'BL', 'BR', 'left', 'right'],
+	['FL', 'FR', 'BL', 'BR', 'left', 'right', 'back'],
+];
+
+/**
  * Square enclosure in 3/4 view. Seen from the front-right, so the front
  * and right walls show their OUTER faces (in front of the town) and the
- * back and left walls show their INNER faces (behind it). Towers go on
- * the corners first, then mid-wall; the gate is centred on the front.
+ * back and left walls show their INNER faces (behind it). Towers stand
+ * round the whole wall (SQUARE_TOWERS); the gate is centred on the front.
  * @param {Design} D
  * @param {{rx?: number, ry?: number, h?: number, type?: WallType, towers?: number}} o
  * @returns {{back: Placed[], front: Placed[]}}
@@ -3384,19 +3405,20 @@ function squareWall(D, o) {
 	const towers = [];
 	const mid = (/** @type {Pt} */ a, /** @type {Pt} */ b) =>
 		/** @type {Pt} */ ([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
-	// Corners first, then mid-wall; [position, behind the town?]
-	/** @type {[Pt, boolean][]} */
-	const slots = [
-		[FL, false],
-		[FR, false],
-		[BL, true],
-		[BR, true],
-		[mid(BL, BR), true],
-		[mid(FR, BR), false],
-		[mid(FL, BL), true],
-	];
-	const n = mat.towers ? Math.min(slots.length, o.towers ?? D.wallTowers) : 0;
-	for (const [p, behind] of slots.slice(0, n)) {
+	// Each tower's place and whether it stands behind the town (the back
+	// wall and the left, whose inner face shows).
+	/** @type {Record<string, [Pt, boolean]>} */
+	const at = {
+		FL: [FL, false],
+		FR: [FR, false],
+		BL: [BL, true],
+		BR: [BR, true],
+		back: [mid(BL, BR), true],
+		right: [mid(FR, BR), false],
+		left: [mid(FL, BL), true],
+	};
+	const n = mat.towers ? Math.min(SQUARE_TOWERS.length - 1, o.towers ?? D.wallTowers) : 0;
+	for (const [p, behind] of SQUARE_TOWERS[n].map((k) => at[k])) {
 		const item = {
 			// Back corners sit deep behind the town, so their towers rise
 			// higher to clear its roofs.

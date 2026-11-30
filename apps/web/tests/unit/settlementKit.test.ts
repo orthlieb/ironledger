@@ -1046,6 +1046,41 @@ describe('gate towers', () => {
 	});
 });
 
+describe('square wall towers', () => {
+	// Towers are the placed items that aren't wall stretches; those behind
+	// the town are in `back`. Spread round the wall as a ring's are, not
+	// filled in from the front: from one tower up, one stands at the back.
+	const towers = (n: number) => {
+		const { back, front } = ringWall(
+			{ ...DEFAULT_DESIGN, gate: 'jawbone' },
+			{ type: 'stone', shape: 'square', towers: n },
+		);
+		const t = (list: typeof back) => list.filter((p) => !p.wall).length;
+		return { behind: t(back), before: t(front) };
+	};
+	it.each([
+		[1, 1, 0],
+		[2, 1, 1],
+		[3, 1, 2],
+		[4, 2, 2],
+		[5, 3, 2],
+		[6, 3, 3],
+		[7, 4, 3],
+	])('%i tower(s): %i behind the town, %i before it', (n, behind, before) => {
+		expect(towers(n)).toEqual({ behind, before });
+	});
+	it('two towers take the ends of the wall: the front-left and back-right corners', () => {
+		const { back, front } = ringWall(
+			{ ...DEFAULT_DESIGN, gate: 'jawbone' },
+			{ type: 'stone', shape: 'square', towers: 2, rx: 40, ry: 14 },
+		);
+		const [b] = back.filter((p) => !p.wall);
+		const [f] = front.filter((p) => !p.wall);
+		expect(f.x).toBeLessThan(0);
+		expect(b.x).toBeGreaterThan(0);
+	});
+});
+
 describe('sharp parts', () => {
 	type P = Parameters<typeof renderLayered>[0][number];
 	const tri = (sharp: boolean): P[] =>
