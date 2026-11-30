@@ -426,6 +426,10 @@ It is not the dead person. It is a plant-construct using a dead person as a pot.
 
 ## 12. Murdo Bird
 
+![A murdo bird: a flightless hunting bird taller than a man, one foot on a fallen deer and its beak raised, on a dry plain of thorn scrub and wiry grass.](../foes/images/murdo-bird.webp)
+
+*A murdo bird: a flightless hunting bird taller than a man, one foot on a fallen deer and its beak raised, on a dry plain of thorn scrub and wiry grass.*
+
 **Rank:** 2, Dangerous · **Nature:** Animal (Flightless hunting bird)
 
 **Features:**

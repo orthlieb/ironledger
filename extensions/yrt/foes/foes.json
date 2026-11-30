@@ -345,6 +345,7 @@
     {
       "id": "yrt/murdo-bird",
       "name": "Murdo Bird",
+      "images": ["murdo-bird.webp"],
       "rank": 2,
       "nature": "Animal",
       "features": [
@@ -364,7 +365,7 @@
       "extras": {
         "yrt": {
           "natureNote": "Flightless hunting bird",
-          "caption": "A murdo bird: a flightless hunting bird taller than a man, beak raised to strike, on open grassland."
+          "caption": "A murdo bird: a flightless hunting bird taller than a man, one foot on a fallen deer and its beak raised, on a dry plain of thorn scrub and wiry grass."
         }
       }
     },
