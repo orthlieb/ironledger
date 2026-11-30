@@ -109,7 +109,7 @@ Its weapon is at the other end. Two glands in the tail empty into a hard-walled 
 
 The spray sticks. It soaks into cloth and goes on burning the skin under it until it is washed off. A man who takes a dose and keeps fighting is burned worse with every exchange.
 
-In YRT the acid skarab is a dire beetle. No beetle the size of a cat can breathe through its own body, and the Azure in it carries the air it would otherwise lack. So acid skarabs live within reach of a blight, and the nearer the blight, the bigger they grow. A cat-sized skarab is Troublesome. A pony-sized one is Dangerous.
+In YRT the acid skarab is a dire beetle. No beetle the size of a cat can breathe through its own body, and the Azure in it carries the air it would otherwise lack. So acid skarabs live where there is loose Azure: in and around the blights, along the runoff below them, and in the green valleys of the Malperm Mtns, where Azure comes up out of the rock. The nearer the source, the bigger they grow. A cat-sized skarab is Troublesome. A pony-sized one is Dangerous.
 
 ## 2. Bloater
 
@@ -673,7 +673,7 @@ A tunnel skarab is a beetle the size of a cart, heavily plated and built to dig.
 
 As it closes, a ridge of turned earth runs across the ground toward its prey. Then the ground breaks. It comes up under a horse or a man, throws them, and takes them in its mandibles. When it is hurt it goes back down and comes up somewhere else.
 
-In YRT the tunnel skarab is a dire beetle, like the acid skarab, and lives near a blight for the same reason. Teamsters on soft ground stop the wagons and stand still until the ridge turns away.
+In YRT the tunnel skarab is a dire beetle, like the acid skarab, and lives in the same country for the same reason: the blights, the runoff below them and the Malperm valleys. Teamsters on soft ground stop the wagons and stand still until the ridge turns away.
 
 ## 20. Verdant Crawler
 
