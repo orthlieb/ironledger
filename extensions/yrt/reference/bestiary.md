@@ -82,32 +82,7 @@ Some foes carry a Gray-mana defense that builds up on each miss, making progress
 
 _Foes: Tomb Walker._
 
-## 1. Murdo Bird
-
-**Rank:** 2, Dangerous · **Nature:** Animal (Flightless hunting bird)
-
-**Features:**
-- Flightless bird taller than a man
-- Hooked beak as deep as a hatchet head
-- Long, heavy-boned legs
-- Drab brown plumage
-
-**Drives:**
-- Run down prey in the open
-- Hold a breeding ground
-
-**Tactics:**
-- Run prey to ground
-- Pin with a foot
-- Strike down with the beak, again and again
-
-Murdo birds hunt open country: the thorn scrub and wiry grass of the Seka Lands, and the high grass of the Buralian heartland. They are flightless birds. They stand taller than a man on long, heavy legs, and the head is mostly beak, hooked at the tip and deep from top to bottom. The bird uses it the way a woodsman uses a hatchet. It strikes downward, hard and often.
-
-A murdo bird runs its prey down. It outruns a man with ease. When it closes, it pins the prey under one foot and brings the beak down until the struggling stops. They hunt in pairs, one driving the prey and one waiting for it.
-
-In YRT the murdo bird is an ordinary animal. Near a blight they come larger. Seka and Buralian herders keep the herd tight and a spear to hand.
-
-## 2. Bloater
+## 1. Bloater
 
 ![A bloater: a corpse soaked for years in Azure-leaking water, kept soft and intact by the mana load and still capable of a crude reflexive grasp.](../foes/images/bloater.webp)
 
@@ -139,7 +114,7 @@ A bloater does not pursue. It does not seek vengeance, does not regret its drown
 
 Bloaters break down eventually. Five to ten years is typical. The longest-lived examples are in deep, still water in pre-Fall ruins where the Azure leak is ongoing.
 
-## 3. Carrier
+## 2. Carrier
 
 ![A carrier: a living person bearing an Amber compulsion-seed surgically implanted at the base of the skull, keyed to a trigger they usually do not know they carry.](../foes/images/carrier.webp)
 
@@ -170,7 +145,7 @@ The implantation is illegal. The procedure is performed by a small number of bla
 
 The seed can be removed. The procedure is delicate, dangerous, and expensive. Conclave hospices in major cities will perform it for a substantial fee and without questions, on the understanding that the patient afterward becomes a Conclave informant for life.
 
-## 4. Carrion Mound
+## 3. Carrion Mound
 
 ![A carrion mound: Black slurry heaped with rotting organic matter, drifting slowly across the landscape and dissolving anything organic it touches into itself.](../foes/images/carrion-mound.webp)
 
@@ -200,7 +175,7 @@ Carrion-mounds form from leftover Black slurry: the same industrial-era disposal
 
 Over a season, a small slurry leak can produce a mound the size of a farm cart. Over a decade, one can become large enough to consume a small paddock and everything in it. The mound has no mind. It does not hunt. It does not retaliate when struck. Destroying a mound is possible but requires specific tools: Luminous warding disrupts the Black binding, or sustained intense heat burns off the organic content.
 
-## 5. Coldhusk
+## 4. Coldhusk
 
 ![A coldhusk stands motionless in the permafrost where it died, waiting to draw heat from anything warmer that wanders within its grip-radius.](../foes/images/coldhusk.webp)
 
@@ -229,7 +204,7 @@ In the far-north Luminous-rich permafrost, a corpse left exposed long enough beg
 
 A coldhusk does not pursue. It does not seek. It stands where it died (usually upright, often in the same posture it had at the moment of death) and waits. When something warm enters its grip-radius, it grasps. When the warm thing stops being warm, it lets go. This is why the same coldhusk can be encountered three times by three different travellers in the same year. It hasn't moved. They walked past it.
 
-## 6. Drowning Eye
+## 5. Drowning Eye
 
 ![A drowning eye: a vortex sustained by ruptured Azure and Luminous seeds from a lost shipment, still burning through its stockpile at the bottom of the sea.](../foes/images/drowning-eye.webp)
 
@@ -260,7 +235,7 @@ A drowning eye is what sailors call one of these vortices. It looks like a local
 
 The voices in the water are real, in the same sense that an echo's apparitions are real. Drowned sailors release a final burst of Amber-pattern activity that imprints on suspended particulates in the water. The vortex concentrates those particulates near its eye. A drowning eye exhausts itself; most last a year or two before the seeds are spent.
 
-## 7. Echo
+## 6. Echo
 
 ![An echo: an Amber imprint of a violent death, recorded into porous matter at the site and replayed whenever another nearby brain disturbs the field.](../foes/images/echo.webp)
 
@@ -290,7 +265,7 @@ An echo always shows the same fragment. The same three steps, the same turn, the
 
 Echoes fade. Most are gone within a generation. The strongest (a battle, a massacre, a single particularly violent death) can persist for centuries before they dissipate.
 
-## 8. Ember Kite
+## 7. Ember Kite
 
 ![An Ember Kite: a Crimson-saturated raptor whose feathers retain heat like a living forge, banking on thermals above a blight zone it has claimed as territory.](../foes/images/ember-kite.webp)
 
@@ -323,7 +298,7 @@ Ember Kites are territorial and predictable in range. A bonded pair will hold a 
 
 Conclave surveyors treat Ember Kite sightings as a reliable early indicator of Crimson contamination. The birds do not cause the blight; they only live where it already exists.
 
-## 9. Greatmask
+## 8. Greatmask
 
 ![A greatmask: the size of an old tree, keyed to a territory rather than a target, walked not by one elder but by a line of keepers passed down through generations.](../foes/images/greatmask.webp)
 
@@ -353,7 +328,7 @@ The mask is enormous, hand-carved by a Verdani elder over the course of months, 
 
 Because the Greatmask is intended to outlive any individual walker, the mask is not held by one elder; it is held by a line (typically a family or a small council), who pass the responsibility down through generations. As long as someone in the line is alive and accepts the role, the Greatmask remains active. A Greatmask is essentially impossible to defeat in combat. The only practical responses are: do not provoke it, leave the territory, or find the line of keepers and persuade them to stand it down.
 
-## 10. Locus
+## 9. Locus
 
 ![A Verdant locus: wood, soil, and root mass walking with the gradient of local mana flux, drawn toward higher concentrations without intent.](../foes/images/locus-azure.webp)
 
@@ -385,7 +360,7 @@ A locus is not sentient, not agentic, not motivated. It is a self-sustaining man
 
 The folk belief that loci are vestigial gods is understandable. The truth is the inverse: nature is what's left over after the loci have shaped the regions around themselves over centuries. Loci are very, very hard to destroy. The standard Conclave method is to disperse them by removing the underlying mana saturation: drain the wetland, quench the firebed, clear the contaminated grove.
 
-## 11. Mask Risen
+## 10. Mask Risen
 
 ![A mask risen shambles forward: leaves, soil, and small bones accreted by Verdant flow around an elven recognition-mask, walked by an elder handler from a distance.](../foes/images/mask-risen.webp)
 
@@ -417,7 +392,7 @@ The Verdant flow does the rest. Local biomass accretes around the mask: leaves, 
 
 The walker is the handler. They do not need to be physically present (the mask carries the recognition pattern and the local Verdant flow carries the energy), but they must be alive, and they must be reasonably close. When the walker dies, the Mask Risen falls inert. A Mask Risen cannot be permanently killed by physical means. The only way to stop one for good is to find and destroy the mask, or to find and stop the walker.
 
-## 12. Mire Form
+## 11. Mire Form
 
 ![A mire form rises from the peat: a plant-construct using a preserved body as a pot, mouth fixed open as the spore vent.](../foes/images/mire-form.webp)
 
@@ -448,6 +423,31 @@ The flooded peatlands south of the Old Reach were a mana-disposal site in the la
 A mire form is what happens when a preserved body sits in saturated Black-and-Verdant ground long enough for a wild seed to germinate inside the chest cavity. Verdant binds the muscle fibres into something that can move; Black keeps the tissue from rotting under the strain. The whole assembly responds to heat the way a Venus flytrap responds to touch: reflexively, without thought.
 
 It is not the dead person. It is a plant-construct using a dead person as a pot. The pod has a finite lifespan. Roughly every season, the host body fails and the pod releases a cloud of spores that try to find a fresher anchor nearby. A traveller pulled into the mud is not being murdered for revenge; they are being fertilized. The "silent scream" is mechanical: the Verdant lattice keeps the jaw open because that's the spore vent.
+
+## 12. Murdo Bird
+
+**Rank:** 2, Dangerous · **Nature:** Animal (Flightless hunting bird)
+
+**Features:**
+- Flightless bird taller than a man
+- Hooked beak as deep as a hatchet head
+- Long, heavy-boned legs
+- Drab brown plumage
+
+**Drives:**
+- Run down prey in the open
+- Hold a breeding ground
+
+**Tactics:**
+- Run prey to ground
+- Pin with a foot
+- Strike down with the beak, again and again
+
+Murdo birds hunt open country: the thorn scrub and wiry grass of the Seka Lands, and the high grass of the Buralian heartland. They are flightless birds. They stand taller than a man on long, heavy legs, and the head is mostly beak, hooked at the tip and deep from top to bottom. The bird uses it the way a woodsman uses a hatchet. It strikes downward, hard and often.
+
+A murdo bird runs its prey down. It outruns a man with ease. When it closes, it pins the prey under one foot and brings the beak down until the struggling stops. They hunt in pairs, one driving the prey and one waiting for it.
+
+In YRT the murdo bird is an ordinary animal. Near a blight they come larger. Seka and Buralian herders keep the herd tight and a spear to hand.
 
 ## 13. Necrotic Sea Hare
 

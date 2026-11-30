@@ -1,32 +1,6 @@
 {
   "foes": [
     {
-      "id": "yrt/murdo-bird",
-      "name": "Murdo Bird",
-      "rank": 2,
-      "nature": "Animal",
-      "features": [
-        "Flightless bird taller than a man",
-        "Hooked beak as deep as a hatchet head",
-        "Long, heavy-boned legs",
-        "Drab brown plumage"
-      ],
-      "drives": ["Run down prey in the open", "Hold a breeding ground"],
-      "tactics": [
-        "Run prey to ground",
-        "Pin with a foot",
-        "Strike down with the beak, again and again"
-      ],
-      "description": "Murdo birds hunt open country: the thorn scrub and wiry grass of the Seka Lands, and the high grass of the Buralian heartland. They are flightless birds. They stand taller than a man on long, heavy legs, and the head is mostly beak, hooked at the tip and deep from top to bottom. The bird uses it the way a woodsman uses a hatchet. It strikes downward, hard and often.\n\nA murdo bird runs its prey down. It outruns a man with ease. When it closes, it pins the prey under one foot and brings the beak down until the struggling stops. They hunt in pairs, one driving the prey and one waiting for it.\n\nIn YRT the murdo bird is an ordinary animal. Near a blight they come larger. Seka and Buralian herders keep the herd tight and a spear to hand.",
-      "source": "yrt",
-      "extras": {
-        "yrt": {
-          "natureNote": "Flightless hunting bird",
-          "caption": "A murdo bird: a flightless hunting bird taller than a man, beak raised to strike, on open grassland."
-        }
-      }
-    },
-    {
       "id": "yrt/bloater",
       "name": "Bloater",
       "images": ["bloater.webp"],
@@ -365,6 +339,32 @@
           "natureNote": "wild-mana construct",
           "rework": "Bog Rot (Delve)",
           "caption": "A mire form rises from the peat: a plant-construct using a preserved body as a pot, mouth fixed open as the spore vent."
+        }
+      }
+    },
+    {
+      "id": "yrt/murdo-bird",
+      "name": "Murdo Bird",
+      "rank": 2,
+      "nature": "Animal",
+      "features": [
+        "Flightless bird taller than a man",
+        "Hooked beak as deep as a hatchet head",
+        "Long, heavy-boned legs",
+        "Drab brown plumage"
+      ],
+      "drives": ["Run down prey in the open", "Hold a breeding ground"],
+      "tactics": [
+        "Run prey to ground",
+        "Pin with a foot",
+        "Strike down with the beak, again and again"
+      ],
+      "description": "Murdo birds hunt open country: the thorn scrub and wiry grass of the Seka Lands, and the high grass of the Buralian heartland. They are flightless birds. They stand taller than a man on long, heavy legs, and the head is mostly beak, hooked at the tip and deep from top to bottom. The bird uses it the way a woodsman uses a hatchet. It strikes downward, hard and often.\n\nA murdo bird runs its prey down. It outruns a man with ease. When it closes, it pins the prey under one foot and brings the beak down until the struggling stops. They hunt in pairs, one driving the prey and one waiting for it.\n\nIn YRT the murdo bird is an ordinary animal. Near a blight they come larger. Seka and Buralian herders keep the herd tight and a spear to hand.",
+      "source": "yrt",
+      "extras": {
+        "yrt": {
+          "natureNote": "Flightless hunting bird",
+          "caption": "A murdo bird: a flightless hunting bird taller than a man, beak raised to strike, on open grassland."
         }
       }
     },
