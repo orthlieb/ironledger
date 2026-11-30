@@ -368,7 +368,7 @@ describe('moveOutcomeBlock', () => {
 				unmet: (c) =>
 					c === 'health > 0' && health <= 0 ? 'Requires Health > 0 (current: 0)' : null,
 			});
-		expect(at(0)).toContain('class="if if-unmet"');
+		expect(at(0)).toContain('class="if if-line if-unmet"');
 		expect(at(3)).not.toContain('if-unmet');
 		// No check given: the option as written.
 		expect(moveOutcomeBlock(endure, true, true)).not.toContain('if-unmet');

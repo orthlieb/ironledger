@@ -101,6 +101,16 @@ a value link is struck through once it has run (also when the value was
 already what it sets, as You retain initiative is when you have it), a move or
 oracle link opens its dialog.
 
+An outcome's option that applies only in some state of the character
+(Endure Harm's "Shake it off: If your health is greater than 0") is a
+condition span, `[…]{if="health > 0"}`: at the roll, the log dims it and
+its links stop working when the condition fails for the roller, the reason
+after it ("— Requires Health > 0 (current: 0)"); the dialog's preview does
+the same for the character as they are. Endure Harm and Endure Stress (Shake
+it off; on a miss, the 0-health sentence and each debility already marked)
+and Sojourn (a Clear-a-debility link when it isn't marked) use it. The
+markup is in [data-schema.md → Conditional options](data-schema.md#conditional-options-if).
+
 In the Moves dialog itself, outcome previews are read-only (their value
 links come alive in the log, once the roll is made); a link in the trigger
 runs for the dialog's character, and move and oracle links open what they

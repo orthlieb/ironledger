@@ -300,6 +300,75 @@ test.describe('Moves that act on a vow or a companion', () => {
 		await expect(page.locator('.cb-status')).toHaveText('Momentum 2 → 3');
 	});
 
+	test('Endure Harm on a miss: the 0-health sentence dims above 0; at 0, a marked debility’s link dims', async ({
+		page,
+	}) => {
+		await loadDice(page);
+		await openHome(page);
+		const bar = page.locator('.cb-input');
+		const missEntries = page.locator('.log-entry', { hasText: 'Bjorn endures harm using Iron' });
+		/** Endure Harm, rolled with iron: a miss (1 against 9 and 9). */
+		const endureMiss = async () => {
+			await openMove(page, 'endure-harm');
+			await page
+				.locator(`${DIALOG} .md-stat-row-btn`, {
+					has: page.locator('.md-sname', { hasText: /^iron$/ }),
+				})
+				.click();
+			await queueDice(page, [1, 9, 9]);
+			await page.locator(`${DIALOG} [data-tour="move-roll"]`).click();
+			await page.keyboard.press('Escape');
+		};
+
+		// Health 3: "If you are at 0 health, …" doesn't apply. Dimmed, its
+		// links inert; within a sentence, so no reason after it.
+		await endureMiss();
+		await expect(missEntries).toHaveCount(1, { timeout: 8_000 });
+		const first = missEntries.first().locator('.if-unmet');
+		await expect(first).toHaveCount(1);
+		await expect(first).toContainText('If you are at 0 health');
+		await expect(first).not.toHaveClass(/if-line/);
+
+		// Health 0 and wounded: the sentence applies; wounded's link is dimmed
+		// (already marked), maimed's isn't.
+		for (const cmd of ['/health=0', '/wounded++']) {
+			await bar.fill(cmd);
+			await bar.press('Enter');
+		}
+		await expect(page.locator('.cb-status')).toHaveText('Wounded: Cleared → Marked');
+		await endureMiss();
+		await expect(missEntries).toHaveCount(2, { timeout: 8_000 });
+		const second = missEntries.first();
+		await expect(second.locator('.if-unmet')).toHaveCount(1);
+		await expect(second.locator('.if-unmet a.cmd-link[data-cmd="/wounded++"]')).toHaveCount(1);
+		await expect(second.locator('.if-unmet a.cmd-link[data-cmd="/maimed++"]')).toHaveCount(0);
+		await expect(second.locator('a.cmd-link[data-cmd="/maimed++"]')).toHaveCount(1);
+	});
+
+	test('Sojourn: a Clear a … debility link dims when the debility isn’t marked', async ({
+		page,
+	}) => {
+		await loadDice(page);
+		await openHome(page);
+		const bar = page.locator('.cb-input');
+		await bar.fill('/shaken++');
+		await bar.press('Enter');
+		await expect(page.locator('.cb-status')).toHaveText('Shaken: Cleared → Marked');
+		await openMove(page, 'sojourn');
+		await queueDice(page, [6, 1, 2]);
+		await page.locator(`${DIALOG} [data-tour="move-roll"]`).click();
+		const entry = page
+			.locator('.log-entry', { hasText: 'Bjorn spends time in community seeking assistance' })
+			.first();
+		await expect(entry.locator('.move-outcome')).toBeVisible({ timeout: 8_000 });
+		// Not wounded or unprepared: those two dimmed; shaken, marked, live.
+		await expect(entry.locator('.if-unmet a.cmd-link[data-cmd="/wounded--"]')).toHaveCount(1);
+		await expect(entry.locator('.if-unmet a.cmd-link[data-cmd="/unprepared--"]')).toHaveCount(1);
+		await expect(entry.locator('.if-unmet a.cmd-link[data-cmd="/shaken--"]')).toHaveCount(0);
+		// Each option's other link still works.
+		await expect(entry.locator('.if-unmet a.cmd-link[data-cmd="/health++"]')).toHaveCount(0);
+	});
+
 	// One move from each of three categories, each rolled with a stat other
 	// than the first one offered.
 	for (const [move, stat, title] of [
