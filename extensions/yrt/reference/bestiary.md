@@ -390,7 +390,7 @@ Because the Greatmask is intended to outlive any individual walker, the mask is 
 **Rank:** 2, Dangerous · **Nature:** Animal (Dire flatworm)
 
 **Features:**
-- A flat sheet of wet flesh as wide as a cloak
+- A flat sheet of wet flesh as wide as a cloak and as thin as leather
 - Grey-brown above, the colour of the rock; pale and sticky beneath
 - No eyes, and a mouth in the middle of its underside
 - Clings flat to a cave roof
@@ -402,14 +402,15 @@ Because the Greatmask is intended to outlive any individual walker, the mask is 
 **Tactics:**
 - Drop onto the head
 - Wrap and seal with slime
+- Numb the hands that grab at it
 - Hold on while its prey suffocates
 - Feed where it lies
 
 > **Escalating Harm** (YRT): harm rises on each miss, capped at its rank plus one.
 
-Kapuchs live on the roofs of caves and old workings, flat against the rock and the same colour as it. A kapuch is a flatworm. It has no lungs and breathes through its skin, so it can't grow thick. It grows wide. A big one is a sheet of wet flesh as wide as a cloak and no thicker than a hand.
+Kapuchs live on the roofs of caves and old workings, flat against the rock and the same colour as it. A kapuch is a flatworm. It has no lungs and breathes through its skin, so it can't grow thick. It grows wide. A big one is a sheet of wet flesh as wide as a cloak and no thicker than a strip of leather.
 
-It waits for something warm to pass beneath it, and drops. It lands across the head and shoulders and wraps them, and the slime on its underside seals it to skin and hair. A man under a kapuch is blind first. Then he can't breathe. When the struggling stops, it pushes a mouth out from the middle of its underside and feeds.
+It waits for something warm to pass beneath it, and drops. It lands across the head and shoulders and wraps them, and the slime on its underside seals it to skin and hair. The slime carries a poison that goes in through the eyes and mouth and slackens the muscles, so the hands that should tear it away grow clumsy. A man under a kapuch is blind first. Then he can't breathe. When the struggling stops, it pushes a mouth out from the middle of its underside and feeds.
 
 Peel it off from the edges, and fast. Cutting it does no good. A kapuch cut in two grows into two kapuchs, given a season.
 
