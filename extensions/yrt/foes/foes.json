@@ -1,46 +1,6 @@
 {
   "foes": [
     {
-      "id": "yrt/acid-skarab",
-      "name": "Acid Skarab",
-      "rank": 2,
-      "nature": "Animal",
-      "features": [
-        "Beetle anywhere from the size of a cat to the size of a pony",
-        "Black, glossy carapace",
-        "Mandibles like shears",
-        "Twin glands in the tail that spray a boiling caustic"
-      ],
-      "drives": ["Lie under soft ground and wait", "Drag prey below"],
-      "tactics": [
-        "Burst up beneath prey",
-        "Seize with the mandibles and drag it under",
-        "Swing the tail round and spray"
-      ],
-      "description": "Acid skarabs live under soft ground: ploughland, river silt, the margins of fields. A skarab lies a hand's depth down with its back level under the soil and waits for the ground above it to shake. It is a black, glossy beetle with mandibles like shears, anywhere from the size of a cat to the size of a pony.\n\nIts weapon is at the other end. Two glands in the tail empty into a hard-walled chamber, and the mixture boils as it forms. The skarab swings its tail round and sprays it, scalding and caustic, at whatever is in front of it. Bombardier beetles do the same at the size of a fingernail.\n\nThe spray sticks. It soaks into cloth and goes on burning the skin under it until it is washed off. A man who takes a dose and keeps fighting is burned worse with every exchange.\n\nIn YRT the acid skarab is a dire beetle. No beetle the size of a cat can breathe through its own body, and the Azure in it carries the air it would otherwise lack. So acid skarabs live where there is loose Azure: in and around the blights, along the runoff below them, and in the green valleys of the Malperm Mtns, where Azure comes up out of the rock. The nearer the source, the bigger they grow. A cat-sized skarab is Troublesome. A pony-sized one is Dangerous.",
-      "source": "yrt",
-      "extras": {
-        "yrt": {
-          "escalates": true,
-          "harmSticks": true,
-          "escalatingHarm": {
-            "startHarm": 1,
-            "trigger": "miss",
-            "rankCaps": {
-              "1": 2,
-              "2": 3,
-              "3": 4,
-              "4": 5,
-              "5": 5
-            },
-            "removal": "Water, and plenty of it: pour it over the burn or strip off the soaked clothing. Until then the caustic goes on burning. Killing the skarab doesn't stop it."
-          },
-          "natureNote": "Dire beetle",
-          "caption": "An acid skarab: a beetle the size of a pony, half out of the soil, its tail swung round to spray."
-        }
-      }
-    },
-    {
       "id": "yrt/bloater",
       "name": "Bloater",
       "images": ["bloater.webp"],
@@ -250,6 +210,73 @@
         "yrt": {
           "natureNote": "Crimson-saturated raptor",
           "caption": "An Ember Kite: a Crimson-saturated raptor whose feathers retain heat like a living forge, banking on thermals above a blight zone it has claimed as territory."
+        }
+      }
+    },
+    {
+      "id": "yrt/fandi-skarab",
+      "name": "Fandi Skarab",
+      "rank": 2,
+      "nature": "Animal",
+      "features": [
+        "Beetle anywhere from the size of a cat to the size of a pony",
+        "Black, glossy carapace",
+        "Mandibles like shears",
+        "Twin glands in the tail that spray a boiling caustic"
+      ],
+      "drives": ["Lie under soft ground and wait", "Drag prey below"],
+      "tactics": [
+        "Burst up beneath prey",
+        "Seize with the mandibles and drag it under",
+        "Swing the tail round and spray"
+      ],
+      "description": "Fandi skarabs live under soft ground: ploughland, river silt, the margins of fields. A skarab lies a hand's depth down with its back level under the soil and waits for the ground above it to shake. It is a black, glossy beetle with mandibles like shears, anywhere from the size of a cat to the size of a pony.\n\nIts weapon is at the other end. Two glands in the tail empty into a hard-walled chamber, and the mixture boils as it forms. The skarab swings its tail round and sprays it, scalding and caustic, at whatever is in front of it. Bombardier beetles do the same at the size of a fingernail.\n\nThe spray sticks. It soaks into cloth and goes on burning the skin under it until it is washed off. A man who takes a dose and keeps fighting is burned worse with every exchange.\n\nIn YRT the fandi skarab is a dire beetle. No beetle the size of a cat can breathe through its own body, and the Azure in it carries the air it would otherwise lack. So fandi skarabs live where there is loose Azure: in and around the blights, along the runoff below them, and in the green valleys of the Malperm Mtns, where Azure comes up out of the rock. The nearer the source, the bigger they grow. A cat-sized skarab is Troublesome. A pony-sized one is Dangerous.",
+      "source": "yrt",
+      "extras": {
+        "yrt": {
+          "escalates": true,
+          "harmSticks": true,
+          "escalatingHarm": {
+            "startHarm": 1,
+            "trigger": "miss",
+            "rankCaps": {
+              "1": 2,
+              "2": 3,
+              "3": 4,
+              "4": 5,
+              "5": 5
+            },
+            "removal": "Water, and plenty of it: pour it over the burn or strip off the soaked clothing. Until then the caustic goes on burning. Killing the skarab doesn't stop it."
+          },
+          "natureNote": "Dire beetle",
+          "caption": "A fandi skarab: a beetle the size of a pony, half out of the soil, its tail swung round to spray."
+        }
+      }
+    },
+    {
+      "id": "yrt/fosi-skarab",
+      "name": "Fosi Skarab",
+      "rank": 3,
+      "nature": "Animal",
+      "features": [
+        "Beetle anywhere from the size of a dog to the size of a cart",
+        "Broad, flat head edged like a spade",
+        "Heavy plates over back and head",
+        "A ridge of turned earth running ahead of it"
+      ],
+      "drives": ["Hunt by the shake of the ground", "Dig toward the heaviest footfall"],
+      "tactics": [
+        "Close unseen beneath the surface",
+        "Burst up and throw its prey",
+        "Take what it throws in its mandibles",
+        "Go back down when hurt, and come up elsewhere"
+      ],
+      "description": "A fosi skarab is a beetle anywhere from the size of a dog to the size of a cart, heavily plated and built to dig. Its head is broad and flat, edged like a spade, and its forelegs are toothed for shovelling. It hunts by feel. Every footfall on the ground above carries down to it, and it turns toward the heaviest.\n\nAs it closes, a ridge of turned earth runs across the ground toward its prey. Then the ground breaks. It comes up under a horse or a man, throws them, and takes them in its mandibles. When it is hurt it goes back down and comes up somewhere else.\n\nIn YRT the fosi skarab is a dire beetle, like the fandi skarab, and lives in the same country for the same reason: the blights, the runoff below them and the Malperm valleys. The nearer the source, the bigger they grow. A dog-sized skarab is Dangerous. A cart-sized one is Formidable. Teamsters on soft ground stop the wagons and stand still until the ridge turns away.\n\nThe Altans of the Malperm work them. A skarab turns toward the heaviest footfall, and an Altan is heavy in the bone, so a drover walks ahead of it, stamping, and it follows him. They harness the big ones. Hitched to a household's sledge, a cart-sized skarab hauls across scree.",
+      "source": "yrt",
+      "extras": {
+        "yrt": {
+          "natureNote": "Dire beetle",
+          "caption": "A fosi skarab: a plated beetle the size of a cart, breaking up through the ground under a wagon."
         }
       }
     },
@@ -591,33 +618,6 @@
           "natureNote": "preserved",
           "rework": "Wight (Delve): uses the",
           "caption": "A tomb walker: a living person inside a Gray-and-Azure life-support rig, iron-masked and lens-eyed, honouring an oath at a cost no sane person would pay."
-        }
-      }
-    },
-    {
-      "id": "yrt/tunnel-skarab",
-      "name": "Tunnel Skarab",
-      "rank": 3,
-      "nature": "Animal",
-      "features": [
-        "Beetle anywhere from the size of a dog to the size of a cart",
-        "Broad, flat head edged like a spade",
-        "Heavy plates over back and head",
-        "A ridge of turned earth running ahead of it"
-      ],
-      "drives": ["Hunt by the shake of the ground", "Dig toward the heaviest footfall"],
-      "tactics": [
-        "Close unseen beneath the surface",
-        "Burst up and throw its prey",
-        "Take what it throws in its mandibles",
-        "Go back down when hurt, and come up elsewhere"
-      ],
-      "description": "A tunnel skarab is a beetle anywhere from the size of a dog to the size of a cart, heavily plated and built to dig. Its head is broad and flat, edged like a spade, and its forelegs are toothed for shovelling. It hunts by feel. Every footfall on the ground above carries down to it, and it turns toward the heaviest.\n\nAs it closes, a ridge of turned earth runs across the ground toward its prey. Then the ground breaks. It comes up under a horse or a man, throws them, and takes them in its mandibles. When it is hurt it goes back down and comes up somewhere else.\n\nIn YRT the tunnel skarab is a dire beetle, like the acid skarab, and lives in the same country for the same reason: the blights, the runoff below them and the Malperm valleys. The nearer the source, the bigger they grow. A dog-sized skarab is Dangerous. A cart-sized one is Formidable. Teamsters on soft ground stop the wagons and stand still until the ridge turns away.\n\nThe Altans of the Malperm work them. A skarab turns toward the heaviest footfall, and an Altan is heavy in the bone, so a drover walks ahead of it, stamping, and it follows him. They harness the big ones. Hitched to a household's sledge, a cart-sized skarab hauls across scree.",
-      "source": "yrt",
-      "extras": {
-        "yrt": {
-          "natureNote": "Dire beetle",
-          "caption": "A tunnel skarab: a plated beetle the size of a cart, breaking up through the ground under a wagon."
         }
       }
     },

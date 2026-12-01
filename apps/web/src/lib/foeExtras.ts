@@ -54,7 +54,7 @@ export const ESCALATION_RULES: Record<FoeEscalation['kind'], string> = {
 };
 
 /** The escalating-harm rule for a foe whose harm sticks (YRT's `harmSticks`,
- *  the Acid Skarab's caustic): no strong hit shakes it loose. */
+ *  the Fandi Skarab's caustic): no strong hit shakes it loose. */
 export const HARM_STICKS_RULE =
 	'Escalating harm: its harm starts at 1 and rises by 1 on every miss, by itself, ' +
 	'up to its rank plus one (at most 5). ' +

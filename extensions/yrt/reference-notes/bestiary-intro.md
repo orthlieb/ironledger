@@ -57,7 +57,7 @@ Some foes deal more harm as the encounter wears on. Harm starts at 1 and increas
 | 4 – Extreme     | 5        |
 | 5 – Epic        | 5        |
 
-_Foes: Acid Skarab, Necrotic Sea Hare_
+_Foes: Fandi Skarab, Necrotic Sea Hare_
 
 ### Escalating Defense
 

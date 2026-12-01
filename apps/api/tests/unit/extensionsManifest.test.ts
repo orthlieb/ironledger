@@ -115,7 +115,7 @@ describe('extensions.manifest.json', () => {
     // 30 base + 29 delve + 25 yrt + 0 lodestar = 84. Previously 82; yrt dropped
     // Amber Schemer + Blighted Guilder from the bestiary (24 → 22), then base
     // went 29 → 30 with the Simulacrum (Awakening's, turned on its maker), then
-    // yrt added the Murdo Bird, Acid Skarab and Tunnel Skarab, the SRD 5.2
+    // yrt added the Murdo Bird, Fandi Skarab and Fosi Skarab, the SRD 5.2
     // axe beak, ankheg and bulette (22 → 25).
     expect(foeData.flatMap((f) => f.foes)).toHaveLength(84);
     expect(foeOverrides).toHaveLength(1);
