@@ -313,6 +313,46 @@
       }
     },
     {
+      "id": "yrt/kapuch",
+      "name": "Kapuch",
+      "rank": 2,
+      "nature": "Animal",
+      "features": [
+        "A flat sheet of wet flesh as wide as a cloak",
+        "Grey-brown above, the colour of the rock; pale and sticky beneath",
+        "No eyes, and a mouth in the middle of its underside",
+        "Clings flat to a cave roof"
+      ],
+      "drives": ["Wait on the roof for something warm below", "Feed"],
+      "tactics": [
+        "Drop onto the head",
+        "Wrap and seal with slime",
+        "Hold on while its prey suffocates",
+        "Feed where it lies"
+      ],
+      "description": "Kapuchs live on the roofs of caves and old workings, flat against the rock and the same colour as it. A kapuch is a flatworm. It has no lungs and breathes through its skin, so it can't grow thick. It grows wide. A big one is a sheet of wet flesh as wide as a cloak and no thicker than a hand.\n\nIt waits for something warm to pass beneath it, and drops. It lands across the head and shoulders and wraps them, and the slime on its underside seals it to skin and hair. A man under a kapuch is blind first. Then he can't breathe. When the struggling stops, it pushes a mouth out from the middle of its underside and feeds.\n\nPeel it off from the edges, and fast. Cutting it does no good. A kapuch cut in two grows into two kapuchs, given a season.\n\nIn YRT the kapuch is a dire flatworm, scaled up by the Azure in cave water that drains from a blight. Miners carry the lamp high and look at the roof before they look at the floor.",
+      "source": "yrt",
+      "extras": {
+        "yrt": {
+          "escalates": true,
+          "escalatingHarm": {
+            "startHarm": 1,
+            "trigger": "miss",
+            "rankCaps": {
+              "1": 2,
+              "2": 3,
+              "3": 4,
+              "4": 5,
+              "5": 5
+            },
+            "removal": "Peel it off from the edges. Cutting it does no good: a kapuch cut in two grows into two."
+          },
+          "natureNote": "Dire flatworm",
+          "caption": "A kapuch dropping from a cave roof onto a miner's head, a sheet of wet grey flesh as wide as a cloak."
+        }
+      }
+    },
+    {
       "id": "yrt/locus",
       "name": "Locus",
       "images": [
