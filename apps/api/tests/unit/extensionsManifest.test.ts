@@ -117,7 +117,7 @@ describe('extensions.manifest.json', () => {
     // went 29 → 30 with the Simulacrum (Awakening's, turned on its maker), then
     // yrt added the Murdo Bird, Fandi Skarab and Fosi Skarab, the SRD 5.2
     // axe beak, ankheg and bulette (22 → 25), then the Kapuch, its darkmantle
-    // (25 → 26), then the Retoworm, the velvet worm (26 → 27).
+    // (25 → 26), then the Retoverm, the velvet worm (26 → 27).
     expect(foeData.flatMap((f) => f.foes)).toHaveLength(86);
     expect(foeOverrides).toHaveLength(1);
     // Lodestar hides base End the Fight via a move override ("hide + add"):

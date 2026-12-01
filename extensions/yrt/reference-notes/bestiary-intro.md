@@ -83,4 +83,4 @@ Some foes catch you in glue or web, and every setback against them costs you you
 
 Ensnaring doesn't kill. At −6 momentum, more loss is a Face a Setback. It takes away the momentum burn, and below 0 your momentum starts cancelling action dice.
 
-_Foes: Retoworm._
+_Foes: Retoverm._

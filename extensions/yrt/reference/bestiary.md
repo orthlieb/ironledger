@@ -88,7 +88,7 @@ Some foes catch you in glue or web, and every setback against them costs you you
 
 Ensnaring doesn't kill. At −6 momentum, more loss is a Face a Setback. It takes away the momentum burn, and below 0 your momentum starts cancelling action dice.
 
-_Foes: Retoworm._
+_Foes: Retoverm._
 
 ## 1. Bloater
 
@@ -624,7 +624,7 @@ From up to about two hundred paces away, the handler sees what the puppet sees a
 
 The setup is a death-sentence offence under Conclave law. Two-thirds of known examples are made by the same three or four black-market artificers, who rent them out for grave-robbing, intimidation, or assassination jobs where the handler wants plausible deniability. The Brotherhood does not use puppet bones (they consider them tasteless), but they have been known to hire puppeteers for wet work that needs to be blamed on someone else.
 
-## 18. Retoworm
+## 18. Retoverm
 
 **Rank:** 2, Dangerous · **Nature:** Animal (Dire velvet worm, in packs)
 
@@ -647,11 +647,11 @@ The setup is a death-sentence offence under Conclave law. Two-thirds of known ex
 
 > **Ensnaring** (YRT): every Pay the Price against it also costs −1 momentum.
 
-Retoworms live in families in damp, dark places: rotting logs, wet leaf litter, cave mouths, the cellars of ruins. A retoworm is a soft, ringed body on stubby legs, forearm to arm long, with velvet skin that looks dry and isn't. A family runs to a dozen or so, ruled by its largest female.
+Retoverms live in families in damp, dark places: rotting logs, wet leaf litter, cave mouths, the cellars of ruins. A retoverm is a soft, ringed body on stubby legs, forearm to arm long, with velvet skin that looks dry and isn't. A family runs to a dozen or so, ruled by its largest female.
 
 It hunts with glue. Two nozzles beside the mouth squirt jets that whip from side to side and land as a net. The glue is runny until the prey fights it. Pulling stretches it into threads, and the threads set hard in seconds. A pack nets its prey from two or three sides at once, closes in, bites, and pumps in a spit that turns the meat to soup. The matriarch eats first. Velvet worms did all of this in the Old World, at the length of a finger.
 
-In YRT the retoworm is dire: bigger and cleverer than its kin, and the size has bred true. It breathes through tubes it can't close, so it grows no bigger than its own body can feed, and it dries out fast. It keeps to the damp, but it doesn't need a blight. Near a source of Azure, retoworms grow to the size of a dog. A pack of those is Formidable.
+In YRT the retoverm is dire: bigger and cleverer than its kin, and the size has bred true. It breathes through tubes it can't close, so it grows no bigger than its own body can feed, and it dries out fast. It keeps to the damp, but it doesn't need a blight. Near a source of Azure, retoverms grow to the size of a dog. A pack of those is Formidable.
 
 ## 19. Rotwell
 
