@@ -358,7 +358,6 @@ Max defense = `progressPerHit − 1`, ensuring ticks per mark never drop below 1
 - To recover, press **−** to decrease `currentDefense` by 1 (minimum 0).
 - Ticks per **Mark Progress** = `progressPerHit − currentDefense` (minimum 1). As defense grows, each progress mark puts in fewer ticks.
 - The pill row shows `Progress: N ↓` in italic blue when `currentDefense > 0`, where N is the current ticks-per-mark value.
-- An **Escalating defense ↓** badge says the foe escalates, its tooltip the rule, on the foe's card, in the foe picker and in the foe roll.
 - The Progress badge and the foe picker's and foe roll's Progress pills carry a shield after the value (`DefenseMark.svelte`, Font Awesome Pro `shield` regular, in the pill's colour), their tooltip the rule (`progressRule`).
 - Defense resets to 0 when the foe is defeated or the encounter ends.
 

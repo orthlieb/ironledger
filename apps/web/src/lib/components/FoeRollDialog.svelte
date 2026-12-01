@@ -34,7 +34,6 @@
 	import { animateDice, DIE_BLACK, DIE_WHITE } from '#lib/dice.js';
 	import { appendLog } from '#lib/log.svelte.js';
 	import FoeImageCarousel from '#lib/components/FoeImageCarousel.svelte';
-	import FoeEscalationBadges from '#lib/components/FoeEscalationBadges.svelte';
 	import { harmPill, harmRule, progressRule } from '#lib/foeExtras.js';
 	import EnsnareMark from '#lib/components/EnsnareMark.svelte';
 	import DefenseMark from '#lib/components/DefenseMark.svelte';
@@ -307,7 +306,6 @@
 										>Progress: {rankInfo.progressPerHit}<DefenseMark def={rolledFoe} /></span
 									>
 									<span class="dd-stat-pill dd-stat-pill--qty">{qtyDef?.label ?? quantity}</span>
-									<FoeEscalationBadges def={rolledFoe} />
 								</div>
 							</div>
 						</div>

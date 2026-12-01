@@ -354,7 +354,7 @@ flex-shrink: 0;
 
 ### Pill Order
 
-- **Foe** (`FoesArea`, Core tab): nature → rank → quantity → harm (↑ italic when escalating, the rule in its tooltip) → progress (↓ italic when defense active) → an escalating-defense badge (`FoeEscalationBadges`: dashed, italic, the rule in a tooltip)
+- **Foe** (`FoesArea`, Core tab): nature → rank → quantity → harm (↑ italic when escalating, the rule in its tooltip) → progress (↓ italic when defense active; a shield after it when defense escalates, `DefenseMark`, the rule in its tooltip). A web after the harm marks a foe that ensnares (`EnsnareMark`)
 - **Journey / Site / Scene** (`ExpeditionsArea`, Core tab): type → difficulty
 
 ### Placement

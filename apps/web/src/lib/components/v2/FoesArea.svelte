@@ -49,7 +49,6 @@
 
 	import ProgressTrackPanel from '#lib/components/ProgressTrackPanel.svelte';
 	import FoePickerDialog from '#lib/components/FoePickerDialog.svelte';
-	import FoeEscalationBadges from '#lib/components/FoeEscalationBadges.svelte';
 	import FoeOptionsDialog from '#lib/components/FoeOptionsDialog.svelte';
 	import Lightbox from '#lib/components/Lightbox.svelte';
 	import iconGearSvg from '#icons/gear-solid.svg?raw';
@@ -419,7 +418,6 @@
 											>Progress: {rankInfo.progressPerHit}<DefenseMark def={activeDef} /></span
 										>
 									{/if}
-									<FoeEscalationBadges def={activeDef} />
 								</div>
 
 								<!-- Status toggle — Active / Vanquished. -->

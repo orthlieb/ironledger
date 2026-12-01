@@ -32,17 +32,10 @@ export function foeExtraFlag(def: FoeDef | undefined | null, ext: string, key: s
 	return !!foeExtra(def, ext, key);
 }
 
-/** A foe's escalating mechanic (YRT): the badge that names it, and its rule,
- *  the badge's tooltip. */
-export interface FoeEscalation {
-	kind: 'harm' | 'defense';
-	label: string;
-	rule: string;
-}
-
 /** The escalating mechanics' rules, as the YRT bestiary gives them
- *  (extensions/yrt/reference-notes/bestiary-intro.md). */
-export const ESCALATION_RULES: Record<FoeEscalation['kind'], string> = {
+ *  (extensions/yrt/reference-notes/bestiary-intro.md): the tooltips on the
+ *  Harm and Progress pills, whose ↑ and shield are the cue. */
+export const ESCALATION_RULES: Record<'harm' | 'defense', string> = {
 	harm:
 		'Escalating harm: its harm starts at 1 and rises by 1 on every miss, by itself, ' +
 		'up to its rank plus one (at most 5). ' +
@@ -70,17 +63,6 @@ export const HARM_STICKS_RULE =
  *  one whose harm sticks, the usual one otherwise. */
 function harmRuleFor(def: FoeDef | undefined | null): string {
 	return foeExtraFlag(def, 'yrt', 'harmSticks') ? HARM_STICKS_RULE : ESCALATION_RULES.harm;
-}
-
-/** The escalating mechanics a foe has (YRT's `escalates`, `escalatesDefense`),
- *  harm first. */
-export function foeEscalations(def: FoeDef | undefined | null): FoeEscalation[] {
-	const out: FoeEscalation[] = [];
-	if (foeExtraFlag(def, 'yrt', 'escalates'))
-		out.push({ kind: 'harm', label: 'Escalating harm', rule: harmRuleFor(def) });
-	if (foeExtraFlag(def, 'yrt', 'escalatesDefense'))
-		out.push({ kind: 'defense', label: 'Escalating defense', rule: ESCALATION_RULES.defense });
-	return out;
 }
 
 /** The harm a foe deals (Endure Harm's): its rank's (`rankHarm`), but a YRT

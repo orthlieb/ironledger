@@ -39,7 +39,6 @@
 	import { harmPill, harmRule, progressRule } from '#lib/foeExtras.js';
 	import EnsnareMark from '#lib/components/EnsnareMark.svelte';
 	import DefenseMark from '#lib/components/DefenseMark.svelte';
-	import FoeEscalationBadges from '#lib/components/FoeEscalationBadges.svelte';
 	import gripSvg from '#icons/grip-vertical-solid.svg?raw';
 	import chevronUpSvg from '#icons/chevron-up-solid.svg?raw';
 	import chevronDownSvg from '#icons/chevron-down-solid.svg?raw';
@@ -463,7 +462,6 @@
 										>Progress: {rankInfo.progressPerHit}<DefenseMark def={confirmFoe} /></span
 									>
 									<span class="fd-stat-pill fd-stat-pill--qty">{qtyDef?.label ?? quantity}</span>
-									<FoeEscalationBadges def={confirmFoe} />
 								</div>
 							{/if}
 						</div>

@@ -56,7 +56,7 @@ test.describe('A content pack’s rules', () => {
 		await expect(badge).toHaveText('Harm: 1 ↑');
 		await badge.hover();
 		await expect(page.locator('.js-tooltip')).toContainText('rises by 1 on every miss, by itself');
-		await expect(foes.locator('[data-escalation="defense"]')).toHaveCount(0);
+		await expect(foes.locator('[data-defense-mark]')).toHaveCount(0);
 
 		const bar = page.locator('.cb-input');
 		await bar.fill('/move make-camp');
@@ -137,9 +137,13 @@ test.describe('A content pack’s rules', () => {
 		}
 		await makeCamp([1, 9, 9]);
 
-		// Its card says it escalates; it has no harm to.
+		// Its Progress badge says it escalates (the shield), the rule its tooltip;
+		// it has no harm to.
 		const foes = page.locator('.home-area--foes');
-		await expect(foes.locator('[data-escalation="defense"]')).toHaveText('Escalating defense ↓');
+		const shield = foes.locator('[data-defense-mark]');
+		await expect(shield).toHaveCount(1);
+		await shield.hover();
+		await expect(page.locator('.js-tooltip')).toContainText('Its defense starts at 0');
 		await expect(foes.locator('[data-escalation="harm"]')).toHaveCount(0);
 
 		// Every miss raises it, by itself: no link to click, the rule's title
