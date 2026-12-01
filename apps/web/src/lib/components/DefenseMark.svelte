@@ -1,14 +1,14 @@
 <script lang="ts">
 	/**
 	 * The shield after a foe's progress when its defense escalates (YRT's
-	 * `escalatesDefense`), in the colour of the badge or pill it sits in. Shown
+	 * `escalatesDefense`): Font Awesome Pro's regular shield, in the colour of the badge or pill it sits in. Shown
 	 * on the Foes area's Progress badge and the foe picker's and foe roll's
 	 * Progress pills, whose tooltip gives the rule (progressRule). Renders
 	 * nothing for a foe whose defense doesn't escalate.
 	 */
 	import type { FoeDef } from '#lib/types.js';
 	import { foeExtraFlag } from '#lib/foeExtras.js';
-	import shieldSvg from '#icons/shield-halved-solid.svg?raw';
+	import shieldSvg from '#icons/shield-regular.svg?raw';
 
 	let { def }: { def: FoeDef | undefined | null } = $props();
 </script>
@@ -27,8 +27,8 @@
 		vertical-align: -0.1em;
 	}
 	.defense-mark :global(svg) {
-		width: 0.95em;
-		height: 0.95em;
+		width: 1.05em;
+		height: 1.05em;
 		fill: currentColor;
 	}
 	.defense-mark :global(svg path) {
