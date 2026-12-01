@@ -41,13 +41,14 @@
 		resolveFoeName,
 	} from '#lib/foeStore.svelte.js';
 	import { foePortraitUrl, UNKNOWN_FOE_PORTRAIT } from '#lib/foePortrait.js';
-	import { ESCALATION_RULES, foeExtraFlag, harmRule } from '#lib/foeExtras.js';
+	import { ESCALATION_RULES, foeExtraFlag, harmRule, progressRule } from '#lib/foeExtras.js';
+	import EnsnareMark from '#lib/components/EnsnareMark.svelte';
+	import DefenseMark from '#lib/components/DefenseMark.svelte';
 	import { foeIcon } from '#lib/iconRegistry.js';
 	import type { FoeEncounter, FoeDef, FoeQuantity } from '#lib/types.js';
 
 	import ProgressTrackPanel from '#lib/components/ProgressTrackPanel.svelte';
 	import FoePickerDialog from '#lib/components/FoePickerDialog.svelte';
-	import FoeEscalationBadges from '#lib/components/FoeEscalationBadges.svelte';
 	import FoeOptionsDialog from '#lib/components/FoeOptionsDialog.svelte';
 	import Lightbox from '#lib/components/Lightbox.svelte';
 	import iconGearSvg from '#icons/gear-solid.svg?raw';
@@ -393,21 +394,30 @@
 										<span
 											class="fa-badge fa-badge--harm fa-badge--escalating"
 											data-escalation="harm"
-											use:tooltip={harmRule(activeDef)}>Harm: {currentHarm} ↑</span
+											use:tooltip={harmRule(activeDef)}
+											>Harm: {currentHarm} ↑<EnsnareMark def={activeDef} /></span
+										>
+									{:else if foeExtraFlag(activeDef, 'yrt', 'ensnares')}
+										<span
+											class="fa-badge fa-badge--harm fa-badge--ensnaring"
+											data-ensnaring="true"
+											use:tooltip={harmRule(activeDef)}
+											>Harm: {rankInfo.harm}<EnsnareMark def={activeDef} /></span
 										>
 									{:else}
 										<span class="fa-badge fa-badge--harm">Harm: {rankInfo.harm}</span>
 									{/if}
 									{#if foeExtraFlag(activeDef, 'yrt', 'escalatesDefense') && currentDefense > 0}
-										<span class="fa-badge fa-badge--progress fa-badge--defense-progress"
-											>Progress: {progressTickVal} ↓</span
+										<span
+											class="fa-badge fa-badge--progress fa-badge--defense-progress"
+											use:tooltip={progressRule(activeDef)}
+											>Progress: {progressTickVal} ↓<DefenseMark def={activeDef} /></span
 										>
 									{:else}
-										<span class="fa-badge fa-badge--progress"
-											>Progress: {rankInfo.progressPerHit}</span
+										<span class="fa-badge fa-badge--progress" use:tooltip={progressRule(activeDef)}
+											>Progress: {rankInfo.progressPerHit}<DefenseMark def={activeDef} /></span
 										>
 									{/if}
-									<FoeEscalationBadges def={activeDef} />
 								</div>
 
 								<!-- Status toggle — Active / Vanquished. -->
@@ -831,6 +841,9 @@
 	.fa-badge--escalating {
 		background: rgba(239, 68, 68, 0.18);
 		font-style: italic;
+	}
+	.fa-badge--ensnaring {
+		cursor: help;
 	}
 	.fa-badge--progress {
 		background: rgba(59, 130, 246, 0.1);

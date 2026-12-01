@@ -43,7 +43,7 @@ The Verdani are the exception.\*\* Through training, lifestyle, and possibly som
 
 ## YRT Extended Mechanics
 
-Two optional mechanics extend the base Ironsworn foe rules. They are additive: they don't replace any core rules and can coexist on the same foe.
+Three optional mechanics extend the base Ironsworn foe rules. They are additive: they don't replace any core rules and can coexist on the same foe.
 
 ### Escalating Harm
 
@@ -76,3 +76,11 @@ Some foes carry a Gray-mana defense that builds up on each miss, making progress
 | 5 – Epic        | 1              | 0           |
 
 _Foes: Tomb Walker._
+
+### Ensnaring
+
+Some foes catch you in glue or web, and every setback against them costs you your footing as well. Each time you **Pay the Price** against an ensnaring foe (a Miss on any roll against it, or a Weak Hit when you Clash), you also suffer **−1 momentum**, by itself, noted in the log. The Endure Harm or Endure Stress roll that follows doesn't trigger it again. An ensnaring foe's harm is marked with a web icon, and its tooltip gives the rule.
+
+Ensnaring doesn't kill. At −6 momentum, more loss is a Face a Setback. It takes away the momentum burn, and below 0 your momentum starts cancelling action dice.
+
+_Foes: Retoverm._

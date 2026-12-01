@@ -86,6 +86,13 @@
       "offer": "{foe}: you shake one loose. [−1 harm](/foe.harm--)"
     },
     {
+      "id": "ensnaring",
+      "on": "roll",
+      "if": "foe.ensnares & !move/endure-harm & !move/endure-stress & (miss | move/clash & weak)",
+      "title": "Ensnaring",
+      "do": ["/momentum--"]
+    },
+    {
       "id": "escalating-defense",
       "on": "roll",
       "if": "miss & foe.escalatesDefense",
