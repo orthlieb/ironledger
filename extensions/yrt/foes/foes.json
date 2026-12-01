@@ -216,6 +216,7 @@
     {
       "id": "yrt/fandi-skarab",
       "name": "Fandi Skarab",
+      "images": ["fandi-skarab.webp"],
       "rank": 2,
       "nature": "Animal",
       "features": [
@@ -249,7 +250,7 @@
             "removal": "Water, and plenty of it: pour it over the burn or strip off the soaked clothing. Until then the caustic goes on burning. Killing the skarab doesn't stop it."
           },
           "natureNote": "Dire beetle",
-          "caption": "A fandi skarab: a beetle the size of a pony, half out of the soil, its tail swung round to spray."
+          "caption": "A fandi skarab burst up out of a ploughed field, mandibles open, spraying its boiling caustic from under its body, beside a dropped hoe and a split sack of grain."
         }
       }
     },

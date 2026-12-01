@@ -308,6 +308,10 @@ Conclave surveyors treat Ember Kite sightings as a reliable early indicator of C
 
 ## 8. Fandi Skarab
 
+![A fandi skarab burst up out of a ploughed field, mandibles open, spraying its boiling caustic from under its body, beside a dropped hoe and a split sack of grain.](../foes/images/fandi-skarab.webp)
+
+*A fandi skarab burst up out of a ploughed field, mandibles open, spraying its boiling caustic from under its body, beside a dropped hoe and a split sack of grain.*
+
 **Rank:** 2, Dangerous · **Nature:** Animal (Dire beetle)
 
 **Features:**
