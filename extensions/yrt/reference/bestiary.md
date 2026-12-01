@@ -632,7 +632,7 @@ The setup is a death-sentence offence under Conclave law. Two-thirds of known ex
 - Soft, ringed body on stubby legs, forearm to arm long
 - Velvet skin that looks dry and isn't
 - Two nozzles beside the mouth
-- A family to a log, ruled by its largest female
+- A family to a rotten log, ruled by its largest female
 
 **Drives:**
 - Feed the family
@@ -647,7 +647,7 @@ The setup is a death-sentence offence under Conclave law. Two-thirds of known ex
 
 > **Ensnaring** (YRT): every Pay the Price against it also costs −1 momentum.
 
-Retoverms live in families in damp, dark places: rotting logs, wet leaf litter, cave mouths, the cellars of ruins. A retoverm is a soft, ringed body on stubby legs, forearm to arm long, with velvet skin that looks dry and isn't. A family runs to a dozen or so, ruled by its largest female.
+Retoverms live in families in moist forest, under rotten logs and in deadfall, where the litter stays wet all year. A retoverm is a soft, ringed body on stubby legs, forearm to arm long, with velvet skin that looks dry and isn't. A family runs to a dozen or so, ruled by its largest female.
 
 It hunts with glue. Two nozzles beside the mouth squirt jets that whip from side to side and land as a net. The glue is runny until the prey fights it. Pulling stretches it into threads, and the threads set hard in seconds. A pack nets its prey from two or three sides at once, closes in, bites, and pumps in a spit that turns the meat to soup. The matriarch eats first. Velvet worms did all of this in the Old World, at the length of a finger.
 
