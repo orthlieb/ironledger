@@ -14,6 +14,7 @@ import {
 	foeHarm,
 	harmPill,
 	harmRule,
+	progressRule,
 } from '../../src/lib/foeExtras.js';
 import type { FoeDef } from '../../src/lib/types.js';
 
@@ -65,6 +66,12 @@ describe('a foe’s escalating mechanics, as its badges name them', () => {
 		expect(harmRule(def({ yrt: { escalates: true } }))).toBe(ESCALATION_RULES.harm);
 		expect(harmRule(def({ yrt: { escalatesDefense: true } }))).toBe('');
 		expect(harmRule(undefined)).toBe('');
+	});
+
+	it('puts the escalating-defense rule on the Progress pill of a foe whose defense escalates', () => {
+		expect(progressRule(def({ yrt: { escalatesDefense: true } }))).toBe(ESCALATION_RULES.defense);
+		expect(progressRule(def({ yrt: { escalates: true } }))).toBe('');
+		expect(progressRule(undefined)).toBe('');
 	});
 
 	it('puts the Ensnaring rule on an ensnaring foe’s harm, after any escalation', () => {

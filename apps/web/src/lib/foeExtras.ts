@@ -107,6 +107,13 @@ export function harmRule(def: FoeDef | undefined | null): string {
 		.join(' ');
 }
 
+/** The tooltip on a foe's Progress badge and pills: the escalating-defense
+ *  rule, for a foe whose defense escalates (its shield is the cue); none
+ *  otherwise. */
+export function progressRule(def: FoeDef | undefined | null): string {
+	return foeExtraFlag(def, 'yrt', 'escalatesDefense') ? ESCALATION_RULES.defense : '';
+}
+
 /** A foe's harm as a pill shows it before the fight: its rank's, or an
  *  escalating foe's, from 1, marked ↑ ("1 ↑"). An ensnaring foe's web
  *  follows the pill's text (EnsnareMark.svelte). */

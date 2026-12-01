@@ -41,8 +41,9 @@
 		resolveFoeName,
 	} from '#lib/foeStore.svelte.js';
 	import { foePortraitUrl, UNKNOWN_FOE_PORTRAIT } from '#lib/foePortrait.js';
-	import { ESCALATION_RULES, foeExtraFlag, harmRule } from '#lib/foeExtras.js';
+	import { ESCALATION_RULES, foeExtraFlag, harmRule, progressRule } from '#lib/foeExtras.js';
 	import EnsnareMark from '#lib/components/EnsnareMark.svelte';
+	import DefenseMark from '#lib/components/DefenseMark.svelte';
 	import { foeIcon } from '#lib/iconRegistry.js';
 	import type { FoeEncounter, FoeDef, FoeQuantity } from '#lib/types.js';
 
@@ -408,12 +409,14 @@
 										<span class="fa-badge fa-badge--harm">Harm: {rankInfo.harm}</span>
 									{/if}
 									{#if foeExtraFlag(activeDef, 'yrt', 'escalatesDefense') && currentDefense > 0}
-										<span class="fa-badge fa-badge--progress fa-badge--defense-progress"
-											>Progress: {progressTickVal} ↓</span
+										<span
+											class="fa-badge fa-badge--progress fa-badge--defense-progress"
+											use:tooltip={progressRule(activeDef)}
+											>Progress: {progressTickVal} ↓<DefenseMark def={activeDef} /></span
 										>
 									{:else}
-										<span class="fa-badge fa-badge--progress"
-											>Progress: {rankInfo.progressPerHit}</span
+										<span class="fa-badge fa-badge--progress" use:tooltip={progressRule(activeDef)}
+											>Progress: {rankInfo.progressPerHit}<DefenseMark def={activeDef} /></span
 										>
 									{/if}
 									<FoeEscalationBadges def={activeDef} />
