@@ -41,7 +41,8 @@
 		resolveFoeName,
 	} from '#lib/foeStore.svelte.js';
 	import { foePortraitUrl, UNKNOWN_FOE_PORTRAIT } from '#lib/foePortrait.js';
-	import { ESCALATION_RULES, foeExtraFlag, harmMarks, harmRule } from '#lib/foeExtras.js';
+	import { ESCALATION_RULES, foeExtraFlag, harmRule } from '#lib/foeExtras.js';
+	import EnsnareMark from '#lib/components/EnsnareMark.svelte';
 	import { foeIcon } from '#lib/iconRegistry.js';
 	import type { FoeEncounter, FoeDef, FoeQuantity } from '#lib/types.js';
 
@@ -394,14 +395,14 @@
 											class="fa-badge fa-badge--harm fa-badge--escalating"
 											data-escalation="harm"
 											use:tooltip={harmRule(activeDef)}
-											>Harm: {currentHarm}{harmMarks(activeDef)}</span
+											>Harm: {currentHarm} ↑<EnsnareMark def={activeDef} /></span
 										>
 									{:else if foeExtraFlag(activeDef, 'yrt', 'ensnares')}
 										<span
 											class="fa-badge fa-badge--harm fa-badge--ensnaring"
 											data-ensnaring="true"
 											use:tooltip={harmRule(activeDef)}
-											>Harm: {rankInfo.harm}{harmMarks(activeDef)}</span
+											>Harm: {rankInfo.harm}<EnsnareMark def={activeDef} /></span
 										>
 									{:else}
 										<span class="fa-badge fa-badge--harm">Harm: {rankInfo.harm}</span>

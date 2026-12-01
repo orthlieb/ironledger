@@ -84,7 +84,7 @@ _Foes: Tomb Walker._
 
 ### Ensnaring
 
-Some foes catch you in glue or web, and every setback against them costs you your footing as well. Each time you **Pay the Price** against an ensnaring foe (a Miss on any roll against it, or a Weak Hit when you Clash), you also suffer **−1 momentum**, by itself, noted in the log. The Endure Harm or Endure Stress roll that follows doesn't trigger it again. An ensnaring foe's harm is marked 🕸, and its tooltip gives the rule.
+Some foes catch you in glue or web, and every setback against them costs you your footing as well. Each time you **Pay the Price** against an ensnaring foe (a Miss on any roll against it, or a Weak Hit when you Clash), you also suffer **−1 momentum**, by itself, noted in the log. The Endure Harm or Endure Stress roll that follows doesn't trigger it again. An ensnaring foe's harm is marked with a web icon, and its tooltip gives the rule.
 
 Ensnaring doesn't kill. At −6 momentum, more loss is a Face a Setback. It takes away the momentum burn, and below 0 your momentum starts cancelling action dice.
 
@@ -645,7 +645,7 @@ The setup is a death-sentence offence under Conclave law. Two-thirds of known ex
 - Close in on whatever is stuck
 - Bite and dissolve; the matriarch eats first
 
-> **Ensnaring** 🕸 (YRT): every Pay the Price against it also costs −1 momentum.
+> **Ensnaring** (YRT): every Pay the Price against it also costs −1 momentum.
 
 Retoworms live in families in damp, dark places: rotting logs, wet leaf litter, cave mouths, the cellars of ruins. A retoworm is a soft, ringed body on stubby legs, forearm to arm long, with velvet skin that looks dry and isn't. A family runs to a dozen or so, ruled by its largest female.
 

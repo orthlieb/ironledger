@@ -97,10 +97,7 @@ function renderBestiary(foes, intro = '', outro = '') {
     if (yrt.escalatesDefense)
       s.push('> **Escalating Defense** (YRT): a mana shield builds on each miss.', '');
     if (yrt.ensnares)
-      s.push(
-        '> **Ensnaring** 🕸 (YRT): every Pay the Price against it also costs −1 momentum.',
-        '',
-      );
+      s.push('> **Ensnaring** (YRT): every Pay the Price against it also costs −1 momentum.', '');
     if (f.description) s.push(clean(f.description), '');
     out.push(s.join('\n'));
   });

@@ -37,6 +37,7 @@
 	import DialogHeader from '#lib/components/DialogHeader.svelte';
 	import { tooltip } from '#lib/actions/tooltip.js';
 	import { harmPill, harmRule } from '#lib/foeExtras.js';
+	import EnsnareMark from '#lib/components/EnsnareMark.svelte';
 	import FoeEscalationBadges from '#lib/components/FoeEscalationBadges.svelte';
 	import gripSvg from '#icons/grip-vertical-solid.svg?raw';
 	import chevronUpSvg from '#icons/chevron-up-solid.svg?raw';
@@ -451,7 +452,9 @@
 										>{rankInfo.label}</span
 									>
 									<span class="fd-stat-pill fd-stat-pill--harm" use:tooltip={harmRule(confirmFoe)}
-										>Harm: {harmPill(confirmFoe, rankInfo.harm)}</span
+										>Harm: {harmPill(confirmFoe, rankInfo.harm)}<EnsnareMark
+											def={confirmFoe}
+										/></span
 									>
 									<span class="fd-stat-pill fd-stat-pill--progress"
 										>Progress: {rankInfo.progressPerHit}</span

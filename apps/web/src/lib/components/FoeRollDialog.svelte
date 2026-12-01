@@ -36,6 +36,7 @@
 	import FoeImageCarousel from '#lib/components/FoeImageCarousel.svelte';
 	import FoeEscalationBadges from '#lib/components/FoeEscalationBadges.svelte';
 	import { harmPill, harmRule } from '#lib/foeExtras.js';
+	import EnsnareMark from '#lib/components/EnsnareMark.svelte';
 	import { tooltip } from '#lib/actions/tooltip.js';
 
 	let {
@@ -297,7 +298,7 @@
 										>{rankInfo.label}</span
 									>
 									<span class="dd-stat-pill dd-stat-pill--harm" use:tooltip={harmRule(rolledFoe)}
-										>Harm: {harmPill(rolledFoe, rankInfo.harm)}</span
+										>Harm: {harmPill(rolledFoe, rankInfo.harm)}<EnsnareMark def={rolledFoe} /></span
 									>
 									<span class="dd-stat-pill dd-stat-pill--progress"
 										>Progress: {rankInfo.progressPerHit}</span
