@@ -353,7 +353,7 @@ As it closes, a ridge of turned earth runs across the ground toward its prey. Th
 
 In YRT the fosi skarab is a dire beetle, like the fandi skarab, and lives in the same country for the same reason: the blights, the runoff below them and the Malperm valleys. The nearer the source, the bigger they grow. A dog-sized skarab is Dangerous. A cart-sized one is Formidable. Teamsters on soft ground stop the wagons and stand still until the ridge turns away.
 
-The Altans of the Malperm work them. A skarab turns toward the heaviest footfall, and an Altan is heavy in the bone, so a drover walks ahead of it, stamping, and it follows him. They harness the big ones. Hitched to a household's sledge, a cart-sized skarab hauls across scree.
+The Altans of the Malperm work them. A skarab turns toward the heaviest footfall, and an Altan is heavy in the bone, so a drover walks ahead of it, stamping, and it follows him. They harness the big ones. Hitched to a household's sledge, a cart-sized skarab hauls wood, produce and rock: anything that wants six legs on the ground and an uphill climb.
 
 ## 10. Greatmask
 
