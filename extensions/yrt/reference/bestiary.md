@@ -48,7 +48,7 @@ The Verdani are the exception.\*\* Through training, lifestyle, and possibly som
 
 ## YRT Extended Mechanics
 
-Two optional mechanics extend the base Ironsworn foe rules. They are additive: they don't replace any core rules and can coexist on the same foe.
+Three optional mechanics extend the base Ironsworn foe rules. They are additive: they don't replace any core rules and can coexist on the same foe.
 
 ### Escalating Harm
 
@@ -81,6 +81,14 @@ Some foes carry a Gray-mana defense that builds up on each miss, making progress
 | 5 – Epic        | 1              | 0           |
 
 _Foes: Tomb Walker._
+
+### Ensnaring
+
+Some foes catch you in glue or web, and every setback against them costs you your footing as well. Each time you **Pay the Price** against an ensnaring foe (a Miss on any roll against it, or a Weak Hit when you Clash), you also suffer **−1 momentum**, by itself, noted in the log. The Endure Harm or Endure Stress roll that follows doesn't trigger it again. An ensnaring foe's harm is marked 🕸, and its tooltip gives the rule.
+
+Ensnaring doesn't kill. At −6 momentum, more loss is a Face a Setback. It takes away the momentum burn, and below 0 your momentum starts cancelling action dice.
+
+_Foes: Retoworm._
 
 ## 1. Bloater
 
@@ -616,7 +624,36 @@ From up to about two hundred paces away, the handler sees what the puppet sees a
 
 The setup is a death-sentence offence under Conclave law. Two-thirds of known examples are made by the same three or four black-market artificers, who rent them out for grave-robbing, intimidation, or assassination jobs where the handler wants plausible deniability. The Brotherhood does not use puppet bones (they consider them tasteless), but they have been known to hire puppeteers for wet work that needs to be blamed on someone else.
 
-## 18. Rotwell
+## 18. Retoworm
+
+**Rank:** 2, Dangerous · **Nature:** Animal (Dire velvet worm, in packs)
+
+**Features:**
+- Soft, ringed body on stubby legs, forearm to arm long
+- Velvet skin that looks dry and isn't
+- Two nozzles beside the mouth
+- A family to a log, ruled by its largest female
+
+**Drives:**
+- Feed the family
+- Keep to the damp
+- Defer to the matriarch
+
+**Tactics:**
+- Wait in cover until prey is among them
+- Net it with glue from two or three sides
+- Close in on whatever is stuck
+- Bite and dissolve; the matriarch eats first
+
+> **Ensnaring** 🕸 (YRT): every Pay the Price against it also costs −1 momentum.
+
+Retoworms live in families in damp, dark places: rotting logs, wet leaf litter, cave mouths, the cellars of ruins. A retoworm is a soft, ringed body on stubby legs, forearm to arm long, with velvet skin that looks dry and isn't. A family runs to a dozen or so, ruled by its largest female.
+
+It hunts with glue. Two nozzles beside the mouth squirt jets that whip from side to side and land as a net. The glue is runny until the prey fights it. Pulling stretches it into threads, and the threads set hard in seconds. A pack nets its prey from two or three sides at once, closes in, bites, and pumps in a spit that turns the meat to soup. The matriarch eats first. Velvet worms did all of this in the Old World, at the length of a finger.
+
+In YRT the retoworm is dire: bigger and cleverer than its kin, and the size has bred true. It breathes through tubes it can't close, so it grows no bigger than its own body can feed, and it dries out fast. It keeps to the damp, but it doesn't need a blight. Near a source of Azure, retoworms grow to the size of a dog. A pack of those is Formidable.
+
+## 19. Rotwell
 
 ![A rotwell: a body of Black-saturated water with its tell-tale ring of dead vegetation, iridescent in bruise-purples and sickly greens rather than rainbow.](../foes/images/rotwell.webp)
 
@@ -644,7 +681,7 @@ Whatever the source, the result is the same. Black mana leaches into the water, 
 
 Rotwells can be remediated. The Conclave has a specific protocol involving Azure flush-and-dilute cycles followed by Luminous containment warding. Most rotwells are simply quarantined. A rotwell grows. Not quickly, but inexorably. Over a decade, an untreated rotwell can expand its killing radius by several paces, and the underground plume travels much further.
 
-## 19. The Tainted
+## 20. The Tainted
 
 ![The Tainted: Black corruption veining the skin of a habitual user of Spero-tainted seeds, prematurely aged and trailed by the small dead things that accumulate in their wake.](../foes/images/the-tainted.webp)
 
@@ -674,7 +711,7 @@ A user who casts with tainted seeds once or twice usually gets away with nothing
 
 A tainted person is still themselves, mostly. They remember who they are, they can hold a conversation, they pay their debts. But they have crossed a threshold, and they know it, and they cannot stop. A small number of Azure treatment programs exist at Conclave hospices, but they are expensive, long-duration, and have roughly a one-in-three success rate.
 
-## 20. Tomb Walker
+## 21. Tomb Walker
 
 ![A tomb walker: a living person inside a Gray-and-Azure life-support rig, iron-masked and lens-eyed, honouring an oath at a cost no sane person would pay.](../foes/images/tomb-walker.webp)
 
@@ -708,7 +745,7 @@ The host is alive. They breathe (the rig assists), their heart beats (mechanical
 
 The Gray lattice does more than hold the body together. Under impact stress it automatically redirects from structural support to a compressed outer field: a hardened shell that takes the brunt of each blow before it reaches the host. Each time the tomb walker survives, the remaining lattice compresses and redistributes. When the reserve finally runs dry and the field collapses, the host is fully exposed.
 
-## 21. Verdant Crawler
+## 22. Verdant Crawler
 
 ![A verdant crawler: a forest mammal overgrown with vine and root until the original animal became a chassis for the plant matter that now rides it.](../foes/images/verdant-crawler.webp)
 
@@ -737,7 +774,7 @@ A crawler is still alive in some sense: it eats (sunlight and soil), it moves (o
 
 Crawlers are drawn to cultivated land. The reason is mechanical: cultivated land is rich in worked soil and growth-ready conditions, which the crawler's Verdant lattice reads as ideal substrate. A crawler on the edge of a farm is not raiding. It is attempting to integrate the farm into its territory.
 
-## 22. Vow Walker
+## 23. Vow Walker
 
 ![A vow walker: a Luminous-shelled reliquary construct with Azure-jointed limbs and a Crimson vow-heart, bearing the ceramic death-mask of the oath-giver.](../foes/images/vow-walker.webp)
 
@@ -770,7 +807,7 @@ A vow walker is built to honour a final oath. When a senior Ecclesia figure face
 
 The Iron Wardens hold the operating Amber keys. Each vow walker has a designated handler from within the Wardens, and that handler is responsible for the construct's actions for the rest of their life. The Ecclesia's theological line is precise: they do not animate the dead; the construct is a reliquary, not a corpse. A vow walker can be destroyed. The shell is tough but not invulnerable; the Crimson core, once breached, ends the construct cleanly.
 
-## 23. War Pile
+## 24. War Pile
 
 ![A war pile: a pre-Fall AI bound in a Gray lattice, wearing whatever structural matter it has pulled together from an old battlefield.](../foes/images/war-pile.webp)
 
@@ -802,7 +839,7 @@ War-piles were built by the Unmade during the resource wars that followed the bl
 
 A war pile recharges by photosynthesis: the same Verdant–Crimson light-capture that Verdant Keepers use, scaled up across a large surface area. In darkness, a war pile sleeps. Drag a sleeping one into sunlight and it wakes up, takes stock, and tries to contact its command. Its command has been dead for centuries. It does not know this. What it does next depends on its standing orders. The pile builds itself, gathering structural mass the way a hermit crab gathers shells.
 
-## 24. The Whispering Stones
+## 25. The Whispering Stones
 
 ![The Whispering Stones: a broken pre-Fall communication relay whose Amber lattice still leaks fragmentary memory into anyone who lingers inside the perimeter.](../foes/images/the-whispering-stones.webp)
 
@@ -832,7 +869,7 @@ Inside the perimeter, the leakage interferes with the ordinary working of the hu
 
 The "knowledge for memory" exchange in the old folk tales is real, but mechanical. The stones don't think. They trade: your stable, recent memory traces for fragments of someone else's stored experience. Long-term exposure causes permanent personality drift. The Conclave catalogues every known site and posts wardens.
 
-## 25. Wisp Walker
+## 26. Wisp Walker
 
 ![A wisp walker: a self-organising cloud of Amber and Luminous particles, shaped into humanoid form by the observer's own neural pattern.](../foes/images/wisp-walker.webp)
 
@@ -862,7 +899,7 @@ The shape is not deliberate. The particles cohere along the line of strongest Am
 
 The "guidance" is the same effect. The cloud drifts toward warmth and motion. The observer interprets this as the wisp pointing somewhere and leading the way. They follow. The wisp continues drifting toward the next warm thing, which is usually deeper into the blight zone the wisp came from. Eventually the traveller is somewhere they should not be, and the wisp has dispersed because the local Amber concentration has equalised.
 
-## 26. Witherwind
+## 27. Witherwind
 
 ![A witherwind: a Luminous-and-Azure wild mana storm drifting along the thermal gradient toward warmth, its calm centre the point of strongest mana flux rather than shelter.](../foes/images/witherwind.webp)
 

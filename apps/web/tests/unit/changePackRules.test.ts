@@ -310,6 +310,19 @@ describe('a roll rule', () => {
 			[true, true, false],
 		);
 		expect(holds('foe.escalates', facts({ foeExtras: undefined }))).toBe(false);
+		// YRT's Ensnaring: a miss, or a weak Clash, against a foe that ensnares;
+		// never on the Endure Harm roll that follows.
+		const net = (over: Partial<RollFacts> = {}) =>
+			facts({ foeExtras: { sample: { ensnares: true } }, ...over });
+		const ens =
+			'foe.ensnares & !move/endure-harm & !move/endure-stress & (miss | move/clash & weak)';
+		expect([
+			holds(ens, net()),
+			holds(ens, net({ moveId: 'move/clash', hits1: true })),
+			holds(ens, net({ hits1: true })),
+			holds(ens, net({ moveId: 'move/endure-harm' })),
+			holds(ens),
+		]).toEqual([true, true, false, false, false]);
 		// `!` on a flag: YRT's shake-loose rule passes over a foe whose harm sticks.
 		const sticks = facts({ foeExtras: { sample: { escalates: true, harmSticks: true } } });
 		expect([

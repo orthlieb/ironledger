@@ -53,6 +53,20 @@ export const ESCALATION_RULES: Record<FoeEscalation['kind'], string> = {
 		'Each point takes a tick off every mark of progress.',
 };
 
+/** YRT's Ensnaring, as the Harm badge's tooltip gives it: the 🕸 beside a
+ *  foe's harm. */
+export const ENSNARE_RULE =
+	'Ensnaring 🕸: every time you Pay the Price against it, you also suffer −1 momentum ' +
+	'(the log does it). Getting caught costs you your footing.';
+
+/** The marks after a foe's harm: ↑ when it escalates, 🕸 when it ensnares. */
+export function harmMarks(def: FoeDef | undefined | null): string {
+	return (
+		(foeExtraFlag(def, 'yrt', 'escalates') ? ' ↑' : '') +
+		(foeExtraFlag(def, 'yrt', 'ensnares') ? ' 🕸' : '')
+	);
+}
+
 /** The escalating-harm rule for a foe whose harm sticks (YRT's `harmSticks`,
  *  the Fandi Skarab's caustic): no strong hit shakes it loose. */
 export const HARM_STICKS_RULE =
@@ -90,14 +104,20 @@ export function foeHarm(
 
 /** The tooltip on a foe's Harm badge: the escalating-harm rule, for a foe
  *  whose harm escalates (its "↑" is the cue), in its sticking form for one
- *  whose harm sticks; none otherwise. */
+ *  whose harm sticks, then the Ensnaring rule for one that ensnares (its
+ *  "🕸"); none otherwise. */
 export function harmRule(def: FoeDef | undefined | null): string {
-	return foeExtraFlag(def, 'yrt', 'escalates') ? harmRuleFor(def) : '';
+	return [
+		foeExtraFlag(def, 'yrt', 'escalates') ? harmRuleFor(def) : '',
+		foeExtraFlag(def, 'yrt', 'ensnares') ? ENSNARE_RULE : '',
+	]
+		.filter(Boolean)
+		.join(' ');
 }
 
 /** A foe's harm as a pill shows it before the fight: its rank's, or an
- *  escalating foe's, from 1, marked ↑ ("1 ↑"). */
+ *  escalating foe's, from 1, marked ↑ ("1 ↑"), and 🕸 when it ensnares
+ *  ("2 🕸"). */
 export function harmPill(def: FoeDef | undefined | null, rankHarm: number): string {
-	const harm = foeHarm({}, def, rankHarm);
-	return foeExtraFlag(def, 'yrt', 'escalates') ? `${harm} ↑` : String(harm);
+	return `${foeHarm({}, def, rankHarm)}${harmMarks(def)}`;
 }

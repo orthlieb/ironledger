@@ -5,12 +5,14 @@
  */
 import { describe, it, expect } from 'vitest';
 import {
+	ENSNARE_RULE,
 	ESCALATION_RULES,
 	HARM_STICKS_RULE,
 	foeEscalations,
 	foeExtra,
 	foeExtraFlag,
 	foeHarm,
+	harmMarks,
 	harmPill,
 	harmRule,
 } from '../../src/lib/foeExtras.js';
@@ -64,6 +66,17 @@ describe('a foe’s escalating mechanics, as its badges name them', () => {
 		expect(harmRule(def({ yrt: { escalates: true } }))).toBe(ESCALATION_RULES.harm);
 		expect(harmRule(def({ yrt: { escalatesDefense: true } }))).toBe('');
 		expect(harmRule(undefined)).toBe('');
+	});
+
+	it('marks an ensnaring foe’s harm 🕸 and puts the Ensnaring rule on it', () => {
+		const net = def({ yrt: { ensnares: true } });
+		expect(harmMarks(net)).toBe(' 🕸');
+		expect(harmPill(net, 2)).toBe('2 🕸');
+		expect(harmRule(net)).toBe(ENSNARE_RULE);
+		const both = def({ yrt: { escalates: true, ensnares: true } });
+		expect(harmPill(both, 3)).toBe('1 ↑ 🕸');
+		expect(harmRule(both)).toBe(`${ESCALATION_RULES.harm} ${ENSNARE_RULE}`);
+		expect(harmMarks(def())).toBe('');
 	});
 
 	it('gives a foe whose harm sticks the rule with no shaking it loose', () => {

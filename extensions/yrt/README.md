@@ -361,6 +361,22 @@ Max defense = `progressPerHit − 1`, ensuring ticks per mark never drop below 1
 - An **Escalating defense ↓** badge says the foe escalates, its tooltip the rule, on the foe's card, in the foe picker and in the foe roll.
 - Defense resets to 0 when the foe is defeated or the encounter ends.
 
+### Ensnaring (YRT Extension)
+
+Some Yrt foes catch you in glue or web: every setback against them also costs momentum. Declared with the `ensnares` flag on the foe definition (`extras.yrt.ensnares`). No per-encounter state.
+
+#### Foe definition fields
+
+| Field      | Type    | Description                                                                                                              |
+| ---------- | ------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `ensnares` | boolean | When `true`, YRT's `ensnaring` rule takes −1 momentum on every Pay the Price against the foe, and its harm is marked 🕸. |
+
+#### Game mechanic
+
+- YRT's `ensnaring` rule (extension.json `rules`) runs `/momentum--` after a **Miss** on any roll against the foe, or a **Weak Hit** on Clash: the rolls whose outcome is Pay the Price. Its condition is `foe.ensnares & !move/endure-harm & !move/endure-stress & (miss | move/clash & weak)`, so the Endure Harm or Endure Stress roll that pays the price doesn't take momentum a second time.
+- The Harm badge, the foe picker's and the foe roll's Harm pill read `Harm: N 🕸` (`harmMarks`), after the `↑` of escalating harm when a foe has both; the tooltip gives the rule (`ENSNARE_RULE`).
+- At −6 momentum, further loss is the core Face a Setback move.
+
 ---
 
 ## Rarity Display Convention
