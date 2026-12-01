@@ -739,9 +739,9 @@ Crawlers are drawn to cultivated land. The reason is mechanical: cultivated land
 
 ## 22. Vow Walker
 
-![A vow walker: a Luminous-shelled reliquary construct with Azure-lit joints and a Crimson vow-heart, bearing the ceramic death-mask of the oath-giver.](../foes/images/vow-walker.webp)
+![A vow walker: a Luminous-shelled reliquary construct with Azure-jointed limbs and a Crimson vow-heart, bearing the ceramic death-mask of the oath-giver.](../foes/images/vow-walker.webp)
 
-*A vow walker: a Luminous-shelled reliquary construct with Azure-lit joints and a Crimson vow-heart, bearing the ceramic death-mask of the oath-giver.*
+*A vow walker: a Luminous-shelled reliquary construct with Azure-jointed limbs and a Crimson vow-heart, bearing the ceramic death-mask of the oath-giver.*
 
 *Reworked from: Iron Revenant (Ironsworn)*
 
@@ -749,7 +749,7 @@ Crawlers are drawn to cultivated land. The reason is mechanical: cultivated land
 
 **Features:**
 - Pale Luminous-coated armour shell, etched with prayers
-- Joints glow faint blue when moving: Azure flexion
+- Joints that move as smoothly as a living body's: Azure flexion
 - A red gem visible at the chest where the Crimson power core is housed: the vow heart
 - A white ceramic death-mask cast from the face of the deceased
 - Walks correctly: eerily upright, eerily steady. That is the tell.

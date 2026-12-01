@@ -700,7 +700,7 @@
       "nature": "Construct",
       "features": [
         "Pale Luminous-coated armour shell, etched with prayers",
-        "Joints glow faint blue when moving: Azure flexion",
+        "Joints that move as smoothly as a living body's: Azure flexion",
         "A red gem visible at the chest where the Crimson power core is housed: the vow heart",
         "A white ceramic death-mask cast from the face of the deceased",
         "Walks correctly: eerily upright, eerily steady. That is the tell."
@@ -722,7 +722,7 @@
         "yrt": {
           "natureNote": "Pura Ecclesia reliquary, handler-driven",
           "rework": "Iron Revenant (Ironsworn)",
-          "caption": "A vow walker: a Luminous-shelled reliquary construct with Azure-lit joints and a Crimson vow-heart, bearing the ceramic death-mask of the oath-giver."
+          "caption": "A vow walker: a Luminous-shelled reliquary construct with Azure-jointed limbs and a Crimson vow-heart, bearing the ceramic death-mask of the oath-giver."
         }
       }
     },
