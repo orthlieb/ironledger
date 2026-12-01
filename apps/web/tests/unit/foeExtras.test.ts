@@ -6,6 +6,7 @@
 import { describe, it, expect } from 'vitest';
 import {
 	ESCALATION_RULES,
+	HARM_STICKS_RULE,
 	foeEscalations,
 	foeExtra,
 	foeExtraFlag,
@@ -63,6 +64,14 @@ describe('a foe’s escalating mechanics, as its badges name them', () => {
 		expect(harmRule(def({ yrt: { escalates: true } }))).toBe(ESCALATION_RULES.harm);
 		expect(harmRule(def({ yrt: { escalatesDefense: true } }))).toBe('');
 		expect(harmRule(undefined)).toBe('');
+	});
+
+	it('gives a foe whose harm sticks the rule with no shaking it loose', () => {
+		const acid = def({ yrt: { escalates: true, harmSticks: true } });
+		expect(harmRule(acid)).toBe(HARM_STICKS_RULE);
+		expect(foeEscalations(acid)[0].rule).toBe(HARM_STICKS_RULE);
+		expect(HARM_STICKS_RULE).not.toMatch(/−1 harm/);
+		expect(harmRule(def({ yrt: { harmSticks: true } }))).toBe('');
 	});
 
 	it('shows an escalating foe’s harm from 1, marked ↑, before the fight', () => {

@@ -41,7 +41,7 @@
 		resolveFoeName,
 	} from '#lib/foeStore.svelte.js';
 	import { foePortraitUrl, UNKNOWN_FOE_PORTRAIT } from '#lib/foePortrait.js';
-	import { ESCALATION_RULES, foeExtraFlag } from '#lib/foeExtras.js';
+	import { ESCALATION_RULES, foeExtraFlag, harmRule } from '#lib/foeExtras.js';
 	import { foeIcon } from '#lib/iconRegistry.js';
 	import type { FoeEncounter, FoeDef, FoeQuantity } from '#lib/types.js';
 
@@ -393,7 +393,7 @@
 										<span
 											class="fa-badge fa-badge--harm fa-badge--escalating"
 											data-escalation="harm"
-											use:tooltip={ESCALATION_RULES.harm}>Harm: {currentHarm} ↑</span
+											use:tooltip={harmRule(activeDef)}>Harm: {currentHarm} ↑</span
 										>
 									{:else}
 										<span class="fa-badge fa-badge--harm">Harm: {rankInfo.harm}</span>
@@ -452,7 +452,7 @@
 								<!-- Escalating harm -->
 								{#if foeExtraFlag(activeDef, 'yrt', 'escalates')}
 									<div class="fa-escalate-row">
-										<span class="fa-escalate-label" use:tooltip={ESCALATION_RULES.harm}
+										<span class="fa-escalate-label" use:tooltip={harmRule(activeDef)}
 											>Escalating Harm</span
 										>
 										<div class="fa-escalate-ctrl">

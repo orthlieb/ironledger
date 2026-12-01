@@ -469,7 +469,7 @@
         {
           "id": "harm-shaken-loose",
           "on": "roll",
-          "if": "strong & move/endure-harm & foe.escalates & foe.harm > 1",
+          "if": "strong & move/endure-harm & foe.escalates & !foe.harmSticks & foe.harm > 1",
           "title": "Escalating Harm",
           "offer": "{foe}: you shake one loose. [−1 harm](/foe.harm--)"
         },

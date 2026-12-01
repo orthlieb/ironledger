@@ -52,7 +52,7 @@ Two optional mechanics extend the base Ironsworn foe rules. They are additive: t
 
 ### Escalating Harm
 
-Some foes deal more harm as the encounter wears on. Harm starts at 1 and increases by 1 on each **Miss**, by itself, noted in the log ("Harm: 1 → 2 (Escalating Harm)"); the Escalating Harm spinner adjusts it by hand. The cap is the foe's effective rank plus one, at most 5. On a **Strong Hit** while enduring harm, you may reduce the harm by one (you shake one loose); the log offers it.
+Some foes deal more harm as the encounter wears on. Harm starts at 1 and increases by 1 on each **Miss**, by itself, noted in the log ("Harm: 1 → 2 (Escalating Harm)"); the Escalating Harm spinner adjusts it by hand. The cap is the foe's effective rank plus one, at most 5. On a **Strong Hit** while enduring harm, you may reduce the harm by one (you shake one loose); the log offers it. A foe whose harm sticks gets no such offer: its entry says what takes the harm off.
 
 | Rank            | Harm cap |
 | --------------- | -------- |
@@ -62,7 +62,7 @@ Some foes deal more harm as the encounter wears on. Harm starts at 1 and increas
 | 4 – Extreme     | 5        |
 | 5 – Epic        | 5        |
 
-_Foes: Necrotic Sea Hare_
+_Foes: Fandi Skarab, Necrotic Sea Hare_
 
 ### Escalating Defense
 
@@ -298,7 +298,64 @@ Ember Kites are territorial and predictable in range. A bonded pair will hold a 
 
 Conclave surveyors treat Ember Kite sightings as a reliable early indicator of Crimson contamination. The birds do not cause the blight; they only live where it already exists.
 
-## 8. Greatmask
+## 8. Fandi Skarab
+
+**Rank:** 2, Dangerous · **Nature:** Animal (Dire beetle)
+
+**Features:**
+- Beetle anywhere from the size of a cat to the size of a pony
+- Black, glossy carapace
+- Mandibles like shears
+- Twin glands in the tail that spray a boiling caustic
+
+**Drives:**
+- Lie under soft ground and wait
+- Drag prey below
+
+**Tactics:**
+- Burst up beneath prey
+- Seize with the mandibles and drag it under
+- Swing the tail round and spray
+
+> **Escalating Harm** (YRT): harm rises on each miss, capped at its rank plus one.
+
+Fandi skarabs live under soft ground: ploughland, river silt, the margins of fields. A skarab lies a hand's depth down with its back level under the soil and waits for the ground above it to shake. It is a black, glossy beetle with mandibles like shears, anywhere from the size of a cat to the size of a pony.
+
+Its weapon is at the other end. Two glands in the tail empty into a hard-walled chamber, and the mixture boils as it forms. The skarab swings its tail round and sprays it, scalding and caustic, at whatever is in front of it. Bombardier beetles do the same at the size of a fingernail.
+
+The spray sticks. It soaks into cloth and goes on burning the skin under it until it is washed off. A man who takes a dose and keeps fighting is burned worse with every exchange.
+
+In YRT the fandi skarab is a dire beetle. No beetle the size of a cat can breathe through its own body, and the Azure in it carries the air it would otherwise lack. So fandi skarabs live where there is loose Azure: in and around the blights, along the runoff below them, and in the green valleys of the Malperm Mtns, where Azure comes up out of the rock. The nearer the source, the bigger they grow. A cat-sized skarab is Troublesome. A pony-sized one is Dangerous.
+
+## 9. Fosi Skarab
+
+**Rank:** 3, Formidable · **Nature:** Animal (Dire beetle)
+
+**Features:**
+- Beetle anywhere from the size of a dog to the size of a cart
+- Broad, flat head edged like a spade
+- Heavy plates over back and head
+- A ridge of turned earth running ahead of it
+
+**Drives:**
+- Hunt by the shake of the ground
+- Dig toward the heaviest footfall
+
+**Tactics:**
+- Close unseen beneath the surface
+- Burst up and throw its prey
+- Take what it throws in its mandibles
+- Go back down when hurt, and come up elsewhere
+
+A fosi skarab is a beetle anywhere from the size of a dog to the size of a cart, heavily plated and built to dig. Its head is broad and flat, edged like a spade, and its forelegs are toothed for shovelling. It hunts by feel. Every footfall on the ground above carries down to it, and it turns toward the heaviest.
+
+As it closes, a ridge of turned earth runs across the ground toward its prey. Then the ground breaks. It comes up under a horse or a man, throws them, and takes them in its mandibles. When it is hurt it goes back down and comes up somewhere else.
+
+In YRT the fosi skarab is a dire beetle, like the fandi skarab, and lives in the same country for the same reason: the blights, the runoff below them and the Malperm valleys. The nearer the source, the bigger they grow. A dog-sized skarab is Dangerous. A cart-sized one is Formidable. Teamsters on soft ground stop the wagons and stand still until the ridge turns away.
+
+The Altans of the Malperm work them. A skarab turns toward the heaviest footfall, and an Altan is heavy in the bone, so a drover walks ahead of it, stamping, and it follows him. They harness the big ones. Hitched to a household's sledge, a cart-sized skarab hauls wood, produce and rock: anything that wants six legs on the ground and an uphill climb.
+
+## 10. Greatmask
 
 ![A greatmask: the size of an old tree, keyed to a territory rather than a target, walked not by one elder but by a line of keepers passed down through generations.](../foes/images/greatmask.webp)
 
@@ -328,7 +385,7 @@ The mask is enormous, hand-carved by a Verdani elder over the course of months, 
 
 Because the Greatmask is intended to outlive any individual walker, the mask is not held by one elder; it is held by a line (typically a family or a small council), who pass the responsibility down through generations. As long as someone in the line is alive and accepts the role, the Greatmask remains active. A Greatmask is essentially impossible to defeat in combat. The only practical responses are: do not provoke it, leave the territory, or find the line of keepers and persuade them to stand it down.
 
-## 9. Locus
+## 11. Locus
 
 ![A Verdant locus: wood, soil, and root mass walking with the gradient of local mana flux, drawn toward higher concentrations without intent.](../foes/images/locus-azure.webp)
 
@@ -360,7 +417,7 @@ A locus is not sentient, not agentic, not motivated. It is a self-sustaining man
 
 The folk belief that loci are vestigial gods is understandable. The truth is the inverse: nature is what's left over after the loci have shaped the regions around themselves over centuries. Loci are very, very hard to destroy. The standard Conclave method is to disperse them by removing the underlying mana saturation: drain the wetland, quench the firebed, clear the contaminated grove.
 
-## 10. Mask Risen
+## 12. Mask Risen
 
 ![A mask risen shambles forward: leaves, soil, and small bones accreted by Verdant flow around an elven recognition-mask, walked by an elder handler from a distance.](../foes/images/mask-risen.webp)
 
@@ -392,7 +449,7 @@ The Verdant flow does the rest. Local biomass accretes around the mask: leaves, 
 
 The walker is the handler. They do not need to be physically present (the mask carries the recognition pattern and the local Verdant flow carries the energy), but they must be alive, and they must be reasonably close. When the walker dies, the Mask Risen falls inert. A Mask Risen cannot be permanently killed by physical means. The only way to stop one for good is to find and destroy the mask, or to find and stop the walker.
 
-## 11. Mire Form
+## 13. Mire Form
 
 ![A mire form rises from the peat: a plant-construct using a preserved body as a pot, mouth fixed open as the spore vent.](../foes/images/mire-form.webp)
 
@@ -424,7 +481,36 @@ A mire form is what happens when a preserved body sits in saturated Black-and-Ve
 
 It is not the dead person. It is a plant-construct using a dead person as a pot. The pod has a finite lifespan. Roughly every season, the host body fails and the pod releases a cloud of spores that try to find a fresher anchor nearby. A traveller pulled into the mud is not being murdered for revenge; they are being fertilized. The "silent scream" is mechanical: the Verdant lattice keeps the jaw open because that's the spore vent.
 
-## 12. Necrotic Sea Hare
+## 14. Murdo Bird
+
+![A murdo bird: a flightless hunting bird taller than a man, one foot on a fallen deer and its beak raised, on a dry plain of thorn scrub and wiry grass.](../foes/images/murdo-bird.webp)
+
+*A murdo bird: a flightless hunting bird taller than a man, one foot on a fallen deer and its beak raised, on a dry plain of thorn scrub and wiry grass.*
+
+**Rank:** 2, Dangerous · **Nature:** Animal (Flightless hunting bird)
+
+**Features:**
+- Flightless bird taller than a man
+- Hooked beak as deep as a hatchet head
+- Long, heavy-boned legs
+- Drab brown plumage
+
+**Drives:**
+- Run down prey in the open
+- Hold a breeding ground
+
+**Tactics:**
+- Run prey to ground
+- Pin with a foot
+- Strike down with the beak, again and again
+
+Murdo birds hunt open country: the thorn scrub and wiry grass of the Seka Lands, and the high grass of the Buralian heartland. They are flightless birds. They stand taller than a man on long, heavy legs, and the head is mostly beak, hooked at the tip and deep from top to bottom. The bird uses it the way a woodsman uses a hatchet. It strikes downward, hard and often.
+
+A murdo bird runs its prey down. It outruns a man with ease. When it closes, it pins the prey under one foot and brings the beak down until the struggling stops. They hunt in pairs, one driving the prey and one waiting for it.
+
+In YRT the murdo bird is an ordinary animal. Near a blight they come larger. Seka and Buralian herders keep the herd tight and a spear to hand.
+
+## 15. Necrotic Sea Hare
 
 ![A Necrotic Sea Hare, palm-sized and soft when fed, locked grey and rigid when it is not, indistinguishable from the shingle it is lying in.](../foes/images/necrotic-sea-hare.webp)
 
@@ -467,7 +553,7 @@ Removal requires getting clear of the water and treating the attachment site dir
 
 It cannot live on clean ground. It needs Black-fouled substrate under it. Dropped onto uncontaminated bottom a population will strip what is there, spoil what it cannot eat, and thin out within a few seasons for want of anything to hold it. Carried in with contaminated stone, it is permanent, because the stone is the habitat. Same creature, two entirely different infestations, and the difference is what is underneath rather than how many arrived.
 
-## 13. Puppet Bones
+## 16. Puppet Bones
 
 ![A puppet bones: a stripped skeleton with Gray-reinforced joints and a Crimson-fed control bead at the skull, remote-piloted by an illegal Amber handler up to two hundred paces away.](../foes/images/puppet-bones.webp)
 
@@ -499,7 +585,7 @@ From up to about two hundred paces away, the handler sees what the puppet sees a
 
 The setup is a death-sentence offence under Conclave law. Two-thirds of known examples are made by the same three or four black-market artificers, who rent them out for grave-robbing, intimidation, or assassination jobs where the handler wants plausible deniability. The Brotherhood does not use puppet bones (they consider them tasteless), but they have been known to hire puppeteers for wet work that needs to be blamed on someone else.
 
-## 14. Rotwell
+## 17. Rotwell
 
 ![A rotwell: a body of Black-saturated water with its tell-tale ring of dead vegetation, iridescent in bruise-purples and sickly greens rather than rainbow.](../foes/images/rotwell.webp)
 
@@ -527,7 +613,7 @@ Whatever the source, the result is the same. Black mana leaches into the water, 
 
 Rotwells can be remediated. The Conclave has a specific protocol involving Azure flush-and-dilute cycles followed by Luminous containment warding. Most rotwells are simply quarantined. A rotwell grows. Not quickly, but inexorably. Over a decade, an untreated rotwell can expand its killing radius by several paces, and the underground plume travels much further.
 
-## 15. The Tainted
+## 18. The Tainted
 
 ![The Tainted: Black corruption veining the skin of a habitual user of Spero-tainted seeds, prematurely aged and trailed by the small dead things that accumulate in their wake.](../foes/images/the-tainted.webp)
 
@@ -557,7 +643,7 @@ A user who casts with tainted seeds once or twice usually gets away with nothing
 
 A tainted person is still themselves, mostly. They remember who they are, they can hold a conversation, they pay their debts. But they have crossed a threshold, and they know it, and they cannot stop. A small number of Azure treatment programs exist at Conclave hospices, but they are expensive, long-duration, and have roughly a one-in-three success rate.
 
-## 16. Tomb Walker
+## 19. Tomb Walker
 
 ![A tomb walker: a living person inside a Gray-and-Azure life-support rig, iron-masked and lens-eyed, honouring an oath at a cost no sane person would pay.](../foes/images/tomb-walker.webp)
 
@@ -591,7 +677,7 @@ The host is alive. They breathe (the rig assists), their heart beats (mechanical
 
 The Gray lattice does more than hold the body together. Under impact stress it automatically redirects from structural support to a compressed outer field: a hardened shell that takes the brunt of each blow before it reaches the host. Each time the tomb walker survives, the remaining lattice compresses and redistributes. When the reserve finally runs dry and the field collapses, the host is fully exposed.
 
-## 17. Verdant Crawler
+## 20. Verdant Crawler
 
 ![A verdant crawler: a forest mammal overgrown with vine and root until the original animal became a chassis for the plant matter that now rides it.](../foes/images/verdant-crawler.webp)
 
@@ -620,7 +706,7 @@ A crawler is still alive in some sense: it eats (sunlight and soil), it moves (o
 
 Crawlers are drawn to cultivated land. The reason is mechanical: cultivated land is rich in worked soil and growth-ready conditions, which the crawler's Verdant lattice reads as ideal substrate. A crawler on the edge of a farm is not raiding. It is attempting to integrate the farm into its territory.
 
-## 18. Vow Walker
+## 21. Vow Walker
 
 ![A vow walker: a Luminous-shelled reliquary construct with Azure-lit joints and a Crimson vow-heart, bearing the ceramic death-mask of the oath-giver.](../foes/images/vow-walker.webp)
 
@@ -653,7 +739,7 @@ A vow walker is built to honour a final oath. When a senior Ecclesia figure face
 
 The Iron Wardens hold the operating Amber keys. Each vow walker has a designated handler from within the Wardens, and that handler is responsible for the construct's actions for the rest of their life. The Ecclesia's theological line is precise: they do not animate the dead; the construct is a reliquary, not a corpse. A vow walker can be destroyed. The shell is tough but not invulnerable; the Crimson core, once breached, ends the construct cleanly.
 
-## 19. War Pile
+## 22. War Pile
 
 ![A war pile: a pre-Fall AI bound in a Gray lattice, wearing whatever structural matter it has pulled together from an old battlefield.](../foes/images/war-pile.webp)
 
@@ -685,7 +771,7 @@ War-piles were built by the Unmade during the resource wars that followed the bl
 
 A war pile recharges by photosynthesis: the same Verdant–Crimson light-capture that Verdant Keepers use, scaled up across a large surface area. In darkness, a war pile sleeps. Drag a sleeping one into sunlight and it wakes up, takes stock, and tries to contact its command. Its command has been dead for centuries. It does not know this. What it does next depends on its standing orders. The pile builds itself, gathering structural mass the way a hermit crab gathers shells.
 
-## 20. The Whispering Stones
+## 23. The Whispering Stones
 
 ![The Whispering Stones: a broken pre-Fall communication relay whose Amber lattice still leaks fragmentary memory into anyone who lingers inside the perimeter.](../foes/images/the-whispering-stones.webp)
 
@@ -715,7 +801,7 @@ Inside the perimeter, the leakage interferes with the ordinary working of the hu
 
 The "knowledge for memory" exchange in the old folk tales is real, but mechanical. The stones don't think. They trade: your stable, recent memory traces for fragments of someone else's stored experience. Long-term exposure causes permanent personality drift. The Conclave catalogues every known site and posts wardens.
 
-## 21. Wisp Walker
+## 24. Wisp Walker
 
 ![A wisp walker: a self-organising cloud of Amber and Luminous particles, shaped into humanoid form by the observer's own neural pattern.](../foes/images/wisp-walker.webp)
 
@@ -745,7 +831,7 @@ The shape is not deliberate. The particles cohere along the line of strongest Am
 
 The "guidance" is the same effect. The cloud drifts toward warmth and motion. The observer interprets this as the wisp pointing somewhere and leading the way. They follow. The wisp continues drifting toward the next warm thing, which is usually deeper into the blight zone the wisp came from. Eventually the traveller is somewhere they should not be, and the wisp has dispersed because the local Amber concentration has equalised.
 
-## 22. Witherwind
+## 25. Witherwind
 
 ![A witherwind: a Luminous-and-Azure wild mana storm drifting along the thermal gradient toward warmth, its calm centre the point of strongest mana flux rather than shelter.](../foes/images/witherwind.webp)
 

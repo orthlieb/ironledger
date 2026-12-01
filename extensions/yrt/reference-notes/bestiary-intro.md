@@ -47,7 +47,7 @@ Two optional mechanics extend the base Ironsworn foe rules. They are additive: t
 
 ### Escalating Harm
 
-Some foes deal more harm as the encounter wears on. Harm starts at 1 and increases by 1 on each **Miss**, by itself, noted in the log ("Harm: 1 → 2 (Escalating Harm)"); the Escalating Harm spinner adjusts it by hand. The cap is the foe's effective rank plus one, at most 5. On a **Strong Hit** while enduring harm, you may reduce the harm by one (you shake one loose); the log offers it.
+Some foes deal more harm as the encounter wears on. Harm starts at 1 and increases by 1 on each **Miss**, by itself, noted in the log ("Harm: 1 → 2 (Escalating Harm)"); the Escalating Harm spinner adjusts it by hand. The cap is the foe's effective rank plus one, at most 5. On a **Strong Hit** while enduring harm, you may reduce the harm by one (you shake one loose); the log offers it. A foe whose harm sticks gets no such offer: its entry says what takes the harm off.
 
 | Rank            | Harm cap |
 | --------------- | -------- |
@@ -57,7 +57,7 @@ Some foes deal more harm as the encounter wears on. Harm starts at 1 and increas
 | 4 – Extreme     | 5        |
 | 5 – Epic        | 5        |
 
-_Foes: Necrotic Sea Hare_
+_Foes: Fandi Skarab, Necrotic Sea Hare_
 
 ### Escalating Defense
 
