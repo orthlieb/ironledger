@@ -32,6 +32,7 @@
       "id": "delve/blighthound",
       "name": "Blighthound",
       "images": ["blighthound.webp"],
+      "icon": "foe-blighthound",
       "rank": 3,
       "nature": "Horror",
       "features": ["Red eyes", "Lean, hound-like form", "Curved horns"],
