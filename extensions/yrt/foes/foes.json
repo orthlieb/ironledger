@@ -609,9 +609,7 @@
       "id": "yrt/retoverm",
       "name": "Retoverm",
       "images": ["retoverm.webp"],
-      "captions": [
-        "A retoverm family netting a traveller's legs and arm in glue beside a mossy fallen log, two of them reared up and spraying, the largest waiting in the hollow under the log."
-      ],
+      "captions": ["A retoverm family snares a hapless traveller."],
       "rank": 2,
       "nature": "Animal",
       "features": [
