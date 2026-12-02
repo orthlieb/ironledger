@@ -86,6 +86,13 @@ function renderBestiary(foes, intro = '', outro = '') {
     }
     if (yrt.rework) s.push(`*Reworked from: ${clean(yrt.rework)}*`, '');
     s.push(`**Rank:** ${f.rank}, ${RANK[f.rank]} · **Nature:** ${nature}`, '');
+    if (f.scale?.tiers?.length)
+      s.push(
+        `**${f.scale.heading}:** ${f.scale.tiers
+          .map((t, k) => `${t} (${RANK[Math.min(5, f.rank + k)]})`)
+          .join(', ')}`,
+        '',
+      );
     if (f.features?.length) s.push('**Features:**', bullets(f.features), '');
     if (f.drives?.length) s.push('**Drives:**', bullets(f.drives), '');
     if (f.tactics?.length) s.push('**Tactics:**', bullets(f.tactics), '');

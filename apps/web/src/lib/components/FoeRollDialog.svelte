@@ -27,10 +27,10 @@
 	import { rankBadgeStyle } from '#lib/badgeStyles.js';
 	import {
 		FOE_RANKS,
-		FOE_QUANTITIES,
 		FOE_NATURE_COLORS,
 		effectiveRank as calcEffectiveRank,
 	} from '#lib/foeStore.svelte.js';
+	import { foeQuantities, quantityHeading } from '#lib/foeScale.js';
 	import { animateDice, DIE_BLACK, DIE_WHITE } from '#lib/dice.js';
 	import { appendLog } from '#lib/log.svelte.js';
 	import FoeImageCarousel from '#lib/components/FoeImageCarousel.svelte';
@@ -90,7 +90,9 @@
 	const natureColor = $derived(
 		rolledFoe ? (FOE_NATURE_COLORS[rolledFoe.nature] ?? '#7A9AB8') : '#7A9AB8',
 	);
-	const rankAdj = $derived(FOE_QUANTITIES.find((q) => q.value === quantity)?.rankAdj ?? 0);
+	const qtyOptions = $derived(foeQuantities(rolledFoe));
+	const qtyHeading = $derived(quantityHeading(rolledFoe));
+	const rankAdj = $derived(qtyOptions.find((q) => q.value === quantity)?.rankAdj ?? 0);
 	const effRank = $derived(rolledFoe ? calcEffectiveRank(rolledFoe.rank, rankAdj) : 1);
 	const rankInfo = $derived(FOE_RANKS[effRank]);
 
@@ -252,7 +254,7 @@
 
 				<!-- ===== RESULT VIEW ===== -->
 			{:else if view === 'result'}
-				{@const qtyDef = FOE_QUANTITIES.find((q) => q.value === quantity)}
+				{@const qtyDef = qtyOptions.find((q) => q.value === quantity)}
 
 				<DialogHeader
 					title={headingText(rolledFoe?.name ?? (rolledName || 'Unknown Foe'))}
@@ -277,10 +279,10 @@
 									class="dd-quantity-group"
 									value={quantity}
 									onValueChange={(v) => (quantity = v as typeof quantity)}
-									aria-label="Quantity"
+									aria-label={qtyHeading}
 								>
-									<span class="dd-quantity-legend">Quantity</span>
-									{#each FOE_QUANTITIES as qty}
+									<span class="dd-quantity-legend">{qtyHeading}</span>
+									{#each qtyOptions as qty}
 										<label class="dd-qty-label" class:selected={quantity === qty.value}>
 											<RadioGroup.Item value={qty.value} class="dd-qty-radio">
 												<span class="dd-qty-radio-dot"></span>

@@ -62,7 +62,7 @@ export const createFoe: Tutorial = {
 		{
 			target: 'foe-quantity',
 			title: 'How many?',
-			body: 'Face it alone, as a pack (2–4) or a horde (5+). A pack counts one rank tougher, a horde two: it deals more harm, and each hit marks less progress. The pills show the result.',
+			body: 'Face it alone, as a pack (2–4) or a horde (5+). A pack counts one rank tougher, a horde two: it deals more harm, and each hit marks less progress. Some beasts come in sizes instead: each size up is one rank tougher. The pills show the result.',
 			backIfGone: true,
 		},
 		{

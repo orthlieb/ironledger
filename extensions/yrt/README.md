@@ -237,6 +237,21 @@ Yrt-specific foes are defined in `foes/foes.json`, using the same format as base
 }
 ```
 
+### Size scales
+
+A foe that grows rather than gathers carries a `scale` in place of Solo / Pack / Horde (see [data-schema.md: Foe Object Fields](../../docs/data-schema.md#foe-object-fields)). Its `rank` is the smallest tier's, and each tier above adds one rank. YRT's dire beasts use it, because the nearer the Azure source the bigger they grow:
+
+| Foe          | Heading | Tiers                                                                       |
+| ------------ | ------- | --------------------------------------------------------------------------- |
+| Fandi Skarab | Size    | Cat-sized (Troublesome), Dog-sized (Dangerous), Pony-sized (Formidable)     |
+| Fosi Skarab  | Size    | Dog-sized (Dangerous), Cart-sized (Formidable)                              |
+| Kapuch       | Size    | Hand-sized (Troublesome), Cloak-wide (Dangerous), Blanket-wide (Formidable) |
+
+```json
+"rank": 1,
+"scale": { "heading": "Size", "tiers": ["Cat-sized", "Dog-sized", "Pony-sized"] }
+```
+
 ### Foe overrides
 
 `foes/overrides.json` re-contextualizes base and Delve foes for the Yrt setting without duplicating them. Each entry keys a base foe id and either adds an `addendum` (a Yrt-specific lore note shown on the foe card) or sets `present: false` to hide the foe. 58 base and Delve foes carry Yrt overrides. Mirrors the foe-override format in [data-schema.md](../../docs/data-schema.md#foe-overrides).
