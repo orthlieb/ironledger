@@ -4,6 +4,7 @@
       "id": "ironsworn/basilisk",
       "name": "Basilisk",
       "images": ["basilisk.webp"],
+      "icon": "basilisk",
       "rank": 4,
       "nature": "Beast",
       "features": ["Giant snake", "Dull yellow-brown skin", "Vibrant yellow eyes"],
