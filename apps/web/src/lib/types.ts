@@ -184,6 +184,11 @@ export interface FoeDef {
 	/** Optional icon override — slug of an SVG in #lib/icons/ (e.g.
 	 *  "wolf-pup"). Falls back to the nature icon when absent. */
 	icon?: string;
+	/** Optional scale shown in place of Solo / Pack / Horde, for a foe whose
+	 *  threat grows with its size rather than its numbers: a heading ("Size")
+	 *  and 2–3 tier labels on the same steps (rank +0 / +1 / +2). The foe's
+	 *  `rank` is the first tier's. See foeScale.ts. */
+	scale?: { heading: string; tiers: string[] };
 	/** Per-extension extras bag. Extensions namespace their custom flags/data
 	 *  under their id — e.g. YRT sets `extras.yrt.escalates` /
 	 *  `extras.yrt.escalatesDefense` on Amber-touched foes. Consumers read

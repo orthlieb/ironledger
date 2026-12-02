@@ -25,9 +25,9 @@
 		findDenizenFoe,
 		RANK_COLORS,
 		FOE_RANKS,
-		FOE_QUANTITIES,
 		FOE_NATURE_COLORS,
 	} from '#lib/foeStore.svelte.js';
+	import { foeQuantities, quantityHeading } from '#lib/foeScale.js';
 	import { sourceLabel } from '#lib/expansionStore.svelte.js';
 	import { rankBadgeStyle } from '#lib/badgeStyles.js';
 	import { headingText } from '#lib/fontStore.svelte.js';
@@ -89,7 +89,9 @@
 	const natures = $derived(getFoeNatures());
 	const sources = $derived(getVisibleFoeSources());
 
-	const rankAdj = $derived(FOE_QUANTITIES.find((q) => q.value === quantity)?.rankAdj ?? 0);
+	const qtyOptions = $derived(foeQuantities(confirmFoe));
+	const qtyHeading = $derived(quantityHeading(confirmFoe));
+	const rankAdj = $derived(qtyOptions.find((q) => q.value === quantity)?.rankAdj ?? 0);
 	const effRank = $derived(confirmFoe ? calcEffectiveRank(confirmFoe.rank, rankAdj) : 1);
 	const rankInfo = $derived(FOE_RANKS[effRank]);
 
@@ -429,10 +431,10 @@
 								class="fd-quantity-group"
 								value={quantity}
 								onValueChange={(v) => (quantity = v as typeof quantity)}
-								aria-label="Quantity"
+								aria-label={qtyHeading}
 							>
-								<span class="fd-quantity-legend">Quantity</span>
-								{#each FOE_QUANTITIES as qty}
+								<span class="fd-quantity-legend">{qtyHeading}</span>
+								{#each qtyOptions as qty}
 									<label class="fd-qty-label" class:selected={quantity === qty.value}>
 										<RadioGroup.Item value={qty.value} class="fd-qty-radio">
 											<span class="fd-qty-radio-dot"></span>
@@ -443,7 +445,7 @@
 							</RadioGroup.Root>
 
 							{#if rankInfo}
-								{@const qtyDef = FOE_QUANTITIES.find((q) => q.value === quantity)}
+								{@const qtyDef = qtyOptions.find((q) => q.value === quantity)}
 								<div class="fd-confirm-pills">
 									<span class="fd-badge" style="background: {natureColor}22; color: {natureColor}"
 										>{confirmFoe.nature}</span

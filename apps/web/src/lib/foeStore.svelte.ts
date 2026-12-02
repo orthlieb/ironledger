@@ -78,16 +78,7 @@ export const FOE_RANKS: Record<number, { label: string; progressPerHit: number; 
 	5: { label: 'Epic', progressPerHit: 1, harm: 5 },
 };
 
-export const FOE_QUANTITIES: Array<{
-	value: 'solo' | 'pack' | 'horde';
-	label: string;
-	rankAdj: number;
-	desc: string;
-}> = [
-	{ value: 'solo', label: 'Solo', rankAdj: 0, desc: 'One foe' },
-	{ value: 'pack', label: 'Pack (2–4)', rankAdj: 1, desc: '+1 rank' },
-	{ value: 'horde', label: 'Horde (5+)', rankAdj: 2, desc: '+2 ranks' },
-];
+export { FOE_QUANTITIES } from './foeScale.js';
 
 export const FOE_NATURE_COLORS: Record<FoeNature, string> = {
 	Ironlander: '#7A9AB8',

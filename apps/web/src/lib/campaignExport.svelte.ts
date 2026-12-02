@@ -27,6 +27,7 @@ import {
 } from '#lib/characterFields.svelte.js';
 import { loadOracles } from '#lib/oracleStore.svelte.js';
 import { findFoe, resolveFoeName, FOE_RANKS } from '#lib/foeStore.svelte.js';
+import { quantityHeading, quantityLabel } from '#lib/foeScale.js';
 import { sessionLog, fetchWholeLog, type LogEntry } from '#lib/log.svelte.js';
 import { getExtensions, loadExtensions, packChoices } from '#lib/expansionStore.svelte.js';
 import {
@@ -744,7 +745,7 @@ export async function exportMarkdownZip(
 			if (enc.vanquished) lines.push(`- **Status:** Vanquished`);
 			if (def?.nature) lines.push(`- **Nature:** ${def.nature}`);
 			lines.push(`- **Rank:** ${FOE_RANKS[enc.effectiveRank]?.label ?? enc.effectiveRank}`);
-			lines.push(`- **Quantity:** ${enc.quantity.charAt(0).toUpperCase() + enc.quantity.slice(1)}`);
+			lines.push(`- **${quantityHeading(def)}:** ${quantityLabel(def, enc.quantity)}`);
 			lines.push(`- **Progress:** ${formatTicks(enc.ticks)}`);
 			if (enc.notes?.trim()) lines.push(``, `**Notes:**`, enc.notes.trim());
 			lines.push('');

@@ -1,0 +1,63 @@
+/**
+ * foeScale.test.ts — the quantity options a foe offers (#lib/foeScale.ts):
+ * Solo / Pack / Horde, or the foe's own size tiers on the same rank steps.
+ */
+import { describe, expect, it } from 'vitest';
+import {
+	FOE_QUANTITIES,
+	foeQuantities,
+	quantityHeading,
+	quantityLabel,
+	quantityOption,
+} from '../../src/lib/foeScale.js';
+
+const three = { scale: { heading: 'Size', tiers: ['Cat-sized', 'Dog-sized', 'Pony-sized'] } };
+const two = { scale: { heading: 'Size', tiers: ['Dog-sized', 'Cart-sized'] } };
+
+describe('foeQuantities', () => {
+	it('offers Solo / Pack / Horde to a foe with no scale', () => {
+		expect(foeQuantities({})).toBe(FOE_QUANTITIES);
+		expect(foeQuantities(null)).toBe(FOE_QUANTITIES);
+	});
+
+	it('relabels the three steps and keeps their rank adjustments', () => {
+		const opts = foeQuantities(three);
+		expect(opts.map((o) => o.label)).toEqual(['Cat-sized', 'Dog-sized', 'Pony-sized']);
+		expect(opts.map((o) => o.value)).toEqual(['solo', 'pack', 'horde']);
+		expect(opts.map((o) => o.rankAdj)).toEqual([0, 1, 2]);
+	});
+
+	it('offers only the first two steps for a two-tier scale', () => {
+		const opts = foeQuantities(two);
+		expect(opts.map((o) => o.value)).toEqual(['solo', 'pack']);
+		expect(opts.map((o) => o.rankAdj)).toEqual([0, 1]);
+	});
+
+	it('ignores a malformed scale', () => {
+		expect(foeQuantities({ scale: { heading: 'Size', tiers: ['One'] } })).toBe(FOE_QUANTITIES);
+		expect(foeQuantities({ scale: { heading: 'Size', tiers: ['a', 'b', 'c', 'd'] } })).toBe(
+			FOE_QUANTITIES,
+		);
+		expect(foeQuantities({ scale: { heading: 'Size', tiers: ['a', ' '] } })).toBe(FOE_QUANTITIES);
+	});
+});
+
+describe('quantityHeading', () => {
+	it('uses the scale heading, else Quantity', () => {
+		expect(quantityHeading(three)).toBe('Size');
+		expect(quantityHeading({})).toBe('Quantity');
+		expect(quantityHeading({ scale: { heading: '', tiers: ['a', 'b'] } })).toBe('Quantity');
+	});
+});
+
+describe('quantityLabel / quantityOption', () => {
+	it('labels a stored quantity by the foe', () => {
+		expect(quantityLabel(three, 'horde')).toBe('Pony-sized');
+		expect(quantityLabel({}, 'pack')).toBe('Pack (2–4)');
+	});
+
+	it('falls back to the generic option for a step past a two-tier scale', () => {
+		expect(quantityOption(two, 'horde')).toEqual(FOE_QUANTITIES[2]);
+		expect(quantityLabel(two, 'horde')).toBe('Horde (5+)');
+	});
+});
