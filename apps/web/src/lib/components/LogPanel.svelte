@@ -9,7 +9,16 @@
 	 * Notes are attached per-entry and persist to localStorage.
 	 * Clearing the log requires confirmation via a native dialog (irreversible).
 	 */
-	import { burnHtml, burnMomentumOffer, isBurned, moveOutcomeBlock } from '#lib/moveRoll.js';
+	import {
+		burnHtml,
+		burnMomentumOffer,
+		hauntLinks,
+		isBurned,
+		moveOutcomeBlock,
+	} from '#lib/moveRoll.js';
+	import { getEncounters } from '#lib/encounterStore.svelte.js';
+	import { findFoe } from '#lib/foeStore.svelte.js';
+	import { foeExtraFlag } from '#lib/foeExtras.js';
 	import { firstPreconditionFailure } from '#lib/preconditions.js';
 	import { inertBody } from '#lib/inertHtml.js';
 	import {
@@ -270,9 +279,18 @@
 					: '',
 		});
 		const burnId = crypto.randomUUID();
+		// Rebuilt against a foe that haunts (YRT), its Endure Harm links read
+		// Endure Stress, as the roll's did.
+		const enc = roll.bind?.foeId
+			? getEncounters().find((e) => e.id === roll.bind?.foeId)
+			: undefined;
+		const haunts = !!enc && foeExtraFlag(findFoe(enc.foeId), 'yrt', 'haunts');
 		appendLog(
 			`${entry.title}: momentum burned`,
-			bindCommandLinks(html, burnId, { charId: roll.charId, ...roll.bind }),
+			bindCommandLinks(haunts ? hauntLinks(html) : html, burnId, {
+				charId: roll.charId,
+				...roll.bind,
+			}),
 			burnId,
 			undefined,
 			roll,

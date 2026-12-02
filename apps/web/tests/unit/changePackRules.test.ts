@@ -323,6 +323,17 @@ describe('a roll rule', () => {
 			holds(ens, net({ moveId: 'move/endure-harm' })),
 			holds(ens),
 		]).toEqual([true, true, false, false, false]);
+		// YRT's Haunting: the same rolls, against a foe that haunts.
+		const voice = (over: Partial<RollFacts> = {}) =>
+			facts({ foeExtras: { sample: { haunts: true } }, ...over });
+		const haunt =
+			'foe.haunts & !move/endure-harm & !move/endure-stress & (miss | move/clash & weak)';
+		expect([
+			holds(haunt, voice()),
+			holds(haunt, voice({ moveId: 'move/clash', hits1: true })),
+			holds(haunt, voice({ moveId: 'move/endure-stress' })),
+			holds(haunt, net()),
+		]).toEqual([true, true, false, false]);
 		// `!` on a flag: YRT's shake-loose rule passes over a foe whose harm sticks.
 		const sticks = facts({ foeExtras: { sample: { escalates: true, harmSticks: true } } });
 		expect([

@@ -36,8 +36,9 @@
 	import { pushDialog, popDialog, overlayZ, contentZ } from '#lib/dialogStack.svelte.js';
 	import DialogHeader from '#lib/components/DialogHeader.svelte';
 	import { tooltip } from '#lib/actions/tooltip.js';
-	import { harmPill, harmRule, progressRule } from '#lib/foeExtras.js';
+	import { harmLabel, harmPill, harmRule, progressRule } from '#lib/foeExtras.js';
 	import EnsnareMark from '#lib/components/EnsnareMark.svelte';
+	import HauntMark from '#lib/components/HauntMark.svelte';
 	import DefenseMark from '#lib/components/DefenseMark.svelte';
 	import gripSvg from '#icons/grip-vertical-solid.svg?raw';
 	import chevronUpSvg from '#icons/chevron-up-solid.svg?raw';
@@ -463,9 +464,9 @@
 										>{rankInfo.label}</span
 									>
 									<span class="fd-stat-pill fd-stat-pill--harm" use:tooltip={harmRule(confirmFoe)}
-										>Harm: {harmPill(confirmFoe, rankInfo.harm)}<EnsnareMark
+										>{harmLabel(confirmFoe)}: {harmPill(confirmFoe, rankInfo.harm)}<EnsnareMark
 											def={confirmFoe}
-										/></span
+										/><HauntMark def={confirmFoe} /></span
 									>
 									<span
 										class="fd-stat-pill fd-stat-pill--progress"

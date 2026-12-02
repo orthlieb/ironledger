@@ -483,6 +483,13 @@
           ]
         },
         {
+          "id": "haunting",
+          "on": "roll",
+          "if": "foe.haunts & !move/endure-harm & !move/endure-stress & (miss | move/clash & weak)",
+          "title": "Haunting",
+          "offer": "{foe} attacks your spirit: [Endure Stress](/move endure-stress) in place of Endure Harm."
+        },
+        {
           "id": "escalating-defense",
           "on": "roll",
           "if": "miss & foe.escalatesDefense",

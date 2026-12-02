@@ -63,6 +63,9 @@ export interface PreconditionContext {
 	/** Harm dealt by the active foe per hit (its rank's, or an escalating
 	 *  foe's as it stands: encounterHarm). Used to resolve harm-links at roll time. */
 	foeHarm?: number;
+	/** The active foe attacks the spirit (YRT's Haunting): a move rolled
+	 *  against it logs Endure Stress where its text links Endure Harm. */
+	foeHaunts?: boolean;
 	/** Ritual assets owned by the active character that have difficulty factors. */
 	ritualAssets?: RitualInfo[];
 	/** Name of the active expedition/site — used for log entry titles on Delve moves. */

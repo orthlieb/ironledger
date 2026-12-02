@@ -41,8 +41,15 @@
 	} from '#lib/foeStore.svelte.js';
 	import { quantityOption } from '#lib/foeScale.js';
 	import { foePortraitUrl, UNKNOWN_FOE_PORTRAIT } from '#lib/foePortrait.js';
-	import { ESCALATION_RULES, foeExtraFlag, harmRule, progressRule } from '#lib/foeExtras.js';
+	import {
+		ESCALATION_RULES,
+		foeExtraFlag,
+		harmLabel,
+		harmRule,
+		progressRule,
+	} from '#lib/foeExtras.js';
 	import EnsnareMark from '#lib/components/EnsnareMark.svelte';
+	import HauntMark from '#lib/components/HauntMark.svelte';
 	import DefenseMark from '#lib/components/DefenseMark.svelte';
 	import { foeIcon } from '#lib/iconRegistry.js';
 	import type { FoeEncounter, FoeDef, FoeQuantity } from '#lib/types.js';
@@ -393,14 +400,25 @@
 											class="fa-badge fa-badge--harm fa-badge--escalating"
 											data-escalation="harm"
 											use:tooltip={harmRule(activeDef)}
-											>Harm: {currentHarm} ↑<EnsnareMark def={activeDef} /></span
+											>{harmLabel(activeDef)}: {currentHarm} ↑<EnsnareMark
+												def={activeDef}
+											/><HauntMark def={activeDef} /></span
 										>
 									{:else if foeExtraFlag(activeDef, 'yrt', 'ensnares')}
 										<span
 											class="fa-badge fa-badge--harm fa-badge--ensnaring"
 											data-ensnaring="true"
 											use:tooltip={harmRule(activeDef)}
-											>Harm: {rankInfo.harm}<EnsnareMark def={activeDef} /></span
+											>{harmLabel(activeDef)}: {rankInfo.harm}<EnsnareMark
+												def={activeDef}
+											/><HauntMark def={activeDef} /></span
+										>
+									{:else if foeExtraFlag(activeDef, 'yrt', 'haunts')}
+										<span
+											class="fa-badge fa-badge--harm"
+											data-haunting="true"
+											use:tooltip={harmRule(activeDef)}
+											>Stress: {rankInfo.harm}<HauntMark def={activeDef} /></span
 										>
 									{:else}
 										<span class="fa-badge fa-badge--harm">Harm: {rankInfo.harm}</span>

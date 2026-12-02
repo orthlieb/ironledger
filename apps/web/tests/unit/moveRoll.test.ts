@@ -6,8 +6,10 @@
  * @vitest-environment node
  */
 import { describe, it, expect } from 'vitest';
+import { renderRich } from '../../src/lib/dsl.js';
 import type { MoveDefinition } from '@ironledger/shared';
 import {
+	hauntLinks,
 	actionRollHtml,
 	askOracleHtml,
 	burnHtml,
@@ -393,5 +395,31 @@ describe('COMPANION_HEALTH_OVERFLOW', () => {
 			'<p>Ash &amp; Co’s health is zero. You lose ' +
 				'<a class="cmd-link" data-cmd="/momentum-=2" data-char-id="c1">-2 momentum</a> instead.</p>',
 		);
+	});
+});
+
+describe('hauntLinks (YRT Haunting)', () => {
+	const md = (s: string) => renderRich(s);
+
+	it('turns an Endure Harm link into Endure Stress, keeping its amount', () => {
+		const out = hauntLinks(md('It is harmful. [Endure Harm](/move endure-harm).'));
+		expect(out).toContain('data-cmd="/move endure-stress"');
+		expect(out).toContain('>Endure Stress</a>');
+		expect(out).not.toContain('endure-harm');
+		const one = hauntLinks(md('You are hurt: [Endure Harm](/move endure-harm 1) (1 harm).'));
+		expect(one).toContain('data-cmd="/move endure-stress 1"');
+		expect(one).toContain('Endure Stress</a> (1 stress)');
+	});
+
+	it('leaves text that already offers Endure Stress beside Endure Harm', () => {
+		const both = md(
+			'- Hurt: [Endure Harm](/move endure-harm 1).\n- Afraid: [Endure Stress](/move endure-stress 1).',
+		);
+		expect(hauntLinks(both)).toBe(both);
+	});
+
+	it('leaves other links alone', () => {
+		const other = md('[Pay the Price](/move pay-the-price)');
+		expect(hauntLinks(other)).toBe(other);
 	});
 });

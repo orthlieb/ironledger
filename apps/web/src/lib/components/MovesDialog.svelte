@@ -25,6 +25,7 @@
 		burnMomentumHtml,
 		burnMomentumOffer,
 		d100Faces,
+		hauntLinks,
 		moveLogTitle,
 		moveMd,
 		moveOutcomeBlock,
@@ -219,6 +220,11 @@
 			companionId: chosenCompanionId || undefined,
 			harm: isEndureMove ? harmValue : undefined,
 		};
+	}
+	/** A log entry's HTML, its links bound to the entry: against a foe that
+	 *  haunts (YRT), its Endure Harm links read Endure Stress (hauntLinks). */
+	function bindEntry(html: string, entryId: string): string {
+		return bindCommandLinks(pctx.foeHaunts ? hauntLinks(html) : html, entryId, entryBinding());
 	}
 	// Label + resource for the harm stepper (harm→health, stress→spirit).
 	const harmWord = $derived(selectedMove?.id === 'move/endure-stress' ? 'Stress' : 'Harm');
@@ -528,7 +534,7 @@
 		}
 
 		// Bound in one piece, so each link's place in the entry is its own.
-		const html = bindCommandLinks(parts.join(''), entryId, entryBinding());
+		const html = bindEntry(parts.join(''), entryId);
 
 		close();
 		await animateDice([
@@ -634,7 +640,7 @@
 			}),
 		);
 
-		const html = bindCommandLinks(parts.join(''), entryId, entryBinding());
+		const html = bindEntry(parts.join(''), entryId);
 
 		close();
 		await animateDice([
@@ -697,7 +703,7 @@
 			bodyHtml += `<div class="move-outcome">${commandLinkHtml(`-${mana} mana`, `/mana-=${mana}`)} committed.</div>`;
 		}
 		if (bodyHtml) {
-			bodyHtml = bindCommandLinks(bodyHtml, entryId, entryBinding());
+			bodyHtml = bindEntry(bodyHtml, entryId);
 			parts.push(bodyHtml);
 		}
 
@@ -750,7 +756,7 @@
 		const roll = rollDie(100);
 		const found = raw.find((e) => roll <= e.topRange) ?? raw[raw.length - 1];
 		const rendered = moveMd(selectedMove, found.value);
-		const enriched = bindCommandLinks(rendered, entryId, entryBinding());
+		const enriched = bindEntry(rendered, entryId);
 		// A d100 table roll is an oracle-style roll — match the oracle log format
 		// (`Roll: d100 → N`) rather than the action-die bracket format.
 		const html = tableRollHtml(roll, enriched);
@@ -775,7 +781,7 @@
 			vow.status = 'forsaken';
 			flushCharacterToApi(ctx.charId);
 			const entryId = crypto.randomUUID();
-			const enriched = bindCommandLinks(forsakeVowHtml(vow), entryId, entryBinding());
+			const enriched = bindEntry(forsakeVowHtml(vow), entryId);
 			close();
 			appendLog(resolveTitle(selectedMove), enriched, entryId);
 			return;
@@ -789,7 +795,7 @@
 				momentumReset(ctx.data),
 				companionHealth(ctx.charId),
 			);
-			const enriched = bindCommandLinks(body, entryId, entryBinding());
+			const enriched = bindEntry(body, entryId);
 			close();
 			appendLog(resolveTitle(selectedMove), enriched, entryId);
 			return;
@@ -801,7 +807,7 @@
 		const entryId = crypto.randomUUID();
 		// logBody is authored in the same markdown + `[label](scheme:args)` DSL as
 		// the outcome text, so render it to HTML before enriching its links.
-		const enriched = bindCommandLinks(renderRich(logBody), entryId, entryBinding());
+		const enriched = bindEntry(renderRich(logBody), entryId);
 		close();
 		appendLog(resolveTitle(selectedMove), enriched, entryId);
 	}

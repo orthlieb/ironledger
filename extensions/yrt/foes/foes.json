@@ -144,7 +144,7 @@
         "Numb caught swimmers with cold",
         "Drag anything dense enough to its centre, where the current accelerates downward"
       ],
-      "description": "Some shipwrecks involve mana. Conclave cargo, smuggler stockpiles, an artificer travelling with seeds in waterproof tubes: when these go down, they don't always go quiet. The seeds rupture under pressure and release their stored Azure and Luminous content into the surrounding water. If the water is cold, deep, and still enough, the released mana can reach a self-sustaining equilibrium with the local current and form a persistent vortex.\n\nA drowning eye is what sailors call one of these vortices. It looks like a localised storm in a calm sea. It is not weather. It is mana, slowly burning through its stockpile, organising the water around itself into a stable thermal cycle.\n\nThe voices in the water are real, in the same sense that an echo's apparitions are real. Drowned sailors release a final burst of Amber-pattern activity that imprints on suspended particulates in the water. The vortex concentrates those particulates near its eye. A drowning eye exhausts itself; most last a year or two before the seeds are spent. A waning eye is Formidable. A young one, its seeds still full, is Extreme.",
+      "description": "Some shipwrecks involve mana. Conclave cargo, smuggler stockpiles, an artificer travelling with seeds in waterproof tubes: when these go down, they don't always go quiet. The seeds rupture under pressure and release their stored Azure and Luminous content into the surrounding water. If the water is cold, deep, and still enough, the released mana can reach a self-sustaining equilibrium with the local current and form a persistent vortex.\n\nA drowning eye is what sailors call one of these vortices. It looks like a localised storm in a calm sea. It is not weather. It is mana, slowly burning through its stockpile, organising the water around itself into a stable thermal cycle.\n\nThe voices in the water are real. Drowned sailors release a final burst of Amber-pattern activity that imprints on suspended particulates in the water. The vortex concentrates those particulates near its eye. A drowning eye exhausts itself; most last a year or two before the seeds are spent. A waning eye is Formidable. A young one, its seeds still full, is Extreme.",
       "source": "yrt",
       "extras": {
         "yrt": {
@@ -155,30 +155,33 @@
       }
     },
     {
-      "id": "yrt/echo",
-      "name": "Echo",
-      "images": ["echo.webp"],
-      "rank": 2,
-      "nature": "Anomaly",
+      "id": "yrt/ekko",
+      "name": "Ekko",
+      "rank": 1,
+      "scale": {
+        "heading": "Voices",
+        "tiers": ["One voice", "A few voices", "A whole fen"]
+      },
+      "nature": "Animal",
       "features": [
-        "Silent presence felt before seen",
-        "Appears as a person: clear at a distance, blurry up close",
-        "Stench of the moment of death (smoke, blood, river water, etc.)",
-        "Cannot be touched, cannot touch back"
+        "Fist-sized frog, mottled like the reeds",
+        "A glowing tongue",
+        "A light that flickers as it speaks",
+        "The voices of the dead"
       ],
-      "drives": ["None: it is a recording"],
+      "drives": ["Call the living into the water", "Feed the brood"],
       "tactics": [
-        "Manifest at the trigger point of the trauma",
-        "Replay the same fragmentary action: a fall, a strike, a turning-away",
-        "Cause severe stress in any observer who recognises the figure or the scene"
+        "Speak from the reeds",
+        "Call from further out",
+        "Wait for them to sit down in the water"
       ],
-      "description": "Strong emotion releases a burst of Amber-pattern activity in the human brain. At the moment of violent death (and for some hours afterward) that pattern can imprint on Amber-receptive material in the immediate environment: porous stone, old wood, deep snow, standing water. The imprint is a recording, not a person. It plays back when the local Amber field is disturbed by another nearby brain, the way a struck bell rings when the air around it moves.\n\nAn echo always shows the same fragment. The same three steps, the same turn, the same fall. It cannot interact, cannot be addressed, cannot be hurt. But it is vivid: the observer experiences the scene as though they were present at the original moment, including smell and sound. People who recognise the figure can be permanently traumatised.\n\nEchoes fade. Most are gone within a generation. The strongest (a battle, a massacre, a single particularly violent death) can persist for centuries before they dissipate.",
+      "description": "Ekkos are frogs of the fens and the flooded ground where people have died in the water. An ekko is the size of a fist and mottled like the reeds. It is soaked in Amber and Luminous, and its tongue glows. The tongue shapes its words, so the light flickers as it speaks, and from the bank it looks like a lamp moving out in the reeds.\n\nIt speaks with the voices of the dead. A violent death leaves an Amber imprint in standing water: the dying voice and the fear in it. No frog can learn a sound. The ekko lives in that water, takes the imprints into the Amber in its body, and plays them back through its own throat.\n\nThe Amber carries the fear and grief of the dying along with their words, and the listener feels them as their own. The ekko calls from further out, then further. Travellers who follow it into the fen grow cold and slow, and in the end they sit down in the water and stop.\n\nThe frogs spawn where the body lies, and the tadpoles eat it. One ekko is Troublesome, a few are Dangerous, and a whole fen of them is Formidable.",
       "source": "yrt",
       "extras": {
         "yrt": {
-          "natureNote": "Amber imprint at trauma site",
-          "rework": "Haunt (Ironsworn)",
-          "caption": "An echo: an Amber imprint of a violent death, recorded into porous matter at the site and replayed whenever another nearby brain disturbs the field."
+          "haunts": true,
+          "natureNote": "Amber- and Luminous-soaked fen frog",
+          "caption": "An ekko on a reed tussock at dusk, its tongue lit as it speaks, and a traveller wading out towards it."
         }
       }
     },
@@ -220,7 +223,10 @@
       "name": "Fandi Skarab",
       "images": ["fandi-skarab.webp"],
       "rank": 1,
-      "scale": { "heading": "Size", "tiers": ["Cat-sized", "Dog-sized", "Pony-sized"] },
+      "scale": {
+        "heading": "Size",
+        "tiers": ["Cat-sized", "Dog-sized", "Pony-sized"]
+      },
       "nature": "Animal",
       "features": [
         "Beetle anywhere from the size of a cat to the size of a pony",
@@ -261,7 +267,10 @@
       "id": "yrt/fosi-skarab",
       "name": "Fosi Skarab",
       "rank": 2,
-      "scale": { "heading": "Size", "tiers": ["Dog-sized", "Cart-sized"] },
+      "scale": {
+        "heading": "Size",
+        "tiers": ["Dog-sized", "Cart-sized"]
+      },
       "nature": "Animal",
       "features": [
         "Beetle anywhere from the size of a dog to the size of a cart",
@@ -322,7 +331,10 @@
       "id": "yrt/kapuch",
       "name": "Kapuch",
       "rank": 1,
-      "scale": { "heading": "Size", "tiers": ["Hand-sized", "Cloak-wide", "Blanket-wide"] },
+      "scale": {
+        "heading": "Size",
+        "tiers": ["Hand-sized", "Cloak-wide", "Blanket-wide"]
+      },
       "nature": "Animal",
       "features": [
         "A flat sheet of wet flesh as thin as leather, from a hand's width to a blanket's",
@@ -877,7 +889,7 @@
         "Draw warmth from anything caught inside it",
         "The calm centre is not safe: it is the point of strongest mana flux"
       ],
-      "description": "A witherwind is a Luminous-and-Azure wild mana storm sustained by the same thermal-differential mechanism as a coldhusk, scaled up to weather-system size. It forms over sites where a large mana release happened during winter (a frozen battlefield, a destroyed Conclave outpost, a buried stockpile that ruptured under permafrost), and it persists by drawing heat from its surroundings to maintain its internal temperature drop.\n\nIt moves toward warmth. A village fire, a body of warm-blooded animals, a passing caravan: all are stronger heat sources than the surrounding landscape, and the witherwind drifts toward them. This is what gives the impression of intelligent pursuit. There is no intelligence; there is a thermodynamic gradient.\n\nThe voices in the storm are echoes: Amber imprints from those who died in the original mana release, picked up and held suspended by the moving Luminous lattice. A witherwind cannot be fought. It can be outrun slowly, redirected by lighting a much larger heat source elsewhere, or starved by removing every warm thing from its drift path until the differential collapses. A squall a few fields across is Extreme. A storm over a whole valley is Epic.",
+      "description": "A witherwind is a Luminous-and-Azure wild mana storm sustained by the same thermal-differential mechanism as a coldhusk, scaled up to weather-system size. It forms over sites where a large mana release happened during winter (a frozen battlefield, a destroyed Conclave outpost, a buried stockpile that ruptured under permafrost), and it persists by drawing heat from its surroundings to maintain its internal temperature drop.\n\nIt moves toward warmth. A village fire, a body of warm-blooded animals, a passing caravan: all are stronger heat sources than the surrounding landscape, and the witherwind drifts toward them. This is what gives the impression of intelligent pursuit. There is no intelligence; there is a thermodynamic gradient.\n\nThe voices in the storm are Amber imprints from those who died in the original mana release, picked up and held suspended by the moving Luminous lattice. A witherwind cannot be fought. It can be outrun slowly, redirected by lighting a much larger heat source elsewhere, or starved by removing every warm thing from its drift path until the differential collapses. A squall a few fields across is Extreme. A storm over a whole valley is Epic.",
       "source": "yrt",
       "extras": {
         "yrt": {

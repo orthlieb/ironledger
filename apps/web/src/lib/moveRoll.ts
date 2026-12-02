@@ -217,6 +217,22 @@ export function stripHtml(html: string): string {
 
 // ── Harm links ───────────────────────────────────────────────────────────────
 
+/**
+ * YRT's Haunting: against a foe that attacks the spirit, a move's Endure Harm
+ * links read and run Endure Stress ("(1 harm)" after one reads "(1 stress)").
+ * Text that already offers Endure Stress beside Endure Harm (Face Danger's
+ * weak hit, End the Fight's) is left as it is, so the choice stays a choice.
+ */
+export function hauntLinks(html: string): string {
+	if (/data-cmd="\/move endure-stress\b/.test(html)) return html;
+	return html.replace(
+		/<a class="cmd-link" data-cmd="\/move endure-harm((?: [^"]*)?)"([^>]*)>Endure Harm<\/a>( \((\d+) harm\))?/g,
+		(_m, arg: string, rest: string, tail: string | undefined, n: string | undefined) =>
+			`<a class="cmd-link" data-cmd="/move endure-stress${arg}"${rest}>Endure Stress</a>` +
+			(tail ? ` (${n} stress)` : ''),
+	);
+}
+
 /** What resolving a move's harm links needs: which move, how much harm, and
  *  the character's health and spirit, when known. */
 export interface HarmContext {
