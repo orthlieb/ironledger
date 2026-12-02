@@ -673,6 +673,10 @@ The setup is a death-sentence offence under Conclave law. Two-thirds of known ex
 
 ## 18. Retoverm
 
+![A retoverm family netting a traveller's legs and arm in glue beside a mossy fallen log, two of them reared up and spraying, the largest waiting in the hollow under the log.](../foes/images/retoverm.webp)
+
+*A retoverm family netting a traveller's legs and arm in glue beside a mossy fallen log, two of them reared up and spraying, the largest waiting in the hollow under the log.*
+
 **Rank:** 2, Dangerous · **Nature:** Animal (Dire velvet worm, in packs)
 
 **Features:**

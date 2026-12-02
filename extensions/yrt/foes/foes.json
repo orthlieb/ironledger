@@ -608,8 +608,9 @@
     {
       "id": "yrt/retoverm",
       "name": "Retoverm",
+      "images": ["retoverm.webp"],
       "captions": [
-        "A retoverm pack netting a traveller in glue from three sides, among rotting logs in a damp wood."
+        "A retoverm family netting a traveller's legs and arm in glue beside a mossy fallen log, two of them reared up and spraying, the largest waiting in the hollow under the log."
       ],
       "rank": 2,
       "nature": "Animal",
