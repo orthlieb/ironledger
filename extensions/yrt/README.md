@@ -237,20 +237,27 @@ Yrt-specific foes are defined in `foes/foes.json`, using the same format as base
 }
 ```
 
-### Size scales
+### Scales and solitary foes
 
-A foe that grows rather than gathers carries a `scale` in place of Solo / Pack / Horde (see [data-schema.md: Foe Object Fields](../../docs/data-schema.md#foe-object-fields)). Its `rank` is the smallest tier's, and each tier above adds one rank. YRT's dire beasts use it, because the nearer the Azure source the bigger they grow:
+A foe whose threat doesn't come from its numbers carries a `scale` in place of Solo / Pack / Horde (see [data-schema.md: Foe Object Fields](../../docs/data-schema.md#foe-object-fields)): a heading and two or three tiers. Its `rank` is the lowest tier's, and each tier above adds one rank. The dire beasts scale by size, because the nearer the Azure source the bigger they grow. The Carrion Mound and the Rotwell grow too. The Witherwind scales by strength, the Drowning Eye by age, and the Whispering Stones by how many still stand:
 
-| Foe          | Heading | Tiers                                                                       |
-| ------------ | ------- | --------------------------------------------------------------------------- |
-| Fandi Skarab | Size    | Cat-sized (Troublesome), Dog-sized (Dangerous), Pony-sized (Formidable)     |
-| Fosi Skarab  | Size    | Dog-sized (Dangerous), Cart-sized (Formidable)                              |
-| Kapuch       | Size    | Hand-sized (Troublesome), Cloak-wide (Dangerous), Blanket-wide (Formidable) |
+| Foe                   | Heading  | Tiers                                                                       |
+| --------------------- | -------- | --------------------------------------------------------------------------- |
+| Fandi Skarab          | Size     | Cat-sized (Troublesome), Dog-sized (Dangerous), Pony-sized (Formidable)     |
+| Fosi Skarab           | Size     | Dog-sized (Dangerous), Cart-sized (Formidable)                              |
+| Kapuch                | Size     | Hand-sized (Troublesome), Cloak-wide (Dangerous), Blanket-wide (Formidable) |
+| Carrion Mound         | Size     | Dog-sized (Formidable), Cart-sized (Extreme), Paddock-wide (Epic)           |
+| Rotwell               | Size     | Well (Formidable), Pond (Extreme)                                           |
+| Witherwind            | Strength | Squall (Extreme), Storm (Epic)                                              |
+| Drowning Eye          | Age      | Waning (Formidable), Young (Extreme)                                        |
+| The Whispering Stones | Extent   | A few stones (Formidable), A full ring (Extreme)                            |
 
 ```json
 "rank": 1,
 "scale": { "heading": "Size", "tiers": ["Cat-sized", "Dog-sized", "Pony-sized"] }
 ```
+
+A foe that is one of a kind, or a place, sets `"solitary": true` instead. The selector shows Solitary and the foe keeps its base rank: the Locus, Greatmask, War Pile, Vow Walker and Mask Risen.
 
 ### Foe overrides
 

@@ -67,7 +67,8 @@
       "id": "yrt/carrion-mound",
       "name": "Carrion Mound",
       "images": ["carrion-mound.webp"],
-      "rank": 4,
+      "rank": 3,
+      "scale": { "heading": "Size", "tiers": ["Dog-sized", "Cart-sized", "Paddock-wide"] },
       "nature": "Anomaly",
       "features": [
         "A slowly mobile heap of rotting organic matter (carrion, dead vegetation, sodden soil, spoiled grain), bound together by visible Black mana tracery",
@@ -85,7 +86,7 @@
         "Absorb the dissolved mass into itself and grow",
         "Cannot be injured by physical attack: only Luminous warding or sustained intense heat can destroy it"
       ],
-      "description": "A carrion mound is the inverse of a Locus. Where a Locus draws local matter into itself and grows, a carrion mound dissolves local matter into itself and grows. Where a Locus drifts toward mana flux, a carrion mound drifts toward organic decay. Where a Locus is dangerous because it is huge and unstoppable, a carrion mound is dangerous because it is silent, slow enough to be overlooked, and cannot be fought the way anything else can be fought.\n\nCarrion-mounds form from leftover Black slurry: the same industrial-era disposal product that creates mire forms in bogs and rotwells in water. On dry ground, with sufficient organic matter nearby to feed on, the slurry does not stay put. It aggregates. Stray leaves, dead insects, fallen fruit, the occasional small animal that wandered too close: all are drawn to the slurry's Black gradient and dissolved into it on contact, adding their mass to the mound.\n\nOver a season, a small slurry leak can produce a mound the size of a farm cart. Over a decade, one can become large enough to consume a small paddock and everything in it. The mound has no mind. It does not hunt. It does not retaliate when struck. Destroying a mound is possible but requires specific tools: Luminous warding disrupts the Black binding, or sustained intense heat burns off the organic content.",
+      "description": "A carrion mound is the inverse of a Locus. Where a Locus draws local matter into itself and grows, a carrion mound dissolves local matter into itself and grows. Where a Locus drifts toward mana flux, a carrion mound drifts toward organic decay. Where a Locus is dangerous because it is huge and unstoppable, a carrion mound is dangerous because it is silent, slow enough to be overlooked, and cannot be fought the way anything else can be fought.\n\nCarrion-mounds form from leftover Black slurry: the same industrial-era disposal product that creates mire forms in bogs and rotwells in water. On dry ground, with sufficient organic matter nearby to feed on, the slurry does not stay put. It aggregates. Stray leaves, dead insects, fallen fruit, the occasional small animal that wandered too close: all are drawn to the slurry's Black gradient and dissolved into it on contact, adding their mass to the mound.\n\nOver a season, a small slurry leak can produce a mound the size of a farm cart. Over a decade, one can become large enough to consume a small paddock and everything in it. The mound has no mind. It does not hunt. It does not retaliate when struck. Destroying a mound is possible but requires specific tools: Luminous warding disrupts the Black binding, or sustained intense heat burns off the organic content. A mound the size of a dog is Formidable, one the size of a cart Extreme, and one that has taken a paddock Epic.",
       "source": "yrt",
       "extras": {
         "yrt": {
@@ -128,6 +129,7 @@
       "name": "Drowning Eye",
       "images": ["drowning-eye.webp"],
       "rank": 3,
+      "scale": { "heading": "Age", "tiers": ["Waning", "Young"] },
       "nature": "Anomaly",
       "features": [
         "A spiralling column of dark, frigid water in an otherwise calm sea",
@@ -142,7 +144,7 @@
         "Numb caught swimmers with cold",
         "Drag anything dense enough to its centre, where the current accelerates downward"
       ],
-      "description": "Some shipwrecks involve mana. Conclave cargo, smuggler stockpiles, an artificer travelling with seeds in waterproof tubes: when these go down, they don't always go quiet. The seeds rupture under pressure and release their stored Azure and Luminous content into the surrounding water. If the water is cold, deep, and still enough, the released mana can reach a self-sustaining equilibrium with the local current and form a persistent vortex.\n\nA drowning eye is what sailors call one of these vortices. It looks like a localised storm in a calm sea. It is not weather. It is mana, slowly burning through its stockpile, organising the water around itself into a stable thermal cycle.\n\nThe voices in the water are real. Drowned sailors release a final burst of Amber-pattern activity that imprints on suspended particulates in the water. The vortex concentrates those particulates near its eye. A drowning eye exhausts itself; most last a year or two before the seeds are spent.",
+      "description": "Some shipwrecks involve mana. Conclave cargo, smuggler stockpiles, an artificer travelling with seeds in waterproof tubes: when these go down, they don't always go quiet. The seeds rupture under pressure and release their stored Azure and Luminous content into the surrounding water. If the water is cold, deep, and still enough, the released mana can reach a self-sustaining equilibrium with the local current and form a persistent vortex.\n\nA drowning eye is what sailors call one of these vortices. It looks like a localised storm in a calm sea. It is not weather. It is mana, slowly burning through its stockpile, organising the water around itself into a stable thermal cycle.\n\nThe voices in the water are real. Drowned sailors release a final burst of Amber-pattern activity that imprints on suspended particulates in the water. The vortex concentrates those particulates near its eye. A drowning eye exhausts itself; most last a year or two before the seeds are spent. A waning eye is Formidable. A young one, its seeds still full, is Extreme.",
       "source": "yrt",
       "extras": {
         "yrt": {
@@ -296,6 +298,7 @@
       "id": "yrt/greatmask",
       "name": "Greatmask",
       "images": ["greatmask.webp"],
+      "solitary": true,
       "rank": 5,
       "nature": "Construct",
       "features": [
@@ -379,6 +382,7 @@
         "locus-luminous.webp",
         "locus-verdant.webp"
       ],
+      "solitary": true,
       "rank": 5,
       "nature": "Anomaly",
       "features": [
@@ -408,6 +412,7 @@
       "id": "yrt/mask-risen",
       "name": "Mask Risen",
       "images": ["mask-risen.webp"],
+      "solitary": true,
       "rank": 4,
       "nature": "Construct",
       "features": [
@@ -610,6 +615,7 @@
       "name": "Rotwell",
       "images": ["rotwell.webp"],
       "rank": 3,
+      "scale": { "heading": "Size", "tiers": ["Well", "Pond"] },
       "nature": "Anomaly",
       "features": [
         "A pool, well, spring, or small pond of water that looks slightly too still and slightly too dark",
@@ -623,7 +629,7 @@
         "Accelerate decay in living tissue on contact: painful but not instantly lethal",
         "Reach gradually outward over years as the Black saturation spreads through the water table"
       ],
-      "description": "A rotwell is what happens when a sustained Black-mana leak meets a body of water. The most common cause is an Unmade disposal shaft that has slowly failed over centuries, releasing its contents into the local groundwater. A less common cause is a Spero shipment that got dumped quickly during a Conclave patrol and hit the water intact, then ruptured on the bottom. The rarest cause is an illegal Black seed-crafter who buried a batch of failed work in a cistern and didn't come back for it.\n\nWhatever the source, the result is the same. Black mana leaches into the water, binds with the water's natural mineral content, and produces a body of water that actively degrades organic matter on contact. Dipping a hand into a rotwell feels cold and oily, and the skin comes out looking slightly paler, slightly thinner, and noticeably bruised. A full-body immersion is fatal over the course of hours. Drinking from a rotwell is lethal within a day.\n\nRotwells can be remediated. The Conclave has a specific protocol involving Azure flush-and-dilute cycles followed by Luminous containment warding. Most rotwells are simply quarantined. A rotwell grows. Not quickly, but inexorably. Over a decade, an untreated rotwell can expand its killing radius by several paces, and the underground plume travels much further.",
+      "description": "A rotwell is what happens when a sustained Black-mana leak meets a body of water. The most common cause is an Unmade disposal shaft that has slowly failed over centuries, releasing its contents into the local groundwater. A less common cause is a Spero shipment that got dumped quickly during a Conclave patrol and hit the water intact, then ruptured on the bottom. The rarest cause is an illegal Black seed-crafter who buried a batch of failed work in a cistern and didn't come back for it.\n\nWhatever the source, the result is the same. Black mana leaches into the water, binds with the water's natural mineral content, and produces a body of water that actively degrades organic matter on contact. Dipping a hand into a rotwell feels cold and oily, and the skin comes out looking slightly paler, slightly thinner, and noticeably bruised. A full-body immersion is fatal over the course of hours. Drinking from a rotwell is lethal within a day.\n\nRotwells can be remediated. The Conclave has a specific protocol involving Azure flush-and-dilute cycles followed by Luminous containment warding. Most rotwells are simply quarantined. A rotwell grows. Not quickly, but inexorably. Over a decade, an untreated rotwell can expand its killing radius by several paces, and the underground plume travels much further. A rotwell the size of a well is Formidable. One that has spread to a pond is Extreme.",
       "source": "yrt",
       "extras": {
         "yrt": {
@@ -740,6 +746,7 @@
       "id": "yrt/vow-walker",
       "name": "Vow Walker",
       "images": ["vow-walker.webp"],
+      "solitary": true,
       "rank": 5,
       "nature": "Construct",
       "features": [
@@ -774,6 +781,7 @@
       "id": "yrt/war-pile",
       "name": "War Pile",
       "images": ["war-pile.webp"],
+      "solitary": true,
       "rank": 5,
       "nature": "Construct",
       "features": [
@@ -806,6 +814,7 @@
       "name": "The Whispering Stones",
       "images": ["the-whispering-stones.webp"],
       "rank": 3,
+      "scale": { "heading": "Extent", "tiers": ["A few stones", "A full ring"] },
       "nature": "Anomaly",
       "features": [
         "A ring of standing stones, each man-high, etched with a script no living scholar can read",
@@ -819,7 +828,7 @@
         "Cause loss of recent memory in those who linger",
         "Reward the desperate with apparent insight that may or may not be reliable"
       ],
-      "description": "Every Whispering Stones site is what's left of a pre-Fall communication relay. Each stone houses a heavily-laced Amber lattice that was meant to receive, store, and rebroadcast neural patterns across long distances: the Unmade's equivalent of a long-range signal repeater. The network is broken; the stones still leak.\n\nInside the perimeter, the leakage interferes with the ordinary working of the human nervous system. Your own memories surface unbidden. Memories you forgot. Memories that aren't quite yours, picked up from the stones' decayed buffer of every previous visitor going back centuries. After an hour inside, you may walk out missing the entire morning.\n\nThe \"knowledge for memory\" exchange in the old folk tales is real, but mechanical. The stones don't think. They trade: your stable, recent memory traces for fragments of someone else's stored experience. Long-term exposure causes permanent personality drift. The Conclave catalogues every known site and posts wardens.",
+      "description": "Every Whispering Stones site is what's left of a pre-Fall communication relay. Each stone houses a heavily-laced Amber lattice that was meant to receive, store, and rebroadcast neural patterns across long distances: the Unmade's equivalent of a long-range signal repeater. The network is broken; the stones still leak.\n\nInside the perimeter, the leakage interferes with the ordinary working of the human nervous system. Your own memories surface unbidden. Memories you forgot. Memories that aren't quite yours, picked up from the stones' decayed buffer of every previous visitor going back centuries. After an hour inside, you may walk out missing the entire morning.\n\nThe \"knowledge for memory\" exchange in the old folk tales is real, but mechanical. The stones don't think. They trade: your stable, recent memory traces for fragments of someone else's stored experience. Long-term exposure causes permanent personality drift. The Conclave catalogues every known site and posts wardens. A site with only a few stones standing is Formidable. A full ring is Extreme.",
       "source": "yrt",
       "extras": {
         "yrt": {
@@ -862,6 +871,7 @@
       "name": "Witherwind",
       "images": ["witherwind.webp"],
       "rank": 4,
+      "scale": { "heading": "Strength", "tiers": ["Squall", "Storm"] },
       "nature": "Anomaly",
       "features": [
         "A localised winter storm appearing in any season",
@@ -879,7 +889,7 @@
         "Draw warmth from anything caught inside it",
         "The calm centre is not safe: it is the point of strongest mana flux"
       ],
-      "description": "A witherwind is a Luminous-and-Azure wild mana storm sustained by the same thermal-differential mechanism as a coldhusk, scaled up to weather-system size. It forms over sites where a large mana release happened during winter (a frozen battlefield, a destroyed Conclave outpost, a buried stockpile that ruptured under permafrost), and it persists by drawing heat from its surroundings to maintain its internal temperature drop.\n\nIt moves toward warmth. A village fire, a body of warm-blooded animals, a passing caravan: all are stronger heat sources than the surrounding landscape, and the witherwind drifts toward them. This is what gives the impression of intelligent pursuit. There is no intelligence; there is a thermodynamic gradient.\n\nThe voices in the storm are Amber imprints from those who died in the original mana release, picked up and held suspended by the moving Luminous lattice. A witherwind cannot be fought. It can be outrun slowly, redirected by lighting a much larger heat source elsewhere, or starved by removing every warm thing from its drift path until the differential collapses.",
+      "description": "A witherwind is a Luminous-and-Azure wild mana storm sustained by the same thermal-differential mechanism as a coldhusk, scaled up to weather-system size. It forms over sites where a large mana release happened during winter (a frozen battlefield, a destroyed Conclave outpost, a buried stockpile that ruptured under permafrost), and it persists by drawing heat from its surroundings to maintain its internal temperature drop.\n\nIt moves toward warmth. A village fire, a body of warm-blooded animals, a passing caravan: all are stronger heat sources than the surrounding landscape, and the witherwind drifts toward them. This is what gives the impression of intelligent pursuit. There is no intelligence; there is a thermodynamic gradient.\n\nThe voices in the storm are Amber imprints from those who died in the original mana release, picked up and held suspended by the moving Luminous lattice. A witherwind cannot be fought. It can be outrun slowly, redirected by lighting a much larger heat source elsewhere, or starved by removing every warm thing from its drift path until the differential collapses. A squall a few fields across is Extreme. A storm over a whole valley is Epic.",
       "source": "yrt",
       "extras": {
         "yrt": {

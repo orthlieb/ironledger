@@ -276,22 +276,31 @@
 							</div>
 
 							<div class="dd-qty-section">
-								<RadioGroup.Root
-									class="dd-quantity-group"
-									value={quantity}
-									onValueChange={(v) => (quantity = v as typeof quantity)}
-									aria-label={qtyHeading}
-								>
-									<span class="dd-quantity-legend">{qtyHeading}</span>
-									{#each qtyOptions as qty}
-										<label class="dd-qty-label" class:selected={quantity === qty.value}>
-											<RadioGroup.Item value={qty.value} class="dd-qty-radio">
-												<span class="dd-qty-radio-dot"></span>
-											</RadioGroup.Item>
-											<span class="dd-qty-name">{qty.label}</span>
-										</label>
-									{/each}
-								</RadioGroup.Root>
+								{#if qtyOptions.length > 1}
+									<RadioGroup.Root
+										class="dd-quantity-group"
+										value={quantity}
+										onValueChange={(v) => (quantity = v as typeof quantity)}
+										aria-label={qtyHeading}
+									>
+										<span class="dd-quantity-legend">{qtyHeading}</span>
+										{#each qtyOptions as qty}
+											<label class="dd-qty-label" class:selected={quantity === qty.value}>
+												<RadioGroup.Item value={qty.value} class="dd-qty-radio">
+													<span class="dd-qty-radio-dot"></span>
+												</RadioGroup.Item>
+												<span class="dd-qty-name">{qty.label}</span>
+											</label>
+										{/each}
+									</RadioGroup.Root>
+								{:else}
+									<div class="dd-quantity-group">
+										<span class="dd-quantity-legend">{qtyHeading}</span>
+										<div class="dd-qty-fixed">
+											<span class="dd-qty-name">{qtyOptions[0].label}</span>
+										</div>
+									</div>
+								{/if}
 
 								<div class="dd-pills">
 									<span class="dd-badge" style="background: {natureColor}22; color: {natureColor}"
@@ -648,6 +657,10 @@
 	}
 	:global(.dd-qty-radio[data-state='checked'] .dd-qty-radio-dot) {
 		opacity: 1;
+	}
+
+	:global(.dd-qty-fixed) {
+		padding: 3px 4px;
 	}
 
 	:global(.dd-qty-name) {

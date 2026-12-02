@@ -10,6 +10,9 @@
  * everything that reads `quantity` are unchanged. A two-tier scale offers
  * only the first two steps.
  *
+ * A foe that is one of a kind, or a place, sets `solitary` instead: it offers
+ * the one step, labelled "Solitary", and keeps its base rank.
+ *
  * Pure module (no runtime stores) so the helpers can be unit tested.
  */
 import type { FoeDef, FoeQuantity } from './types.js';
@@ -27,31 +30,40 @@ export const FOE_QUANTITIES: FoeQuantityOption[] = [
 	{ value: 'horde', label: 'Horde (5+)', rankAdj: 2, desc: '+2 ranks' },
 ];
 
+/** The single option of a solitary foe. */
+export const SOLITARY: FoeQuantityOption[] = [
+	{ value: 'solo', label: 'Solitary', rankAdj: 0, desc: 'One of its kind' },
+];
+
 const RANK_ADJ_DESC = ['Base rank', '+1 rank', '+2 ranks'];
 
 /** The tier labels of a usable scale, or null (absent, or not 2–3 non-empty labels). */
-function scaleTiers(def: Pick<FoeDef, 'scale'> | null | undefined): string[] | null {
+function scaleTiers(def: Pick<FoeDef, 'scale' | 'solitary'> | null | undefined): string[] | null {
 	const tiers = def?.scale?.tiers;
 	if (!Array.isArray(tiers) || tiers.length < 2 || tiers.length > 3) return null;
 	if (!tiers.every((t) => typeof t === 'string' && t.trim())) return null;
 	return tiers;
 }
 
-/** The options to offer for this foe: its scale tiers, else Solo / Pack / Horde. */
-export function foeQuantities(def: Pick<FoeDef, 'scale'> | null | undefined): FoeQuantityOption[] {
+/** The options to offer for this foe: its scale tiers, Solitary, else Solo / Pack / Horde. */
+export function foeQuantities(
+	def: Pick<FoeDef, 'scale' | 'solitary'> | null | undefined,
+): FoeQuantityOption[] {
 	const tiers = scaleTiers(def);
-	if (!tiers) return FOE_QUANTITIES;
+	if (!tiers) return def?.solitary ? SOLITARY : FOE_QUANTITIES;
 	return tiers.map((label, i) => ({ ...FOE_QUANTITIES[i], label, desc: RANK_ADJ_DESC[i] }));
 }
 
 /** The selector's heading: the scale's heading, else "Quantity". */
-export function quantityHeading(def: Pick<FoeDef, 'scale'> | null | undefined): string {
+export function quantityHeading(
+	def: Pick<FoeDef, 'scale' | 'solitary'> | null | undefined,
+): string {
 	return (scaleTiers(def) && def?.scale?.heading?.trim()) || 'Quantity';
 }
 
 /** The option for a stored quantity. A value past a two-tier scale falls back to the generic label. */
 export function quantityOption(
-	def: Pick<FoeDef, 'scale'> | null | undefined,
+	def: Pick<FoeDef, 'scale' | 'solitary'> | null | undefined,
 	value: FoeQuantity,
 ): FoeQuantityOption | undefined {
 	return (
@@ -62,7 +74,7 @@ export function quantityOption(
 
 /** Display label for a stored quantity (e.g. "Dog-sized", "Pack (2–4)"). */
 export function quantityLabel(
-	def: Pick<FoeDef, 'scale'> | null | undefined,
+	def: Pick<FoeDef, 'scale' | 'solitary'> | null | undefined,
 	value: FoeQuantity,
 ): string {
 	return quantityOption(def, value)?.label ?? value;

@@ -189,6 +189,10 @@ export interface FoeDef {
 	 *  and 2–3 tier labels on the same steps (rank +0 / +1 / +2). The foe's
 	 *  `rank` is the first tier's. See foeScale.ts. */
 	scale?: { heading: string; tiers: string[] };
+	/** A one-of-a-kind foe or a place: no Pack or Horde, and the quantity
+	 *  selector shows "Solitary" in place of a choice. Ignored when `scale`
+	 *  is set. See foeScale.ts. */
+	solitary?: boolean;
 	/** Per-extension extras bag. Extensions namespace their custom flags/data
 	 *  under their id — e.g. YRT sets `extras.yrt.escalates` /
 	 *  `extras.yrt.escalatesDefense` on Amber-touched foes. Consumers read

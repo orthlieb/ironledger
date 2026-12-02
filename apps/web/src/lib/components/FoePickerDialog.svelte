@@ -428,22 +428,31 @@
 						</div>
 
 						<div class="fd-qty-top" data-tour="foe-quantity">
-							<RadioGroup.Root
-								class="fd-quantity-group"
-								value={quantity}
-								onValueChange={(v) => (quantity = v as typeof quantity)}
-								aria-label={qtyHeading}
-							>
-								<span class="fd-quantity-legend">{qtyHeading}</span>
-								{#each qtyOptions as qty}
-									<label class="fd-qty-label" class:selected={quantity === qty.value}>
-										<RadioGroup.Item value={qty.value} class="fd-qty-radio">
-											<span class="fd-qty-radio-dot"></span>
-										</RadioGroup.Item>
-										<span class="fd-qty-name">{qty.label}</span>
-									</label>
-								{/each}
-							</RadioGroup.Root>
+							{#if qtyOptions.length > 1}
+								<RadioGroup.Root
+									class="fd-quantity-group"
+									value={quantity}
+									onValueChange={(v) => (quantity = v as typeof quantity)}
+									aria-label={qtyHeading}
+								>
+									<span class="fd-quantity-legend">{qtyHeading}</span>
+									{#each qtyOptions as qty}
+										<label class="fd-qty-label" class:selected={quantity === qty.value}>
+											<RadioGroup.Item value={qty.value} class="fd-qty-radio">
+												<span class="fd-qty-radio-dot"></span>
+											</RadioGroup.Item>
+											<span class="fd-qty-name">{qty.label}</span>
+										</label>
+									{/each}
+								</RadioGroup.Root>
+							{:else}
+								<div class="fd-quantity-group">
+									<span class="fd-quantity-legend">{qtyHeading}</span>
+									<div class="fd-qty-fixed">
+										<span class="fd-qty-name">{qtyOptions[0].label}</span>
+									</div>
+								</div>
+							{/if}
 
 							{#if rankInfo}
 								{@const qtyDef = qtyOptions.find((q) => q.value === quantity)}
@@ -1096,6 +1105,10 @@
 	}
 	:global(.fd-qty-radio[data-state='checked'] .fd-qty-radio-dot) {
 		opacity: 1;
+	}
+
+	:global(.fd-qty-fixed) {
+		padding: 3px 4px;
 	}
 
 	:global(.fd-qty-name) {
