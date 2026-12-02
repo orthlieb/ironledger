@@ -486,6 +486,7 @@
     {
       "id": "yrt/murdo-bird",
       "name": "Murdo Bird",
+      "icon": "foe-murdo-bird",
       "images": ["murdo-bird.webp"],
       "captions": [
         "A murdo bird: a flightless hunting bird taller than a man, one foot on a fallen deer and its beak raised, on a dry plain of thorn scrub and wiry grass."
