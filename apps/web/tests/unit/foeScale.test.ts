@@ -1,10 +1,11 @@
 /**
  * foeScale.test.ts — the quantity options a foe offers (#lib/foeScale.ts):
- * Solo / Pack / Horde, or the foe's own size tiers on the same rank steps.
+ * Solo / Pack / Horde, the foe's own tiers on the same rank steps, or Solitary.
  */
 import { describe, expect, it } from 'vitest';
 import {
 	FOE_QUANTITIES,
+	SOLITARY,
 	foeQuantities,
 	quantityHeading,
 	quantityLabel,
@@ -59,5 +60,30 @@ describe('quantityLabel / quantityOption', () => {
 	it('falls back to the generic option for a step past a two-tier scale', () => {
 		expect(quantityOption(two, 'horde')).toEqual(FOE_QUANTITIES[2]);
 		expect(quantityLabel(two, 'horde')).toBe('Horde (5+)');
+	});
+});
+
+describe('solitary foes', () => {
+	const solitary = { solitary: true };
+
+	it('offers the one step, labelled Solitary, at base rank', () => {
+		expect(foeQuantities(solitary)).toBe(SOLITARY);
+		expect(SOLITARY).toEqual([
+			{ value: 'solo', label: 'Solitary', rankAdj: 0, desc: 'One of its kind' },
+		]);
+		expect(quantityHeading(solitary)).toBe('Quantity');
+		expect(quantityLabel(solitary, 'solo')).toBe('Solitary');
+	});
+
+	it('labels an older pack or horde encounter generically', () => {
+		expect(quantityLabel(solitary, 'horde')).toBe('Horde (5+)');
+	});
+
+	it('gives way to a scale', () => {
+		expect(foeQuantities({ ...three, solitary: true }).map((o) => o.label)).toEqual([
+			'Cat-sized',
+			'Dog-sized',
+			'Pony-sized',
+		]);
 	});
 });

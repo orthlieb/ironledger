@@ -93,6 +93,7 @@ function renderBestiary(foes, intro = '', outro = '') {
           .join(', ')}`,
         '',
       );
+    else if (f.solitary) s.push('**Quantity:** Solitary', '');
     if (f.features?.length) s.push('**Features:**', bullets(f.features), '');
     if (f.drives?.length) s.push('**Drives:**', bullets(f.drives), '');
     if (f.tactics?.length) s.push('**Tactics:**', bullets(f.tactics), '');
