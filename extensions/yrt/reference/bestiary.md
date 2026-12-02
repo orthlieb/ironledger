@@ -319,9 +319,9 @@ Conclave surveyors treat Ember Kite sightings as a reliable early indicator of C
 
 ## 8. Fandi Skarab
 
-![A fandi skarab burst up out of a ploughed field, mandibles open, spraying its boiling caustic from under its body, beside a dropped hoe and a split sack of grain.](../foes/images/fandi-skarab.webp)
+![A fandi skarab bursts from a ploughed field, spraying boiling caustic.](../foes/images/fandi-skarab.webp)
 
-*A fandi skarab burst up out of a ploughed field, mandibles open, spraying its boiling caustic from under its body, beside a dropped hoe and a split sack of grain.*
+*A fandi skarab bursts from a ploughed field, spraying boiling caustic.*
 
 **Rank:** 1, Troublesome · **Nature:** Animal (Dire beetle)
 
@@ -329,9 +329,9 @@ Conclave surveyors treat Ember Kite sightings as a reliable early indicator of C
 
 **Features:**
 - Beetle anywhere from the size of a cat to the size of a pony
-- Black, glossy carapace
+- Orange-red, with dark banded wing cases
 - Mandibles like shears
-- Twin glands in the tail that spray a boiling caustic
+- Twin glands in the tail that spray boiling caustic behind it
 
 **Drives:**
 - Lie under soft ground and wait
@@ -340,19 +340,23 @@ Conclave surveyors treat Ember Kite sightings as a reliable early indicator of C
 **Tactics:**
 - Burst up beneath prey
 - Seize with the mandibles and drag it under
-- Curl the tail under and spray
+- Spray whatever is behind it
 
 > **Escalating Harm** (YRT): harm rises on each miss, capped at its rank plus one.
 
-Fandi skarabs live under soft ground: ploughland, river silt, the margins of fields. A skarab lies a hand's depth down with its back level under the soil and waits for the ground above it to shake. It is a black, glossy beetle with mandibles like shears, anywhere from the size of a cat to the size of a pony.
+Fandi skarabs live under soft ground: ploughland, river silt, the margins of fields. A skarab lies a hand's depth down with its back level under the soil and waits for the ground above it to shake. It is a glossy beetle with mandibles like shears, anywhere from the size of a cat to the size of a pony. Its head and legs are orange-red, and its wing cases are near black, barred across with orange.
 
-Its weapon is at the other end. Two glands in the tail empty into a hard-walled chamber, and the mixture boils as it forms. The skarab curls its tail forward under its body and sprays it, scalding and caustic, at whatever is in front of it. Bombardier beetles do the same at the size of a fingernail.
+It has a second weapon at its back. Two glands in the tail empty into a hard-walled chamber, and the mixture boils as it forms. The skarab sprays it out of its rear, scalding and caustic, at whatever is behind it. Bombardier beetles do the same at the size of a fingernail. A man who goes round behind it to keep clear of the mandibles walks into the jet.
 
 The spray sticks. It soaks into cloth and goes on burning the skin under it until it is washed off. A man who takes a dose and keeps fighting is burned worse with every exchange.
 
 In YRT the fandi skarab is a dire beetle. No beetle the size of a cat can breathe through its own body, and the Azure in it carries the air it would otherwise lack. So fandi skarabs live where there is loose Azure: in and around the blights, along the runoff below them, and in the green valleys of the Malperm Mtns, where Azure comes up out of the rock. The nearer the source, the bigger they grow. A cat-sized skarab is Troublesome, a dog-sized one Dangerous and a pony-sized one Formidable.
 
 ## 9. Fosi Skarab
+
+![A fosi skarab bursts up under a wagon and throws its driver.](../foes/images/fosi-skarab.webp)
+
+*A fosi skarab bursts up under a wagon and throws its driver.*
 
 **Rank:** 2, Dangerous · **Nature:** Animal (Dire beetle)
 
@@ -415,6 +419,10 @@ The mask is enormous, hand-carved by a Verdani elder over the course of months, 
 Because the Greatmask is intended to outlive any individual walker, the mask is not held by one elder; it is held by a line (typically a family or a small council), who pass the responsibility down through generations. As long as someone in the line is alive and accepts the role, the Greatmask remains active. A Greatmask is essentially impossible to defeat in combat. The only practical responses are: do not provoke it, leave the territory, or find the line of keepers and persuade them to stand it down.
 
 ## 11. Kapuch
+
+![A kapuch unpeels from the ceiling and drops on an unsuspecting miner.](../foes/images/kapuch.webp)
+
+*A kapuch unpeels from the ceiling and drops on an unsuspecting miner.*
 
 **Rank:** 1, Troublesome · **Nature:** Animal (Dire flatworm)
 
@@ -669,6 +677,10 @@ The setup is a death-sentence offence under Conclave law. Two-thirds of known ex
 
 ## 18. Retoverm
 
+![A retoverm family snares a hapless traveller.](../foes/images/retoverm.webp)
+
+*A retoverm family snares a hapless traveller.*
+
 **Rank:** 2, Dangerous · **Nature:** Animal (Dire velvet worm, in packs)
 
 **Features:**
@@ -690,7 +702,7 @@ The setup is a death-sentence offence under Conclave law. Two-thirds of known ex
 
 > **Ensnaring** (YRT): every Pay the Price against it also costs −1 momentum.
 
-Retoverms live in families in moist forest, under rotten logs and in deadfall, where the litter stays wet all year: the fog-bound Nebula, and the old growth of the Profunda past the cutting crews. A retoverm is a soft, ringed body on stubby legs, forearm to arm long, with velvet skin that looks dry and isn't. A family runs to a dozen or so, ruled by its largest female.
+Retoverms live in families in moist forest, under rotten logs and in deadfall, where the litter stays wet all year. They are found in the fog-bound Nebula and in the old growth of the Profunda past the cutting crews. In the Weirden Fen they keep to the alder carr. On the Dronitay Shelf they live in the dead reed the wind piles behind the reed beds, and in the Suda woods by the shore and along the streams that run down into the lake. A retoverm is a soft, ringed body on stubby legs, forearm to arm long, with velvet skin that looks dry and isn't. A family runs to a dozen or so, ruled by its largest female.
 
 It hunts with glue. Two nozzles beside the mouth squirt jets that whip from side to side and land as a net. The glue is runny until the prey fights it. Pulling stretches it into threads, and the threads set hard in seconds. Water dissolves it. Delvers who know retoverms carry a full skin and don't drink from it. A pack nets its prey from two or three sides at once, closes in, bites, and pumps in a spit that turns the meat to soup. The matriarch eats first. Velvet worms did all of this in the Old World, at the length of a finger.
 
