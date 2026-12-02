@@ -39,7 +39,7 @@ export const ESCALATION_RULES: Record<'harm' | 'defense', string> = {
 	harm:
 		'Escalating harm: its harm starts at 1 and rises by 1 on every miss, by itself, ' +
 		'up to its rank plus one (at most 5). ' +
-		'On a strong hit as you Endure Harm, you may shake one loose: −1 harm (the log offers it).',
+		'On a strong hit as you Endure Harm, you may shake one loose: −1 harm.',
 	defense:
 		'Escalating defense: its armor builds on every miss. Its defense starts at 0 and rises ' +
 		'by 1 on each miss, by itself, up to a mark of progress less one tick. ' +
@@ -56,7 +56,7 @@ export const ENSNARE_RULE =
  *  "Stress" in place of "Harm" for a foe that haunts (`harmLabel`). */
 export const HAUNT_RULE =
 	'Haunting: it attacks your spirit. When you Pay the Price against it, ' +
-	'Endure Stress in place of Endure Harm, for its harm (the log offers it).';
+	'Endure Stress in place of Endure Harm, for its harm.';
 
 /** The escalating-harm rule for a foe whose harm sticks (YRT's `harmSticks`,
  *  the Fandi Skarab's caustic): no strong hit shakes it loose. */
