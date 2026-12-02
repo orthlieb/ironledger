@@ -416,6 +416,10 @@ Because the Greatmask is intended to outlive any individual walker, the mask is 
 
 ## 11. Kapuch
 
+![A kapuch down from the roof of a timbered mine gallery and over a miner's head and shoulders, a second flat on the rock above, a lantern still held up and a pick dropped.](../foes/images/kapuch.webp)
+
+*A kapuch down from the roof of a timbered mine gallery and over a miner's head and shoulders, a second flat on the rock above, a lantern still held up and a pick dropped.*
+
 **Rank:** 1, Troublesome · **Nature:** Animal (Dire flatworm)
 
 **Size:** Hand-sized (Troublesome), Cloak-wide (Dangerous), Blanket-wide (Formidable)
