@@ -7,6 +7,9 @@
  * sideways than up or down, so a vertical drag still scrolls the page
  * (the element sets `touch-action: pan-y`). A drag that counted swallows
  * the click that follows it, so swiping a portrait doesn't also open it.
+ * Once a drag moves, the element captures the pointer, so a drag that ends
+ * past its edge (a small portrait, a finger sliding off) still counts; a
+ * click that doesn't move is left alone, and lands where it would.
  */
 
 /** −1 (swiped left), +1 (swiped right), or 0 (not a swipe). */
@@ -32,10 +35,20 @@ export function swipe(node: HTMLElement, options: SwipeOptions) {
 		if (opts.enabled === false || (e.pointerType === 'mouse' && e.button !== 0)) return;
 		start = { x: e.clientX, y: e.clientY, id: e.pointerId };
 	}
+	function move(e: PointerEvent) {
+		if (!start || e.pointerId !== start.id || node.hasPointerCapture?.(e.pointerId)) return;
+		if (Math.abs(e.clientX - start.x) < 10) return;
+		try {
+			node.setPointerCapture(e.pointerId);
+		} catch {
+			// Not capturable (a synthetic event): the release must land on the node.
+		}
+	}
 	function up(e: PointerEvent) {
 		if (!start || e.pointerId !== start.id) return;
 		const dir = swipeDirection(e.clientX - start.x, e.clientY - start.y, opts.threshold);
 		start = null;
+		if (node.hasPointerCapture?.(e.pointerId)) node.releasePointerCapture(e.pointerId);
 		if (dir === 0) return;
 		swallowClick = true;
 		setTimeout(() => (swallowClick = false), 0);
@@ -52,6 +65,7 @@ export function swipe(node: HTMLElement, options: SwipeOptions) {
 	}
 
 	node.addEventListener('pointerdown', down);
+	node.addEventListener('pointermove', move);
 	node.addEventListener('pointerup', up);
 	node.addEventListener('pointercancel', cancel);
 	node.addEventListener('click', click, true);
@@ -61,6 +75,7 @@ export function swipe(node: HTMLElement, options: SwipeOptions) {
 		},
 		destroy() {
 			node.removeEventListener('pointerdown', down);
+			node.removeEventListener('pointermove', move);
 			node.removeEventListener('pointerup', up);
 			node.removeEventListener('pointercancel', cancel);
 			node.removeEventListener('click', click, true);
