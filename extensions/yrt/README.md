@@ -476,8 +476,9 @@ npm run gen:yrt-ref         # regenerate after changing any YRT JSON
 npm run gen:yrt-ref:check    # CI drift gate (fails if stale)
 ```
 
-Foe editorial extras (`extras.yrt.natureNote` / `rework` / `caption`) live in
-`foes.json` and flow into the bestiary. App-internal DSL links (`move:` /
+Foe editorial extras (`extras.yrt.natureNote` / `rework`) live in
+`foes.json` and flow into the bestiary, as do the foe's `captions` (one per
+image, or one for all: see [extensions.md § Foe images](../../docs/extensions.md#foe-images)). App-internal DSL links (`move:` /
 `oracle:` / …) are rendered as plain labels in the reference.
 
 ---

@@ -4,6 +4,9 @@
       "id": "yrt/bloater",
       "name": "Bloater",
       "images": ["bloater.webp"],
+      "captions": [
+        "A bloater: a corpse soaked for years in Azure-leaking water, kept soft and intact by the mana load and still capable of a crude reflexive grasp."
+      ],
       "rank": 2,
       "nature": "Anomaly",
       "features": [
@@ -27,8 +30,7 @@
       "extras": {
         "yrt": {
           "natureNote": "Azure-saturated drowned corpse",
-          "rework": "Sodden (Ironsworn)",
-          "caption": "A bloater: a corpse soaked for years in Azure-leaking water, kept soft and intact by the mana load and still capable of a crude reflexive grasp."
+          "rework": "Sodden (Ironsworn)"
         }
       }
     },
@@ -36,6 +38,9 @@
       "id": "yrt/carrier",
       "name": "Carrier",
       "images": ["carrier.webp"],
+      "captions": [
+        "A carrier: a living person bearing an Amber compulsion-seed surgically implanted at the base of the skull, keyed to a trigger they usually do not know they carry."
+      ],
       "rank": 3,
       "nature": "Ironlander",
       "features": [
@@ -58,8 +63,7 @@
       "extras": {
         "yrt": {
           "natureNote": "compromised",
-          "rework": "Thrall (Delve)",
-          "caption": "A carrier: a living person bearing an Amber compulsion-seed surgically implanted at the base of the skull, keyed to a trigger they usually do not know they carry."
+          "rework": "Thrall (Delve)"
         }
       }
     },
@@ -67,6 +71,9 @@
       "id": "yrt/carrion-mound",
       "name": "Carrion Mound",
       "images": ["carrion-mound.webp"],
+      "captions": [
+        "A carrion mound: Black slurry heaped with rotting organic matter, drifting slowly across the landscape and dissolving anything organic it touches into itself."
+      ],
       "rank": 3,
       "scale": { "heading": "Size", "tiers": ["Dog-sized", "Cart-sized", "Paddock-wide"] },
       "nature": "Anomaly",
@@ -90,8 +97,7 @@
       "source": "yrt",
       "extras": {
         "yrt": {
-          "natureNote": "Black wild-mana phenomenon",
-          "caption": "A carrion mound: Black slurry heaped with rotting organic matter, drifting slowly across the landscape and dissolving anything organic it touches into itself."
+          "natureNote": "Black wild-mana phenomenon"
         }
       }
     },
@@ -99,6 +105,9 @@
       "id": "yrt/coldhusk",
       "name": "Coldhusk",
       "images": ["coldhusk.webp"],
+      "captions": [
+        "A coldhusk stands motionless in the permafrost where it died, waiting to draw heat from anything warmer that wanders within its grip-radius."
+      ],
       "rank": 2,
       "nature": "Anomaly",
       "features": [
@@ -119,8 +128,7 @@
       "extras": {
         "yrt": {
           "natureNote": "mana-saturated corpse",
-          "rework": "Frostbound (Ironsworn)",
-          "caption": "A coldhusk stands motionless in the permafrost where it died, waiting to draw heat from anything warmer that wanders within its grip-radius."
+          "rework": "Frostbound (Ironsworn)"
         }
       }
     },
@@ -128,6 +136,9 @@
       "id": "yrt/drowning-eye",
       "name": "Drowning Eye",
       "images": ["drowning-eye.webp"],
+      "captions": [
+        "A drowning eye: a vortex sustained by ruptured Azure and Luminous seeds from a lost shipment, still burning through its stockpile at the bottom of the sea."
+      ],
       "rank": 3,
       "scale": { "heading": "Age", "tiers": ["Waning", "Young"] },
       "nature": "Anomaly",
@@ -149,19 +160,18 @@
       "extras": {
         "yrt": {
           "natureNote": "wild mana vortex",
-          "rework": "Maelstrom (Delve)",
-          "caption": "A drowning eye: a vortex sustained by ruptured Azure and Luminous seeds from a lost shipment, still burning through its stockpile at the bottom of the sea."
+          "rework": "Maelstrom (Delve)"
         }
       }
     },
     {
       "id": "yrt/ekko",
       "name": "Ekko",
+      "captions": [
+        "An ekko on a reed tussock at dusk, its tongue lit as it speaks, and a traveller wading out towards it."
+      ],
       "rank": 1,
-      "scale": {
-        "heading": "Voices",
-        "tiers": ["One voice", "A few voices", "A whole fen"]
-      },
+      "scale": { "heading": "Voices", "tiers": ["One voice", "A few voices", "A whole fen"] },
       "nature": "Animal",
       "features": [
         "Fist-sized frog, mottled like the reeds",
@@ -180,8 +190,7 @@
       "extras": {
         "yrt": {
           "haunts": true,
-          "natureNote": "Amber- and Luminous-soaked fen frog",
-          "caption": "An ekko on a reed tussock at dusk, its tongue lit as it speaks, and a traveller wading out towards it."
+          "natureNote": "Amber- and Luminous-soaked fen frog"
         }
       }
     },
@@ -189,6 +198,9 @@
       "id": "yrt/ember-kite",
       "name": "Ember Kite",
       "images": ["ember-kite.webp"],
+      "captions": [
+        "An Ember Kite: a Crimson-saturated raptor whose feathers retain heat like a living forge, banking on thermals above a blight zone it has claimed as territory."
+      ],
       "rank": 2,
       "nature": "Animal",
       "features": [
@@ -213,8 +225,7 @@
       "icon": "foe-ember-kite",
       "extras": {
         "yrt": {
-          "natureNote": "Crimson-saturated raptor",
-          "caption": "An Ember Kite: a Crimson-saturated raptor whose feathers retain heat like a living forge, banking on thermals above a blight zone it has claimed as territory."
+          "natureNote": "Crimson-saturated raptor"
         }
       }
     },
@@ -222,11 +233,11 @@
       "id": "yrt/fandi-skarab",
       "name": "Fandi Skarab",
       "images": ["fandi-skarab.webp"],
+      "captions": [
+        "A fandi skarab burst up out of a ploughed field, mandibles open, spraying its boiling caustic from under its body, beside a dropped hoe and a split sack of grain."
+      ],
       "rank": 1,
-      "scale": {
-        "heading": "Size",
-        "tiers": ["Cat-sized", "Dog-sized", "Pony-sized"]
-      },
+      "scale": { "heading": "Size", "tiers": ["Cat-sized", "Dog-sized", "Pony-sized"] },
       "nature": "Animal",
       "features": [
         "Beetle anywhere from the size of a cat to the size of a pony",
@@ -258,19 +269,18 @@
             },
             "removal": "Water, and plenty of it: pour it over the burn or strip off the soaked clothing. Until then the caustic goes on burning. Killing the skarab doesn't stop it."
           },
-          "natureNote": "Dire beetle",
-          "caption": "A fandi skarab burst up out of a ploughed field, mandibles open, spraying its boiling caustic from under its body, beside a dropped hoe and a split sack of grain."
+          "natureNote": "Dire beetle"
         }
       }
     },
     {
       "id": "yrt/fosi-skarab",
       "name": "Fosi Skarab",
+      "captions": [
+        "A fosi skarab: a plated beetle the size of a cart, breaking up through the ground under a wagon."
+      ],
       "rank": 2,
-      "scale": {
-        "heading": "Size",
-        "tiers": ["Dog-sized", "Cart-sized"]
-      },
+      "scale": { "heading": "Size", "tiers": ["Dog-sized", "Cart-sized"] },
       "nature": "Animal",
       "features": [
         "Beetle anywhere from the size of a dog to the size of a cart",
@@ -289,8 +299,7 @@
       "source": "yrt",
       "extras": {
         "yrt": {
-          "natureNote": "Dire beetle",
-          "caption": "A fosi skarab: a plated beetle the size of a cart, breaking up through the ground under a wagon."
+          "natureNote": "Dire beetle"
         }
       }
     },
@@ -298,6 +307,9 @@
       "id": "yrt/greatmask",
       "name": "Greatmask",
       "images": ["greatmask.webp"],
+      "captions": [
+        "A greatmask: the size of an old tree, keyed to a territory rather than a target, walked not by one elder but by a line of keepers passed down through generations."
+      ],
       "solitary": true,
       "rank": 5,
       "nature": "Construct",
@@ -322,19 +334,18 @@
       "icon": "foe-greatmask",
       "extras": {
         "yrt": {
-          "natureNote": "elven, Verdant: ancient",
-          "caption": "A greatmask: the size of an old tree, keyed to a territory rather than a target, walked not by one elder but by a line of keepers passed down through generations."
+          "natureNote": "elven, Verdant: ancient"
         }
       }
     },
     {
       "id": "yrt/kapuch",
       "name": "Kapuch",
+      "captions": [
+        "A kapuch dropping from a cave roof onto a delver's head, a sheet of wet grey flesh as wide as a cloak."
+      ],
       "rank": 1,
-      "scale": {
-        "heading": "Size",
-        "tiers": ["Hand-sized", "Cloak-wide", "Blanket-wide"]
-      },
+      "scale": { "heading": "Size", "tiers": ["Hand-sized", "Cloak-wide", "Blanket-wide"] },
       "nature": "Animal",
       "features": [
         "A flat sheet of wet flesh as thin as leather, from a hand's width to a blanket's",
@@ -367,8 +378,7 @@
             },
             "removal": "Peel it off from the edges. Cutting it does no good: a kapuch cut in two grows into two."
           },
-          "natureNote": "Dire flatworm",
-          "caption": "A kapuch dropping from a cave roof onto a delver's head, a sheet of wet grey flesh as wide as a cloak."
+          "natureNote": "Dire flatworm"
         }
       }
     },
@@ -381,6 +391,9 @@
         "locus-gray.webp",
         "locus-luminous.webp",
         "locus-verdant.webp"
+      ],
+      "captions": [
+        "A Verdant locus: wood, soil, and root mass walking with the gradient of local mana flux, drawn toward higher concentrations without intent."
       ],
       "solitary": true,
       "rank": 5,
@@ -403,8 +416,7 @@
       "extras": {
         "yrt": {
           "natureNote": "walking blight zone",
-          "rework": "Primordial (Ironsworn)",
-          "caption": "A Verdant locus: wood, soil, and root mass walking with the gradient of local mana flux, drawn toward higher concentrations without intent."
+          "rework": "Primordial (Ironsworn)"
         }
       }
     },
@@ -412,6 +424,9 @@
       "id": "yrt/mask-risen",
       "name": "Mask Risen",
       "images": ["mask-risen.webp"],
+      "captions": [
+        "A mask risen shambles forward: leaves, soil, and small bones accreted by Verdant flow around an elven recognition-mask, walked by an elder handler from a distance."
+      ],
       "solitary": true,
       "rank": 4,
       "nature": "Construct",
@@ -437,8 +452,7 @@
       "extras": {
         "yrt": {
           "natureNote": "elven, Verdant",
-          "rework": "Hollow (Ironsworn)",
-          "caption": "A mask risen shambles forward: leaves, soil, and small bones accreted by Verdant flow around an elven recognition-mask, walked by an elder handler from a distance."
+          "rework": "Hollow (Ironsworn)"
         }
       }
     },
@@ -446,6 +460,9 @@
       "id": "yrt/mire-form",
       "name": "Mire Form",
       "images": ["mire-form.webp"],
+      "captions": [
+        "A mire form rises from the peat: a plant-construct using a preserved body as a pot, mouth fixed open as the spore vent."
+      ],
       "rank": 2,
       "nature": "Anomaly",
       "features": [
@@ -466,8 +483,7 @@
       "extras": {
         "yrt": {
           "natureNote": "wild-mana construct",
-          "rework": "Bog Rot (Delve)",
-          "caption": "A mire form rises from the peat: a plant-construct using a preserved body as a pot, mouth fixed open as the spore vent."
+          "rework": "Bog Rot (Delve)"
         }
       }
     },
@@ -475,6 +491,9 @@
       "id": "yrt/murdo-bird",
       "name": "Murdo Bird",
       "images": ["murdo-bird.webp"],
+      "captions": [
+        "A murdo bird: a flightless hunting bird taller than a man, one foot on a fallen deer and its beak raised, on a dry plain of thorn scrub and wiry grass."
+      ],
       "rank": 2,
       "nature": "Animal",
       "features": [
@@ -493,8 +512,7 @@
       "source": "yrt",
       "extras": {
         "yrt": {
-          "natureNote": "Flightless hunting bird",
-          "caption": "A murdo bird: a flightless hunting bird taller than a man, one foot on a fallen deer and its beak raised, on a dry plain of thorn scrub and wiry grass."
+          "natureNote": "Flightless hunting bird"
         }
       }
     },
@@ -502,6 +520,9 @@
       "id": "yrt/necrotic-sea-hare",
       "name": "Necrotic Sea Hare",
       "images": ["necrotic-sea-hare.webp"],
+      "captions": [
+        "A Necrotic Sea Hare, palm-sized and soft when fed, locked grey and rigid when it is not, indistinguishable from the shingle it is lying in."
+      ],
       "rank": 1,
       "nature": "Animal",
       "features": [
@@ -545,8 +566,7 @@
             },
             "removal": "Sustained heat, concentrated Luminous mana, or saturated salt solution. Killing while attached without treating the wound does not reset: contaminated mucus remains active. A blade is the one approach that cannot work."
           },
-          "natureNote": "Gray+Black-saturated",
-          "caption": "A Necrotic Sea Hare, palm-sized and soft when fed, locked grey and rigid when it is not, indistinguishable from the shingle it is lying in."
+          "natureNote": "Gray+Black-saturated"
         }
       }
     },
@@ -554,6 +574,9 @@
       "id": "yrt/puppet-bones",
       "name": "Puppet Bones",
       "images": ["puppet-bones.webp"],
+      "captions": [
+        "A puppet bones: a stripped skeleton with Gray-reinforced joints and a Crimson-fed control bead at the skull, remote-piloted by an illegal Amber handler up to two hundred paces away."
+      ],
       "rank": 2,
       "nature": "Construct",
       "features": [
@@ -577,14 +600,16 @@
       "extras": {
         "yrt": {
           "natureNote": "illegal, handler-driven",
-          "rework": "Bonewalker (Ironsworn)",
-          "caption": "A puppet bones: a stripped skeleton with Gray-reinforced joints and a Crimson-fed control bead at the skull, remote-piloted by an illegal Amber handler up to two hundred paces away."
+          "rework": "Bonewalker (Ironsworn)"
         }
       }
     },
     {
       "id": "yrt/retoverm",
       "name": "Retoverm",
+      "captions": [
+        "A retoverm pack netting a traveller in glue from three sides, among rotting logs in a damp wood."
+      ],
       "rank": 2,
       "nature": "Animal",
       "features": [
@@ -605,8 +630,7 @@
       "extras": {
         "yrt": {
           "ensnares": true,
-          "natureNote": "Dire velvet worm, in packs",
-          "caption": "A retoverm pack netting a traveller in glue from three sides, among rotting logs in a damp wood."
+          "natureNote": "Dire velvet worm, in packs"
         }
       }
     },
@@ -614,6 +638,9 @@
       "id": "yrt/rotwell",
       "name": "Rotwell",
       "images": ["rotwell.webp"],
+      "captions": [
+        "A rotwell: a body of Black-saturated water with its tell-tale ring of dead vegetation, iridescent in bruise-purples and sickly greens rather than rainbow."
+      ],
       "rank": 3,
       "scale": { "heading": "Size", "tiers": ["Well", "Pond"] },
       "nature": "Anomaly",
@@ -633,8 +660,7 @@
       "source": "yrt",
       "extras": {
         "yrt": {
-          "natureNote": "Black-saturated water source",
-          "caption": "A rotwell: a body of Black-saturated water with its tell-tale ring of dead vegetation, iridescent in bruise-purples and sickly greens rather than rainbow."
+          "natureNote": "Black-saturated water source"
         }
       }
     },
@@ -642,6 +668,9 @@
       "id": "yrt/tainted",
       "name": "The Tainted",
       "images": ["the-tainted.webp"],
+      "captions": [
+        "The Tainted: Black corruption veining the skin of a habitual user of Spero-tainted seeds, prematurely aged and trailed by the small dead things that accumulate in their wake."
+      ],
       "rank": 3,
       "nature": "Ironlander",
       "features": [
@@ -661,8 +690,7 @@
       "source": "yrt",
       "extras": {
         "yrt": {
-          "natureNote": "Black-saturated",
-          "caption": "The Tainted: Black corruption veining the skin of a habitual user of Spero-tainted seeds, prematurely aged and trailed by the small dead things that accumulate in their wake."
+          "natureNote": "Black-saturated"
         }
       }
     },
@@ -670,6 +698,9 @@
       "id": "yrt/tomb-walker",
       "name": "Tomb Walker",
       "images": ["tomb-walker.webp"],
+      "captions": [
+        "A tomb walker: a living person inside a Gray-and-Azure life-support rig, iron-masked and lens-eyed, honouring an oath at a cost no sane person would pay."
+      ],
       "rank": 4,
       "nature": "Ironlander",
       "features": [
@@ -707,8 +738,7 @@
             "removal": "When the encounter ends or the foe is defeated, the lattice collapses and defense resets to 0."
           },
           "natureNote": "preserved",
-          "rework": "Wight (Delve): uses the",
-          "caption": "A tomb walker: a living person inside a Gray-and-Azure life-support rig, iron-masked and lens-eyed, honouring an oath at a cost no sane person would pay."
+          "rework": "Wight (Delve): uses the"
         }
       }
     },
@@ -716,6 +746,9 @@
       "id": "yrt/verdant-crawler",
       "name": "Verdant Crawler",
       "images": ["verdant-crawler.webp"],
+      "captions": [
+        "A verdant crawler: a forest mammal overgrown with vine and root until the original animal became a chassis for the plant matter that now rides it."
+      ],
       "rank": 2,
       "nature": "Anomaly",
       "features": [
@@ -737,8 +770,7 @@
       "source": "yrt",
       "extras": {
         "yrt": {
-          "natureNote": "mana-saturated fauna",
-          "caption": "A verdant crawler: a forest mammal overgrown with vine and root until the original animal became a chassis for the plant matter that now rides it."
+          "natureNote": "mana-saturated fauna"
         }
       }
     },
@@ -746,6 +778,9 @@
       "id": "yrt/vow-walker",
       "name": "Vow Walker",
       "images": ["vow-walker.webp"],
+      "captions": [
+        "A vow walker: a Luminous-shelled reliquary construct with Azure-jointed limbs and a Crimson vow-heart, bearing the ceramic death-mask of the oath-giver."
+      ],
       "solitary": true,
       "rank": 5,
       "nature": "Construct",
@@ -772,8 +807,7 @@
       "extras": {
         "yrt": {
           "natureNote": "Pura Ecclesia reliquary, handler-driven",
-          "rework": "Iron Revenant (Ironsworn)",
-          "caption": "A vow walker: a Luminous-shelled reliquary construct with Azure-jointed limbs and a Crimson vow-heart, bearing the ceramic death-mask of the oath-giver."
+          "rework": "Iron Revenant (Ironsworn)"
         }
       }
     },
@@ -781,6 +815,9 @@
       "id": "yrt/war-pile",
       "name": "War Pile",
       "images": ["war-pile.webp"],
+      "captions": [
+        "A war pile: a pre-Fall AI bound in a Gray lattice, wearing whatever structural matter it has pulled together from an old battlefield."
+      ],
       "solitary": true,
       "rank": 5,
       "nature": "Construct",
@@ -804,8 +841,7 @@
       "source": "yrt",
       "extras": {
         "yrt": {
-          "rework": "Bonehorde (Delve)",
-          "caption": "A war pile: a pre-Fall AI bound in a Gray lattice, wearing whatever structural matter it has pulled together from an old battlefield."
+          "rework": "Bonehorde (Delve)"
         }
       }
     },
@@ -813,6 +849,9 @@
       "id": "yrt/whispering-stones",
       "name": "The Whispering Stones",
       "images": ["the-whispering-stones.webp"],
+      "captions": [
+        "The Whispering Stones: a broken pre-Fall communication relay whose Amber lattice still leaks fragmentary memory into anyone who lingers inside the perimeter."
+      ],
       "rank": 3,
       "scale": { "heading": "Extent", "tiers": ["A few stones", "A full ring"] },
       "nature": "Anomaly",
@@ -833,8 +872,7 @@
       "extras": {
         "yrt": {
           "natureNote": "pre-Fall site",
-          "rework": "Circle of Stones (Delve)",
-          "caption": "The Whispering Stones: a broken pre-Fall communication relay whose Amber lattice still leaks fragmentary memory into anyone who lingers inside the perimeter."
+          "rework": "Circle of Stones (Delve)"
         }
       }
     },
@@ -842,6 +880,9 @@
       "id": "yrt/wisp-walker",
       "name": "Wisp Walker",
       "images": ["wisp-walker.webp"],
+      "captions": [
+        "A wisp walker: a self-organising cloud of Amber and Luminous particles, shaped into humanoid form by the observer's own neural pattern."
+      ],
       "rank": 2,
       "nature": "Anomaly",
       "features": [
@@ -861,8 +902,7 @@
       "extras": {
         "yrt": {
           "natureNote": "free-floating wild mana",
-          "rework": "Glimmer (Delve)",
-          "caption": "A wisp walker: a self-organising cloud of Amber and Luminous particles, shaped into humanoid form by the observer's own neural pattern."
+          "rework": "Glimmer (Delve)"
         }
       }
     },
@@ -870,6 +910,9 @@
       "id": "yrt/witherwind",
       "name": "Witherwind",
       "images": ["witherwind.webp"],
+      "captions": [
+        "A witherwind: a Luminous-and-Azure wild mana storm drifting along the thermal gradient toward warmth, its calm centre the point of strongest mana flux rather than shelter."
+      ],
       "rank": 4,
       "scale": { "heading": "Strength", "tiers": ["Squall", "Storm"] },
       "nature": "Anomaly",
@@ -894,8 +937,7 @@
       "extras": {
         "yrt": {
           "natureNote": "wild mana storm",
-          "rework": "Tempest (Delve)",
-          "caption": "A witherwind: a Luminous-and-Azure wild mana storm drifting along the thermal gradient toward warmth, its calm centre the point of strongest mana flux rather than shelter."
+          "rework": "Tempest (Delve)"
         }
       }
     }

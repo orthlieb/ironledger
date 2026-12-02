@@ -2,23 +2,43 @@
 	/**
 	 * FoeImageCarousel — portrait with prev/next arrows that cycle through
 	 * a foe's alternate portraits. Arrows + the dot indicator only appear
-	 * when more than one image exists.
+	 * when more than one image exists; `arrows={false}` keeps the dots alone
+	 * (the Foes card's small portrait).
 	 *
-	 *   <FoeImageCarousel name={foe.name} images={foe.images} alt={foe.name} />
+	 *   <FoeImageCarousel name={foe.name} images={foe.images} alt={foe.name}
+	 *     onopen={(i) => …} />
 	 *
 	 * Keyboard: ArrowLeft / ArrowRight cycle when the component has focus.
+	 * A left / right swipe steps too (#lib/actions/swipe.ts). With `onopen`,
+	 * a click on the image opens it (the lightbox) at the image shown.
 	 */
 
 	import { foePortraitUrl, UNKNOWN_FOE_PORTRAIT } from '#lib/foePortrait.js';
+	import { swipe } from '#lib/actions/swipe.js';
+	import { tooltip } from '#lib/actions/tooltip.js';
 
 	interface Props {
 		name: string;
 		images?: readonly string[];
 		alt?: string;
 		class?: string;
+		/** Show the ‹ › arrows (default); the dots show either way. */
+		arrows?: boolean;
+		/** A click on the image: open it at this index. */
+		onopen?: (index: number) => void;
+		/** The image failed to load (after falling back to the unknown portrait). */
+		onerror?: () => void;
 	}
 
-	let { name, images, alt, class: className = '' }: Props = $props();
+	let {
+		name,
+		images,
+		alt,
+		class: className = '',
+		arrows = true,
+		onopen,
+		onerror,
+	}: Props = $props();
 
 	let index = $state(0);
 
@@ -51,6 +71,11 @@
 		index = i;
 	}
 
+	function step(dir: -1 | 1) {
+		if (!hasMultiple) return;
+		index = (index + dir + count) % count;
+	}
+
 	function onKey(e: KeyboardEvent) {
 		if (!hasMultiple) return;
 		if (e.key === 'ArrowLeft') {
@@ -72,17 +97,25 @@
 	onkeydown={onKey}
 	role="group"
 	aria-label={alt ? `${alt} — image ${index + 1} of ${count}` : undefined}
+	use:swipe={{ onswipe: (dir) => step(dir === -1 ? 1 : -1), enabled: hasMultiple }}
 >
+	<!-- svelte-ignore a11y_click_events_have_key_events -->
 	<img
 		{src}
 		alt={alt ?? ''}
 		draggable="false"
+		class:is-openable={!!onopen}
+		onclick={onopen ? () => onopen(index) : undefined}
+		use:tooltip={onopen ? 'Click to enlarge' : ''}
 		onerror={(e) => {
-			(e.currentTarget as HTMLImageElement).src = UNKNOWN_FOE_PORTRAIT;
+			const img = e.currentTarget as HTMLImageElement;
+			if (img.src.endsWith(UNKNOWN_FOE_PORTRAIT)) return;
+			img.src = UNKNOWN_FOE_PORTRAIT;
+			onerror?.();
 		}}
 	/>
 
-	{#if hasMultiple}
+	{#if hasMultiple && arrows}
 		<button
 			type="button"
 			class="foe-carousel-arrow foe-carousel-arrow--prev"
@@ -95,7 +128,9 @@
 			onclick={next}
 			aria-label="Next image">›</button
 		>
+	{/if}
 
+	{#if hasMultiple}
 		<!-- Dot indicator — one dot per image, centered at the bottom. Active
 		     dot is opaque white; inactive are translucent. Clickable so the
 		     user can jump directly. -->
@@ -129,6 +164,9 @@
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+	}
+	.foe-carousel img.is-openable {
+		cursor: zoom-in;
 	}
 
 	.foe-carousel-arrow {

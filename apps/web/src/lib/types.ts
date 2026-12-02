@@ -177,6 +177,10 @@ export interface FoeDef {
 	 * entries. When missing, the UI falls back to /foes/<slug>.webp.
 	 */
 	images?: string[];
+	/** Captions for `images`, in the same order. A single caption serves every
+	 *  image; a missing or blank one leaves its image uncaptioned. The
+	 *  lightbox shows them (foePortrait.ts → foeImageCaption). */
+	captions?: string[];
 	features: string[];
 	drives: string[];
 	tactics: string[];

@@ -35,3 +35,37 @@ export function foePortraitUrl(name: string, images?: readonly string[] | null, 
 	}
 	return index <= 0 ? `/foes/${slug(name)}.webp` : UNKNOWN_FOE_PORTRAIT;
 }
+
+/**
+ * The caption for image `index` of a foe: its own entry in `captions`, or,
+ * when the foe gives only one caption, that one for every image. Empty when
+ * there is none.
+ */
+export function foeImageCaption(
+	captions: readonly string[] | null | undefined,
+	index: number,
+): string {
+	if (!captions?.length) return '';
+	const c = captions.length === 1 ? captions[0] : captions[index];
+	return c?.trim() ?? '';
+}
+
+/** One image of a foe's gallery: its URL and caption. */
+export interface FoeGalleryImage {
+	src: string;
+	caption: string;
+}
+
+/** Every image of a foe, URL and caption, in order; the fallback portrait
+ *  alone when it lists none. */
+export function foeGallery(
+	name: string,
+	images?: readonly string[] | null,
+	captions?: readonly string[] | null,
+): FoeGalleryImage[] {
+	const count = images && images.length > 0 ? images.length : 1;
+	return Array.from({ length: count }, (_, i) => ({
+		src: foePortraitUrl(name, images, i),
+		caption: foeImageCaption(captions, i),
+	}));
+}

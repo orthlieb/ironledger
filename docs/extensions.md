@@ -263,6 +263,25 @@ extension foe image into `apps/web/static/foes/` and writes
 `apps/web/static/foes/.gitignore` recording the copies. The copies are build
 artifacts (gitignored); the source of truth is the extension folder.
 
+A foe can have several images, listed in order, the primary first, and a
+caption for each in `captions`:
+
+```json
+"images": ["locus-azure.webp", "locus-crimson.webp", "locus-gray.webp"],
+"captions": ["An Azure locus …", "A Crimson locus …", "A Gray locus …"]
+```
+
+- **One caption serves every image.** `"captions": ["A fandi skarab …"]` puts
+  the same caption under each picture.
+- With two or more captions, image _n_ takes caption _n_. A missing or blank
+  entry leaves its image uncaptioned.
+- With two or more images, the portrait (the foe picker, the foe roll and the
+  Foes card) shows a tracking dot per image and steps on a left or right
+  swipe; the picker and the roll also show ‹ › arrows. A click opens the
+  lightbox at the image shown: arrows, dots, ← → keys, swipe, and the caption
+  under the image. See `FoeImageCarousel.svelte` and `Lightbox.svelte`;
+  `foeImageCaption` / `foeGallery` in `foePortrait.ts` resolve the captions.
+
 ### Info-menu link — `infoLink`
 
 An extension can optionally declare **one** pointer to its reference wiki

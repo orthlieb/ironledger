@@ -79,11 +79,14 @@ function renderBestiary(foes, intro = '', outro = '') {
         ? `${f.nature} (${f.natureNote ?? yrt.natureNote})`
         : f.nature;
     const s = [`## ${i + 1}. ${f.name}`, ''];
-    if (f.images?.[0]) {
-      s.push(`![${clean(yrt.caption ?? f.name)}](../foes/images/${f.images[0]})`);
-      if (yrt.caption) s.push('', `*${clean(yrt.caption)}*`);
+    // Every image, each with its caption; a foe's one caption serves them all
+    // (as the app's lightbox does: foePortrait.ts → foeImageCaption).
+    (f.images ?? []).forEach((img, k) => {
+      const cap = f.captions?.length === 1 ? f.captions[0] : (f.captions?.[k] ?? '');
+      s.push(`![${clean(cap || f.name)}](../foes/images/${img})`);
+      if (cap) s.push('', `*${clean(cap)}*`);
       s.push('');
-    }
+    });
     if (yrt.rework) s.push(`*Reworked from: ${clean(yrt.rework)}*`, '');
     s.push(`**Rank:** ${f.rank}, ${RANK[f.rank]} · **Nature:** ${nature}`, '');
     if (f.scale?.tiers?.length)

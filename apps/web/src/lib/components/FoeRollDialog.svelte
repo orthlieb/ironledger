@@ -34,6 +34,8 @@
 	import { animateDice, DIE_BLACK, DIE_WHITE } from '#lib/dice.js';
 	import { appendLog } from '#lib/log.svelte.js';
 	import FoeImageCarousel from '#lib/components/FoeImageCarousel.svelte';
+	import Lightbox from '#lib/components/Lightbox.svelte';
+	import { foeGallery } from '#lib/foePortrait.js';
 	import { harmLabel, harmPill, harmRule, progressRule } from '#lib/foeExtras.js';
 	import EnsnareMark from '#lib/components/EnsnareMark.svelte';
 	import HauntMark from '#lib/components/HauntMark.svelte';
@@ -76,6 +78,9 @@
 	// Focus target for the CLAUDE.md dialog focus rule — Roll is the primary
 	// default action on the table view (no search field).
 	let rollBtnEl = $state<HTMLButtonElement | null>(null);
+	// The portrait's lightbox, opened at the image clicked.
+	let lightboxOpen = $state(false);
+	let lightboxStart = $state(0);
 	let view = $state<'table' | 'result'>('table');
 	let rolling = $state(false);
 	let rolledRow = $state<FoeRollRow | null>(null);
@@ -272,6 +277,10 @@
 									images={rolledFoe.images}
 									alt={rolledFoe.name}
 									class="dd-portrait"
+									onopen={(i) => {
+										lightboxStart = i;
+										lightboxOpen = true;
+									}}
 								/>
 							</div>
 
@@ -384,6 +393,15 @@
 		</Dialog.Content>
 	</Dialog.Portal>
 </Dialog.Root>
+
+{#if lightboxOpen && rolledFoe}
+	<Lightbox
+		images={foeGallery(rolledFoe.name, rolledFoe.images, rolledFoe.captions)}
+		start={lightboxStart}
+		alt={rolledFoe.name}
+		onclose={() => (lightboxOpen = false)}
+	/>
+{/if}
 
 <style>
 	/* bits-ui portals Content + Overlay to <body>; scope everything

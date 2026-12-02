@@ -45,6 +45,8 @@
 	import chevronDownSvg from '#icons/chevron-down-solid.svg?raw';
 	import { foePortraitUrl, UNKNOWN_FOE_PORTRAIT } from '#lib/foePortrait.js';
 	import FoeImageCarousel from '#lib/components/FoeImageCarousel.svelte';
+	import Lightbox from '#lib/components/Lightbox.svelte';
+	import { foeGallery } from '#lib/foePortrait.js';
 	import clearFiltersSvg from '#icons/filter-circle-xmark-solid.svg?raw';
 	import searchIconSvg from '#icons/magnifying-glass-solid.svg?raw';
 	import { foeIcon } from '#lib/iconRegistry.js';
@@ -73,6 +75,9 @@
 	});
 	// Search input ref for the CLAUDE.md dialog focus rule.
 	let searchInputEl = $state<HTMLInputElement | null>(null);
+	// The portrait's lightbox, opened at the image clicked.
+	let lightboxOpen = $state(false);
+	let lightboxStart = $state(0);
 	let view = $state<'picker' | 'confirm'>('picker');
 	let confirmFoe = $state<FoeDef | null>(null);
 	let quantity = $state<FoeQuantity>('solo');
@@ -424,6 +429,10 @@
 								images={confirmFoe.images}
 								alt={resolvedName}
 								class="fc-portrait"
+								onopen={(i) => {
+									lightboxStart = i;
+									lightboxOpen = true;
+								}}
 							/>
 						</div>
 
@@ -526,6 +535,15 @@
 		</Dialog.Content>
 	</Dialog.Portal>
 </Dialog.Root>
+
+{#if lightboxOpen && confirmFoe}
+	<Lightbox
+		images={foeGallery(confirmFoe.name, confirmFoe.images, confirmFoe.captions)}
+		start={lightboxStart}
+		alt={resolveFoeName(confirmFoe)}
+		onclose={() => (lightboxOpen = false)}
+	/>
+{/if}
 
 <style>
 	/* bits-ui portals Content + Overlay to <body>; scope everything

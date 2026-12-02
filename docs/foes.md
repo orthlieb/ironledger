@@ -97,7 +97,7 @@ The Foes area (`apps/web/src/lib/components/v2/FoesArea.svelte`) shows one encou
   - **Escalating Harm** row (− / value / + / cap) when `foeExtraFlag(foeDef, 'yrt', 'escalates')` — tracks `currentHarm`, the foe's `harm` value (`/foe.harm++`), logged "Harm: 1 → 2 (+1)"
   - **Escalating Defense** row (− / value / + / cap) when `foeExtraFlag(foeDef, 'yrt', 'escalatesDefense')` — tracks `currentDefense`, the foe's `defense` value (`/foe.defense++`), logged the same way
   - Each goes through the change pipeline (`changeValue`, [change-rules.md](change-rules.md#changes-made-on-screen)); the caps are `escalatingHarmMax` and `escalatingDefenseMax` in `commands/run.svelte.ts`
-- **Description** tab: the portrait (click to enlarge) floated right of the description, with any active expansion's addendum (`resolveFoeDescription`), then features, drives, and tactics
+- **Description** tab: the portrait floated right of the description (`FoeImageCarousel`, dots only, swipe for the next image; click opens the gallery `Lightbox` at the image shown, with its caption), with any active expansion's addendum (`resolveFoeDescription`), then features, drives, and tactics
 
 ### FoePickerDialog
 
