@@ -158,6 +158,7 @@
       "id": "ironsworn/giant",
       "name": "Giant",
       "images": ["giant.webp"],
+      "icon": "giant",
       "rank": 4,
       "nature": "Firstborn",
       "features": [
