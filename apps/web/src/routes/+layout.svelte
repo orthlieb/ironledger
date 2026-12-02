@@ -21,6 +21,7 @@
 	import { getEncounters } from '#lib/encounterStore.svelte.js';
 	import { getExpeditions } from '#lib/expeditionStore.svelte.js';
 	import { encounterHarm, findFoe } from '#lib/foeStore.svelte.js';
+	import { foeExtraFlag } from '#lib/foeExtras.js';
 	import type { PreconditionContext } from '#lib/preconditions.js';
 	import swordSvg from '#icons/sharp-axe.svg?raw';
 	import iconMoves from '#icons/person-running-solid.svg?raw';
@@ -83,6 +84,7 @@
 			foeName,
 			initiative: activeDiceCtx?.data?.initiative,
 			foeHarm: enc ? encounterHarm(enc) : undefined,
+			foeHaunts: enc ? foeExtraFlag(foeDef, 'yrt', 'haunts') : undefined,
 		};
 	});
 

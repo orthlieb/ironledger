@@ -92,7 +92,7 @@ _Foes: Retoverm._
 
 ### Haunting
 
-Some foes attack your spirit, not your body. Each time you **Pay the Price** against a haunting foe (a Miss on any roll against it, or a Weak Hit when you Clash), you **Endure Stress** in place of Endure Harm, for its harm. The log offers the move. A haunting foe's harm pill reads **Stress**, and its tooltip gives the rule.
+Some foes attack your spirit, not your body. Each time you **Pay the Price** against a haunting foe (a Miss on any roll against it, or a Weak Hit when you Clash), you **Endure Stress** in place of Endure Harm, for its harm. The log offers the move, and the Endure Harm links in a roll against it read Endure Stress. A haunting foe's harm pill reads **Stress**, marked with a ghost icon, and its tooltip gives the rule.
 
 _Foes: Ekko._
 

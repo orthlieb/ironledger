@@ -159,6 +159,7 @@ function preconditionContext(): PreconditionContext {
 		foeName: enc ? encounterName(enc) : undefined,
 		initiative: dice?.data?.initiative,
 		foeHarm: enc ? encounterHarm(enc) : undefined,
+		foeHaunts: enc ? foeExtraFlag(findFoe(enc.foeId), 'yrt', 'haunts') : undefined,
 	};
 }
 

@@ -406,7 +406,8 @@ Some Yrt foes attack the spirit, not the body: Pay the Price against them is End
 
 - YRT's `haunting` rule (extension.json `rules`) offers Endure Stress after a **Miss** on any roll against the foe, or a **Weak Hit** on Clash. Its condition is `foe.haunts & !move/endure-harm & !move/endure-stress & (miss | move/clash & weak)`, the same as Ensnaring's.
 - Endure Stress takes the foe's harm as stress (`-harm spirit` in the move resolves to the foe's harm).
-- The Harm badge and the foe picker's and foe roll's Harm pill read **Stress: N** (`harmLabel`), and the tooltip gives the rule (`HAUNT_RULE`).
+- The Harm badge and the foe picker's and foe roll's Harm pill read **Stress: N** (`harmLabel`) with a ghost after the value (`HauntMark.svelte`, Font Awesome Free `ghost`, in the badge's colour), and the tooltip gives the rule (`HAUNT_RULE`).
+- A move rolled against the foe logs its Endure Harm links as **Endure Stress** (`hauntLinks` in `moveRoll.ts`; "(1 harm)" after one reads "(1 stress)"), Pay the Price's "It is harmful" included. Text that already offers Endure Stress beside Endure Harm, as Face Danger's weak hit does, is left as written.
 
 ---
 
