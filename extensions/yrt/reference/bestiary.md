@@ -312,6 +312,10 @@ Conclave surveyors treat Ember Kite sightings as a reliable early indicator of C
 
 ## 8. Fandi Skarab
 
+![A fandi skarab burst up out of a ploughed field, mandibles open, spraying its boiling caustic from under its body, beside a dropped hoe and a split sack of grain.](../foes/images/fandi-skarab.webp)
+
+*A fandi skarab burst up out of a ploughed field, mandibles open, spraying its boiling caustic from under its body, beside a dropped hoe and a split sack of grain.*
+
 **Rank:** 1, Troublesome · **Nature:** Animal (Dire beetle)
 
 **Size:** Cat-sized (Troublesome), Dog-sized (Dangerous), Pony-sized (Formidable)
@@ -329,13 +333,13 @@ Conclave surveyors treat Ember Kite sightings as a reliable early indicator of C
 **Tactics:**
 - Burst up beneath prey
 - Seize with the mandibles and drag it under
-- Swing the tail round and spray
+- Curl the tail under and spray
 
 > **Escalating Harm** (YRT): harm rises on each miss, capped at its rank plus one.
 
 Fandi skarabs live under soft ground: ploughland, river silt, the margins of fields. A skarab lies a hand's depth down with its back level under the soil and waits for the ground above it to shake. It is a black, glossy beetle with mandibles like shears, anywhere from the size of a cat to the size of a pony.
 
-Its weapon is at the other end. Two glands in the tail empty into a hard-walled chamber, and the mixture boils as it forms. The skarab swings its tail round and sprays it, scalding and caustic, at whatever is in front of it. Bombardier beetles do the same at the size of a fingernail.
+Its weapon is at the other end. Two glands in the tail empty into a hard-walled chamber, and the mixture boils as it forms. The skarab curls its tail forward under its body and sprays it, scalding and caustic, at whatever is in front of it. Bombardier beetles do the same at the size of a fingernail.
 
 The spray sticks. It soaks into cloth and goes on burning the skin under it until it is washed off. A man who takes a dose and keeps fighting is burned worse with every exchange.
 
