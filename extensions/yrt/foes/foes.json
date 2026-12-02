@@ -233,9 +233,7 @@
       "id": "yrt/fandi-skarab",
       "name": "Fandi Skarab",
       "images": ["fandi-skarab.webp"],
-      "captions": [
-        "A fandi skarab burst up out of a ploughed field, mandibles open, spraying its boiling caustic from under its body, beside a dropped hoe and a split sack of grain."
-      ],
+      "captions": ["A fandi skarab bursts from a ploughed field, spraying boiling caustic."],
       "rank": 1,
       "scale": { "heading": "Size", "tiers": ["Cat-sized", "Dog-sized", "Pony-sized"] },
       "nature": "Animal",
