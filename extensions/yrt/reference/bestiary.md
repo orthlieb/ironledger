@@ -15,7 +15,7 @@ There is no supernatural in Yrt. There are no souls, no ghosts, no spirits, no g
 - **A deliberately built construct**: a modern object, usually illegal or quietly tolerated, made by an artificer or order with the skill to bind matter to purpose. Most require a living handler nearby to function.
 - **An altered living person**: a human who has been changed, willingly or not, by mana exposure, surgical implant, or deliberate ritual.
 
-Folk belief in Yrt does not match the truth. Common Ironlanders still call mire forms "bog rots," tomb walkers "wights," and echoes "haunts," and the Conclave does not always correct them. The truth is for the party to discover.
+Folk belief in Yrt does not match the truth. Common Ironlanders still call mire forms "bog rots" and tomb walkers "wights," and the Conclave does not always correct them. The truth is for the party to discover.
 
 ### The factions and what they want from mana
 
@@ -89,6 +89,12 @@ Some foes catch you in glue or web, and every setback against them costs you you
 Ensnaring doesn't kill. At −6 momentum, more loss is a Face a Setback. It takes away the momentum burn, and below 0 your momentum starts cancelling action dice.
 
 _Foes: Retoverm._
+
+### Haunting
+
+Some foes attack your spirit, not your body. Each time you **Pay the Price** against a haunting foe (a Miss on any roll against it, or a Weak Hit when you Clash), you **Endure Stress** in place of Endure Harm, for its harm. The log offers the move. A haunting foe's harm pill reads **Stress**, and its tooltip gives the rule.
+
+_Foes: Ekko._
 
 ## 1. Bloater
 
@@ -241,37 +247,38 @@ Some shipwrecks involve mana. Conclave cargo, smuggler stockpiles, an artificer 
 
 A drowning eye is what sailors call one of these vortices. It looks like a localised storm in a calm sea. It is not weather. It is mana, slowly burning through its stockpile, organising the water around itself into a stable thermal cycle.
 
-The voices in the water are real, in the same sense that an echo's apparitions are real. Drowned sailors release a final burst of Amber-pattern activity that imprints on suspended particulates in the water. The vortex concentrates those particulates near its eye. A drowning eye exhausts itself; most last a year or two before the seeds are spent.
+The voices in the water are real. Drowned sailors release a final burst of Amber-pattern activity that imprints on suspended particulates in the water. The vortex concentrates those particulates near its eye. A drowning eye exhausts itself; most last a year or two before the seeds are spent.
 
-## 6. Echo
+## 6. Ekko
 
-![An echo: an Amber imprint of a violent death, recorded into porous matter at the site and replayed whenever another nearby brain disturbs the field.](../foes/images/echo.webp)
+**Rank:** 1, Troublesome · **Nature:** Animal (Amber- and Luminous-soaked fen frog)
 
-*An echo: an Amber imprint of a violent death, recorded into porous matter at the site and replayed whenever another nearby brain disturbs the field.*
-
-*Reworked from: Haunt (Ironsworn)*
-
-**Rank:** 2, Dangerous · **Nature:** Anomaly (Amber imprint at trauma site)
+**Voices:** One voice (Troublesome), A few voices (Dangerous), A whole fen (Formidable)
 
 **Features:**
-- Silent presence felt before seen
-- Appears as a person: clear at a distance, blurry up close
-- Stench of the moment of death (smoke, blood, river water, etc.)
-- Cannot be touched, cannot touch back
+- Fist-sized frog, mottled like the reeds
+- A glowing tongue
+- A light that flickers as it speaks
+- The voices of the dead
 
 **Drives:**
-- None: it is a recording
+- Call the living into the water
+- Feed the brood
 
 **Tactics:**
-- Manifest at the trigger point of the trauma
-- Replay the same fragmentary action: a fall, a strike, a turning-away
-- Cause severe stress in any observer who recognises the figure or the scene
+- Speak from the reeds
+- Call from further out
+- Wait for them to sit down in the water
 
-Strong emotion releases a burst of Amber-pattern activity in the human brain. At the moment of violent death (and for some hours afterward) that pattern can imprint on Amber-receptive material in the immediate environment: porous stone, old wood, deep snow, standing water. The imprint is a recording, not a person. It plays back when the local Amber field is disturbed by another nearby brain, the way a struck bell rings when the air around it moves.
+> **Haunting** (YRT): Pay the Price against it is Endure Stress, not Endure Harm.
 
-An echo always shows the same fragment. The same three steps, the same turn, the same fall. It cannot interact, cannot be addressed, cannot be hurt. But it is vivid: the observer experiences the scene as though they were present at the original moment, including smell and sound. People who recognise the figure can be permanently traumatised.
+Ekkos are frogs of the fens and the flooded ground where people have died in the water. An ekko is the size of a fist and mottled like the reeds. It is soaked in Amber and Luminous, and its tongue glows. The tongue shapes its words, so the light flickers as it speaks, and from the bank it looks like a lamp moving out in the reeds.
 
-Echoes fade. Most are gone within a generation. The strongest (a battle, a massacre, a single particularly violent death) can persist for centuries before they dissipate.
+It speaks with the voices of the dead. A violent death leaves an Amber imprint in standing water: the dying voice and the fear in it. No frog can learn a sound. The ekko lives in that water, takes the imprints into the Amber in its body, and plays them back through its own throat.
+
+The Amber carries the fear and grief of the dying along with their words, and the listener feels them as their own. The ekko calls from further out, then further. Travellers who follow it into the fen grow cold and slow, and in the end they sit down in the water and stop.
+
+The frogs spawn where the body lies, and the tadpoles eat it. One ekko is Troublesome, a few are Dangerous, and a whole fen of them is Formidable.
 
 ## 7. Ember Kite
 
@@ -939,7 +946,7 @@ A witherwind is a Luminous-and-Azure wild mana storm sustained by the same therm
 
 It moves toward warmth. A village fire, a body of warm-blooded animals, a passing caravan: all are stronger heat sources than the surrounding landscape, and the witherwind drifts toward them. This is what gives the impression of intelligent pursuit. There is no intelligence; there is a thermodynamic gradient.
 
-The voices in the storm are echoes: Amber imprints from those who died in the original mana release, picked up and held suspended by the moving Luminous lattice. A witherwind cannot be fought. It can be outrun slowly, redirected by lighting a much larger heat source elsewhere, or starved by removing every warm thing from its drift path until the differential collapses.
+The voices in the storm are Amber imprints from those who died in the original mana release, picked up and held suspended by the moving Luminous lattice. A witherwind cannot be fought. It can be outrun slowly, redirected by lighting a much larger heat source elsewhere, or starved by removing every warm thing from its drift path until the differential collapses.
 
 ## Cross-references
 

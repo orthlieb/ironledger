@@ -52,6 +52,12 @@ export const ENSNARE_RULE =
 	'Ensnaring: every time you Pay the Price against it, you also suffer −1 momentum ' +
 	'(the log does it). Getting caught costs you your footing.';
 
+/** YRT's Haunting, as the harm badge's tooltip gives it. The badge reads
+ *  "Stress" in place of "Harm" for a foe that haunts (`harmLabel`). */
+export const HAUNT_RULE =
+	'Haunting: it attacks your spirit. When you Pay the Price against it, ' +
+	'Endure Stress in place of Endure Harm, for its harm (the log offers it).';
+
 /** The escalating-harm rule for a foe whose harm sticks (YRT's `harmSticks`,
  *  the Fandi Skarab's caustic): no strong hit shakes it loose. */
 export const HARM_STICKS_RULE =
@@ -79,11 +85,12 @@ export function foeHarm(
 /** The tooltip on a foe's Harm badge: the escalating-harm rule, for a foe
  *  whose harm escalates (its "↑" is the cue), in its sticking form for one
  *  whose harm sticks, then the Ensnaring rule for one that ensnares (its
- *  web icon); none otherwise. */
+ *  web icon), then the Haunting rule for one that haunts; none otherwise. */
 export function harmRule(def: FoeDef | undefined | null): string {
 	return [
 		foeExtraFlag(def, 'yrt', 'escalates') ? harmRuleFor(def) : '',
 		foeExtraFlag(def, 'yrt', 'ensnares') ? ENSNARE_RULE : '',
+		foeExtraFlag(def, 'yrt', 'haunts') ? HAUNT_RULE : '',
 	]
 		.filter(Boolean)
 		.join(' ');
@@ -94,6 +101,12 @@ export function harmRule(def: FoeDef | undefined | null): string {
  *  otherwise. */
 export function progressRule(def: FoeDef | undefined | null): string {
 	return foeExtraFlag(def, 'yrt', 'escalatesDefense') ? ESCALATION_RULES.defense : '';
+}
+
+/** What a foe's harm badge is called: "Stress" for a YRT foe that haunts
+ *  (its harm goes to spirit), "Harm" otherwise. */
+export function harmLabel(def: FoeDef | undefined | null): 'Harm' | 'Stress' {
+	return foeExtraFlag(def, 'yrt', 'haunts') ? 'Stress' : 'Harm';
 }
 
 /** A foe's harm as a pill shows it before the fight: its rank's, or an

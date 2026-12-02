@@ -10,7 +10,7 @@ There is no supernatural in Yrt. There are no souls, no ghosts, no spirits, no g
 - **A deliberately built construct**: a modern object, usually illegal or quietly tolerated, made by an artificer or order with the skill to bind matter to purpose. Most require a living handler nearby to function.
 - **An altered living person**: a human who has been changed, willingly or not, by mana exposure, surgical implant, or deliberate ritual.
 
-Folk belief in Yrt does not match the truth. Common Ironlanders still call mire forms "bog rots," tomb walkers "wights," and echoes "haunts," and the Conclave does not always correct them. The truth is for the party to discover.
+Folk belief in Yrt does not match the truth. Common Ironlanders still call mire forms "bog rots" and tomb walkers "wights," and the Conclave does not always correct them. The truth is for the party to discover.
 
 ### The factions and what they want from mana
 
@@ -84,3 +84,9 @@ Some foes catch you in glue or web, and every setback against them costs you you
 Ensnaring doesn't kill. At −6 momentum, more loss is a Face a Setback. It takes away the momentum burn, and below 0 your momentum starts cancelling action dice.
 
 _Foes: Retoverm._
+
+### Haunting
+
+Some foes attack your spirit, not your body. Each time you **Pay the Price** against a haunting foe (a Miss on any roll against it, or a Weak Hit when you Clash), you **Endure Stress** in place of Endure Harm, for its harm. The log offers the move. A haunting foe's harm pill reads **Stress**, and its tooltip gives the rule.
+
+_Foes: Ekko._

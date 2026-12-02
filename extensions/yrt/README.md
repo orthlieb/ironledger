@@ -392,6 +392,22 @@ Some Yrt foes catch you in glue or web: every setback against them also costs mo
 - The Harm badge, the foe picker's and the foe roll's Harm pill carry a web icon after the harm (`EnsnareMark.svelte`, Font Awesome Pro `spider-web`, in the badge's colour), after the `↑` of escalating harm when a foe has both; the tooltip gives the rule (`ENSNARE_RULE`).
 - At −6 momentum, further loss is the core Face a Setback move.
 
+### Haunting (YRT Extension)
+
+Some Yrt foes attack the spirit, not the body: Pay the Price against them is Endure Stress in place of Endure Harm. Declared with the `haunts` flag on the foe definition (`extras.yrt.haunts`). No per-encounter state.
+
+#### Foe definition fields
+
+| Field    | Type    | Description                                                                                                                      |
+| -------- | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `haunts` | boolean | When `true`, YRT's `haunting` rule offers Endure Stress on every Pay the Price against the foe, and its harm badge reads Stress. |
+
+#### Game mechanic
+
+- YRT's `haunting` rule (extension.json `rules`) offers Endure Stress after a **Miss** on any roll against the foe, or a **Weak Hit** on Clash. Its condition is `foe.haunts & !move/endure-harm & !move/endure-stress & (miss | move/clash & weak)`, the same as Ensnaring's.
+- Endure Stress takes the foe's harm as stress (`-harm spirit` in the move resolves to the foe's harm).
+- The Harm badge and the foe picker's and foe roll's Harm pill read **Stress: N** (`harmLabel`), and the tooltip gives the rule (`HAUNT_RULE`).
+
 ---
 
 ## Rarity Display Convention

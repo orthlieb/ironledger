@@ -34,7 +34,7 @@
 	import { animateDice, DIE_BLACK, DIE_WHITE } from '#lib/dice.js';
 	import { appendLog } from '#lib/log.svelte.js';
 	import FoeImageCarousel from '#lib/components/FoeImageCarousel.svelte';
-	import { harmPill, harmRule, progressRule } from '#lib/foeExtras.js';
+	import { harmLabel, harmPill, harmRule, progressRule } from '#lib/foeExtras.js';
 	import EnsnareMark from '#lib/components/EnsnareMark.svelte';
 	import DefenseMark from '#lib/components/DefenseMark.svelte';
 	import { tooltip } from '#lib/actions/tooltip.js';
@@ -300,7 +300,9 @@
 										>{rankInfo.label}</span
 									>
 									<span class="dd-stat-pill dd-stat-pill--harm" use:tooltip={harmRule(rolledFoe)}
-										>Harm: {harmPill(rolledFoe, rankInfo.harm)}<EnsnareMark def={rolledFoe} /></span
+										>{harmLabel(rolledFoe)}: {harmPill(rolledFoe, rankInfo.harm)}<EnsnareMark
+											def={rolledFoe}
+										/></span
 									>
 									<span
 										class="dd-stat-pill dd-stat-pill--progress"

@@ -193,6 +193,7 @@ describe('toPublicExtension — /catalogue/extensions contract', () => {
       'roll escalating-harm',
       'roll harm-shaken-loose',
       'roll ensnaring',
+      'roll haunting',
       'roll escalating-defense',
     ]);
     expect(byId.sample?.rules?.map((r) => `${r.on} ${r.id}`)).toEqual([

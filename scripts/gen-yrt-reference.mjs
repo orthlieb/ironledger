@@ -105,6 +105,11 @@ function renderBestiary(foes, intro = '', outro = '') {
       s.push('> **Escalating Defense** (YRT): a mana shield builds on each miss.', '');
     if (yrt.ensnares)
       s.push('> **Ensnaring** (YRT): every Pay the Price against it also costs −1 momentum.', '');
+    if (yrt.haunts)
+      s.push(
+        '> **Haunting** (YRT): Pay the Price against it is Endure Stress, not Endure Harm.',
+        '',
+      );
     if (f.description) s.push(clean(f.description), '');
     out.push(s.join('\n'));
   });

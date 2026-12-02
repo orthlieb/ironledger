@@ -6,11 +6,13 @@
 import { describe, it, expect } from 'vitest';
 import {
 	ENSNARE_RULE,
+	HAUNT_RULE,
 	ESCALATION_RULES,
 	HARM_STICKS_RULE,
 	foeExtra,
 	foeExtraFlag,
 	foeHarm,
+	harmLabel,
 	harmPill,
 	harmRule,
 	progressRule,
@@ -65,6 +67,15 @@ describe('a foe’s escalating mechanics, as its pills show them', () => {
 		expect(harmPill(both, 3)).toBe('1 ↑');
 		expect(harmRule(both)).toBe(`${ESCALATION_RULES.harm} ${ENSNARE_RULE}`);
 		expect(ENSNARE_RULE).not.toMatch(/🕸/);
+	});
+
+	it('labels a haunting foe’s harm Stress and gives it the Haunting rule', () => {
+		const voice = def({ yrt: { haunts: true } });
+		expect(harmLabel(voice)).toBe('Stress');
+		expect(harmLabel(def({ yrt: { ensnares: true } }))).toBe('Harm');
+		expect(harmLabel(undefined)).toBe('Harm');
+		expect(harmRule(voice)).toBe(HAUNT_RULE);
+		expect(harmPill(voice, 2)).toBe('2');
 	});
 
 	it('gives a foe whose harm sticks the rule with no shaking it loose', () => {
