@@ -895,7 +895,7 @@ carries `class="dialog-overlay <prefix>-overlay"`: `.dialog-overlay`
 (`app.css`) draws the dimmed, lightly blurred layer the same for every
 modal, and the dialog's own `*-overlay` class stays as a hook for tests and
 local tweaks (the asset dialog's fade-in). The Lightbox adds
-`.dialog-overlay--dark` to frame a picture. Don't give a new dialog its own
+`.dialog-overlay--dark` to frame a picture; given `images` (and `start`), it is a gallery with ‹ › arrows, tracking dots, ← → keys, a left / right swipe (`use:swipe`, `actions/swipe.ts`) and the caption under each image. Don't give a new dialog its own
 backdrop colour or blur.
 
 Popovers / menus sit **above** modal content on purpose: a

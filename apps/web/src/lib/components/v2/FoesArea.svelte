@@ -40,7 +40,8 @@
 		resolveFoeName,
 	} from '#lib/foeStore.svelte.js';
 	import { quantityOption } from '#lib/foeScale.js';
-	import { foePortraitUrl, UNKNOWN_FOE_PORTRAIT } from '#lib/foePortrait.js';
+	import { foeGallery } from '#lib/foePortrait.js';
+	import FoeImageCarousel from '#lib/components/FoeImageCarousel.svelte';
 	import {
 		ESCALATION_RULES,
 		foeExtraFlag,
@@ -81,6 +82,7 @@
 	let foeOptionsRef = $state<{ open(): void; close(): void } | null>(null);
 	let imgVisible = $state(true);
 	let lightboxOpen = $state(false);
+	let lightboxStart = $state(0);
 	// Combobox open state — bits-ui Popover binds it so we can close the
 	// popover imperatively from an item's onSelect handler (both a foe
 	// switch and the "+ New foe…" action need to close it before doing
@@ -237,10 +239,6 @@
 	function handleTrackChange(old: number, next: number) {
 		step('progress', next - old);
 	}
-
-	function imageUrl(def: FoeDef): string {
-		return foePortraitUrl(def.name, def.images);
-	}
 </script>
 
 <div class="fa-area" data-foe-count={encounters.length}>
@@ -326,18 +324,17 @@
 							{#if activeDef}
 								<div class="fa-desc-section">
 									{#if imgVisible}
-										<!-- svelte-ignore a11y_click_events_have_key_events -->
-										<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-										<img
-											class="fa-portrait"
-											src={imageUrl(activeDef)}
+										<FoeImageCarousel
+											name={activeDef.name}
+											images={activeDef.images}
 											alt={resolveFoeName(activeDef)}
-											onclick={() => (lightboxOpen = true)}
-											onerror={(e) => {
-												(e.currentTarget as HTMLImageElement).src = UNKNOWN_FOE_PORTRAIT;
-												imgVisible = false;
+											class="fa-portrait"
+											arrows={false}
+											onopen={(i) => {
+												lightboxStart = i;
+												lightboxOpen = true;
 											}}
-											use:tooltip={'Click to enlarge'}
+											onerror={() => (imgVisible = false)}
 										/>
 									{/if}
 									{#if hasDescription}
@@ -543,7 +540,8 @@
 
 {#if lightboxOpen && activeDef}
 	<Lightbox
-		src={imageUrl(activeDef)}
+		images={foeGallery(activeDef.name, activeDef.images, activeDef.captions)}
+		start={lightboxStart}
 		alt={resolveFoeName(activeDef)}
 		onclose={() => (lightboxOpen = false)}
 	/>
@@ -765,7 +763,7 @@
 	.fa-desc-section {
 		display: block;
 	}
-	.fa-portrait {
+	:global(.fa-portrait) {
 		float: right;
 		width: 170px;
 		height: 170px;
@@ -781,7 +779,7 @@
 			opacity 0.12s,
 			box-shadow 0.12s;
 	}
-	.fa-portrait:hover {
+	:global(.fa-portrait:hover) {
 		opacity: 1;
 		box-shadow: 0 4px 14px #00000040;
 	}
