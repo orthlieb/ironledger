@@ -342,9 +342,7 @@
       "id": "yrt/kapuch",
       "name": "Kapuch",
       "images": ["kapuch.webp"],
-      "captions": [
-        "A kapuch down from the roof of a timbered mine gallery and over a miner's head and shoulders, a second flat on the rock above, a lantern still held up and a pick dropped."
-      ],
+      "captions": ["A kapuch unpeels from the ceiling and drops on an unsuspecting miner."],
       "rank": 1,
       "scale": { "heading": "Size", "tiers": ["Hand-sized", "Cloak-wide", "Blanket-wide"] },
       "nature": "Animal",
