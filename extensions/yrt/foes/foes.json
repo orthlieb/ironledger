@@ -232,6 +232,7 @@
     {
       "id": "yrt/fandi-skarab",
       "name": "Fandi Skarab",
+      "icon": "foe-fandi-skarab",
       "images": ["fandi-skarab.webp"],
       "captions": ["A fandi skarab bursts from a ploughed field, spraying boiling caustic."],
       "rank": 1,
