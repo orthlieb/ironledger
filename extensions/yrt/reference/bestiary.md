@@ -308,7 +308,9 @@ Conclave surveyors treat Ember Kite sightings as a reliable early indicator of C
 
 ## 8. Fandi Skarab
 
-**Rank:** 2, Dangerous · **Nature:** Animal (Dire beetle)
+**Rank:** 1, Troublesome · **Nature:** Animal (Dire beetle)
+
+**Size:** Cat-sized (Troublesome), Dog-sized (Dangerous), Pony-sized (Formidable)
 
 **Features:**
 - Beetle anywhere from the size of a cat to the size of a pony
@@ -333,11 +335,13 @@ Its weapon is at the other end. Two glands in the tail empty into a hard-walled 
 
 The spray sticks. It soaks into cloth and goes on burning the skin under it until it is washed off. A man who takes a dose and keeps fighting is burned worse with every exchange.
 
-In YRT the fandi skarab is a dire beetle. No beetle the size of a cat can breathe through its own body, and the Azure in it carries the air it would otherwise lack. So fandi skarabs live where there is loose Azure: in and around the blights, along the runoff below them, and in the green valleys of the Malperm Mtns, where Azure comes up out of the rock. The nearer the source, the bigger they grow. A cat-sized skarab is Troublesome. A pony-sized one is Dangerous.
+In YRT the fandi skarab is a dire beetle. No beetle the size of a cat can breathe through its own body, and the Azure in it carries the air it would otherwise lack. So fandi skarabs live where there is loose Azure: in and around the blights, along the runoff below them, and in the green valleys of the Malperm Mtns, where Azure comes up out of the rock. The nearer the source, the bigger they grow. A cat-sized skarab is Troublesome, a dog-sized one Dangerous and a pony-sized one Formidable.
 
 ## 9. Fosi Skarab
 
-**Rank:** 3, Formidable · **Nature:** Animal (Dire beetle)
+**Rank:** 2, Dangerous · **Nature:** Animal (Dire beetle)
+
+**Size:** Dog-sized (Dangerous), Cart-sized (Formidable)
 
 **Features:**
 - Beetle anywhere from the size of a dog to the size of a cart
@@ -395,10 +399,12 @@ Because the Greatmask is intended to outlive any individual walker, the mask is 
 
 ## 11. Kapuch
 
-**Rank:** 2, Dangerous · **Nature:** Animal (Dire flatworm)
+**Rank:** 1, Troublesome · **Nature:** Animal (Dire flatworm)
+
+**Size:** Hand-sized (Troublesome), Cloak-wide (Dangerous), Blanket-wide (Formidable)
 
 **Features:**
-- A flat sheet of wet flesh as wide as a cloak and as thin as leather
+- A flat sheet of wet flesh as thin as leather, from a hand's width to a blanket's
 - Grey-brown above, the colour of the rock; pale and sticky beneath
 - No eyes, and a mouth in the middle of its underside
 - Clings flat to the roof of a cave, ruin or delve
@@ -416,13 +422,13 @@ Because the Greatmask is intended to outlive any individual walker, the mask is 
 
 > **Escalating Harm** (YRT): harm rises on each miss, capped at its rank plus one.
 
-Kapuchs live on the roofs of dark places: caves, ruins, delves. They lie flat against the stone and take its colour. A kapuch is a flatworm. It has no lungs and breathes through its skin, so it can't grow thick. It grows wide. A big one is a sheet of wet flesh as wide as a cloak and no thicker than a strip of leather.
+Kapuchs live on the roofs of dark places: caves, ruins, delves. They lie flat against the stone and take its colour. A kapuch is a flatworm. It has no lungs and breathes through its skin, so it can't grow thick. It grows wide. The smallest are the size of a hand. The biggest are as wide as a blanket and no thicker than a strip of leather.
 
 It waits for something warm to pass beneath it, and drops. It lands across the head and shoulders and wraps them, and the slime on its underside seals it to skin and hair. The slime carries a poison that goes in through the eyes and mouth and slackens the muscles, so the hands that should tear it away grow clumsy. A man under a kapuch is blind first. Then he can't breathe. When the struggling stops, it pushes a mouth out from the middle of its underside and feeds.
 
 Peel it off from the edges, and fast. Cutting it does no good. A kapuch cut in two grows into two kapuchs, given a season.
 
-In YRT the kapuch is a dire flatworm. Delvers carry the lamp high and look at the roof before they look at the floor.
+In YRT the kapuch is a dire flatworm. A hand-sized kapuch covers a face and is Troublesome. A cloak-wide one takes the head and shoulders and is Dangerous. A blanket-wide one takes a man to the waist and is Formidable. Delvers carry the lamp high and look at the roof before they look at the floor.
 
 ## 12. Locus
 

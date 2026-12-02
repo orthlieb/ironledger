@@ -35,11 +35,11 @@
 	import {
 		findFoe,
 		FOE_RANKS,
-		FOE_QUANTITIES,
 		FOE_NATURE_COLORS,
 		resolveFoeDescription,
 		resolveFoeName,
 	} from '#lib/foeStore.svelte.js';
+	import { quantityOption } from '#lib/foeScale.js';
 	import { foePortraitUrl, UNKNOWN_FOE_PORTRAIT } from '#lib/foePortrait.js';
 	import { ESCALATION_RULES, foeExtraFlag, harmRule, progressRule } from '#lib/foeExtras.js';
 	import EnsnareMark from '#lib/components/EnsnareMark.svelte';
@@ -193,9 +193,7 @@
 			'',
 	);
 	const rankInfo = $derived(activeEnc ? FOE_RANKS[activeEnc.effectiveRank] : undefined);
-	const qtyDef = $derived(
-		activeEnc ? FOE_QUANTITIES.find((q) => q.value === activeEnc.quantity) : undefined,
-	);
+	const qtyDef = $derived(activeEnc ? quantityOption(activeDef, activeEnc.quantity) : undefined);
 	const natureColor = $derived(
 		activeDef ? (FOE_NATURE_COLORS[activeDef.nature] ?? '#7A9AB8') : '#7A9AB8',
 	);
@@ -383,7 +381,7 @@
 										class="fa-badge fa-badge--rank"
 										style={rankBadgeStyle(activeEnc.effectiveRank)}
 										use:tooltip={activeEnc.quantity !== 'solo'
-											? `Base rank ${activeDef.rank} + ${qtyDef?.rankAdj ?? 0} for ${activeEnc.quantity}`
+											? `Base rank ${activeDef.rank} + ${qtyDef?.rankAdj ?? 0} for ${qtyDef?.label ?? activeEnc.quantity}`
 											: ''}>{rankInfo.label}</span
 									>
 									{#if activeEnc.quantity !== 'solo'}
