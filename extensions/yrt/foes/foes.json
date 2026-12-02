@@ -274,9 +274,8 @@
     {
       "id": "yrt/fosi-skarab",
       "name": "Fosi Skarab",
-      "captions": [
-        "A fosi skarab: a plated beetle the size of a cart, breaking up through the ground under a wagon."
-      ],
+      "images": ["fosi-skarab.webp"],
+      "captions": ["A fosi skarab bursts up under a wagon and throws its driver."],
       "rank": 2,
       "scale": { "heading": "Size", "tiers": ["Dog-sized", "Cart-sized"] },
       "nature": "Animal",

@@ -354,6 +354,10 @@ In YRT the fandi skarab is a dire beetle. No beetle the size of a cat can breath
 
 ## 9. Fosi Skarab
 
+![A fosi skarab bursts up under a wagon and throws its driver.](../foes/images/fosi-skarab.webp)
+
+*A fosi skarab bursts up under a wagon and throws its driver.*
+
 **Rank:** 2, Dangerous · **Nature:** Animal (Dire beetle)
 
 **Size:** Dog-sized (Dangerous), Cart-sized (Formidable)
