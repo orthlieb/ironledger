@@ -331,7 +331,7 @@ Conclave surveyors treat Ember Kite sightings as a reliable early indicator of C
 - Beetle anywhere from the size of a cat to the size of a pony
 - Black, glossy carapace
 - Mandibles like shears
-- Twin glands in the tail that spray a boiling caustic
+- Twin glands in the tail that spray boiling caustic behind it
 
 **Drives:**
 - Lie under soft ground and wait
@@ -340,13 +340,13 @@ Conclave surveyors treat Ember Kite sightings as a reliable early indicator of C
 **Tactics:**
 - Burst up beneath prey
 - Seize with the mandibles and drag it under
-- Curl the tail under and spray
+- Spray whatever is behind it
 
 > **Escalating Harm** (YRT): harm rises on each miss, capped at its rank plus one.
 
 Fandi skarabs live under soft ground: ploughland, river silt, the margins of fields. A skarab lies a hand's depth down with its back level under the soil and waits for the ground above it to shake. It is a black, glossy beetle with mandibles like shears, anywhere from the size of a cat to the size of a pony.
 
-Its weapon is at the other end. Two glands in the tail empty into a hard-walled chamber, and the mixture boils as it forms. The skarab curls its tail forward under its body and sprays it, scalding and caustic, at whatever is in front of it. Bombardier beetles do the same at the size of a fingernail.
+It has a second weapon at its back. Two glands in the tail empty into a hard-walled chamber, and the mixture boils as it forms. The skarab sprays it out of its rear, scalding and caustic, at whatever is behind it. Bombardier beetles do the same at the size of a fingernail. A man who goes round behind it to keep clear of the mandibles walks into the jet.
 
 The spray sticks. It soaks into cloth and goes on burning the skin under it until it is washed off. A man who takes a dose and keeps fighting is burned worse with every exchange.
 
