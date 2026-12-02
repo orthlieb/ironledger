@@ -159,7 +159,9 @@ The seed can be removed. The procedure is delicate, dangerous, and expensive. Co
 
 *A carrion mound: Black slurry heaped with rotting organic matter, drifting slowly across the landscape and dissolving anything organic it touches into itself.*
 
-**Rank:** 4, Extreme · **Nature:** Anomaly (Black wild-mana phenomenon)
+**Rank:** 3, Formidable · **Nature:** Anomaly (Black wild-mana phenomenon)
+
+**Size:** Dog-sized (Formidable), Cart-sized (Extreme), Paddock-wide (Epic)
 
 **Features:**
 - A slowly mobile heap of rotting organic matter (carrion, dead vegetation, sodden soil, spoiled grain), bound together by visible Black mana tracery
@@ -181,7 +183,7 @@ A carrion mound is the inverse of a Locus. Where a Locus draws local matter into
 
 Carrion-mounds form from leftover Black slurry: the same industrial-era disposal product that creates mire forms in bogs and rotwells in water. On dry ground, with sufficient organic matter nearby to feed on, the slurry does not stay put. It aggregates. Stray leaves, dead insects, fallen fruit, the occasional small animal that wandered too close: all are drawn to the slurry's Black gradient and dissolved into it on contact, adding their mass to the mound.
 
-Over a season, a small slurry leak can produce a mound the size of a farm cart. Over a decade, one can become large enough to consume a small paddock and everything in it. The mound has no mind. It does not hunt. It does not retaliate when struck. Destroying a mound is possible but requires specific tools: Luminous warding disrupts the Black binding, or sustained intense heat burns off the organic content.
+Over a season, a small slurry leak can produce a mound the size of a farm cart. Over a decade, one can become large enough to consume a small paddock and everything in it. The mound has no mind. It does not hunt. It does not retaliate when struck. Destroying a mound is possible but requires specific tools: Luminous warding disrupts the Black binding, or sustained intense heat burns off the organic content. A mound the size of a dog is Formidable, one the size of a cart Extreme, and one that has taken a paddock Epic.
 
 ## 4. Coldhusk
 
@@ -222,6 +224,8 @@ A coldhusk does not pursue. It does not seek. It stands where it died (usually u
 
 **Rank:** 3, Formidable · **Nature:** Anomaly (wild mana vortex)
 
+**Age:** Waning (Formidable), Young (Extreme)
+
 **Features:**
 - A spiralling column of dark, frigid water in an otherwise calm sea
 - Debris circling the rim: old wood, rope, bone
@@ -241,7 +245,7 @@ Some shipwrecks involve mana. Conclave cargo, smuggler stockpiles, an artificer 
 
 A drowning eye is what sailors call one of these vortices. It looks like a localised storm in a calm sea. It is not weather. It is mana, slowly burning through its stockpile, organising the water around itself into a stable thermal cycle.
 
-The voices in the water are real, in the same sense that an echo's apparitions are real. Drowned sailors release a final burst of Amber-pattern activity that imprints on suspended particulates in the water. The vortex concentrates those particulates near its eye. A drowning eye exhausts itself; most last a year or two before the seeds are spent.
+The voices in the water are real, in the same sense that an echo's apparitions are real. Drowned sailors release a final burst of Amber-pattern activity that imprints on suspended particulates in the water. The vortex concentrates those particulates near its eye. A drowning eye exhausts itself; most last a year or two before the seeds are spent. A waning eye is Formidable. A young one, its seeds still full, is Extreme.
 
 ## 6. Echo
 
@@ -375,6 +379,8 @@ The Altans of the Malperm work them. A skarab turns toward the heaviest footfall
 
 **Rank:** 5, Epic · **Nature:** Construct (elven, Verdant: ancient)
 
+**Quantity:** Solitary
+
 **Features:**
 - The size and silhouette of an old tree, often mistaken for one at distance
 - A face-mask the size of a wagon wheel, set into the trunk-like body, weathered to grey
@@ -440,6 +446,8 @@ In YRT the kapuch is a dire flatworm. A hand-sized kapuch covers a face and is T
 
 **Rank:** 5, Epic · **Nature:** Anomaly (walking blight zone)
 
+**Quantity:** Solitary
+
 **Features:**
 - A mobile mass of one element: water, stone, fire, vegetation, ice
 - Roughly humanoid or large-animal silhouette, but the silhouette shifts
@@ -471,6 +479,8 @@ The folk belief that loci are vestigial gods is understandable. The truth is the
 *Reworked from: Hollow (Ironsworn)*
 
 **Rank:** 4, Extreme · **Nature:** Construct (elven, Verdant)
+
+**Quantity:** Solitary
 
 **Features:**
 - A shifting mass of leaves, soil, plant matter, insects, bones of small animals
@@ -667,6 +677,8 @@ In YRT the retoverm is dire: bigger and cleverer than its kin, and the size has 
 
 **Rank:** 3, Formidable · **Nature:** Anomaly (Black-saturated water source)
 
+**Size:** Well (Formidable), Pond (Extreme)
+
 **Features:**
 - A pool, well, spring, or small pond of water that looks slightly too still and slightly too dark
 - A faint oily sheen on the surface, iridescent in the wrong way: bruise-purples and sickly greens rather than rainbow
@@ -685,7 +697,7 @@ A rotwell is what happens when a sustained Black-mana leak meets a body of water
 
 Whatever the source, the result is the same. Black mana leaches into the water, binds with the water's natural mineral content, and produces a body of water that actively degrades organic matter on contact. Dipping a hand into a rotwell feels cold and oily, and the skin comes out looking slightly paler, slightly thinner, and noticeably bruised. A full-body immersion is fatal over the course of hours. Drinking from a rotwell is lethal within a day.
 
-Rotwells can be remediated. The Conclave has a specific protocol involving Azure flush-and-dilute cycles followed by Luminous containment warding. Most rotwells are simply quarantined. A rotwell grows. Not quickly, but inexorably. Over a decade, an untreated rotwell can expand its killing radius by several paces, and the underground plume travels much further.
+Rotwells can be remediated. The Conclave has a specific protocol involving Azure flush-and-dilute cycles followed by Luminous containment warding. Most rotwells are simply quarantined. A rotwell grows. Not quickly, but inexorably. Over a decade, an untreated rotwell can expand its killing radius by several paces, and the underground plume travels much further. A rotwell the size of a well is Formidable. One that has spread to a pond is Extreme.
 
 ## 20. The Tainted
 
@@ -790,6 +802,8 @@ Crawlers are drawn to cultivated land. The reason is mechanical: cultivated land
 
 **Rank:** 5, Epic · **Nature:** Construct (Pura Ecclesia reliquary, handler-driven)
 
+**Quantity:** Solitary
+
 **Features:**
 - Pale Luminous-coated armour shell, etched with prayers
 - Joints that move as smoothly as a living body's: Azure flexion
@@ -823,6 +837,8 @@ The Iron Wardens hold the operating Amber keys. Each vow walker has a designated
 
 **Rank:** 5, Epic · **Nature:** Construct
 
+**Quantity:** Solitary
+
 **Features:**
 - A churning mass of structural matter (bones, scrap metal, masonry, hardened wood, inert mana), bound by visible Gray lattice
 - A glowing core visible only in glimpses through the shifting bulk: the AI seat, faintly warm
@@ -855,6 +871,8 @@ A war pile recharges by photosynthesis: the same Verdant–Crimson light-capture
 
 **Rank:** 3, Formidable · **Nature:** Anomaly (pre-Fall site)
 
+**Extent:** A few stones (Formidable), A full ring (Extreme)
+
 **Features:**
 - A ring of standing stones, each man-high, etched with a script no living scholar can read
 - A faint pressure on the eyes within the perimeter
@@ -873,7 +891,7 @@ Every Whispering Stones site is what's left of a pre-Fall communication relay. E
 
 Inside the perimeter, the leakage interferes with the ordinary working of the human nervous system. Your own memories surface unbidden. Memories you forgot. Memories that aren't quite yours, picked up from the stones' decayed buffer of every previous visitor going back centuries. After an hour inside, you may walk out missing the entire morning.
 
-The "knowledge for memory" exchange in the old folk tales is real, but mechanical. The stones don't think. They trade: your stable, recent memory traces for fragments of someone else's stored experience. Long-term exposure causes permanent personality drift. The Conclave catalogues every known site and posts wardens.
+The "knowledge for memory" exchange in the old folk tales is real, but mechanical. The stones don't think. They trade: your stable, recent memory traces for fragments of someone else's stored experience. Long-term exposure causes permanent personality drift. The Conclave catalogues every known site and posts wardens. A site with only a few stones standing is Formidable. A full ring is Extreme.
 
 ## 26. Wisp Walker
 
@@ -915,6 +933,8 @@ The "guidance" is the same effect. The cloud drifts toward warmth and motion. Th
 
 **Rank:** 4, Extreme · **Nature:** Anomaly (wild mana storm)
 
+**Strength:** Squall (Extreme), Storm (Epic)
+
 **Features:**
 - A localised winter storm appearing in any season
 - Biting wind, ice fragments, dropping temperature
@@ -935,7 +955,7 @@ A witherwind is a Luminous-and-Azure wild mana storm sustained by the same therm
 
 It moves toward warmth. A village fire, a body of warm-blooded animals, a passing caravan: all are stronger heat sources than the surrounding landscape, and the witherwind drifts toward them. This is what gives the impression of intelligent pursuit. There is no intelligence; there is a thermodynamic gradient.
 
-The voices in the storm are echoes: Amber imprints from those who died in the original mana release, picked up and held suspended by the moving Luminous lattice. A witherwind cannot be fought. It can be outrun slowly, redirected by lighting a much larger heat source elsewhere, or starved by removing every warm thing from its drift path until the differential collapses.
+The voices in the storm are echoes: Amber imprints from those who died in the original mana release, picked up and held suspended by the moving Luminous lattice. A witherwind cannot be fought. It can be outrun slowly, redirected by lighting a much larger heat source elsewhere, or starved by removing every warm thing from its drift path until the differential collapses. A squall a few fields across is Extreme. A storm over a whole valley is Epic.
 
 ## Cross-references
 
