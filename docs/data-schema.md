@@ -1264,10 +1264,13 @@ File shape:
 
 Per-foe `FoeOverride`:
 
-| Field      | Type    | Required | Description                                                                                                                                                                 |
-| ---------- | ------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `present`  | boolean | no       | When `false`, hides the foe from the Foe Picker while this expansion is active. Existing encounters stay visible.                                                           |
-| `addendum` | string  | no       | Prose appended to the foe's description (with a blank line separator) in the Foe Picker confirm view and on the Foes area's Description tab, while this expansion is active |
+| Field      | Type    | Required | Description                                                                                                                                                                                                                                            |
+| ---------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `present`  | boolean | no       | When `false`, hides the foe from the Foe Picker while this expansion is active. Existing encounters stay visible.                                                                                                                                      |
+| `addendum` | string  | no       | Prose appended to the foe's description (with a blank line separator) in the Foe Picker confirm view and on the Foes area's Description tab, while this expansion is active                                                                            |
+| `name`     | string  | no       | Display name while this expansion is active. Lookups by id and the portrait stay keyed on the base foe. The first active override's `name` wins.                                                                                                       |
+| `scale`    | object  | no       | `{ heading, tiers }`, same shape as `FoeDef.scale`: replaces the foe's quantity selector with its own tiers while this expansion is active (e.g. YRT gives the Sangodorn a `Size` of Plant / Patch / Stand). The first active override's `scale` wins. |
+| `solitary` | boolean | no       | Sets `FoeDef.solitary` while this expansion is active. Ignored when a scale applies.                                                                                                                                                                   |
 
 **General mechanism:** any expansion may drop a `foes_overrides_<source>.json` file into `data/foes/`. Vetoes are additive — if any active expansion marks `present: false`, the foe is hidden. Addenda from multiple active expansions are concatenated in the order they're loaded.
 

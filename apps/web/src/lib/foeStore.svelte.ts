@@ -10,6 +10,7 @@
 //   • getVisibleFoeSources()  — visible sources after filtering
 //   • findFoe(id)             — lookup by id (never filtered)
 //   • resolveFoeDescription() — description + active-expansion addenda
+//   • resolveFoeScale()       — scale / solitary after active overrides
 //
 // Expansion foe overrides:
 //   Each expansion may ship a foes_overrides_<source>.json that marks
@@ -28,6 +29,7 @@ import type { FoeDef, FoeEncounter, FoeNature, CatalogueSource } from '#lib/type
 import { getExtensions, isSourceEnabled } from '#lib/expansionStore.svelte.js';
 import { foeHarm } from '#lib/foeExtras.js';
 import { fetchCatalogue } from '#lib/catalogueFetch.js';
+import { withScaleOverrides } from '#lib/foeScale.js';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -42,6 +44,14 @@ export interface FoeOverride {
 	 *  or not the override is active). Only the first active override's
 	 *  `name` wins, same precedence as `addendum`. */
 	name?: string;
+	/** Give the foe a size scale (or other tiers) in place of its own
+	 *  Solo / Pack / Horde, same shape as `FoeDef.scale`. The tiers ride
+	 *  the same rank steps, so encounters still store `quantity`. First
+	 *  active override's `scale` wins. */
+	scale?: FoeDef['scale'];
+	/** Mark the foe solitary while this expansion is active. Ignored when a
+	 *  scale applies. */
+	solitary?: boolean;
 }
 
 export interface FoeOverridesFile {
@@ -219,6 +229,22 @@ export function resolveFoeName(foe: FoeDef): string {
 		if (typeof rename === 'string' && rename.trim()) return rename;
 	}
 	return foe.name;
+}
+
+/**
+ * The scale fields (`scale`, `solitary`) after any active expansion
+ * override, for the foeScale.ts helpers (quantity options, heading, label).
+ * An override's `scale` or `solitary` replaces the foe's own; the first
+ * active override that sets one wins.
+ */
+export function resolveFoeScale(
+	foe: FoeDef | null | undefined,
+): Pick<FoeDef, 'scale' | 'solitary'> | null {
+	if (!foe) return null;
+	const active = _overrides
+		.filter((file) => isSourceEnabled(file.source))
+		.map((file) => file.overrides[foe.id]);
+	return withScaleOverrides(foe, active);
 }
 
 // ---------------------------------------------------------------------------

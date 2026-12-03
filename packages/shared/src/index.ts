@@ -306,6 +306,9 @@ export interface MoveStat {
  * Foe override — lets an expansion reshape the base foe catalogue:
  *   present:  false hides the foe from pickers while that expansion is active
  *   addendum: appended to the foe's description when that expansion is active
+ *   name:     renames the foe for display while that expansion is active
+ *   scale:    replaces the foe's Solo / Pack / Horde with its own tiers
+ *   solitary: marks the foe one of a kind while that expansion is active
  *
  * Stored per-expansion in apps/api/data/foes/foes_overrides_<source>.json.
  * The override's `source` is the expansion that owns the override, not the
@@ -314,6 +317,9 @@ export interface MoveStat {
 export interface FoeOverride {
   present?: boolean;
   addendum?: string;
+  name?: string;
+  scale?: { heading: string; tiers: string[] };
+  solitary?: boolean;
 }
 
 /** One expansion's foe overrides — keyed by foe id. */

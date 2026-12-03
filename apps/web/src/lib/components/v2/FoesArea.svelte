@@ -38,6 +38,7 @@
 		FOE_NATURE_COLORS,
 		resolveFoeDescription,
 		resolveFoeName,
+		resolveFoeScale,
 	} from '#lib/foeStore.svelte.js';
 	import { quantityOption } from '#lib/foeScale.js';
 	import { foeGallery } from '#lib/foePortrait.js';
@@ -202,7 +203,9 @@
 			'',
 	);
 	const rankInfo = $derived(activeEnc ? FOE_RANKS[activeEnc.effectiveRank] : undefined);
-	const qtyDef = $derived(activeEnc ? quantityOption(activeDef, activeEnc.quantity) : undefined);
+	const qtyDef = $derived(
+		activeEnc ? quantityOption(resolveFoeScale(activeDef), activeEnc.quantity) : undefined,
+	);
 	const natureColor = $derived(
 		activeDef ? (FOE_NATURE_COLORS[activeDef.nature] ?? '#7A9AB8') : '#7A9AB8',
 	);
