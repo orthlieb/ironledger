@@ -48,6 +48,7 @@
       "id": "delve/blood-thorn",
       "name": "Blood Thorn",
       "images": ["blood-thorn.webp"],
+      "icon": "foe-blood-thorn",
       "rank": 2,
       "nature": "Anomaly",
       "features": ["Thorn-tipped branches", "Scattered bones, stripped clean", "Large central pod"],
