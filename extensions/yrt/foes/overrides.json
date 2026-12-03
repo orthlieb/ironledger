@@ -12,6 +12,7 @@
     },
     "delve/blood-thorn": {
       "name": "Sangodorn",
+      "scale": { "heading": "Size", "tiers": ["Plant", "Patch", "Stand"] },
       "addendum": "In YRT: a carnivorous plant that grew up in a blight zone. Verdant drives the aggressive growth and tendril motion; Azure lets it extract and stitch new pods from prey blood. Green body, red-sheathed thorns, central pod acting as a crude natural seed."
     },
     "delve/bog-rot": {

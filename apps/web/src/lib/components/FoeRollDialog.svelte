@@ -29,6 +29,7 @@
 		FOE_RANKS,
 		FOE_NATURE_COLORS,
 		effectiveRank as calcEffectiveRank,
+		resolveFoeScale,
 	} from '#lib/foeStore.svelte.js';
 	import { foeQuantities, quantityHeading } from '#lib/foeScale.js';
 	import { animateDice, DIE_BLACK, DIE_WHITE } from '#lib/dice.js';
@@ -96,8 +97,8 @@
 	const natureColor = $derived(
 		rolledFoe ? (FOE_NATURE_COLORS[rolledFoe.nature] ?? '#7A9AB8') : '#7A9AB8',
 	);
-	const qtyOptions = $derived(foeQuantities(rolledFoe));
-	const qtyHeading = $derived(quantityHeading(rolledFoe));
+	const qtyOptions = $derived(foeQuantities(resolveFoeScale(rolledFoe)));
+	const qtyHeading = $derived(quantityHeading(resolveFoeScale(rolledFoe)));
 	const rankAdj = $derived(qtyOptions.find((q) => q.value === quantity)?.rankAdj ?? 0);
 	const effRank = $derived(rolledFoe ? calcEffectiveRank(rolledFoe.rank, rankAdj) : 1);
 	const rankInfo = $derived(FOE_RANKS[effRank]);

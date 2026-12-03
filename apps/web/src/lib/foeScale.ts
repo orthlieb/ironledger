@@ -79,3 +79,18 @@ export function quantityLabel(
 ): string {
 	return quantityOption(def, value)?.label ?? value;
 }
+
+/**
+ * A foe's scale fields after expansion overrides (foeStore's resolveFoeScale
+ * passes the active ones, in load order). The first override that sets
+ * `scale` replaces the foe's; likewise `solitary`. The foe is not modified.
+ */
+export function withScaleOverrides(
+	def: Pick<FoeDef, 'scale' | 'solitary'>,
+	overrides: ReadonlyArray<Pick<FoeDef, 'scale' | 'solitary'> | null | undefined>,
+): Pick<FoeDef, 'scale' | 'solitary'> {
+	const scale = overrides.find((o) => o?.scale)?.scale ?? def.scale;
+	const solitary =
+		overrides.find((o) => typeof o?.solitary === 'boolean')?.solitary ?? def.solitary;
+	return { scale, solitary };
+}

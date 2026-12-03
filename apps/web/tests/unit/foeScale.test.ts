@@ -10,6 +10,7 @@ import {
 	quantityHeading,
 	quantityLabel,
 	quantityOption,
+	withScaleOverrides,
 } from '../../src/lib/foeScale.js';
 
 const three = { scale: { heading: 'Size', tiers: ['Cat-sized', 'Dog-sized', 'Pony-sized'] } };
@@ -85,5 +86,31 @@ describe('solitary foes', () => {
 			'Dog-sized',
 			'Pony-sized',
 		]);
+	});
+});
+
+describe('withScaleOverrides', () => {
+	const sangodorn = { scale: { heading: 'Size', tiers: ['Plant', 'Patch', 'Stand'] } };
+
+	it("gives a base foe an expansion's scale without changing the foe", () => {
+		const base = {};
+		const def = withScaleOverrides(base, [undefined, sangodorn]);
+		expect(quantityHeading(def)).toBe('Size');
+		expect(foeQuantities(def).map((o) => o.label)).toEqual(['Plant', 'Patch', 'Stand']);
+		expect(base).toEqual({});
+	});
+
+	it("keeps the foe's own fields when no override sets them", () => {
+		expect(withScaleOverrides({ ...three, solitary: true }, [{}, null])).toEqual({
+			...three,
+			solitary: true,
+		});
+		expect(withScaleOverrides({}, [])).toEqual({ scale: undefined, solitary: undefined });
+	});
+
+	it('lets the first override that sets a field win', () => {
+		const def = withScaleOverrides(three, [two, sangodorn, { solitary: false }]);
+		expect(def.scale).toBe(two.scale);
+		expect(def.solitary).toBe(false);
 	});
 });

@@ -261,7 +261,7 @@ A foe that is one of a kind, or a place, sets `"solitary": true` instead. The se
 
 ### Foe overrides
 
-`foes/overrides.json` re-contextualizes base and Delve foes for the Yrt setting without duplicating them. Each entry keys a base foe id and either adds an `addendum` (a Yrt-specific lore note shown on the foe card) or sets `present: false` to hide the foe. 58 base and Delve foes carry Yrt overrides. Mirrors the foe-override format in [data-schema.md](../../docs/data-schema.md#foe-overrides).
+`foes/overrides.json` re-contextualizes base and Delve foes for the Yrt setting without duplicating them. Each entry keys a base foe id and adds an `addendum` (a Yrt-specific lore note shown on the foe card), sets `present: false` to hide the foe, or both. An entry can also rename the foe (`name`: the Giant is the Altan, the Varou the Lupan, the Merrow the Marpopolo, the Blood Thorn the Sangodorn) or give it a `scale`: the Sangodorn takes a Size of Plant (Dangerous), Patch (Formidable), Stand (Extreme). 58 base and Delve foes carry Yrt overrides. Mirrors the foe-override format in [data-schema.md](../../docs/data-schema.md#foe-overrides-expansion-extension-mechanism).
 
 ### Escalating Harm (YRT Extension)
 
@@ -462,7 +462,7 @@ The **Touched** assets (level-gated abilities, exclusive group) and the ritual a
 | Moves         | `moves/*.json`        | Cast Conclave Ritual, Craft an Item                                      |
 | Oracles       | `oracles/*.json`      | 12 setting-specific oracle tables (settlement, region, Touched, mana, …) |
 | Foes          | `foes/foes.json`      | 24 Yrt-specific creatures, horrors, constructs, and NPCs                 |
-| Foe overrides | `foes/overrides.json` | Yrt addenda / hidden flags for 58 base & Delve foes                      |
+| Foe overrides | `foes/overrides.json` | Yrt addenda, hidden flags, renames and scales for 58 base & Delve foes   |
 
 ## Generated reference
 

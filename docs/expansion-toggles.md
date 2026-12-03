@@ -138,22 +138,25 @@ See [data-schema.md](data-schema.md) for the catalogue schemas.
 
 ## Foe Overrides
 
-A second mechanism — independent of the picker filter — lets an active expansion **decorate or exclude base foes**. A `foes_overrides_<source>.json` file ships per-expansion:
+A second mechanism, independent of the picker filter, lets an active extension **exclude, decorate, rename or rescale base foes**. Each extension may ship `foes/overrides.json`:
 
 ```json
 {
   "source": "yrt",
   "overrides": {
     "ironsworn/basilisk": {
-      "present": true,
-      "addendum": "In Yrt, a basilisk's gaze is bound Stone mana — a walking focus."
+      "addendum": "In YRT: a giant snake. …"
     },
-    "ironsworn/troll": { "present": false }
+    "delve/blood-thorn": {
+      "name": "Sangodorn",
+      "scale": { "heading": "Size", "tiers": ["Plant", "Patch", "Stand"] }
+    },
+    "delve/bog-rot": { "present": false, "addendum": "In YRT: does not exist as written. …" }
   }
 }
 ```
 
-Overrides apply **only while their owning expansion is enabled**. `resolveFoeDescription()` in `foeStore.svelte.ts` walks all loaded override files, skips disabled-source files, and concatenates active addenda. Vetoes (`present: false`) are additive across active expansions. Existing `FoeEncounter` records resolve regardless. See [data-schema.md § Foe Overrides](data-schema.md#foe-overrides-expansion-extension-mechanism) for the file format.
+Overrides apply **only while their owning expansion is enabled**. The resolvers in `foeStore.svelte.ts` walk all loaded override files and skip disabled-source files: `resolveFoeDescription()` concatenates active addenda, `resolveFoeName()` and `resolveFoeScale()` take the first active `name` and `scale` / `solitary`. Vetoes (`present: false`) are additive across active expansions. Existing `FoeEncounter` records resolve regardless. See [data-schema.md § Foe Overrides](data-schema.md#foe-overrides-expansion-extension-mechanism) for the file format.
 
 ---
 
@@ -175,7 +178,7 @@ If a fourth source is added (say `'foo'`):
 2. Add `foo` to `CatalogueSource` in `apps/web/src/lib/types.ts`.
 3. Add `_fooEnabled` state, getter, setter, and a case in `isSourceEnabled()` in `expansionStore.svelte.ts`.
 4. Add the toggle row to `SettingsDialog.svelte`.
-5. (Optional) Ship `foes_overrides_foo.json` to decorate or veto base foes for the new setting.
+5. (Optional) Ship `foes/overrides.json` to hide or patch base foes for the new setting.
 
 Picker filtering is automatic — `getVisibleMoves()`, `getVisibleOracles()`, etc. all route through `isSourceEnabled()`.
 

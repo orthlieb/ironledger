@@ -289,7 +289,8 @@ async function loadCatalogue(): Promise<{
   const allOracles = { oracles: await loadAll('oracles') };
 
   // Foes — merge foe lists; each foeOverrides file carries one expansion's
-  // present/absent + addendum patches against the base foe catalogue.
+  // present/absent, addendum, name and scale patches against the base foe
+  // catalogue.
   const foeData = (await loadAll('foes')) as Array<{ foes: unknown[] }>;
   const allFoes = {
     foes: foeData.flatMap((f) => f.foes),
