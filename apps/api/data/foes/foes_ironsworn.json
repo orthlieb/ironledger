@@ -17,6 +17,7 @@
       "id": "ironsworn/bear",
       "name": "Bear",
       "images": ["bear.webp"],
+      "icon": "bear",
       "rank": 3,
       "nature": "Animal",
       "features": ["Fearsome teeth and claws", "Thick hide"],
