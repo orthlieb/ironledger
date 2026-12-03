@@ -3,6 +3,7 @@
     {
       "id": "yrt/bloater",
       "name": "Bloater",
+      "icon": "foe-bloater",
       "images": ["bloater.webp"],
       "captions": [
         "A bloater: a corpse soaked for years in Azure-leaking water, kept soft and intact by the mana load and still capable of a crude reflexive grasp."
