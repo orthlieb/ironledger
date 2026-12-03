@@ -4,6 +4,7 @@
       "id": "delve/atanya",
       "name": "Atanya",
       "images": ["atanya.webp"],
+      "icon": "foe-atanya",
       "rank": 2,
       "nature": "Firstborn",
       "features": ["Stout forms", "Iridescent skin and dark hair", "Clothed in hides and furs"],
