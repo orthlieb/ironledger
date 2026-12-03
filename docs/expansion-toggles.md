@@ -105,7 +105,7 @@ Hydration is synchronous on first import (with a `typeof window` guard for SSR).
 | ----------------- | ----------------------------------------------------------------------------------------------- |
 | `MovesDialog`     | Hides Yrt chip and `yrt.json` (Cast Conclave Ritual, etc.)                                      |
 | `OraclesDialog`   | Hides freeport-denizen, mana-backlash, touched-features, yrt-animal, yrt-region, yrt-touched    |
-| `FoePickerDialog` | Hides Mana Wraith, Verdant Crawler (and every other YRT foe)                                    |
+| `FoePickerDialog` | Hides Mana Wraith, Verdaramp (and every other YRT foe)                                          |
 | `AssetPicker`     | Hides Touched chip and YRT assets (2 Touched, 4 Ritual, 2 Path from `assets_yrt.json`)          |
 | Connections       | Region rolls from the base Region oracle (YRT's `yrtRegion` supersedes it only while YRT is on) |
 

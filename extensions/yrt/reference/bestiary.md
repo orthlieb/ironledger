@@ -38,7 +38,7 @@ The Verdani are the exception.\*\* Through training, lifestyle, and possibly som
 | Mechanism                     | Foes                                                                   |
 | ----------------------------- | ---------------------------------------------------------------------- |
 | Wild mana phenomena           | Mire Form, Wisp Walker, Drowning Eye, Locus, Witherwind, Carrion Mound |
-| Mana-saturated bodies         | Coldhusk, Bloater, Verdant Crawler                                     |
+| Mana-saturated bodies         | Coldhusk, Bloater, Verdaramp                                           |
 | Pre-Fall artefacts            | The Whispering Stones, Echo, War Pile                                  |
 | Deliberately built constructs | Puppet Bones, Mask Risen, Greatmask, Vow Walker                        |
 | Altered living people         | Carrier, Tomb Walker, The Tainted                                      |
@@ -802,11 +802,11 @@ The host is alive. They breathe (the rig assists), their heart beats (mechanical
 
 The Gray lattice does more than hold the body together. Under impact stress it automatically redirects from structural support to a compressed outer field: a hardened shell that takes the brunt of each blow before it reaches the host. Each time the tomb walker survives, the remaining lattice compresses and redistributes. When the reserve finally runs dry and the field collapses, the host is fully exposed.
 
-## 22. Verdant Crawler
+## 22. Verdaramp
 
-![A verdant crawler: a forest mammal overgrown with vine and root until the original animal became a chassis for the plant matter that now rides it.](../foes/images/verdant-crawler.webp)
+![A verdaramp: a forest mammal overgrown with vine and root until the original animal became a chassis for the plant matter that now rides it.](../foes/images/verdant-crawler.webp)
 
-*A verdant crawler: a forest mammal overgrown with vine and root until the original animal became a chassis for the plant matter that now rides it.*
+*A verdaramp: a forest mammal overgrown with vine and root until the original animal became a chassis for the plant matter that now rides it.*
 
 **Rank:** 2, Dangerous · **Nature:** Anomaly (mana-saturated fauna)
 
@@ -814,22 +814,26 @@ The Gray lattice does more than hold the body together. Under impact stress it a
 - A four-to-six-legged body, originally some forest mammal, now encased in living vine and root
 - Multiple grasping limbs of tangled growth that extend beyond the original anatomy
 - A visible Verdant pulse at the body's core, slow and steady
-- Leaves a trail of fast-growing weeds wherever it walks
+- Sheds vine and root that take hold where they fall and grow fast
 
 **Drives:**
 - Spread Verdant saturation into surrounding land
 - Defend the overgrown territory it inhabits
+- Hedge in what it finds
 
 **Tactics:**
 - Entangle with fast-growing tendrils that root the target in place
 - Accelerate plant growth in the immediate area to block escape routes
 - Heal minor injuries by drawing Verdant from local soil
+- Ring a camp at night and root into a hedge around it
 
-When uncontrolled Verdant mana saturates a region, the boundary between fauna and flora begins to soften. A verdant crawler is what's left of a deer, a boar, or a large dog that wandered into a Verdant blight zone and didn't leave. The mana didn't kill it; it integrated with it. Vines and root-mass grew through the animal's body, replacing soft tissue with green tissue, until the original creature was less an organism and more a chassis for the plant matter that now rides it.
+When uncontrolled Verdant mana saturates a region, the boundary between fauna and flora begins to soften. A verdaramp is what's left of a deer, a boar, or a large dog that wandered into a Verdant blight zone and didn't leave. The mana didn't kill it; it integrated with it. Vines and root-mass grew through the animal's body, replacing soft tissue with green tissue, until the original creature was less an organism and more a chassis for the plant matter that now rides it.
 
-A crawler is still alive in some sense: it eats (sunlight and soil), it moves (on its modified original limbs), it defends territory (instinctively). But it is no longer the animal it used to be, and it is not really a plant either. It is the manifestation of Verdant excess in an area where Verdant excess has nowhere else to go.
+A verdaramp is still alive in some sense: it eats (sunlight and soil), it moves (on its modified original limbs), it defends territory (instinctively). But it is no longer the animal it used to be, and it is not really a plant either. It is the manifestation of Verdant excess in an area where Verdant excess has nowhere else to go.
 
-Crawlers are drawn to cultivated land. The reason is mechanical: cultivated land is rich in worked soil and growth-ready conditions, which the crawler's Verdant lattice reads as ideal substrate. A crawler on the edge of a farm is not raiding. It is attempting to integrate the farm into its territory.
+Verdaramps are drawn to cultivated land. The reason is mechanical: cultivated land is rich in worked soil and growth-ready conditions, which the verdaramp's Verdant lattice reads as ideal substrate. A verdaramp on the edge of a farm is not raiding. It is attempting to integrate the farm into its territory.
+
+A verdaramp sheds as it moves. Lengths of vine and clods of root break off it, and each one roots where it falls and grows fast. At night a pack will ring a camp. The verdaramps stand at the edge of the firelight and root, and by morning the camp sits inside a hedge that was not there at dusk. The hedge is the pack's territory, and the pack defends what is inside it. Travellers who get out tell of paths that disappear and trees that move, in a forest they no longer recognise.
 
 ## 23. Vow Walker
 
@@ -1003,7 +1007,7 @@ The voices in the storm are Amber imprints from those who died in the original m
 | Mechanism                     | Foes                                                                   |
 | ----------------------------- | ---------------------------------------------------------------------- |
 | Wild mana phenomena           | Mire Form, Wisp Walker, Drowning Eye, Locus, Witherwind, Carrion Mound |
-| Mana-saturated bodies         | Coldhusk, Bloater, Verdant Crawler, Ember Kite, Necrotic Sea Hare      |
+| Mana-saturated bodies         | Coldhusk, Bloater, Verdaramp, Ember Kite, Necrotic Sea Hare            |
 | Pre-Fall artefacts            | The Whispering Stones, Echo, War Pile                                  |
 | Deliberately built constructs | Puppet Bones, Mask Risen, Greatmask, Vow Walker                        |
 | Altered living people         | Carrier, Tomb Walker, The Tainted                                      |
@@ -1011,13 +1015,13 @@ The voices in the storm are Amber imprints from those who died in the original m
 
 ### Faction associations
 
-| Faction                          | Foes they make, host, or hunt                                                                                                                                                                                                                                                                                                     |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Conclave**                     | Holds the Provost's War Pile in the deep vault. Catalogues Whispering Stones sites and dispatches Keepers against Verdant Crawlers, Rotwells, and Carrion Mounds. Hunts Carriers, Tomb Walkers, and illegal Puppet Bones operators. Runs hospice programs for the Tainted. Uses Ember Kite sightings as contamination indicators. |
-| **Pura Ecclesia (Iron Wardens)** | Builds and operates Vow Walkers. Funds Tainted recovery programs through intermediaries as quiet penance for Spero's black-mana leaks.                                                                                                                                                                                            |
-| **Brotherhood**                  | Hires Puppet Bones operators for deniable wet work. Hunted by Vow Walkers. Partnered with the Ecclesia in the Spero refinement operation, which is the ultimate source of the Tainted, the Rotwells, and (indirectly) the Carrion Mounds.                                                                                         |
-| **Verdani**                      | Build Mask Risen and (rarely) Greatmasks. Do not interact with Verdant Crawlers but are not threatened by them. Harvest Ember Kite territory edges for Crimson-saturated fringe-wood used in mask-carving.                                                                                                                        |
-| **Spero smugglers**              | Move Black-tainted mana into Freeport. Their tainted seeds, when dumped at sea after a botched run, can produce Drowning Eyes. Their poorly refined product is the root cause of the Tainted, and abandoned caches contribute to Rotwell and Carrion Mound formation.                                                             |
+| Faction                          | Foes they make, host, or hunt                                                                                                                                                                                                                                                                                               |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Conclave**                     | Holds the Provost's War Pile in the deep vault. Catalogues Whispering Stones sites and dispatches Keepers against Verdaramps, Rotwells, and Carrion Mounds. Hunts Carriers, Tomb Walkers, and illegal Puppet Bones operators. Runs hospice programs for the Tainted. Uses Ember Kite sightings as contamination indicators. |
+| **Pura Ecclesia (Iron Wardens)** | Builds and operates Vow Walkers. Funds Tainted recovery programs through intermediaries as quiet penance for Spero's black-mana leaks.                                                                                                                                                                                      |
+| **Brotherhood**                  | Hires Puppet Bones operators for deniable wet work. Hunted by Vow Walkers. Partnered with the Ecclesia in the Spero refinement operation, which is the ultimate source of the Tainted, the Rotwells, and (indirectly) the Carrion Mounds.                                                                                   |
+| **Verdani**                      | Build Mask Risen and (rarely) Greatmasks. Do not interact with Verdaramps but are not threatened by them. Harvest Ember Kite territory edges for Crimson-saturated fringe-wood used in mask-carving.                                                                                                                        |
+| **Spero smugglers**              | Move Black-tainted mana into Freeport. Their tainted seeds, when dumped at sea after a botched run, can produce Drowning Eyes. Their poorly refined product is the root cause of the Tainted, and abandoned caches contribute to Rotwell and Carrion Mound formation.                                                       |
 
 ### Recurring themes worth pulling on in play
 
@@ -1033,7 +1037,7 @@ The voices in the storm are Amber imprints from those who died in the original m
 
 ### Notes on duplicates and deletions
 
-- **Verdant Crawler vs Sangodorn:** Both are Verdant-blight creatures that prey on the living. They are differentiable in play: Sangodorn is sessile and feeds on blood through hollow thorns; Crawler is mobile and overgrows territory. But a GM should not deploy both in the same region without highlighting the difference. They occupy adjacent niches.
+- **Verdaramp vs Sangodorn:** Both are Verdant-blight creatures that prey on the living. They are differentiable in play: Sangodorn is sessile and feeds on blood through hollow thorns; the Verdaramp is mobile and overgrows territory. But a GM should not deploy both in the same region without highlighting the difference. They occupy adjacent niches.
 - **Tomb Walker vs Vow Walker:** Both are armoured constructs / armoured persons that defend a charge. They are mechanically distinct (Tomb Walker is a living person in a rig; Vow Walker is an empty reliquary shell with a remote handler) and visually distinct (Tomb Walker is gaunt and human-shaped under armour; Vow Walker is upright, ceramic-masked, eerily steady). No conflict.
 - **The Tainted vs Husk:** Both are altered living Ironlanders who have misused mana. They form a progression: Tainted (physically and cognitively degrading, Black-focused, still mostly themselves), then Husk (end-stage, post-humanity). A party that meets both across a campaign sees a coherent cautionary arc. They do not overlap mechanically in a single encounter.
 - **Carrion Mound vs Locus:** Deliberately inverted. A Locus _accretes_ matter and grows by pulling its surroundings in; a Carrion Mound _dissolves_ matter and grows by pulling its surroundings in. Visually and mechanically distinct despite the shared "slow-moving wild mana body" concept. Good paired encounter for GMs who want to teach players that wild mana isn't one thing.
