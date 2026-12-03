@@ -17,6 +17,7 @@
       "id": "delve/bladewing",
       "name": "Bladewing",
       "images": ["bladewing.webp"],
+      "icon": "foe-bladewing",
       "rank": 2,
       "nature": "Animal",
       "features": [
