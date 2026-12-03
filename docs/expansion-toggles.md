@@ -145,13 +145,13 @@ A second mechanism, independent of the picker filter, lets an active extension *
   "source": "yrt",
   "overrides": {
     "ironsworn/basilisk": {
-      "addendum": "In Yrt, a basilisk's gaze is bound Stone mana: a walking focus."
+      "addendum": "In YRT: a giant snake. …"
     },
     "delve/blood-thorn": {
       "name": "Sangodorn",
       "scale": { "heading": "Size", "tiers": ["Plant", "Patch", "Stand"] }
     },
-    "ironsworn/troll": { "present": false }
+    "delve/bog-rot": { "present": false, "addendum": "In YRT: does not exist as written. …" }
   }
 }
 ```
@@ -178,7 +178,7 @@ If a fourth source is added (say `'foo'`):
 2. Add `foo` to `CatalogueSource` in `apps/web/src/lib/types.ts`.
 3. Add `_fooEnabled` state, getter, setter, and a case in `isSourceEnabled()` in `expansionStore.svelte.ts`.
 4. Add the toggle row to `SettingsDialog.svelte`.
-5. (Optional) Ship `foes/overrides.json` to veto, decorate, rename or rescale base foes for the new setting.
+5. (Optional) Ship `foes/overrides.json` to hide or patch base foes for the new setting.
 
 Picker filtering is automatic — `getVisibleMoves()`, `getVisibleOracles()`, etc. all route through `isSourceEnabled()`.
 

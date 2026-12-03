@@ -13,11 +13,11 @@
 //   • resolveFoeScale()       — scale / solitary after active overrides
 //
 // Expansion foe overrides:
-//   Each expansion may ship a foes_overrides_<source>.json that marks
-//   base foes as absent or attaches a setting-specific addendum. Overrides
-//   apply only while that expansion is enabled. They affect the picker
-//   (visibility) and the rendered description; findFoe/findDenizenFoe are
-//   never filtered so existing FoeEncounter records keep resolving.
+//   Each extension may ship foes/overrides.json, which hides base foes or
+//   gives them an addendum, a new name or their own tiers. Overrides apply
+//   only while that extension is enabled, through getVisibleFoes and the
+//   resolve* functions; findFoe/findDenizenFoe are never filtered, so
+//   existing FoeEncounter records keep resolving.
 //
 // Constants re-exported for use in components:
 //   • FOE_RANKS               — rank label + mechanics
@@ -45,7 +45,7 @@ export interface FoeOverride {
 	 *  `name` wins, same precedence as `addendum`. */
 	name?: string;
 	/** Give the foe a size scale (or other tiers) in place of its own
-	 *  Solo / Pack / Horde, same shape as `FoeDef.scale`. The tiers ride
+	 *  Solo / Pack / Horde, same shape as `FoeDef.scale`. The tiers take
 	 *  the same rank steps, so encounters still store `quantity`. First
 	 *  active override's `scale` wins. */
 	scale?: FoeDef['scale'];
