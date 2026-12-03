@@ -63,9 +63,9 @@ Sources: Ironsworn core, Delve supplement, Yrt homebrew. Each foe's `source` (`b
 The **Delve** and **YRT** [expansion toggles](expansion-toggles.md) filter which foes appear in the picker:
 
 - Delve off → foes from `foes_delve.json` are hidden in `FoePickerDialog`
-- YRT off → foes from `foes_yrt.json` are hidden, and any `foes_overrides_yrt.json` entries with `present: false` no longer apply to base foes
+- YRT off → foes from `extensions/yrt/foes/foes.json` are hidden, and the entries in `extensions/yrt/foes/overrides.json` (hidden flags, addenda, renames, scales) no longer apply to base foes
 
-`findFoe(id)` is **not** filtered — existing `FoeEncounter` records keep resolving regardless of toggle state. See [data-schema.md § Foe Overrides](data-schema.md#foe-overrides-expansion-extension-mechanism) for how overrides decorate or exclude base foes per active expansion.
+`findFoe(id)` is **not** filtered — existing `FoeEncounter` records keep resolving regardless of toggle state. See [data-schema.md § Foe Overrides](data-schema.md#foe-overrides-expansion-extension-mechanism) for how overrides exclude, decorate, rename or rescale base foes per active expansion.
 
 ### Ranks & Mechanics
 

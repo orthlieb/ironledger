@@ -1234,9 +1234,9 @@ A `FoeEncounter` is the runtime record created when a player adds a foe to their
 
 ### Foe Overrides (Expansion Extension Mechanism)
 
-**Location:** `data/foes/foes_overrides_<source>.json` (one per expansion that wants to restrict or decorate the base foe catalogue)
+**Location:** `extensions/<id>/foes/overrides.json`, listed under `contributes.foeOverrides` in the extension's manifest (one per extension that reshapes the base foe catalogue). The catalogue endpoint returns every loaded file as `overrides` beside `foes`.
 
-Expansions can ship an overrides file to **exclude** base foes that don't fit their setting or **decorate** base foes with an addendum describing how they appear in that setting. Overrides apply **only while the owning expansion is enabled**; they affect the picker and the rendered description, but never `findFoe()` — existing FoeEncounter records keep resolving regardless of toggle state.
+An extension uses its overrides file to reshape base foes for its setting without copying them. An override can **exclude** a foe that doesn't fit, **decorate** it with an addendum on how it appears there, **rename** it, or **rescale** it with its own tiers in place of Solo / Pack / Horde. Overrides apply **only while the owning extension is enabled**. They change what the picker offers and what the user sees (name, description, quantity selector), never the stored record: `findFoe()` is unfiltered and returns the base foe, so a FoeEncounter keeps resolving whatever the toggle state.
 
 > **Where toggle state lives:** the extension toggles are **per-user preferences**, kept on the account in `user_data.session_state.extensions` (`GET` / `PATCH /api/v1/session/extensions`; an extension with no choice takes its manifest default). They are not stored in `CharacterData`. The catalogue endpoints always return the full data set; filtering happens at the picker level via `expansionStore.isSourceEnabled()`. See [expansion-toggles.md](expansion-toggles.md).
 
@@ -1247,8 +1247,12 @@ File shape:
   "source": "yrt",
   "overrides": {
     "ironsworn/basilisk": {
-      "present": true,
-      "addendum": "In the Yrt setting, a basilisk's petrifying gaze is an expression of bound Stone mana — the creature is less a beast than a walking focus."
+      "addendum": "In YRT: a basilisk's petrifying gaze is bound Stone mana. Less a beast than a walking focus."
+    },
+    "delve/blood-thorn": {
+      "name": "Sangodorn",
+      "scale": { "heading": "Size", "tiers": ["Plant", "Patch", "Stand"] },
+      "addendum": "In YRT: a carnivorous plant that grew up in a blight zone."
     },
     "ironsworn/troll": {
       "present": false
@@ -1272,7 +1276,19 @@ Per-foe `FoeOverride`:
 | `scale`    | object  | no       | `{ heading, tiers }`, same shape as `FoeDef.scale`: replaces the foe's quantity selector with its own tiers while this expansion is active (e.g. YRT gives the Sangodorn a `Size` of Plant / Patch / Stand). The first active override's `scale` wins. |
 | `solitary` | boolean | no       | Sets `FoeDef.solitary` while this expansion is active. Ignored when a scale applies.                                                                                                                                                                   |
 
-**General mechanism:** any expansion may drop a `foes_overrides_<source>.json` file into `data/foes/`. Vetoes are additive — if any active expansion marks `present: false`, the foe is hidden. Addenda from multiple active expansions are concatenated in the order they're loaded.
+**Where each field is read** (all in `apps/web/src/lib/foeStore.svelte.ts`, each skipping files whose extension is disabled):
+
+| Field      | Resolver                  | Used by                                                                                |
+| ---------- | ------------------------- | -------------------------------------------------------------------------------------- |
+| `present`  | `getVisibleFoes()`        | Foe Picker                                                                             |
+| `addendum` | `resolveFoeDescription()` | Foe Picker confirm view, Foes area Description tab, Story dialog                       |
+| `name`     | `resolveFoeName()`        | Pickers, foe cards, command-bar toasts, exports, AI prompts, denizen slots             |
+| `scale`    | `resolveFoeScale()`       | Quantity selector in the Foe Picker and foe rolls, the Foes area pill, campaign export |
+| `solitary` | `resolveFoeScale()`       | Same as `scale`                                                                        |
+
+**Precedence across extensions:** vetoes are additive: if any active extension marks `present: false`, the foe is hidden. Addenda from every active extension are concatenated in load order. `name`, `scale` and `solitary` take the first active override that sets them; the merge for the last two is `withScaleOverrides()` in `foeScale.ts`.
+
+**Scales and stored encounters:** an override's tiers ride the same steps as Solo / Pack / Horde (rank +0 / +1 / +2), so encounters still store `quantity` as `solo` / `pack` / `horde` and `effectiveRank` is unchanged. Turning the extension off relabels an existing encounter (Patch becomes Pack) without changing its rank.
 
 **Preservation contract:** overrides never delete user data. A FoeEncounter referencing a now-excluded foe still renders via `findFoe(id)`. Only the catalogue-facing pickers filter.
 

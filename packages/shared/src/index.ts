@@ -310,7 +310,7 @@ export interface MoveStat {
  *   scale:    replaces the foe's Solo / Pack / Horde with its own tiers
  *   solitary: marks the foe one of a kind while that expansion is active
  *
- * Stored per-expansion in apps/api/data/foes/foes_overrides_<source>.json.
+ * Stored per extension in extensions/<id>/foes/overrides.json.
  * The override's `source` is the expansion that owns the override, not the
  * foe's original source.
  */
