@@ -4,6 +4,7 @@
       "id": "ironsworn/basilisk",
       "name": "Basilisk",
       "images": ["basilisk.webp"],
+      "icon": "basilisk",
       "rank": 4,
       "nature": "Beast",
       "features": ["Giant snake", "Dull yellow-brown skin", "Vibrant yellow eyes"],
@@ -16,6 +17,7 @@
       "id": "ironsworn/bear",
       "name": "Bear",
       "images": ["bear.webp"],
+      "icon": "bear",
       "rank": 3,
       "nature": "Animal",
       "features": ["Fearsome teeth and claws", "Thick hide"],
@@ -158,6 +160,7 @@
       "id": "ironsworn/giant",
       "name": "Giant",
       "images": ["giant.webp"],
+      "icon": "giant",
       "rank": 4,
       "nature": "Firstborn",
       "features": [
