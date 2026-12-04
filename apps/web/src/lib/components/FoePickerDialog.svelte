@@ -22,6 +22,7 @@
 		effectiveRank as calcEffectiveRank,
 		resolveFoeDescription,
 		resolveFoeName,
+		resolveFoeScale,
 		findDenizenFoe,
 		RANK_COLORS,
 		FOE_RANKS,
@@ -95,8 +96,8 @@
 	const natures = $derived(getFoeNatures());
 	const sources = $derived(getVisibleFoeSources());
 
-	const qtyOptions = $derived(foeQuantities(confirmFoe));
-	const qtyHeading = $derived(quantityHeading(confirmFoe));
+	const qtyOptions = $derived(foeQuantities(resolveFoeScale(confirmFoe)));
+	const qtyHeading = $derived(quantityHeading(resolveFoeScale(confirmFoe)));
 	const rankAdj = $derived(qtyOptions.find((q) => q.value === quantity)?.rankAdj ?? 0);
 	const effRank = $derived(confirmFoe ? calcEffectiveRank(confirmFoe.rank, rankAdj) : 1);
 	const rankInfo = $derived(FOE_RANKS[effRank]);

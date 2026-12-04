@@ -24,7 +24,7 @@ extensions/sample/
   oracles/gizmo.json      # an oracle ("Sample – Gizmo")
   foes/
     foes.json             # a foe ("Test Golem")
-    overrides.json        # patches a BASE foe (adds an addendum)
+    overrides.json        # patches a BASE foe (addendum, name, scale, or hides it)
     images/test-golem.webp# the foe's portrait
   assets/assets.json      # an asset ("Sample Widget")
   icons/sample-widget.svg # an icon the asset references by slug
@@ -94,15 +94,15 @@ and everything filters out — nothing else changes.
 
 ### Content files
 
-| Folder                 | File(s)                            | Becomes                   | Schema                                                            |
-| ---------------------- | ---------------------------------- | ------------------------- | ----------------------------------------------------------------- |
-| `moves/`               | `*.json` (`{category, moves:[…]}`) | `/catalogue/moves`        | [data-schema.md § Moves](data-schema.md#moves)                    |
-| `oracles/`             | `*.json` (one table each)          | `/catalogue/oracles`      | [data-schema.md § Oracles](data-schema.md#oracles)                |
-| `foes/foes.json`       | `{foes:[…]}`                       | `/catalogue/foes`         | [data-schema.md § Foes](data-schema.md#foes)                      |
-| `foes/overrides.json`  | `{source, overrides:{…}}`          | patches base foes         | [data-schema.md § Foe overrides](data-schema.md#foe-overrides)    |
-| `moves/overrides.json` | `{source, overrides:{…}}`          | hides/replaces base moves | mirror of foe overrides (`{ "<move id>": { "present": false } }`) |
-| `assets/assets.json`   | `{assets:[…], rarities?:[…]}`      | `/catalogue/assets`       | [data-schema.md § Assets](data-schema.md#assets)                  |
-| `cultures/`            | `<key>.json` (one culture each)    | `/catalogue/cultures`     | [campaign-map.md § Cultures](campaign-map.md#cultures)            |
+| Folder                 | File(s)                            | Becomes                   | Schema                                                                                       |
+| ---------------------- | ---------------------------------- | ------------------------- | -------------------------------------------------------------------------------------------- |
+| `moves/`               | `*.json` (`{category, moves:[…]}`) | `/catalogue/moves`        | [data-schema.md § Moves](data-schema.md#moves)                                               |
+| `oracles/`             | `*.json` (one table each)          | `/catalogue/oracles`      | [data-schema.md § Oracles](data-schema.md#oracles)                                           |
+| `foes/foes.json`       | `{foes:[…]}`                       | `/catalogue/foes`         | [data-schema.md § Foes](data-schema.md#foes)                                                 |
+| `foes/overrides.json`  | `{source, overrides:{…}}`          | patches base foes         | [data-schema.md § Foe overrides](data-schema.md#foe-overrides-expansion-extension-mechanism) |
+| `moves/overrides.json` | `{source, overrides:{…}}`          | hides/replaces base moves | mirror of foe overrides (`{ "<move id>": { "present": false } }`)                            |
+| `assets/assets.json`   | `{assets:[…], rarities?:[…]}`      | `/catalogue/assets`       | [data-schema.md § Assets](data-schema.md#assets)                                             |
+| `cultures/`            | `<key>.json` (one culture each)    | `/catalogue/cultures`     | [campaign-map.md § Cultures](campaign-map.md#cultures)                                       |
 
 Every content item carries a `"source"` tag equal to the extension id (the
 build stamps it if absent). The web filters by that tag through the extension
