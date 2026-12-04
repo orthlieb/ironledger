@@ -804,7 +804,7 @@ The Gray lattice does more than hold the body together. Under impact stress it a
 
 ## 22. Verdaramp
 
-![A verdaramp: a forest mammal overgrown with vine and root until the original animal became a chassis for the plant matter that now rides it.](../foes/images/verdant-crawler.webp)
+![A verdaramp: a forest mammal overgrown with vine and root until the original animal became a chassis for the plant matter that now rides it.](../foes/images/verdaramp.webp)
 
 *A verdaramp: a forest mammal overgrown with vine and root until the original animal became a chassis for the plant matter that now rides it.*
 

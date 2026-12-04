@@ -741,9 +741,9 @@
       }
     },
     {
-      "id": "yrt/verdant-crawler",
+      "id": "yrt/verdaramp",
       "name": "Verdaramp",
-      "images": ["verdant-crawler.webp"],
+      "images": ["verdaramp.webp"],
       "captions": [
         "A verdaramp: a forest mammal overgrown with vine and root until the original animal became a chassis for the plant matter that now rides it."
       ],
