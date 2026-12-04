@@ -738,11 +738,11 @@
       }
     },
     {
-      "id": "yrt/verdant-crawler",
-      "name": "Verdant Crawler",
-      "images": ["verdant-crawler.webp"],
+      "id": "yrt/verdaramp",
+      "name": "Verdaramp",
+      "images": ["verdaramp.webp"],
       "captions": [
-        "A verdant crawler: a forest mammal overgrown with vine and root until the original animal became a chassis for the plant matter that now rides it."
+        "A verdaramp: a forest mammal overgrown with vine and root until the original animal became a chassis for the plant matter that now rides it."
       ],
       "rank": 2,
       "nature": "Anomaly",
@@ -750,18 +750,20 @@
         "A four-to-six-legged body, originally some forest mammal, now encased in living vine and root",
         "Multiple grasping limbs of tangled growth that extend beyond the original anatomy",
         "A visible Verdant pulse at the body's core, slow and steady",
-        "Leaves a trail of fast-growing weeds wherever it walks"
+        "Sheds vine and root that take hold where they fall and grow fast"
       ],
       "drives": [
         "Spread Verdant saturation into surrounding land",
-        "Defend the overgrown territory it inhabits"
+        "Defend the overgrown territory it inhabits",
+        "Hedge in what it finds"
       ],
       "tactics": [
         "Entangle with fast-growing tendrils that root the target in place",
         "Accelerate plant growth in the immediate area to block escape routes",
-        "Heal minor injuries by drawing Verdant from local soil"
+        "Heal minor injuries by drawing Verdant from local soil",
+        "Ring a camp at night and root into a hedge around it"
       ],
-      "description": "When uncontrolled Verdant mana saturates a region, the boundary between fauna and flora begins to soften. A verdant crawler is what's left of a deer, a boar, or a large dog that wandered into a Verdant blight zone and didn't leave. The mana didn't kill it; it integrated with it. Vines and root-mass grew through the animal's body, replacing soft tissue with green tissue, until the original creature was less an organism and more a chassis for the plant matter that now rides it.\n\nA crawler is still alive in some sense: it eats (sunlight and soil), it moves (on its modified original limbs), it defends territory (instinctively). But it is no longer the animal it used to be, and it is not really a plant either. It is the manifestation of Verdant excess in an area where Verdant excess has nowhere else to go.\n\nCrawlers are drawn to cultivated land. The reason is mechanical: cultivated land is rich in worked soil and growth-ready conditions, which the crawler's Verdant lattice reads as ideal substrate. A crawler on the edge of a farm is not raiding. It is attempting to integrate the farm into its territory.",
+      "description": "When uncontrolled Verdant mana saturates a region, the boundary between fauna and flora begins to soften. A verdaramp is what's left of a deer, a boar, or a large dog that wandered into a Verdant blight zone and didn't leave. The mana didn't kill it; it integrated with it. Vines and root-mass grew through the animal's body, replacing soft tissue with green tissue, until the original creature was less an organism and more a chassis for the plant matter that now rides it.\n\nA verdaramp is still alive in some sense: it eats (sunlight and soil), it moves (on its modified original limbs), it defends territory (instinctively). But it is no longer the animal it used to be, and it is not really a plant either. It is the manifestation of Verdant excess in an area where Verdant excess has nowhere else to go.\n\nVerdaramps are drawn to cultivated land. The reason is mechanical: cultivated land is rich in worked soil and growth-ready conditions, which the verdaramp's Verdant lattice reads as ideal substrate. A verdaramp on the edge of a farm is not raiding. It is attempting to integrate the farm into its territory.\n\nA verdaramp sheds as it moves. Lengths of vine and clods of root break off it, and each one roots where it falls and grows fast. At night a pack will ring a camp. The verdaramps stand at the edge of the firelight and root, and by morning the camp sits inside a hedge that was not there at dusk. The hedge is the pack's territory, and the pack defends what is inside it. Travellers who get out tell of paths that disappear and trees that move, in a forest they no longer recognise.",
       "source": "yrt",
       "extras": {
         "yrt": {
