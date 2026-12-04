@@ -278,7 +278,7 @@ The voices in the water are real. Drowned sailors release a final burst of Amber
 
 Ekkos are frogs of the fens and the flooded ground where people have died in the water. An ekko is the size of a fist and mottled like the reeds. It is soaked in Amber and Luminous, and its tongue glows. The tongue shapes its words, so the light flickers as it speaks, and from the bank it looks like a lamp moving out in the reeds.
 
-It speaks with the voices of the dead. A violent death leaves an Amber imprint in standing water: the dying voice and the fear in it. No frog can learn a sound. The ekko lives in that water, takes the imprints into the Amber in its body, and plays them back through its own throat.
+It speaks with the voices of the dead. A violent death leaves an Amber imprint in standing water: the dying voice and the fear in it. The ekko lives in that water, takes the imprints into the Amber in its body, and plays them back through its own throat.
 
 The Amber carries the fear and grief of the dying along with their words, and the listener feels them as their own. The ekko calls from further out, then further. Travellers who follow it into the fen grow cold and slow, and in the end they sit down in the water and stop.
 
@@ -344,13 +344,13 @@ Conclave surveyors treat Ember Kite sightings as a reliable early indicator of C
 
 > **Escalating Harm** (YRT): harm rises on each miss, capped at its rank plus one.
 
-Fandi skarabs live under soft ground: ploughland, river silt, the margins of fields. A skarab lies a hand's depth down with its back level under the soil and waits for the ground above it to shake. It is a glossy beetle with mandibles like shears, anywhere from the size of a cat to the size of a pony. Its head and legs are orange-red, and its wing cases are near black, barred across with orange.
+Fandi skarabs live under soft ground: ploughland and river silt. A skarab lies a hand's depth down with its back level under the soil and waits for the ground above it to shake. It is a glossy beetle with mandibles like shears, anywhere from the size of a cat to the size of a pony. Its head and legs are orange-red, and its wing cases are near black, barred across with orange.
 
 It has a second weapon at its back. Two glands in the tail empty into a hard-walled chamber, and the mixture boils as it forms. The skarab sprays it out of its rear, scalding and caustic, at whatever is behind it. Bombardier beetles do the same at the size of a fingernail. A man who goes round behind it to keep clear of the mandibles walks into the jet.
 
 The spray sticks. It soaks into cloth and goes on burning the skin under it until it is washed off. A man who takes a dose and keeps fighting is burned worse with every exchange.
 
-In YRT the fandi skarab is a dire beetle. No beetle the size of a cat can breathe through its own body, and the Azure in it carries the air it would otherwise lack. So fandi skarabs live where there is loose Azure: in and around the blights, along the runoff below them, and in the green valleys of the Malperm Mtns, where Azure comes up out of the rock. The nearer the source, the bigger they grow. A cat-sized skarab is Troublesome, a dog-sized one Dangerous and a pony-sized one Formidable.
+In YRT the fandi skarab is a dire beetle. No beetle the size of a cat can breathe through its own body, and the Azure in it carries the air it would otherwise lack. So fandi skarabs live where there is loose Azure: around the blights and the runoff below them, and in the green valleys of the Malperm Mtns, where Azure comes up out of the rock. The nearer the source, the bigger they grow. A cat-sized skarab is Troublesome, a dog-sized one Dangerous and a pony-sized one Formidable.
 
 ## 9. Fosi Skarab
 
@@ -380,11 +380,11 @@ In YRT the fandi skarab is a dire beetle. No beetle the size of a cat can breath
 
 A fosi skarab is a beetle anywhere from the size of a dog to the size of a cart, heavily plated and built to dig. Its head is broad and flat, edged like a spade, and its forelegs are toothed for shovelling. It hunts by feel. Every footfall on the ground above carries down to it, and it turns toward the heaviest.
 
-As it closes, a ridge of turned earth runs across the ground toward its prey. Then the ground breaks. It comes up under a horse or a man, throws them, and takes them in its mandibles. When it is hurt it goes back down and comes up somewhere else.
+As it closes, a ridge of turned earth runs across the ground toward its prey. Then the ground breaks. It comes up under a horse or a man and throws them, then takes them in its mandibles. When it is hurt it goes back down and comes up somewhere else.
 
-In YRT the fosi skarab is a dire beetle, like the fandi skarab, and lives in the same country for the same reason: the blights, the runoff below them and the Malperm valleys. The nearer the source, the bigger they grow. A dog-sized skarab is Dangerous. A cart-sized one is Formidable. Teamsters on soft ground stop the wagons and stand still until the ridge turns away.
+In YRT the fosi skarab is a dire beetle, like the fandi skarab, and lives in the same country for the same reason. A dog-sized skarab is Dangerous. A cart-sized one is Formidable. Teamsters on soft ground stop the wagons and stand still until the ridge turns away.
 
-The Altans of the Malperm work them. A skarab turns toward the heaviest footfall, and an Altan is heavy in the bone, so a drover walks ahead of it, stamping, and it follows him. They harness the big ones. Hitched to a household's sledge, a cart-sized skarab hauls wood, produce and rock: anything that wants six legs on the ground and an uphill climb.
+The Altans of the Malperm work them. A skarab turns toward the heaviest footfall, and an Altan is heavy in the bone, so a drover walks ahead of it, stamping, and it follows him. They harness the big ones. Hitched to a household's sledge, a cart-sized skarab hauls wood and rock uphill.
 
 ## 10. Greatmask
 
@@ -602,9 +602,9 @@ In YRT the murdo bird is an ordinary animal. Near a blight they come larger. Sek
 
 ## 16. Necrotic Sea Hare
 
-![A Necrotic Sea Hare, palm-sized and soft when fed, locked grey and rigid when it is not, indistinguishable from the shingle it is lying in.](../foes/images/necrotic-sea-hare.webp)
+![A Necrotic Sea Hare, palm-sized, locked grey and rigid in the shingle it is lying in.](../foes/images/necrotic-sea-hare.webp)
 
-*A Necrotic Sea Hare, palm-sized and soft when fed, locked grey and rigid when it is not, indistinguishable from the shingle it is lying in.*
+*A Necrotic Sea Hare, palm-sized, locked grey and rigid in the shingle it is lying in.*
 
 **Rank:** 1, Troublesome · **Nature:** Animal (Gray+Black-saturated)
 
@@ -618,7 +618,7 @@ In YRT the murdo bird is an ordinary animal. Near a blight they come larger. Sek
 
 **Drives:**
 - Process contaminated sediment
-- Lie in the substrate as substrate and wait for something to come within reach
+- Wait in the silt for prey
 
 **Tactics:**
 - Lie motionless in sediment; nearly invisible at rest
@@ -627,7 +627,7 @@ In YRT the murdo bird is an ordinary animal. Near a blight they come larger. Sek
 - Rasps rather than bites, taking an oyster out of an unopened shell and taking flesh off a limb the same way
 - Deliver a sustained dose of Black-contaminated fluid through the attachment point
 - Gray locks its connective tissue rigid in about a second; a blade skids and striking it wastes the blow
-- Locks to hold and softens only to travel, so it stays where it has taken hold for as long as it likes
+- Locks to hold and softens only to travel
 - Does not release voluntarily; must be physically removed or killed while attached
 - Releases a cloud of Black-laden ink when crowded
 
@@ -635,13 +635,13 @@ In YRT the murdo bird is an ordinary animal. Near a blight they come larger. Sek
 
 The Necrotic Sea Hare is a post-Fall bottom-dweller found in contaminated waterways, silted canals, flooded ruins, and any water body close enough to a blight zone for Black mana to have worked into the substrate. It is small enough to hold in your hand and individually not very dangerous. The problem is that it does not stop.
 
-The creature feeds by dissolving organic matter (sediment detritus, waterlogged wood, dead tissue) through a Black-saturated secretion delivered by contact. This is an effective adaptation for processing the contaminated sediment it lives in. Applied to living tissue, the same mechanism causes progressive necrotic breakdown. The longer the attachment continues and the more times the body is forced to Endure Harm, the deeper the contamination spreads and the faster the tissue fails. The fouled ground supplies the Gray it binds into its teeth and its body, which is how a shell-less animal goes hard. Its ink is the ordinary defensive ink of its kind, carrying the Black its tissue is saturated with.
+The creature feeds by dissolving organic matter (sediment detritus, waterlogged wood, dead tissue) through a Black-saturated secretion delivered by contact. This is an effective adaptation for processing the contaminated sediment it lives in. Applied to living tissue, the same mechanism causes progressive necrotic breakdown. The longer the attachment continues and the more times the body is forced to Endure Harm, the deeper the contamination spreads and the faster the tissue fails. It binds Gray from the fouled ground into its teeth and its body. Its ink carries the Black its tissue is saturated with.
 
-A single Necrotic Sea Hare attached to a foot is unpleasant and should be dealt with promptly. It is rarely single. Where the substrate suits them they lie in beds of dozens, packed through the silt like cobbles, and one disturbed sets off the ones around it. A swarm feeds the way one does, only more of it: each that latches on adds its dose, which is why the harm climbs every time a fight with them goes badly, and each one torn loose is a dose less. Met as a pack or a horde, the bed ranks higher, and its harm can climb further. A swarm in a silted crossing you did not see until you were waist-deep in the water is a serious emergency.
+A single Necrotic Sea Hare attached to a foot is unpleasant and should be dealt with promptly. It is rarely single. Where the substrate suits them they lie in beds of dozens, packed through the silt like cobbles, and one disturbed sets off the ones around it. A swarm feeds the way one does: each one that latches on adds its dose, and each one torn loose is a dose less. Met as a pack or a horde, the bed ranks higher, and its harm can climb further. A swarm in a silted crossing you did not see until you were waist-deep in the water is a serious emergency.
 
-Removal requires getting clear of the water and treating the attachment site directly. Cold water slows but does not stop the process. Cutting the creature off while attached without treating the wound leaves contaminated mucus in the wound, which must be treated separately. Conclave records categorise the Necrotic Sea Hare as a contamination indicator rather than an active threat, which is technically accurate and practically unhelpful.
+Removal requires getting clear of the water and treating the attachment site directly. Cold water slows but does not stop the process. Cutting the creature off while attached without treating the wound leaves contaminated mucus in the wound, which must be treated separately. Conclave records list the Necrotic Sea Hare as a contamination indicator, not an active threat.
 
-It cannot live on clean ground. It needs Black-fouled substrate under it. Dropped onto uncontaminated bottom a population will strip what is there, spoil what it cannot eat, and thin out within a few seasons for want of anything to hold it. Carried in with contaminated stone, it is permanent, because the stone is the habitat. Same creature, two entirely different infestations, and the difference is what is underneath rather than how many arrived.
+It needs Black-fouled ground under it. Dropped onto clean bottom, a population strips what is there and dies back within a few seasons. Carried in with contaminated stone, it stays for good, because the stone is the habitat.
 
 ## 17. Puppet Bones
 
@@ -685,7 +685,7 @@ The setup is a death-sentence offence under Conclave law. Two-thirds of known ex
 
 **Features:**
 - Soft, ringed body on stubby legs, forearm to arm long
-- Velvet skin that looks dry and isn't
+- Velvet skin, wet to the touch
 - Two nozzles beside the mouth
 - A family to a rotten log, ruled by its largest female
 
@@ -702,7 +702,7 @@ The setup is a death-sentence offence under Conclave law. Two-thirds of known ex
 
 > **Ensnaring** (YRT): every Pay the Price against it also costs −1 momentum.
 
-Retoverms live in families in moist forest, under rotten logs and in deadfall, where the litter stays wet all year. They are found in the fog-bound Nebula and in the old growth of the Profunda past the cutting crews. In the Weirden Fen they keep to the alder carr. On the Dronitay Shelf they live in the dead reed the wind piles behind the reed beds, and in the Suda woods by the shore and along the streams that run down into the lake. A retoverm is a soft, ringed body on stubby legs, forearm to arm long, with velvet skin that looks dry and isn't. A family runs to a dozen or so, ruled by its largest female.
+Retoverms live in families in moist forest, under rotten logs and in deadfall, where the litter stays wet all year. They are found in the fog-bound Nebula and in the old growth of the Profunda past the cutting crews. In the Weirden Fen they keep to the alder carr. On the Dronitay Shelf they live in the dead reed the wind piles behind the reed beds, and in the Suda woods by the shore and along the streams that run down into the lake. A retoverm is a soft, ringed body on stubby legs, forearm to arm long, with velvet skin that is wet to the touch. A family runs to a dozen or so, ruled by its largest female.
 
 It hunts with glue. Two nozzles beside the mouth squirt jets that whip from side to side and land as a net. The glue is runny until the prey fights it. Pulling stretches it into threads, and the threads set hard in seconds. Water dissolves it. Delvers who know retoverms carry a full skin and don't drink from it. A pack nets its prey from two or three sides at once, closes in, bites, and pumps in a spit that turns the meat to soup. The matriarch eats first. Velvet worms did all of this in the Old World, at the length of a finger.
 
@@ -906,9 +906,9 @@ A war pile recharges by photosynthesis: the same Verdant–Crimson light-capture
 
 ## 25. The Whispering Stones
 
-![The Whispering Stones: a broken pre-Fall communication relay whose Amber lattice still leaks fragmentary memory into anyone who lingers inside the perimeter.](../foes/images/the-whispering-stones.webp)
+![The Whispering Stones, a broken pre-Fall communication relay, its Amber lattice still leaking inside the ring.](../foes/images/the-whispering-stones.webp)
 
-*The Whispering Stones: a broken pre-Fall communication relay whose Amber lattice still leaks fragmentary memory into anyone who lingers inside the perimeter.*
+*The Whispering Stones, a broken pre-Fall communication relay, its Amber lattice still leaking inside the ring.*
 
 *Reworked from: Circle of Stones (Delve)*
 
