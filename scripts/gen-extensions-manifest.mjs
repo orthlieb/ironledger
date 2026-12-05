@@ -103,6 +103,7 @@ const RESERVED_NAMES = new Set([
   'me',
   'party',
   'harm',
+  'nextRoll',
 ]);
 
 /** What a name in a condition reads, for checking a comparison against it:

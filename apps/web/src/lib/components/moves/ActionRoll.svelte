@@ -2,7 +2,8 @@
 	/**
 	 * An action roll in the Moves dialog (1d6 + stat + adds vs 2d10): the
 	 * move's stats to pick from (its first picked), the outcomes, then in the
-	 * footer the Adds, the roll's formula and Roll Move.
+	 * footer the Adds, the roll's formula (with a next-roll modifier the roll
+	 * will take) and Roll Move.
 	 *
 	 * The dialog (MovesDialog) supplies what every kind of move shows: `lead`
 	 * (the trigger, the vow or companion chooser, Endure Harm's amount),
@@ -17,6 +18,7 @@
 	import AddsStepper from './AddsStepper.svelte';
 	import MoveOutcomes from './MoveOutcomes.svelte';
 	import { D6, D10, addsTerm } from './moveDice.js';
+	import { nextRollTerm } from '#lib/moveRoll.js';
 
 	let {
 		move,
@@ -71,7 +73,10 @@
 		// Number(): a character's data can come from a shared backup, and this
 		// string is rendered as HTML.
 		const val = Number((ctx.data as unknown as Record<string, unknown>)[stat]) || 0;
-		return `${D6} + ${escHtml(stat)}[${val}]${addsTerm(adds)} vs ${D10} &amp; ${D10}`;
+		// A modifier waiting for the next roll (YRT's Confusion), which this
+		// roll takes.
+		const next = Math.trunc(Number(ctx.data.nextRoll)) || 0;
+		return `${D6} + ${escHtml(stat)}[${val}]${addsTerm(adds)}${nextRollTerm(next)} vs ${D10} &amp; ${D10}`;
 	});
 </script>
 

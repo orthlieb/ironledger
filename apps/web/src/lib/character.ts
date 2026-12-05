@@ -378,6 +378,7 @@ const NUMBER_KEYS = [
 	'bonds',
 	'failures',
 	'initiative',
+	'nextRoll',
 ] as const;
 const BOOLEAN_KEYS = [
 	'wounded',

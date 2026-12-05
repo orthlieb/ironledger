@@ -195,6 +195,10 @@ describe('toPublicExtension — /catalogue/extensions contract', () => {
       'roll ensnaring',
       'roll haunting',
       'roll escalating-defense',
+      'roll regeneration',
+      'roll regeneration-deep',
+      'roll confusion',
+      'roll confusion-deep',
     ]);
     expect(byId.sample?.rules?.map((r) => `${r.on} ${r.id}`)).toEqual([
       'change sworn-offer',

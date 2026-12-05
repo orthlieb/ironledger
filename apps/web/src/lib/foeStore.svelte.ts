@@ -27,7 +27,7 @@
 
 import type { FoeDef, FoeEncounter, FoeNature, CatalogueSource } from '#lib/types.js';
 import { getExtensions, isSourceEnabled } from '#lib/expansionStore.svelte.js';
-import { foeHarm } from '#lib/foeExtras.js';
+import { encounterFoeDef, foeHarm } from '#lib/foeExtras.js';
 import { fetchCatalogue } from '#lib/catalogueFetch.js';
 import { withScaleOverrides } from '#lib/foeScale.js';
 
@@ -191,10 +191,17 @@ export function findFoe(id: string): FoeDef | undefined {
 	return _foes.find((f) => f.id === id);
 }
 
+/** A foe encounter's definition as it fights: its variant's extras laid
+ *  over the foe's (foeExtras.ts's encounterFoeDef). Undefined when the foe
+ *  isn't in the catalogue. */
+export function encounterFoe(enc: Pick<FoeEncounter, 'foeId' | 'variant'>): FoeDef | undefined {
+	return encounterFoeDef(findFoe(enc.foeId), enc);
+}
+
 /** The harm a foe encounter deals: its rank's, or an escalating foe's
  *  current harm (foeExtras.ts's foeHarm). */
 export function encounterHarm(enc: FoeEncounter): number {
-	return foeHarm(enc, findFoe(enc.foeId), FOE_RANKS[enc.effectiveRank]?.harm ?? 0);
+	return foeHarm(enc, encounterFoe(enc), FOE_RANKS[enc.effectiveRank]?.harm ?? 0);
 }
 
 /**

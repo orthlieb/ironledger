@@ -61,6 +61,7 @@
 		companionHealth,
 		runLink,
 		runRollRules,
+		takeCharacterNextRoll,
 		reportCommandResult,
 	} from '#lib/commands/run.svelte.js';
 	import { markUnmetConditions, renderRich } from '#lib/dsl.js';
@@ -484,7 +485,9 @@
 		// Momentum cancellation
 		const cancelled = mom < 0 && Math.abs(mom) === aDie;
 		const effective = cancelled ? 0 : aDie;
-		const action = actionScore(effective, sVal, adds);
+		// A modifier waiting for this roll (YRT's Confusion): taken once.
+		const nextRoll = takeCharacterNextRoll(ctx.charId);
+		const action = actionScore(effective, sVal, adds + nextRoll);
 		const total = action.score;
 
 		const hits1 = total > c1;
@@ -504,6 +507,7 @@
 				stat,
 				statValue: sVal,
 				adds,
+				nextRoll,
 				action,
 				c1,
 				c2,

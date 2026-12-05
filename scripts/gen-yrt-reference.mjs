@@ -65,6 +65,18 @@ const HEADER = (title) =>
 
 const bullets = (arr) => (arr || []).map((x) => `- ${clean(x)}`).join('\n');
 
+/** The YRT mechanics a foe's (or a variant's) `extras.yrt` turns on, by name:
+ *  "Escalating Harm (it sticks)", "Confusion". */
+const mechanics = (yrt = {}) =>
+  [
+    yrt.escalates && (yrt.harmSticks ? 'Escalating Harm (it sticks)' : 'Escalating Harm'),
+    yrt.escalatesDefense && 'Escalating Defense',
+    yrt.ensnares && 'Ensnaring',
+    yrt.haunts && 'Haunting',
+    yrt.regenerates && 'Regeneration',
+    yrt.confuses && 'Confusion',
+  ].filter(Boolean);
+
 // ── Bestiary ────────────────────────────────────────────────────────────────
 // intro/outro are hand-authored framing (Preface + mechanics; cross-references)
 // from extensions/yrt/reference-notes/, wrapped around the generated foe entries
@@ -97,6 +109,19 @@ function renderBestiary(foes, intro = '', outro = '') {
         '',
       );
     else if (f.solitary) s.push('**Quantity:** Solitary', '');
+    // Variants: one is chosen when the foe joins a fight, each with the
+    // mechanics it adds (YRT Extended Mechanics, in the preface).
+    if (f.variants?.options?.length)
+      s.push(
+        `**${f.variants.heading}** (chosen when it joins a fight):`,
+        f.variants.options
+          .map((o) => {
+            const m = mechanics(o.extras?.yrt);
+            return `- **${o.label}**${m.length ? `: ${m.join(', ')}` : ''}`;
+          })
+          .join('\n'),
+        '',
+      );
     if (f.features?.length) s.push('**Features:**', bullets(f.features), '');
     if (f.drives?.length) s.push('**Drives:**', bullets(f.drives), '');
     if (f.tactics?.length) s.push('**Tactics:**', bullets(f.tactics), '');
@@ -112,6 +137,16 @@ function renderBestiary(foes, intro = '', outro = '') {
     if (yrt.haunts)
       s.push(
         '> **Haunting** (YRT): Pay the Price against it is Endure Stress, not Endure Harm.',
+        '',
+      );
+    if (yrt.regenerates)
+      s.push(
+        '> **Regeneration** (YRT): every miss against it clears progress, 1 tick (2 from Formidable).',
+        '',
+      );
+    if (yrt.confuses)
+      s.push(
+        '> **Confusion** (YRT): every miss against it puts −1 on your next roll (−2 from Extreme).',
         '',
       );
     if (f.description) s.push(clean(f.description), '');

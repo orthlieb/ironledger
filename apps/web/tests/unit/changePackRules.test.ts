@@ -7,6 +7,11 @@
  * `foe.*` and the pack's flags on the foe).
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { parseCommand } from '@ironledger/shared';
+import { planChange } from '../../src/lib/commands/change.js';
+import { confusionPenalty, regenerationTicks } from '../../src/lib/foeExtras.js';
 import { applyChange } from '../../src/lib/changes/pipeline.js';
 import { CORE_RULES } from '../../src/lib/changes/rules.js';
 import {
@@ -19,7 +24,7 @@ import {
 	type RollFacts,
 } from '../../src/lib/changes/packRules.js';
 import { findValue, type ValueSpec } from '../../src/lib/commands/values.js';
-import type { PackRuleDef } from '../../src/lib/types.js';
+import type { FoeEncounter, PackRuleDef } from '../../src/lib/types.js';
 import {
 	assetOf,
 	cat,
@@ -395,5 +400,79 @@ describe('readings of the registry’s values', () => {
 		const r = specReading(touched);
 		expect(r.value).toBe(1);
 		expect(r.option!('second')).toBe(2);
+	});
+});
+
+// ---------------------------------------------------------------------------
+// YRT's Regeneration and Confusion, as its extension.json gives them
+// ---------------------------------------------------------------------------
+
+describe('YRT’s Regeneration and Confusion rules', () => {
+	const yrt = JSON.parse(
+		readFileSync(resolve(__dirname, '../../../../extensions/yrt/extension.json'), 'utf8'),
+	) as { rules: PackRuleDef[] };
+	const { roll } = withPackRules([], [{ pack: 'yrt', name: 'YRT', rules: yrt.rules }]);
+
+	/** The `do` commands YRT's rules make of a miss (or a hit) by Kael against
+	 *  a foe at `rank` with these flags. */
+	function commands(rank: number, flags: Record<string, unknown>, hit = false): string[] {
+		const kael = char('Kael');
+		const f = foe('Tainted');
+		f.enc.effectiveRank = rank as FoeEncounter['effectiveRank'];
+		f.enc.ticks = 1;
+		const cmds: string[] = [];
+		const ctx = {
+			...context([kael], [f]),
+			followUps: (cmd: string) => (cmds.push(cmd), []),
+		};
+		rollResults(
+			roll,
+			{
+				moveId: 'move/strike',
+				kind: 'action',
+				hits1: hit,
+				hits2: hit,
+				match: false,
+				roller: kael,
+				foe: f,
+				foeExtras: { yrt: flags },
+				bind: { charId: 'Kael', foeId: 'Tainted' },
+			},
+			ctx,
+		);
+		return cmds;
+	}
+	/** What a `do` command does to a value, from `from`. */
+	function apply(cmd: string, s: ValueSpec, from: number) {
+		const p = parseCommand(cmd);
+		if (p.kind !== 'value' || !p.op) throw new Error(cmd);
+		const r = planChange({ ...s, get: () => from }, p.op, p.operand ?? '');
+		return r.ok ? r.to : r.message;
+	}
+
+	it('a miss against a foe that regenerates clears its rank’s ticks, never below 0', () => {
+		for (const rank of [1, 2, 3, 4, 5]) {
+			const cmds = commands(rank, { regenerates: true });
+			expect(cmds).toEqual([`/foe.progress-=${regenerationTicks(rank)}t`]);
+			const f = foe('Tainted');
+			f.enc.effectiveRank = rank as FoeEncounter['effectiveRank'];
+			const progress = findValue(f, 'progress', cat)!;
+			expect(apply(cmds[0]!, progress, 10)).toBe(10 - regenerationTicks(rank));
+			expect(apply(cmds[0]!, progress, 1)).toBe(0);
+		}
+		expect(commands(3, { regenerates: true }, true)).toEqual([]);
+		expect(commands(3, {})).toEqual([]);
+	});
+
+	it('a miss against a foe that confuses puts its rank’s penalty on the roller’s next roll', () => {
+		for (const rank of [1, 2, 3, 4, 5]) {
+			const cmds = commands(rank, { confuses: true });
+			expect(cmds).toHaveLength(1);
+			expect(cmds[0]!.startsWith('/nextRoll')).toBe(true);
+			const next = findValue(char('Kael'), 'nextRoll', cat)!;
+			expect(apply(cmds[0]!, next, 0)).toBe(-confusionPenalty(rank));
+		}
+		expect(commands(4, { confuses: true }, true)).toEqual([]);
+		expect(commands(4, { regenerates: true })).not.toContain('/nextRoll--');
 	});
 });

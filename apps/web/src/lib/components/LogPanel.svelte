@@ -17,7 +17,7 @@
 		moveOutcomeBlock,
 	} from '#lib/moveRoll.js';
 	import { getEncounters } from '#lib/encounterStore.svelte.js';
-	import { findFoe } from '#lib/foeStore.svelte.js';
+	import { encounterFoe } from '#lib/foeStore.svelte.js';
 	import { foeExtraFlag } from '#lib/foeExtras.js';
 	import { firstPreconditionFailure } from '#lib/preconditions.js';
 	import { inertBody } from '#lib/inertHtml.js';
@@ -284,7 +284,7 @@
 		const enc = roll.bind?.foeId
 			? getEncounters().find((e) => e.id === roll.bind?.foeId)
 			: undefined;
-		const haunts = !!enc && foeExtraFlag(findFoe(enc.foeId), 'yrt', 'haunts');
+		const haunts = !!enc && foeExtraFlag(encounterFoe(enc), 'yrt', 'haunts');
 		appendLog(
 			`${entry.title}: momentum burned`,
 			bindCommandLinks(haunts ? hauntLinks(html) : html, burnId, {

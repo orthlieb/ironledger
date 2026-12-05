@@ -105,6 +105,34 @@
       "if": "miss & foe.escalatesDefense",
       "title": "Escalating Defense",
       "do": ["/foe.defense++"]
+    },
+    {
+      "id": "regeneration",
+      "on": "roll",
+      "if": "miss & foe.regenerates & foe.rank < 3",
+      "title": "Regeneration",
+      "do": ["/foe.progress-=1t"]
+    },
+    {
+      "id": "regeneration-deep",
+      "on": "roll",
+      "if": "miss & foe.regenerates & foe.rank >= 3",
+      "title": "Regeneration",
+      "do": ["/foe.progress-=2t"]
+    },
+    {
+      "id": "confusion",
+      "on": "roll",
+      "if": "miss & foe.confuses & foe.rank < 4",
+      "title": "Confusion",
+      "do": ["/nextRoll--"]
+    },
+    {
+      "id": "confusion-deep",
+      "on": "roll",
+      "if": "miss & foe.confuses & foe.rank >= 4",
+      "title": "Confusion",
+      "do": ["/nextRoll-=2"]
     }
   ]
 }

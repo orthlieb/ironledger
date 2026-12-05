@@ -48,7 +48,7 @@ The Verdani are the exception.\*\* Through training, lifestyle, and possibly som
 
 ## YRT Extended Mechanics
 
-Three optional mechanics extend the base Ironsworn foe rules. They are additive: they don't replace any core rules and can coexist on the same foe.
+Six optional mechanics extend the base Ironsworn foe rules. They are additive: they don't replace any core rules and can coexist on the same foe. A foe met in more than one form, as the Tainted is, takes its mechanics from the form you pick when you add it to the fight.
 
 ### Escalating Harm
 
@@ -62,7 +62,7 @@ Some foes deal more harm as the encounter wears on. Harm starts at 1 and increas
 | 4 – Extreme     | 5        |
 | 5 – Epic        | 5        |
 
-_Foes: Fandi Skarab, Kapuch, Necrotic Sea Hare_
+_Foes: Fandi Skarab, Kapuch, Necrotic Sea Hare, The Tainted (Crimson or Black taint; Crimson's sticks until cold water douses it)_
 
 ### Escalating Defense
 
@@ -80,7 +80,7 @@ Some foes carry a Gray-mana defense that builds up on each miss, making progress
 | 4 – Extreme     | 2              | 1           |
 | 5 – Epic        | 1              | 0           |
 
-_Foes: Tomb Walker._
+_Foes: Tomb Walker, The Tainted (Gray taint)._
 
 ### Ensnaring
 
@@ -88,13 +88,25 @@ Some foes catch you in glue or web, and every setback against them costs you you
 
 Ensnaring doesn't kill. At −6 momentum, more loss is a Face a Setback. It takes away the momentum burn, and below 0 your momentum starts cancelling action dice.
 
-_Foes: Retoverm._
+_Foes: Retoverm, The Tainted (Verdant taint)._
 
 ### Haunting
 
 Some foes attack your spirit, not your body. Each time you **Pay the Price** against a haunting foe (a Miss on any roll against it, or a Weak Hit when you Clash), you **Endure Stress** in place of Endure Harm, for its harm. The log offers the move, and the Endure Harm links in a roll against it read Endure Stress. A haunting foe's harm pill reads **Stress**, marked with a ghost icon, and its tooltip gives the rule.
 
 _Foes: Ekko._
+
+### Regeneration
+
+Some foes close their wounds over while you fight them. On every **Miss** against a regenerating foe, its progress comes down by itself, noted in the log: 1 tick at Troublesome or Dangerous, 2 at Formidable, Extreme or Epic. It never goes below zero. A heart after its progress marks it, and the tooltip gives the rule.
+
+_Foes: The Tainted (Azure taint)._
+
+### Confusion
+
+Some foes scramble you. Every time you **Miss** against a confusing foe, your next action roll takes −1, or −2 at Extreme or Epic, by itself: the log notes it, and the roll that takes it shows it on its roll line. Miss twice before you make that roll and the penalties add up. A spiral after its harm marks it, and the tooltip gives the rule.
+
+_Foes: The Tainted (Amber taint)._
 
 ## 1. Bloater
 
@@ -710,11 +722,11 @@ In YRT the retoverm is dire: bigger and cleverer than its kin, and the size has 
 
 ## 19. Rotwell
 
-![A rotwell: a body of Black-saturated water with its tell-tale ring of dead vegetation, iridescent in bruise-purples and sickly greens rather than rainbow.](../foes/images/rotwell.webp)
+![A rotwell: a body of tainted water with its tell-tale ring of dead vegetation, iridescent in bruise-purples and sickly greens rather than rainbow.](../foes/images/rotwell.webp)
 
-*A rotwell: a body of Black-saturated water with its tell-tale ring of dead vegetation, iridescent in bruise-purples and sickly greens rather than rainbow.*
+*A rotwell: a body of tainted water with its tell-tale ring of dead vegetation, iridescent in bruise-purples and sickly greens rather than rainbow.*
 
-**Rank:** 3, Formidable · **Nature:** Anomaly (Black-saturated water source)
+**Rank:** 3, Formidable · **Nature:** Anomaly (Tainted water source)
 
 **Size:** Well (Formidable), Pond (Extreme)
 
@@ -730,43 +742,57 @@ In YRT the retoverm is dire: bigger and cleverer than its kin, and the size has 
 **Tactics:**
 - Passively dissolve organic matter that enters the water
 - Accelerate decay in living tissue on contact: painful but not instantly lethal
-- Reach gradually outward over years as the Black saturation spreads through the water table
+- Reach gradually outward over years as the taint spreads through the water table
 
-A rotwell is what happens when a sustained Black-mana leak meets a body of water. The most common cause is an Unmade disposal shaft that has slowly failed over centuries, releasing its contents into the local groundwater. A less common cause is a Spero shipment that got dumped quickly during a Conclave patrol and hit the water intact, then ruptured on the bottom. The rarest cause is an illegal Black seed-crafter who buried a batch of failed work in a cistern and didn't come back for it.
+A rotwell is what happens when a sustained leak of tainted manite meets a body of water. The most common cause is an Unmade disposal shaft that has slowly failed over centuries, releasing its contents into the local groundwater: Black, and taint of every colour. A less common cause is a Spero shipment that got dumped quickly during a Conclave patrol and hit the water intact, then ruptured on the bottom. The rarest cause is an illegal seed-crafter who buried a batch of failed work in a cistern and didn't come back for it.
 
-Whatever the source, the result is the same. Black mana leaches into the water, binds with the water's natural mineral content, and produces a body of water that actively degrades organic matter on contact. Dipping a hand into a rotwell feels cold and oily, and the skin comes out looking slightly paler, slightly thinner, and noticeably bruised. A full-body immersion is fatal over the course of hours. Drinking from a rotwell is lethal within a day.
+The Black in the water dissolves organic matter on contact, and the sun on the surface keeps it charged. The tainted Azure in it thins and bruises the skin. Dipping a hand into a rotwell feels cold and oily, and the skin comes out looking slightly paler, slightly thinner, and noticeably bruised. A full-body immersion is fatal over the course of hours. Drinking from a rotwell is lethal within a day.
 
-Rotwells can be remediated. The Conclave has a specific protocol involving Azure flush-and-dilute cycles followed by Luminous containment warding. Most rotwells are simply quarantined. A rotwell grows. Not quickly, but inexorably. Over a decade, an untreated rotwell can expand its killing radius by several paces, and the underground plume travels much further. A rotwell the size of a well is Formidable. One that has spread to a pond is Extreme.
+Rotwells can be remediated. The Conclave has a specific protocol involving flush-and-dilute cycles followed by Luminous containment warding. Most rotwells are simply quarantined. A rotwell grows, because the taint in it rewrites the manite in the groundwater around it. Not quickly, but inexorably. Over a decade, an untreated rotwell can expand its killing radius by several paces, and the underground plume travels much further. A rotwell the size of a well is Formidable. One that has spread to a pond is Extreme.
 
 ## 20. The Tainted
 
-![The Tainted: Black corruption veining the skin of a habitual user of Spero-tainted seeds, prematurely aged and trailed by the small dead things that accumulate in their wake.](../foes/images/the-tainted.webp)
+![The Tainted: dark, burned lines along the veins of a habitual user of tainted seeds, prematurely aged and trailed by the small dead things that accumulate in their wake.](../foes/images/the-tainted.webp)
 
-*The Tainted: Black corruption veining the skin of a habitual user of Spero-tainted seeds, prematurely aged and trailed by the small dead things that accumulate in their wake.*
+*The Tainted: dark, burned lines along the veins of a habitual user of tainted seeds, prematurely aged and trailed by the small dead things that accumulate in their wake.*
 
-**Rank:** 3, Formidable · **Nature:** Ironlander (Black-saturated)
+**Rank:** 1, Troublesome · **Nature:** Ironlander (Taint-saturated)
+
+**Predominant taint** (chosen when it joins a fight):
+- **Amber**: Confusion
+- **Crimson**: Escalating Harm (it sticks)
+- **Gray**: Escalating Defense
+- **Verdant**: Ensnaring
+- **Azure**: Regeneration
+- **Luminous**
+- **Black**: Escalating Harm
 
 **Features:**
-- Visible Black corruption tracing like veins through the skin, darkest near the hands and mouth
+- Dark, burned lines tracing the veins, darkest near the hands and mouth
 - Premature aging: grey hair, sunken cheeks, paper-thin skin on someone who should be young
 - A faint smell of ozone and rotten meat around the body
 - Small dead things (flies, mice, birds) tend to accumulate near where they have been
+- Patches of stony skin, a green cast, or bark at the knuckles, by what was in the seeds
 
 **Drives:**
 - Keep using; nothing else has ever felt like this
 - Protect the supply
 
 **Tactics:**
-- Use Black-tainted seeds recklessly, accepting backlash as the cost of power
-- Lash out with Black-infused Crimson blasts when cornered
-- Call up reflexive animation of nearby dead matter (mice, birds, small carrion), as distraction
-- Die badly when defeated, and animate local dead matter more strongly as they go
+- Use tainted seeds recklessly, accepting backlash as the cost of power
+- Lash out with Crimson blasts when cornered
+- Misfire: a tainted seed goes off on the wrong trigger, or not at all
+- Die badly, in a last discharge of the Crimson in them
 
-The Spero refinement operation has been producing Black-tainted mana for over a year. The Brotherhood and Ecclesia refiners know this and have tried to compensate, but their crude process cannot fully strip out the Black from an unrefined manite batch. The tainted seeds enter Freeport's underworld at discount prices and are bought by people who cannot afford Conclave rates: illegal seed-crafters, hedge-mages, desperate amateurs, and a growing number of young Conclave apprentices who are quietly skimming from their allotments.
+Taint gets into seeds made from manite that never went past a crown at the trough: blight diggings, the stock of illegal seed-crafters, and Spero's barrels once they land. The seeds sell in Freeport's underworld at discount prices to people who cannot afford Conclave rates: hedge-mages, desperate amateurs, and a growing number of young Conclave apprentices who are quietly skimming from their allotments.
 
-A user who casts with tainted seeds once or twice usually gets away with nothing worse than a bad headache. Sustained use is different. Black mana binds preferentially to living tissue, accumulates in the nervous system, and does not metabolise out. Over months of regular use, the user becomes tainted: physically altered by cumulative Black saturation, cognitively altered by the slow erosion of impulse control that Black causes, and addicted in a way that no ordinary substance produces.
+A user who casts with tainted seeds once or twice usually gets away with nothing worse than a bad headache. Sustained use is different. Each seed leaves a little tainted manite behind in the body, and once there is enough of it, it starts rewriting the rest. A seed can carry taint of several colours, so the Tainted don't all go the same way. Crimson burns along the veins and darkens them. Gray stiffens the joints and turns patches of skin to stone, Verdant greens and barks it, and Azure brings growths and wasting. Every seed carries Amber for its trigger, so nearly all of them take in tainted Amber, and that brings psychotic episodes and an addiction no ordinary substance produces.
 
-A tainted person is still themselves, mostly. They remember who they are, they can hold a conversation, they pay their debts. But they have crossed a threshold, and they know it, and they cannot stop. A small number of Azure treatment programs exist at Conclave hospices, but they are expensive, long-duration, and have roughly a one-in-three success rate.
+A tainted person is still themselves, mostly. They remember who they are, they can hold a conversation, they pay their debts. But they have crossed a threshold, and they know it, and they cannot stop. A few Conclave hospices take them in. A Mendicant sorts the taint out of the body a little at a time over months, and Azure repairs what it can. It stops the spread without reversing the damage, and it has roughly a one-in-three success rate.
+
+The predominant colour of the taint sets how a Tainted fights. Amber scrambles you: every miss against them puts a penalty on your next roll. Crimson burns, and the burns stick until they are doused. Gray hardens as the fight goes on. Verdant seizes with tendrils and bark-hard hands. Azure closes its wounds over with new growth. Luminous feels no pain and never retreats. Black eats flesh, and the harm climbs.
+
+Azure taint can pass through a wound. When you Endure Harm from a Tainted whose taint is Azure and roll a miss, the taint is in you. Begin the Scene: the objective is to reach an Ecclesia church healer or a Conclave Mendicant before the taint takes, and it is Dangerous. Mark a segment of the countdown for every three or four days that pass, and on every miss within the scene. When you Finish the Scene, on a hit the healer sorts it out in time, though the damage it has done remains. On a miss the taint has taken: mark corrupted. You are one of the Tainted.
 
 ## 21. Tomb Walker
 

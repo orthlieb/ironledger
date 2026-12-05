@@ -384,9 +384,11 @@ A roll rule's `if` reads:
 - the roller's values, by name (`health`, `wounded`) or as `me.health`;
 - `foe.*`: the foe in the fight (the one the roll was made against, or the
   active one, if it isn't vanquished). Its values (`foe.progress`,
-  `foe.harm`), else a flag its data carries for this extension under
-  `extras.<extension>` (YRT's `foe.escalates` reads `extras.yrt.escalates`).
-  With no foe in the fight, every `foe.*` is false.
+  `foe.harm`, `foe.rank`: 1 to 5, after its quantity), else a flag its data
+  carries for this extension under `extras.<extension>` (YRT's
+  `foe.escalates` reads `extras.yrt.escalates`), with the variant its
+  encounter chose laid over them (the Tainted's Crimson taint makes
+  `foe.escalates` true). With no foe in the fight, every `foe.*` is false.
 
 `supersedesRules` lists rules this extension replaces while it's on, by id:
 a built-in one's (`fight-ends`; [change-rules.md](change-rules.md#the-built-in-rules))

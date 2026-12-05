@@ -37,10 +37,19 @@
 	import FoeImageCarousel from '#lib/components/FoeImageCarousel.svelte';
 	import Lightbox from '#lib/components/Lightbox.svelte';
 	import { foeGallery } from '#lib/foePortrait.js';
-	import { harmLabel, harmPill, harmRule, progressRule } from '#lib/foeExtras.js';
+	import {
+		encounterFoeDef,
+		foeVariant,
+		harmLabel,
+		harmPill,
+		harmRule,
+		progressRule,
+	} from '#lib/foeExtras.js';
 	import EnsnareMark from '#lib/components/EnsnareMark.svelte';
 	import HauntMark from '#lib/components/HauntMark.svelte';
 	import DefenseMark from '#lib/components/DefenseMark.svelte';
+	import ConfuseMark from '#lib/components/ConfuseMark.svelte';
+	import RegenerateMark from '#lib/components/RegenerateMark.svelte';
 	import { tooltip } from '#lib/actions/tooltip.js';
 
 	let {
@@ -56,7 +65,14 @@
 		logLabel: string;
 		rows: FoeRollRow[];
 		resolve: (ref: string) => FoeDef | undefined;
-		onSelect: (foeDef: FoeDef, quantity: FoeQuantity, effectiveRank: number) => void;
+		/** Add to Foes: the foe, its quantity, its effective rank, and the
+		 *  variant chosen (an option id) for a foe that has variants. */
+		onSelect: (
+			foeDef: FoeDef,
+			quantity: FoeQuantity,
+			effectiveRank: number,
+			variant?: string,
+		) => void;
 		/** When set (invoked from the Oracle selection list), the table view shows
 		 *  a "← Back" that returns to the oracle picker. Omitted for the denizen
 		 *  roll (no picker to return to). */
@@ -86,6 +102,8 @@
 	let rolling = $state(false);
 	let rolledRow = $state<FoeRollRow | null>(null);
 	let quantity = $state<FoeQuantity>('solo');
+	// The variant chosen, for a foe that has them ('' = its first).
+	let variant = $state('');
 
 	// ---------------------------------------------------------------------------
 	// Derived
@@ -102,6 +120,10 @@
 	const rankAdj = $derived(qtyOptions.find((q) => q.value === quantity)?.rankAdj ?? 0);
 	const effRank = $derived(rolledFoe ? calcEffectiveRank(rolledFoe.rank, rankAdj) : 1);
 	const rankInfo = $derived(FOE_RANKS[effRank]);
+	// A foe's variants (the Tainted's predominant taint): the one chosen, and
+	// the foe as it would fight with it, for the pills.
+	const chosenVariant = $derived(foeVariant(rolledFoe, variant));
+	const pillFoe = $derived(encounterFoeDef(rolledFoe, { variant: chosenVariant?.id }));
 
 	/** "3" for a single value, "3–5" for a span; a row's own `range` wins. */
 	function rangeStr(r: FoeRollRow): string {
@@ -116,6 +138,7 @@
 		rolling = false;
 		rolledRow = null;
 		quantity = 'solo';
+		variant = '';
 		dialogOpen = true;
 	}
 
@@ -156,6 +179,7 @@
 
 		rolledRow = row;
 		quantity = 'solo';
+		variant = '';
 		rolling = false;
 		view = 'result';
 
@@ -170,8 +194,9 @@
 		if (!rolledFoe) return;
 		const qty = quantity;
 		const er = effRank;
+		const v = chosenVariant?.id;
 		dialogOpen = false;
-		onSelect(rolledFoe, qty, er);
+		onSelect(rolledFoe, qty, er, v);
 	}
 </script>
 
@@ -312,6 +337,27 @@
 									</div>
 								{/if}
 
+								{#if rolledFoe.variants && chosenVariant}
+									<!-- The foe's variants (the Tainted's predominant taint): its first
+									     until another is picked. It sets the mechanics the pills show. -->
+									<RadioGroup.Root
+										class="dd-quantity-group dd-variant-group"
+										value={chosenVariant.id}
+										onValueChange={(v) => (variant = v)}
+										aria-label={rolledFoe.variants.heading}
+									>
+										<span class="dd-quantity-legend">{rolledFoe.variants.heading}</span>
+										{#each rolledFoe.variants.options as opt (opt.id)}
+											<label class="dd-qty-label" class:selected={chosenVariant.id === opt.id}>
+												<RadioGroup.Item value={opt.id} class="dd-qty-radio">
+													<span class="dd-qty-radio-dot"></span>
+												</RadioGroup.Item>
+												<span class="dd-qty-name">{opt.label}</span>
+											</label>
+										{/each}
+									</RadioGroup.Root>
+								{/if}
+
 								<div class="dd-pills">
 									<span class="dd-badge" style="background: {natureColor}22; color: {natureColor}"
 										>{rolledFoe.nature}</span
@@ -319,15 +365,17 @@
 									<span class="dd-badge dd-badge--rank" style={rankBadgeStyle(effRank)}
 										>{rankInfo.label}</span
 									>
-									<span class="dd-stat-pill dd-stat-pill--harm" use:tooltip={harmRule(rolledFoe)}
-										>{harmLabel(rolledFoe)}: {harmPill(rolledFoe, rankInfo.harm)}<EnsnareMark
-											def={rolledFoe}
-										/><HauntMark def={rolledFoe} /></span
+									<span class="dd-stat-pill dd-stat-pill--harm" use:tooltip={harmRule(pillFoe)}
+										>{harmLabel(pillFoe)}: {harmPill(pillFoe, rankInfo.harm)}<EnsnareMark
+											def={pillFoe}
+										/><HauntMark def={pillFoe} /><ConfuseMark def={pillFoe} /></span
 									>
 									<span
 										class="dd-stat-pill dd-stat-pill--progress"
-										use:tooltip={progressRule(rolledFoe)}
-										>Progress: {rankInfo.progressPerHit}<DefenseMark def={rolledFoe} /></span
+										use:tooltip={progressRule(pillFoe)}
+										>Progress: {rankInfo.progressPerHit}<DefenseMark def={pillFoe} /><RegenerateMark
+											def={pillFoe}
+										/></span
 									>
 									<span class="dd-stat-pill dd-stat-pill--qty">{qtyDef?.label ?? quantity}</span>
 								</div>
@@ -620,6 +668,16 @@
 		border-radius: 6px;
 		padding: 0.35rem 0.6rem 0.5rem;
 		margin: 0;
+	}
+
+	/* Variants: two columns, the heading across both. */
+	:global(.dd-variant-group) {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 0.4rem;
+	}
+	:global(.dd-variant-group .dd-quantity-legend) {
+		grid-column: 1 / -1;
 	}
 
 	:global(.dd-quantity-legend) {

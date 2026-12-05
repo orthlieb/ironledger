@@ -488,6 +488,7 @@
 		foeDef: FoeDef,
 		quantity: FoeQuantity,
 		effectiveRank: number,
+		variant?: string,
 	) {
 		const enc: FoeEncounter = {
 			id: crypto.randomUUID(),
@@ -498,6 +499,7 @@
 			notes: '',
 			customName: '',
 			vanquished: false,
+			...(variant ? { variant } : {}),
 		};
 		await addEncounter(enc);
 	}

@@ -43,7 +43,7 @@ The Verdani are the exception.\*\* Through training, lifestyle, and possibly som
 
 ## YRT Extended Mechanics
 
-Three optional mechanics extend the base Ironsworn foe rules. They are additive: they don't replace any core rules and can coexist on the same foe.
+Six optional mechanics extend the base Ironsworn foe rules. They are additive: they don't replace any core rules and can coexist on the same foe. A foe met in more than one form, as the Tainted is, takes its mechanics from the form you pick when you add it to the fight.
 
 ### Escalating Harm
 
@@ -57,7 +57,7 @@ Some foes deal more harm as the encounter wears on. Harm starts at 1 and increas
 | 4 – Extreme     | 5        |
 | 5 – Epic        | 5        |
 
-_Foes: Fandi Skarab, Kapuch, Necrotic Sea Hare_
+_Foes: Fandi Skarab, Kapuch, Necrotic Sea Hare, The Tainted (Crimson or Black taint; Crimson's sticks until cold water douses it)_
 
 ### Escalating Defense
 
@@ -75,7 +75,7 @@ Some foes carry a Gray-mana defense that builds up on each miss, making progress
 | 4 – Extreme     | 2              | 1           |
 | 5 – Epic        | 1              | 0           |
 
-_Foes: Tomb Walker._
+_Foes: Tomb Walker, The Tainted (Gray taint)._
 
 ### Ensnaring
 
@@ -83,10 +83,22 @@ Some foes catch you in glue or web, and every setback against them costs you you
 
 Ensnaring doesn't kill. At −6 momentum, more loss is a Face a Setback. It takes away the momentum burn, and below 0 your momentum starts cancelling action dice.
 
-_Foes: Retoverm._
+_Foes: Retoverm, The Tainted (Verdant taint)._
 
 ### Haunting
 
 Some foes attack your spirit, not your body. Each time you **Pay the Price** against a haunting foe (a Miss on any roll against it, or a Weak Hit when you Clash), you **Endure Stress** in place of Endure Harm, for its harm. The log offers the move, and the Endure Harm links in a roll against it read Endure Stress. A haunting foe's harm pill reads **Stress**, marked with a ghost icon, and its tooltip gives the rule.
 
 _Foes: Ekko._
+
+### Regeneration
+
+Some foes close their wounds over while you fight them. On every **Miss** against a regenerating foe, its progress comes down by itself, noted in the log: 1 tick at Troublesome or Dangerous, 2 at Formidable, Extreme or Epic. It never goes below zero. A heart after its progress marks it, and the tooltip gives the rule.
+
+_Foes: The Tainted (Azure taint)._
+
+### Confusion
+
+Some foes scramble you. Every time you **Miss** against a confusing foe, your next action roll takes −1, or −2 at Extreme or Epic, by itself: the log notes it, and the roll that takes it shows it on its roll line. Miss twice before you make that roll and the penalties add up. A spiral after its harm marks it, and the tooltip gives the rule.
+
+_Foes: The Tainted (Amber taint)._

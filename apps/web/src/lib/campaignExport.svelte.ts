@@ -28,6 +28,7 @@ import {
 import { loadOracles } from '#lib/oracleStore.svelte.js';
 import { findFoe, resolveFoeName, resolveFoeScale, FOE_RANKS } from '#lib/foeStore.svelte.js';
 import { quantityHeading, quantityLabel } from '#lib/foeScale.js';
+import { foeVariant } from '#lib/foeExtras.js';
 import { sessionLog, fetchWholeLog, type LogEntry } from '#lib/log.svelte.js';
 import { getExtensions, loadExtensions, packChoices } from '#lib/expansionStore.svelte.js';
 import {
@@ -748,6 +749,8 @@ export async function exportMarkdownZip(
 			lines.push(
 				`- **${quantityHeading(resolveFoeScale(def))}:** ${quantityLabel(resolveFoeScale(def), enc.quantity)}`,
 			);
+			const variant = foeVariant(def, enc.variant);
+			if (variant && def?.variants) lines.push(`- **${def.variants.heading}:** ${variant.label}`);
 			lines.push(`- **Progress:** ${formatTicks(enc.ticks)}`);
 			if (enc.notes?.trim()) lines.push(``, `**Notes:**`, enc.notes.trim());
 			lines.push('');
