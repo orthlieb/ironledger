@@ -28,6 +28,8 @@ import {
 	stripHtml,
 	tableRollHtml,
 	takeAHiatusHtml,
+	takeNextRoll,
+	nextRollTerm,
 	delveDepthsColumn,
 } from '../../src/lib/moveRoll.js';
 
@@ -73,6 +75,16 @@ describe('roll lines', () => {
 		);
 		expect(actionRollHtml({ ...roll, adds: -2 })).toContain('+ adds[−2]');
 		expect(actionRollHtml({ ...roll, adds: 0 })).toContain('iron[2] = ');
+	});
+
+	it('writes a next-roll modifier after the adds', () => {
+		expect(actionRollHtml({ ...roll, nextRoll: -1, action: { score: 6, raw: 6 } })).toBe(
+			'<div class="roll-line">1d6 [4] + iron[2] + adds[+1] + next roll[−1] = <strong>6</strong> vs 2d10 [3] [9]</div>',
+		);
+		expect(actionRollHtml({ ...roll, nextRoll: 0 })).toBe(actionRollHtml(roll));
+		expect(nextRollTerm(-2)).toBe(' + next roll[−2]');
+		expect(nextRollTerm(1)).toBe(' + next roll[+1]');
+		expect(nextRollTerm(0)).toBe('');
 	});
 
 	it('notes a momentum cancel and strikes the cancelled die', () => {
@@ -421,5 +433,21 @@ describe('hauntLinks (YRT Haunting)', () => {
 	it('leaves other links alone', () => {
 		const other = md('[Pay the Price](/move pay-the-price)');
 		expect(hauntLinks(other)).toBe(other);
+	});
+});
+
+describe('takeNextRoll: a pending modifier, taken by one roll', () => {
+	it('is taken once: the roll gets it, and the next gets nothing', () => {
+		const data: { nextRoll?: unknown } = { nextRoll: -1 };
+		expect(takeNextRoll(data)).toBe(-1);
+		expect('nextRoll' in data).toBe(false);
+		expect(takeNextRoll(data)).toBe(0);
+	});
+
+	it('nothing pending, or not a number (a backup is untrusted), is 0', () => {
+		expect(takeNextRoll({})).toBe(0);
+		expect(takeNextRoll({ nextRoll: '<b>' })).toBe(0);
+		expect(takeNextRoll({ nextRoll: '-2' })).toBe(-2);
+		expect(takeNextRoll({ nextRoll: -1.5 })).toBe(-1);
 	});
 });

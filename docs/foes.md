@@ -22,6 +22,8 @@ Tracks active combat encounters (foes). Each encounter record links to a foe def
   currentDefense?: number,   // escalating defense level; only when the foe def
                              // carries extras.yrt.escalatesDefense
                              // absent = full cap (FOE_RANKS[effectiveRank].progressPerHit)
+  variant?:        string,   // the option id of the foe's variants chosen when it
+                             // was added; absent = the first option
 }
 ```
 
@@ -37,6 +39,13 @@ Tracks active combat encounters (foes). Each encounter record links to a foe def
   features:           string[],
   drives:             string[],
   tactics:            string[],
+  /**
+   * A choice made when the foe is added, which changes its mechanics for
+   * that encounter (the Tainted's predominant taint). Each option's extras
+   * are laid over the foe's own, pack by pack, the option's keys winning:
+   * encounterFoeDef(def, enc) in foeExtras.ts.
+   */
+  variants?: { heading: string, options: { id: string, label: string, extras?: object }[] },
   /**
    * Per-extension extras bag — each extension namespaces custom flags/data
    * under its manifest id. YRT reads escalating-harm / escalating-defense
@@ -91,7 +100,7 @@ The Foes area (`apps/web/src/lib/components/v2/FoesArea.svelte`) shows one encou
 
 - **Header** — the switcher (`Combobox`) lists the encounters, each with its foe's nature glyph and colour, and its **+ New foe…** action opens FoePickerDialog. The gear opens `FoeOptionsDialog` (rename — the encounter's `customName` — and delete). Deleting the last foe still in the fight ends it, as vanquishing it would (`endFightIfOver` in `commands/run.svelte.ts`): initiative back to None, logged.
 - **Core** tab:
-  - Pill row: nature → rank → quantity → harm ("Harm: N ↑" italic when escalating, the rule in its tooltip: `harmRule` in `foeExtras.ts`) → progress (↓ italic when defense active; a shield after it for a foe whose defense escalates, `DefenseMark`, its tooltip the rule: `progressRule`); a web after the harm for a foe that ensnares (`EnsnareMark`); the harm reads "Stress: N" with a ghost after it for a foe that haunts (`harmLabel`, `HauntMark`); the foe picker's and the foe roll's pill rows show the same, an escalating foe's harm there reading "1 ↑"
+  - Pill row: nature → rank → quantity → the chosen variant's label, for a foe with variants (its heading in the tooltip) → harm ("Harm: N ↑" italic when escalating, the rule in its tooltip: `harmRule` in `foeExtras.ts`) → progress (↓ italic when defense active; a shield after it for a foe whose defense escalates, `DefenseMark`, its tooltip the rule: `progressRule`); a web after the harm for a foe that ensnares (`EnsnareMark`); the harm reads "Stress: N" with a ghost after it for a foe that haunts (`harmLabel`, `HauntMark`); a spiral after the harm for a foe that confuses (`ConfuseMark`); a heart after the progress for a foe that regenerates (`RegenerateMark`); the foe picker's and the foe roll's pill rows show the same, an escalating foe's harm there reading "1 ↑"
   - **Active** / **Vanquished** status toggle, logged as `/foe.vanquished++` would be ("Raider — Vanquished / Vanquished: Yes"). Vanquishing the last foe still active ends the fight: every character's initiative goes back to None, logged (see [character-sheet.md](character-sheet.md#initiative))
   - 10-box progress track (`ProgressTrackPanel`); its +/− buttons mark `progressPerHit − currentDefense` ticks and stay enabled by track state alone (defense only changes the step). A ± or a box is logged as `/foe.progress` would log it: "Raider — Progress / Progress: 0 boxes → 2 boxes (+1 mark)"
   - **Escalating Harm** row (− / value / + / cap) when `foeExtraFlag(foeDef, 'yrt', 'escalates')` — tracks `currentHarm`, the foe's `harm` value (`/foe.harm++`), logged "Harm: 1 → 2 (+1)"
@@ -103,7 +112,7 @@ The Foes area (`apps/web/src/lib/components/v2/FoesArea.svelte`) shows one encou
 
 - Searchable grid of foe tiles filtered by name and nature
 - Two modes:
-  - **Encounter mode** — pick foe → confirm with quantity selector → adds encounter
+  - **Encounter mode**: pick foe → confirm with quantity selector (and, for a foe with `variants`, a radio group under its heading, the first option chosen until another is; the pills show the foe as it would fight with it) → adds encounter, its `variant` the option chosen
   - **Denizen mode** — pick foe → immediately returns the foe's id (the site's denizen cell shows its name)
 
 ---
@@ -115,6 +124,8 @@ The encounter open in the Foes area is the active foe: FoesArea publishes it wit
 ---
 
 ## Escalating Mechanics (YRT Extension)
+
+A foe's mechanics in a fight are its definition's with its encounter's variant laid over them (`encounterFoe(enc)` in `foeStore.svelte.ts`): the marks, pills and tooltips, the harm it deals, ticks per mark, the escalation caps, and the `foe.*` flags YRT's rules read. The catalogue (the picker before a choice, the bestiary) reads the plain definition. See [Yrt extension docs § Foe variants](../extensions/yrt/README.md#foe-variants).
 
 Two optional escalating mechanics extend base foes. Both are additive — they don't replace any core Ironsworn rules and can coexist on the same foe.
 

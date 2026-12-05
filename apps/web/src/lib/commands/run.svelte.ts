@@ -13,7 +13,7 @@
 
 import type { Plan, World, MoveRef, OracleRef } from './resolve.js';
 import { companionOwners, logTitle, ownerLabel, plan as planCommand } from './resolve.js';
-import type { CompanionHealth } from '#lib/moveRoll.js';
+import { takeNextRoll, type CompanionHealth } from '#lib/moveRoll.js';
 import { bindCommandLinks, type LinkBinding } from './links.js';
 import type {
 	Catalogue,
@@ -66,7 +66,13 @@ import { getActiveDiceCtx } from '#lib/diceContext.svelte.js';
 import { findAsset, getAssets } from '#lib/assetStore.svelte.js';
 import { characterFieldGroups, findCharacterField } from '#lib/characterFields.svelte.js';
 import { isSourceEnabled, getExtensions } from '#lib/expansionStore.svelte.js';
-import { FOE_RANKS, encounterHarm, findFoe, resolveFoeName } from '#lib/foeStore.svelte.js';
+import {
+	FOE_RANKS,
+	encounterFoe,
+	encounterHarm,
+	findFoe,
+	resolveFoeName,
+} from '#lib/foeStore.svelte.js';
 import { foeExtraFlag } from '#lib/foeExtras.js';
 import { getMoves, getVisibleMoves } from '#lib/moveStore.svelte.js';
 import { getOracles, getVisibleOracles } from '#lib/oracleStore.svelte.js';
@@ -93,7 +99,7 @@ export function encounterName(enc: { foeId: string; customName?: string }): stri
  *  escalating defense (at least 1). */
 export function foeTicksPerMark(enc: FoeEncounter): number {
 	const per = FOE_RANKS[enc.effectiveRank]?.progressPerHit ?? 0;
-	return foeExtraFlag(findFoe(enc.foeId), 'yrt', 'escalatesDefense')
+	return foeExtraFlag(encounterFoe(enc), 'yrt', 'escalatesDefense')
 		? Math.max(1, (per || 1) - (enc.currentDefense ?? 0))
 		: per;
 }
@@ -109,6 +115,18 @@ export function escalatingDefenseMax(enc: FoeEncounter): number {
 	return (FOE_RANKS[enc.effectiveRank]?.progressPerHit ?? 8) - 1;
 }
 
+/** A character's next-roll modifier, taken by the action roll being made
+ *  (moveRoll.ts's takeNextRoll): returned, cleared and saved. The roll's
+ *  line shows it ("+ next roll[−1]"), so taking it logs nothing more. */
+export function takeCharacterNextRoll(charId: string): number {
+	const c = getCharacters().find((x) => x.id === charId);
+	const data = c?.data as { nextRoll?: unknown } | undefined;
+	if (!data || !('nextRoll' in data)) return 0;
+	const n = takeNextRoll(data);
+	flushCharacterToApi(charId);
+	return n;
+}
+
 /** The catalogue a command reads: the enabled packs' fields and the assets. */
 export function liveCatalogue(): Catalogue {
 	return {
@@ -120,7 +138,7 @@ export function liveCatalogue(): Catalogue {
 		assets: getAssets(),
 		foe: (enc) => {
 			const r = FOE_RANKS[enc.effectiveRank];
-			const def = findFoe(enc.foeId);
+			const def = encounterFoe(enc);
 			const harm = foeExtraFlag(def, 'yrt', 'escalates');
 			const defense = foeExtraFlag(def, 'yrt', 'escalatesDefense');
 			return {
@@ -159,7 +177,7 @@ function preconditionContext(): PreconditionContext {
 		foeName: enc ? encounterName(enc) : undefined,
 		initiative: dice?.data?.initiative,
 		foeHarm: enc ? encounterHarm(enc) : undefined,
-		foeHaunts: enc ? foeExtraFlag(findFoe(enc.foeId), 'yrt', 'haunts') : undefined,
+		foeHaunts: enc ? foeExtraFlag(encounterFoe(enc), 'yrt', 'haunts') : undefined,
 	};
 }
 
@@ -450,7 +468,7 @@ export function runRollRules(roll: {
 			...roll,
 			roller: c && characterOwner(c),
 			foe: enc && foeOwner(enc),
-			foeExtras: enc && findFoe(enc.foeId)?.extras,
+			foeExtras: enc && encounterFoe(enc)?.extras,
 			bind: {
 				...roll.bind,
 				...(roll.charId ? { charId: roll.charId } : {}),

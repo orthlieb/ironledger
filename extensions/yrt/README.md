@@ -269,15 +269,15 @@ Some Yrt foes inflict harm that starts low and worsens the longer the character 
 
 #### Foe definition fields
 
-| Field                      | Type    | Description                                                                                                                                                                                                                       |
-| -------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `escalates`                | boolean | When `true`, the foe's harm is variable. The Foes area's Core tab adds an Escalating Harm +/− counter, and its Harm badge reads `Harm: N ↑`.                                                                                      |
-| `harmSticks`               | boolean | _(Optional)_ When `true`, the harm can't be shaken loose: the `harm-shaken-loose` rule passes over the foe, and the Harm badge's rule says so. Only what `escalatingHarm.removal` names takes it off. The Fandi Skarab's caustic. |
-| `escalatingHarm`           | object  | _(Optional)_ Metadata documenting escalation rules for reference. Not read by the app at runtime: the UI derives caps from `effectiveRank`.                                                                                       |
-| `escalatingHarm.startHarm` | number  | Starting harm value (always `1`).                                                                                                                                                                                                 |
-| `escalatingHarm.trigger`   | string  | Narrative trigger key (e.g., `"miss"`).                                                                                                                                                                                           |
-| `escalatingHarm.rankCaps`  | object  | Maps rank number → maximum harm (e.g., `{ "1": 2, "2": 3, "3": 4, "4": 5, "5": 5 }`).                                                                                                                                             |
-| `escalatingHarm.removal`   | string  | Prose description of how to remove the foe and reset escalation.                                                                                                                                                                  |
+| Field                      | Type    | Description                                                                                                                                                                                                                                                    |
+| -------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `escalates`                | boolean | When `true`, the foe's harm is variable. The Foes area's Core tab adds an Escalating Harm +/− counter, and its Harm badge reads `Harm: N ↑`.                                                                                                                   |
+| `harmSticks`               | boolean | _(Optional)_ When `true`, the harm can't be shaken loose: the `harm-shaken-loose` rule passes over the foe, and the Harm badge's rule says so. Only what `escalatingHarm.removal` names takes it off. The Fandi Skarab's caustic; the Tainted's Crimson burns. |
+| `escalatingHarm`           | object  | _(Optional)_ Metadata documenting escalation rules for reference. Not read by the app at runtime: the UI derives caps from `effectiveRank`.                                                                                                                    |
+| `escalatingHarm.startHarm` | number  | Starting harm value (always `1`).                                                                                                                                                                                                                              |
+| `escalatingHarm.trigger`   | string  | Narrative trigger key (e.g., `"miss"`).                                                                                                                                                                                                                        |
+| `escalatingHarm.rankCaps`  | object  | Maps rank number → maximum harm (e.g., `{ "1": 2, "2": 3, "3": 4, "4": 5, "5": 5 }`).                                                                                                                                                                          |
+| `escalatingHarm.removal`   | string  | Prose description of how to remove the foe and reset escalation.                                                                                                                                                                                               |
 
 ```json
 {
@@ -415,6 +415,62 @@ Some Yrt foes attack the spirit, not the body: Pay the Price against them is End
 - Endure Stress takes the foe's harm as stress (`-harm spirit` in the move resolves to the foe's harm).
 - The Harm badge and the foe picker's and foe roll's Harm pill read **Stress: N** (`harmLabel`) with a ghost after the value (`HauntMark.svelte`, Font Awesome Free `ghost`, in the badge's colour), and the tooltip gives the rule (`HAUNT_RULE`).
 - A move rolled against the foe logs its Endure Harm links as **Endure Stress** (`hauntLinks` in `moveRoll.ts`; "(1 harm)" after one reads "(1 stress)"), Pay the Price's "It is harmful" included. Text that already offers Endure Stress beside Endure Harm, as Face Danger's weak hit does, is left as written.
+
+### Regeneration (YRT Extension)
+
+Some Yrt foes close their wounds over as you fight them. Declared with the `regenerates` flag on the foe definition (`extras.yrt.regenerates`). No per-encounter state: it works on the foe's progress.
+
+#### Foe definition fields
+
+| Field         | Type    | Description                                                                                                           |
+| ------------- | ------- | --------------------------------------------------------------------------------------------------------------------- |
+| `regenerates` | boolean | When `true`, YRT's `regeneration` rules clear progress on every miss against the foe, and a heart marks its progress. |
+
+#### Game mechanic
+
+- On every **Miss** against the foe, the progress on its track comes down by itself: 1 tick at Troublesome or Dangerous, 2 at Formidable, Extreme or Epic (its effective rank, after quantity; `regenerationTicks` in `foeExtras.ts`). It never goes below 0.
+- Two rules do it, split by rank: `regeneration` (`miss & foe.regenerates & foe.rank < 3`, `/foe.progress-=1t`) and `regeneration-deep` (`foe.rank >= 3`, `/foe.progress-=2t`), each change logged with "(Regeneration)" as its reason. `foe.rank` is the foe's effective rank, 1 to 5.
+- The Progress badge and the foe picker's and foe roll's Progress pill carry a heart after the value (`RegenerateMark.svelte`, the app's Font Awesome Pro heart, in the badge's colour), and the tooltip gives the rule (`REGENERATE_RULE`).
+
+### Confusion (YRT Extension)
+
+Some Yrt foes scramble you: every miss against them puts a penalty on your next roll. Declared with the `confuses` flag on the foe definition (`extras.yrt.confuses`). Its state lives on the character, not the encounter.
+
+#### Foe definition fields
+
+| Field      | Type    | Description                                                                                                                 |
+| ---------- | ------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `confuses` | boolean | When `true`, YRT's `confusion` rules put a penalty on the roller's next roll after every miss, and a spiral marks its harm. |
+
+#### Game mechanic
+
+- On every **Miss** against the foe, the roller's next action roll takes −1, or −2 at Extreme or Epic (`confusionPenalty` in `foeExtras.ts`). Two rules do it: `confusion` (`miss & foe.confuses & foe.rank < 4`, `/nextRoll--`) and `confusion-deep` (`foe.rank >= 4`, `/nextRoll-=2`).
+- `nextRoll` is a core character value (`data.nextRoll`, −5 to 5, absent 0), saved with the character. The next action roll, in the Moves dialog or the dice roller, takes it into its score and clears it (`takeNextRoll` in `moveRoll.ts`), and its roll line shows it: "1d6 [4] + iron[2] + next roll[−1] = 5". The Moves dialog's formula shows it before the roll. Two misses before an action roll (a progress roll's miss, say) add up.
+- The Harm badge and the foe picker's and foe roll's Harm pill carry a spiral after the value (`ConfuseMark.svelte`, "spiral" by Jaya99 from Noun Project, CC BY 3.0, in the badge's colour), and the tooltip gives the rule (`CONFUSE_RULE`).
+
+### Foe variants
+
+A foe can be met in more than one form, chosen when it's added to the Foes area: its `variants` (see [data-schema.md: Foe Object Fields](../../docs/data-schema.md#foe-object-fields)). The picker shows them under their heading, beside the quantity, the first chosen until another is; the encounter stores the choice as `variant`, and the Foes area shows its label among the pills. Each option's `extras` is laid over the foe's own for that encounter, so a variant turns the mechanics above on and off. The Tainted's variant is its predominant taint:
+
+| Option   | Mechanics                                            |
+| -------- | ---------------------------------------------------- |
+| Amber    | Confusion                                            |
+| Crimson  | Escalating Harm; it sticks (cold water takes it off) |
+| Gray     | Escalating Defense                                   |
+| Verdant  | Ensnaring                                            |
+| Azure    | Regeneration                                         |
+| Luminous | none: it feels no pain and never retreats            |
+| Black    | Escalating Harm                                      |
+
+```json
+"variants": {
+  "heading": "Predominant taint",
+  "options": [
+    { "id": "amber", "label": "Amber", "extras": { "yrt": { "confuses": true } } },
+    { "id": "luminous", "label": "Luminous" }
+  ]
+}
+```
 
 ---
 

@@ -45,7 +45,9 @@
 	import FoeImageCarousel from '#lib/components/FoeImageCarousel.svelte';
 	import {
 		ESCALATION_RULES,
+		encounterFoeDef,
 		foeExtraFlag,
+		foeVariant,
 		harmLabel,
 		harmRule,
 		progressRule,
@@ -53,6 +55,8 @@
 	import EnsnareMark from '#lib/components/EnsnareMark.svelte';
 	import HauntMark from '#lib/components/HauntMark.svelte';
 	import DefenseMark from '#lib/components/DefenseMark.svelte';
+	import ConfuseMark from '#lib/components/ConfuseMark.svelte';
+	import RegenerateMark from '#lib/components/RegenerateMark.svelte';
 	import { foeIcon } from '#lib/iconRegistry.js';
 	import type { FoeEncounter, FoeDef, FoeQuantity } from '#lib/types.js';
 
@@ -124,7 +128,12 @@
 	$effect(() => rememberSelection('foes', activeFoeId));
 
 	const activeEnc = $derived(encounters.find((e) => e.id === activeFoeId));
-	const activeDef = $derived<FoeDef | undefined>(activeEnc ? findFoe(activeEnc.foeId) : undefined);
+	// The foe as this encounter fights: its variant's mechanics laid over the
+	// foe's (the Tainted's predominant taint).
+	const activeDef = $derived<FoeDef | undefined>(
+		activeEnc ? encounterFoeDef(findFoe(activeEnc.foeId), activeEnc) : undefined,
+	);
+	const activeVariant = $derived(activeEnc ? foeVariant(activeDef, activeEnc.variant) : undefined);
 
 	// Publish the active foe id so MovesDialog / log / preconditions can see it.
 	$effect(() => {
@@ -137,7 +146,12 @@
 		imgVisible = true;
 	}
 
-	async function handleFoeSelected(foeDef: FoeDef, quantity: FoeQuantity, effectiveRank: number) {
+	async function handleFoeSelected(
+		foeDef: FoeDef,
+		quantity: FoeQuantity,
+		effectiveRank: number,
+		variant?: string,
+	) {
 		const enc: FoeEncounter = {
 			id: crypto.randomUUID(),
 			foeId: foeDef.id,
@@ -147,6 +161,7 @@
 			notes: '',
 			customName: '',
 			vanquished: false,
+			...(variant ? { variant } : {}),
 		};
 		await addEncounter(enc);
 		activeFoeId = enc.id;
@@ -395,6 +410,13 @@
 										<span class="fa-badge fa-badge--qty">{qtyDef?.label ?? activeEnc.quantity}</span
 										>
 									{/if}
+									{#if activeVariant}
+										<span
+											class="fa-badge fa-badge--qty"
+											data-variant={activeVariant.id}
+											use:tooltip={activeDef.variants?.heading ?? ''}>{activeVariant.label}</span
+										>
+									{/if}
 									{#if foeExtraFlag(activeDef, 'yrt', 'escalates')}
 										<span
 											class="fa-badge fa-badge--harm fa-badge--escalating"
@@ -402,7 +424,7 @@
 											use:tooltip={harmRule(activeDef)}
 											>{harmLabel(activeDef)}: {currentHarm} ↑<EnsnareMark
 												def={activeDef}
-											/><HauntMark def={activeDef} /></span
+											/><HauntMark def={activeDef} /><ConfuseMark def={activeDef} /></span
 										>
 									{:else if foeExtraFlag(activeDef, 'yrt', 'ensnares')}
 										<span
@@ -411,27 +433,35 @@
 											use:tooltip={harmRule(activeDef)}
 											>{harmLabel(activeDef)}: {rankInfo.harm}<EnsnareMark
 												def={activeDef}
-											/><HauntMark def={activeDef} /></span
+											/><HauntMark def={activeDef} /><ConfuseMark def={activeDef} /></span
 										>
 									{:else if foeExtraFlag(activeDef, 'yrt', 'haunts')}
 										<span
 											class="fa-badge fa-badge--harm"
 											data-haunting="true"
 											use:tooltip={harmRule(activeDef)}
-											>Stress: {rankInfo.harm}<HauntMark def={activeDef} /></span
+											>Stress: {rankInfo.harm}<HauntMark def={activeDef} /><ConfuseMark
+												def={activeDef}
+											/></span
 										>
 									{:else}
-										<span class="fa-badge fa-badge--harm">Harm: {rankInfo.harm}</span>
+										<span class="fa-badge fa-badge--harm" use:tooltip={harmRule(activeDef)}
+											>Harm: {rankInfo.harm}<ConfuseMark def={activeDef} /></span
+										>
 									{/if}
 									{#if foeExtraFlag(activeDef, 'yrt', 'escalatesDefense') && currentDefense > 0}
 										<span
 											class="fa-badge fa-badge--progress fa-badge--defense-progress"
 											use:tooltip={progressRule(activeDef)}
-											>Progress: {progressTickVal} ↓<DefenseMark def={activeDef} /></span
+											>Progress: {progressTickVal} ↓<DefenseMark def={activeDef} /><RegenerateMark
+												def={activeDef}
+											/></span
 										>
 									{:else}
 										<span class="fa-badge fa-badge--progress" use:tooltip={progressRule(activeDef)}
-											>Progress: {rankInfo.progressPerHit}<DefenseMark def={activeDef} /></span
+											>Progress: {rankInfo.progressPerHit}<DefenseMark
+												def={activeDef}
+											/><RegenerateMark def={activeDef} /></span
 										>
 									{/if}
 								</div>

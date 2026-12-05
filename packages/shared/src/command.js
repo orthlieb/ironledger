@@ -389,12 +389,14 @@ export const BUILTIN_VALUES = {
     assetCount: { kind: 'count' },
     companionCount: { kind: 'count' },
     rarityCount: { kind: 'count' },
+    nextRoll: { kind: 'number' },
   },
-  // harm and defense: a YRT foe's, rising on a miss (only a foe that
-  // escalates has them).
+  // rank: its rank after its quantity, 1–5, read-only. harm and defense: a
+  // YRT foe's, rising on a miss (only a foe that escalates has them).
   foe: {
     progress: { kind: 'track' },
     vanquished: { kind: 'bool' },
+    rank: { kind: 'count' },
     harm: { kind: 'number' },
     defense: { kind: 'number' },
   },

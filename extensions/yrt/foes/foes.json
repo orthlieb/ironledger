@@ -672,7 +672,8 @@
         "Dark, burned lines tracing the veins, darkest near the hands and mouth",
         "Premature aging: grey hair, sunken cheeks, paper-thin skin on someone who should be young",
         "A faint smell of ozone and rotten meat around the body",
-        "Small dead things (flies, mice, birds) tend to accumulate near where they have been\",\n        \"Patches of stony skin, a green cast, or bark at the knuckles, by what was in the seeds"
+        "Small dead things (flies, mice, birds) tend to accumulate near where they have been",
+        "Patches of stony skin, a green cast, or bark at the knuckles, by what was in the seeds"
       ],
       "drives": ["Keep using; nothing else has ever felt like this", "Protect the supply"],
       "tactics": [
@@ -681,8 +682,35 @@
         "Misfire: a tainted seed goes off on the wrong trigger, or not at all",
         "Die badly, in a last discharge of the Crimson in them"
       ],
-      "description": "Taint gets into seeds made from manite that never went past a crown at the trough: blight diggings, the stock of illegal seed-crafters, and Spero's barrels once they land. The seeds sell in Freeport's underworld at discount prices to people who cannot afford Conclave rates: hedge-mages, desperate amateurs, and a growing number of young Conclave apprentices who are quietly skimming from their allotments.\n\nA user who casts with tainted seeds once or twice usually gets away with nothing worse than a bad headache. Sustained use is different. Each seed leaves a little tainted manite behind in the body, and once there is enough of it, it starts rewriting the rest. A seed can carry taint of several colours, so the Tainted don't all go the same way. Crimson burns along the veins and darkens them. Gray stiffens the joints and turns patches of skin to stone, Verdant greens and barks it, and Azure brings growths and wasting. Every seed carries Amber for its trigger, so nearly all of them take in tainted Amber, and that brings psychotic episodes and an addiction no ordinary substance produces.\n\nA tainted person is still themselves, mostly. They remember who they are, they can hold a conversation, they pay their debts. But they have crossed a threshold, and they know it, and they cannot stop. A few Conclave hospices take them in. A crown sorts the taint out of the body a little at a time over months, and Azure repairs what it can. It stops the spread without reversing the damage, and it has roughly a one-in-three success rate.",
+      "description": "Taint gets into seeds made from manite that never went past a crown at the trough: blight diggings, the stock of illegal seed-crafters, and Spero's barrels once they land. The seeds sell in Freeport's underworld at discount prices to people who cannot afford Conclave rates: hedge-mages, desperate amateurs, and a growing number of young Conclave apprentices who are quietly skimming from their allotments.\n\nA user who casts with tainted seeds once or twice usually gets away with nothing worse than a bad headache. Sustained use is different. Each seed leaves a little tainted manite behind in the body, and once there is enough of it, it starts rewriting the rest. A seed can carry taint of several colours, so the Tainted don't all go the same way. Crimson burns along the veins and darkens them. Gray stiffens the joints and turns patches of skin to stone, Verdant greens and barks it, and Azure brings growths and wasting. Every seed carries Amber for its trigger, so nearly all of them take in tainted Amber, and that brings psychotic episodes and an addiction no ordinary substance produces.\n\nA tainted person is still themselves, mostly. They remember who they are, they can hold a conversation, they pay their debts. But they have crossed a threshold, and they know it, and they cannot stop. A few Conclave hospices take them in. A crown sorts the taint out of the body a little at a time over months, and Azure repairs what it can. It stops the spread without reversing the damage, and it has roughly a one-in-three success rate.\n\nThe predominant colour of the taint sets how a Tainted fights. Amber scrambles you: every miss against them puts a penalty on your next roll. Crimson burns, and the burns stick until they are doused. Gray hardens as the fight goes on. Verdant seizes with tendrils and bark-hard hands. Azure closes its wounds over with new growth. Luminous feels no pain and never retreats. Black eats flesh, and the harm climbs.",
       "source": "yrt",
+      "variants": {
+        "heading": "Predominant taint",
+        "options": [
+          { "id": "amber", "label": "Amber", "extras": { "yrt": { "confuses": true } } },
+          {
+            "id": "crimson",
+            "label": "Crimson",
+            "extras": {
+              "yrt": {
+                "escalates": true,
+                "harmSticks": true,
+                "escalatingHarm": {
+                  "startHarm": 1,
+                  "trigger": "miss",
+                  "rankCaps": { "1": 2, "2": 3, "3": 4, "4": 5, "5": 5 },
+                  "removal": "Cold water on the burn, and plenty of it. A strong hit as you Endure Harm does not shake it loose."
+                }
+              }
+            }
+          },
+          { "id": "gray", "label": "Gray", "extras": { "yrt": { "escalatesDefense": true } } },
+          { "id": "verdant", "label": "Verdant", "extras": { "yrt": { "ensnares": true } } },
+          { "id": "azure", "label": "Azure", "extras": { "yrt": { "regenerates": true } } },
+          { "id": "luminous", "label": "Luminous" },
+          { "id": "black", "label": "Black", "extras": { "yrt": { "escalates": true } } }
+        ]
+      },
       "extras": {
         "yrt": {
           "natureNote": "Taint-saturated"

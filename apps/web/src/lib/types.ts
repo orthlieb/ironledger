@@ -197,12 +197,33 @@ export interface FoeDef {
 	 *  selector shows "Solitary" in place of a choice. Ignored when `scale`
 	 *  is set. See foeScale.ts. */
 	solitary?: boolean;
+	/** Optional variants: a choice made when the foe is added to the Foes
+	 *  area, under `heading` ("Predominant taint"), that changes its
+	 *  mechanics for that encounter. Each option's `extras` is merged over
+	 *  the foe's own, extension by extension, the option's keys winning.
+	 *  An encounter that chose none takes the first option. See
+	 *  foeExtras.ts (encounterFoeDef). */
+	variants?: FoeVariants;
 	/** Per-extension extras bag. Extensions namespace their custom flags/data
 	 *  under their id — e.g. YRT sets `extras.yrt.escalates` /
 	 *  `extras.yrt.escalatesDefense` on Amber-touched foes. Consumers read
 	 *  through `foeExtra(def, 'yrt', 'escalates')` (see foeExtras.ts). Adding
 	 *  a new extension needs no core-type change here. */
 	extras?: Record<string, unknown>;
+}
+
+/** A foe's variants (FoeDef.variants): a heading and the options. */
+export interface FoeVariants {
+	heading: string;
+	options: FoeVariantOption[];
+}
+
+/** One variant of a foe: its id (stored on the encounter), its label, and
+ *  the extras it lays over the foe's own (`{ yrt: { confuses: true } }`). */
+export interface FoeVariantOption {
+	id: string;
+	label: string;
+	extras?: Record<string, Record<string, unknown>>;
 }
 
 export interface FoeEncounter {
@@ -223,6 +244,10 @@ export interface FoeEncounter {
 	 *  progressPerHit − 1; higher values reduce the progress marked per hit
 	 *  (progressPerHit − currentDefense, floored at 1). */
 	currentDefense?: number;
+	/** The variant chosen when the foe was added (an option id of its
+	 *  definition's `variants`). Absent, or one the foe no longer has: the
+	 *  first option. */
+	variant?: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -469,6 +494,10 @@ export interface CharacterData {
 	// Combat state
 	/** 0 = no initiative, 1 = character has initiative, 2 = foe has initiative. */
 	initiative?: number;
+	/** A modifier waiting for the character's next action roll, which takes
+	 *  it and clears it (YRT's Confusion lowers it on a miss). −5 to 5;
+	 *  absent = 0. */
+	nextRoll?: number;
 }
 
 // ---------------------------------------------------------------------------

@@ -278,6 +278,7 @@ Feature docs are in the `docs/` directory:
 - **[game-icons.net](https://game-icons.net)** — game-themed SVG icons (CC BY 3.0)
 - **[Font Awesome](https://fontawesome.com)** — UI icons (Free tier, CC BY 4.0)
 - **[The Noun Project](https://thenounproject.com)** — additional UI icons
+  - The YRT Confusion mark (`apps/web/src/lib/icons/spiral.svg`) is "spiral" by Jaya99 from Noun Project, CC BY 3.0.
 - **[Caeora](https://www.patreon.com/c/caeora/home)** — hand-drawn settlement/structure map icons
 
 ## Security

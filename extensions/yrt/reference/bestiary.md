@@ -48,7 +48,7 @@ The Verdani are the exception.\*\* Through training, lifestyle, and possibly som
 
 ## YRT Extended Mechanics
 
-Three optional mechanics extend the base Ironsworn foe rules. They are additive: they don't replace any core rules and can coexist on the same foe.
+Six optional mechanics extend the base Ironsworn foe rules. They are additive: they don't replace any core rules and can coexist on the same foe. A foe met in more than one form, as the Tainted is, takes its mechanics from the form you pick when you add it to the fight.
 
 ### Escalating Harm
 
@@ -62,7 +62,7 @@ Some foes deal more harm as the encounter wears on. Harm starts at 1 and increas
 | 4 – Extreme     | 5        |
 | 5 – Epic        | 5        |
 
-_Foes: Fandi Skarab, Kapuch, Necrotic Sea Hare_
+_Foes: Fandi Skarab, Kapuch, Necrotic Sea Hare, The Tainted (Crimson or Black taint; Crimson's sticks until cold water douses it)_
 
 ### Escalating Defense
 
@@ -80,7 +80,7 @@ Some foes carry a Gray-mana defense that builds up on each miss, making progress
 | 4 – Extreme     | 2              | 1           |
 | 5 – Epic        | 1              | 0           |
 
-_Foes: Tomb Walker._
+_Foes: Tomb Walker, The Tainted (Gray taint)._
 
 ### Ensnaring
 
@@ -88,13 +88,25 @@ Some foes catch you in glue or web, and every setback against them costs you you
 
 Ensnaring doesn't kill. At −6 momentum, more loss is a Face a Setback. It takes away the momentum burn, and below 0 your momentum starts cancelling action dice.
 
-_Foes: Retoverm._
+_Foes: Retoverm, The Tainted (Verdant taint)._
 
 ### Haunting
 
 Some foes attack your spirit, not your body. Each time you **Pay the Price** against a haunting foe (a Miss on any roll against it, or a Weak Hit when you Clash), you **Endure Stress** in place of Endure Harm, for its harm. The log offers the move, and the Endure Harm links in a roll against it read Endure Stress. A haunting foe's harm pill reads **Stress**, marked with a ghost icon, and its tooltip gives the rule.
 
 _Foes: Ekko._
+
+### Regeneration
+
+Some foes close their wounds over while you fight them. On every **Miss** against a regenerating foe, its progress comes down by itself, noted in the log: 1 tick at Troublesome or Dangerous, 2 at Formidable, Extreme or Epic. It never goes below zero. A heart after its progress marks it, and the tooltip gives the rule.
+
+_Foes: The Tainted (Azure taint)._
+
+### Confusion
+
+Some foes scramble you. Every time you **Miss** against a confusing foe, your next action roll takes −1, or −2 at Extreme or Epic, by itself: the log notes it, and the roll that takes it shows it on its roll line. Miss twice before you make that roll and the penalties add up. A spiral after its harm marks it, and the tooltip gives the rule.
+
+_Foes: The Tainted (Amber taint)._
 
 ## 1. Bloater
 
@@ -746,12 +758,21 @@ Rotwells can be remediated. The Conclave has a specific protocol involving flush
 
 **Rank:** 3, Formidable · **Nature:** Ironlander (Taint-saturated)
 
+**Predominant taint** (chosen when it joins a fight):
+- **Amber**: Confusion
+- **Crimson**: Escalating Harm (it sticks)
+- **Gray**: Escalating Defense
+- **Verdant**: Ensnaring
+- **Azure**: Regeneration
+- **Luminous**
+- **Black**: Escalating Harm
+
 **Features:**
 - Dark, burned lines tracing the veins, darkest near the hands and mouth
 - Premature aging: grey hair, sunken cheeks, paper-thin skin on someone who should be young
 - A faint smell of ozone and rotten meat around the body
-- Small dead things (flies, mice, birds) tend to accumulate near where they have been",
-        "Patches of stony skin, a green cast, or bark at the knuckles, by what was in the seeds
+- Small dead things (flies, mice, birds) tend to accumulate near where they have been
+- Patches of stony skin, a green cast, or bark at the knuckles, by what was in the seeds
 
 **Drives:**
 - Keep using; nothing else has ever felt like this
@@ -768,6 +789,8 @@ Taint gets into seeds made from manite that never went past a crown at the troug
 A user who casts with tainted seeds once or twice usually gets away with nothing worse than a bad headache. Sustained use is different. Each seed leaves a little tainted manite behind in the body, and once there is enough of it, it starts rewriting the rest. A seed can carry taint of several colours, so the Tainted don't all go the same way. Crimson burns along the veins and darkens them. Gray stiffens the joints and turns patches of skin to stone, Verdant greens and barks it, and Azure brings growths and wasting. Every seed carries Amber for its trigger, so nearly all of them take in tainted Amber, and that brings psychotic episodes and an addiction no ordinary substance produces.
 
 A tainted person is still themselves, mostly. They remember who they are, they can hold a conversation, they pay their debts. But they have crossed a threshold, and they know it, and they cannot stop. A few Conclave hospices take them in. A crown sorts the taint out of the body a little at a time over months, and Azure repairs what it can. It stops the spread without reversing the damage, and it has roughly a one-in-three success rate.
+
+The predominant colour of the taint sets how a Tainted fights. Amber scrambles you: every miss against them puts a penalty on your next roll. Crimson burns, and the burns stick until they are doused. Gray hardens as the fight goes on. Verdant seizes with tendrils and bark-hard hands. Azure closes its wounds over with new growth. Luminous feels no pain and never retreats. Black eats flesh, and the harm climbs.
 
 ## 21. Tomb Walker
 

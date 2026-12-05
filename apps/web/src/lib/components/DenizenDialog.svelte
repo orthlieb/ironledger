@@ -22,7 +22,12 @@
 	let {
 		onSelect,
 	}: {
-		onSelect: (foeDef: FoeDef, quantity: FoeQuantity, effectiveRank: number) => void;
+		onSelect: (
+			foeDef: FoeDef,
+			quantity: FoeQuantity,
+			effectiveRank: number,
+			variant?: string,
+		) => void;
 	} = $props();
 
 	let inner = $state<{ open(): void; close(): void } | null>(null);

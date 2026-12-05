@@ -499,7 +499,8 @@ re-applied on import).
 > **Foes.** `encounters` holds the foes picked in the dialog's Foes section,
 > each a `FoeEncounter` (`id`, `foeId` — the catalogue foe, e.g.
 > `ironsworn/bear` — `quantity`, `effectiveRank`, `ticks`, `notes`,
-> `customName`, `vanquished`, and YRT's `currentHarm` / `currentDefense`),
+> `customName`, `vanquished`, `variant` (a foe's chosen variant, the Tainted's
+> taint), and YRT's `currentHarm` / `currentDefense`),
 > copied whole. Import needs a non-empty `foeId`; the catalogue foe needn't
 > be enabled on the importing account (the foe imports anyway, and shows once
 > that content is on). Older exports have no `encounters`; the Markdown
@@ -664,7 +665,7 @@ New Character roll from an oracle:
 ### Foe (`encounters[]`)
 
 `id`, `foeId`, `quantity`, `effectiveRank`, `ticks`, `notes`, `customName`,
-`vanquished`, `currentHarm?`, `currentDefense?` — a foe being fought, not an
+`vanquished`, `variant?`, `currentHarm?`, `currentDefense?`: a foe being fought, not an
 oracle result. See [Everything](#everything).
 
 ---

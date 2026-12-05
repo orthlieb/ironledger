@@ -349,6 +349,9 @@ export function characterValues(owner: CharacterOwner, cat: Catalogue): ValueSpe
 				);
 			},
 		},
+		// A modifier waiting for the next action roll, which takes it
+		// (moveRoll.ts's takeNextRoll): YRT's Confusion lowers it on a miss.
+		numberProp(d, 'nextRoll', 'nextRoll', 'Next roll', -5, 5),
 		...counts(owner, cat),
 	];
 	for (const f of cat.fields)
@@ -412,9 +415,24 @@ export function valuesOf(owner: Owner, cat: Catalogue): ValueSpec[] {
 		case 'foe': {
 			const { enc } = owner;
 			const f = cat.foe(enc);
-			const out = [
+			const out: ValueSpec[] = [
 				trackProp(enc, 'ticks', 'progress', 'Progress', f.ticksPerMark, f.rank),
 				boolProp(enc, 'vanquished', 'vanquished', 'Vanquished'),
+				// Its rank after its quantity, 1 (Troublesome) to 5 (Epic), for
+				// a condition to read: YRT's Regeneration clears 2 ticks, not 1,
+				// at `foe.rank >= 3`. Worked out from the encounter: nothing
+				// sets it.
+				{
+					key: 'rank',
+					label: 'Rank',
+					kind: 'number',
+					writable: false,
+					computed: true,
+					min: 1,
+					max: 5,
+					get: () => Number(enc.effectiveRank) || 1,
+					set: () => {},
+				},
 			];
 			// A YRT foe's harm and defense, rising on a miss (from 1 and 0).
 			const top = f.escalates;

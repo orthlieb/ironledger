@@ -37,10 +37,19 @@
 	import { pushDialog, popDialog, overlayZ, contentZ } from '#lib/dialogStack.svelte.js';
 	import DialogHeader from '#lib/components/DialogHeader.svelte';
 	import { tooltip } from '#lib/actions/tooltip.js';
-	import { harmLabel, harmPill, harmRule, progressRule } from '#lib/foeExtras.js';
+	import {
+		encounterFoeDef,
+		foeVariant,
+		harmLabel,
+		harmPill,
+		harmRule,
+		progressRule,
+	} from '#lib/foeExtras.js';
 	import EnsnareMark from '#lib/components/EnsnareMark.svelte';
 	import HauntMark from '#lib/components/HauntMark.svelte';
 	import DefenseMark from '#lib/components/DefenseMark.svelte';
+	import ConfuseMark from '#lib/components/ConfuseMark.svelte';
+	import RegenerateMark from '#lib/components/RegenerateMark.svelte';
 	import gripSvg from '#icons/grip-vertical-solid.svg?raw';
 	import chevronUpSvg from '#icons/chevron-up-solid.svg?raw';
 	import chevronDownSvg from '#icons/chevron-down-solid.svg?raw';
@@ -59,7 +68,14 @@
 		onSelect,
 		onDenizenPick,
 	}: {
-		onSelect: (foeDef: FoeDef, quantity: FoeQuantity, effectiveRank: number) => void;
+		/** Add to Foes: the foe, its quantity, its effective rank, and the
+		 *  variant chosen (an option id) for a foe that has variants. */
+		onSelect: (
+			foeDef: FoeDef,
+			quantity: FoeQuantity,
+			effectiveRank: number,
+			variant?: string,
+		) => void;
 		/** Called when a foe is picked in denizen mode, with its id (no quantity). */
 		onDenizenPick?: (foeId: string) => void;
 	} = $props();
@@ -82,6 +98,8 @@
 	let view = $state<'picker' | 'confirm'>('picker');
 	let confirmFoe = $state<FoeDef | null>(null);
 	let quantity = $state<FoeQuantity>('solo');
+	// The variant chosen, for a foe that has them ('' = its first).
+	let variant = $state('');
 	let _mode = $state<'encounter' | 'denizen'>('encounter');
 	let _noBack = $state(false);
 
@@ -101,6 +119,10 @@
 	const rankAdj = $derived(qtyOptions.find((q) => q.value === quantity)?.rankAdj ?? 0);
 	const effRank = $derived(confirmFoe ? calcEffectiveRank(confirmFoe.rank, rankAdj) : 1);
 	const rankInfo = $derived(FOE_RANKS[effRank]);
+	// A foe's variants (the Tainted's predominant taint): the one chosen, and
+	// the foe as it would fight with it, for the pills.
+	const chosenVariant = $derived(foeVariant(confirmFoe, variant));
+	const pillFoe = $derived(encounterFoeDef(confirmFoe, { variant: chosenVariant?.id }));
 
 	// ---------------------------------------------------------------------------
 	// Filtering
@@ -143,6 +165,7 @@
 		activeRanks = new Set();
 		confirmFoe = null;
 		quantity = 'solo';
+		variant = '';
 		dialogOpen = true;
 	}
 
@@ -158,6 +181,7 @@
 		activeRanks = new Set();
 		confirmFoe = null;
 		quantity = 'solo';
+		variant = '';
 		dialogOpen = true;
 	}
 
@@ -170,6 +194,7 @@
 		_mode = 'encounter';
 		_noBack = true;
 		quantity = 'solo';
+		variant = '';
 		confirmFoe = match;
 		view = 'confirm';
 		dialogOpen = true;
@@ -221,6 +246,7 @@
 		}
 		confirmFoe = foe;
 		quantity = 'solo';
+		variant = '';
 		view = 'confirm';
 	}
 
@@ -232,8 +258,9 @@
 		if (!confirmFoe) return;
 		const qty = quantity;
 		const er = effRank;
+		const v = chosenVariant?.id;
 		dialogOpen = false;
-		onSelect(confirmFoe, qty, er);
+		onSelect(confirmFoe, qty, er, v);
 	}
 
 	function natureBorderColor(nature: string): string {
@@ -464,6 +491,27 @@
 								</div>
 							{/if}
 
+							{#if confirmFoe.variants && chosenVariant}
+								<!-- The foe's variants (the Tainted's predominant taint): its first
+								     until another is picked. It sets the mechanics the pills show. -->
+								<RadioGroup.Root
+									class="fd-quantity-group fd-variant-group"
+									value={chosenVariant.id}
+									onValueChange={(v) => (variant = v)}
+									aria-label={confirmFoe.variants.heading}
+								>
+									<span class="fd-quantity-legend">{confirmFoe.variants.heading}</span>
+									{#each confirmFoe.variants.options as opt (opt.id)}
+										<label class="fd-qty-label" class:selected={chosenVariant.id === opt.id}>
+											<RadioGroup.Item value={opt.id} class="fd-qty-radio">
+												<span class="fd-qty-radio-dot"></span>
+											</RadioGroup.Item>
+											<span class="fd-qty-name">{opt.label}</span>
+										</label>
+									{/each}
+								</RadioGroup.Root>
+							{/if}
+
 							{#if rankInfo}
 								{@const qtyDef = qtyOptions.find((q) => q.value === quantity)}
 								<div class="fd-confirm-pills">
@@ -473,15 +521,17 @@
 									<span class="fd-badge fd-badge--rank" style={rankBadgeStyle(effRank)}
 										>{rankInfo.label}</span
 									>
-									<span class="fd-stat-pill fd-stat-pill--harm" use:tooltip={harmRule(confirmFoe)}
-										>{harmLabel(confirmFoe)}: {harmPill(confirmFoe, rankInfo.harm)}<EnsnareMark
-											def={confirmFoe}
-										/><HauntMark def={confirmFoe} /></span
+									<span class="fd-stat-pill fd-stat-pill--harm" use:tooltip={harmRule(pillFoe)}
+										>{harmLabel(pillFoe)}: {harmPill(pillFoe, rankInfo.harm)}<EnsnareMark
+											def={pillFoe}
+										/><HauntMark def={pillFoe} /><ConfuseMark def={pillFoe} /></span
 									>
 									<span
 										class="fd-stat-pill fd-stat-pill--progress"
-										use:tooltip={progressRule(confirmFoe)}
-										>Progress: {rankInfo.progressPerHit}<DefenseMark def={confirmFoe} /></span
+										use:tooltip={progressRule(pillFoe)}
+										>Progress: {rankInfo.progressPerHit}<DefenseMark def={pillFoe} /><RegenerateMark
+											def={pillFoe}
+										/></span
 									>
 									<span class="fd-stat-pill fd-stat-pill--qty">{qtyDef?.label ?? quantity}</span>
 								</div>
@@ -1067,6 +1117,16 @@
 		border-radius: 6px;
 		padding: 0.35rem 0.6rem 0.5rem;
 		margin: 0;
+	}
+
+	/* Variants: two columns, the heading across both. */
+	:global(.fd-variant-group) {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 0.4rem;
+	}
+	:global(.fd-variant-group .fd-quantity-legend) {
+		grid-column: 1 / -1;
 	}
 
 	:global(.fd-quantity-legend) {

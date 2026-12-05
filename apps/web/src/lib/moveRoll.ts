@@ -49,9 +49,29 @@ function addsTerm(adds: number): string {
 }
 
 /**
+ * A character's next-roll modifier (`nextRoll`, which a rule such as YRT's
+ * Confusion sets) taken for the action roll being made: returned, and
+ * cleared from the data, so one roll takes it. 0 when there's none, or it
+ * isn't a number (a backup is untrusted).
+ */
+export function takeNextRoll(data: { nextRoll?: unknown }): number {
+	const n = Math.trunc(Number(data.nextRoll)) || 0;
+	delete data.nextRoll;
+	return n;
+}
+
+/** A next-roll modifier as a roll-line term: " + next roll[−1]", or '' for
+ *  none. */
+export function nextRollTerm(n: number): string {
+	return n !== 0 ? ` + next roll[${n > 0 ? '+' : '−'}${Math.abs(n)}]` : '';
+}
+
+/**
  * An action roll's lines: the momentum-cancel note when negative momentum
  * cancelled the action die, then "1d6 [4] + iron[2] + adds[+1] = 7 vs 2d10
- * [3] [9]". The score shows its cap when the raw total passed 10.
+ * [3] [9]", with "+ next roll[−1]" after the adds when the character had a
+ * next-roll modifier (already in the score). The score shows its cap when
+ * the raw total passed 10.
  */
 export function actionRollHtml(r: {
 	actionDie: number;
@@ -60,6 +80,7 @@ export function actionRollHtml(r: {
 	stat: string;
 	statValue: number;
 	adds: number;
+	nextRoll?: number;
 	action: { score: number; raw: number };
 	c1: number;
 	c2: number;
@@ -73,6 +94,7 @@ export function actionRollHtml(r: {
 		cancel +
 		`<div class="roll-line">` +
 		`1d6 [${dieStr}] + ${r.stat.toLowerCase()}[${r.statValue}]${addsTerm(r.adds)}` +
+		nextRollTerm(r.nextRoll ?? 0) +
 		` = ${actionScoreHtml(r.action)} vs 2d10 [${r.c1}] [${r.c2}]` +
 		`</div>`
 	);

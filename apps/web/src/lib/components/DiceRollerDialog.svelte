@@ -10,7 +10,8 @@
 	 * 3D dice animation runs via @3d-dice/dice-box-threejs (CDN, lazy-loaded).
 	 */
 	import { appendLog } from '#lib/log.svelte.js';
-	import { outcomeClass, outcomeLabel } from '#lib/moveRoll.js';
+	import { nextRollTerm, outcomeClass, outcomeLabel } from '#lib/moveRoll.js';
+	import { takeCharacterNextRoll } from '#lib/commands/run.svelte.js';
 	import { matchNoteHtml } from '#lib/rollMatch.js';
 	import { actionScore, actionScoreHtml } from '#lib/rules/actionScore.js';
 	import { rollDie, rollD100, animateDice, DIE_BLACK, DIE_WHITE } from '#lib/dice.js';
@@ -129,7 +130,9 @@
 		// Momentum cancellation: if momentum < 0 and |momentum| = action die, negate it
 		const cancelled = momentum < 0 && Math.abs(momentum) === actionDie;
 		const actionDieEffective = cancelled ? 0 : actionDie;
-		const action = actionScore(actionDieEffective, statVal, adds);
+		// A modifier waiting for this roll (YRT's Confusion): taken once.
+		const nextRoll = takeCharacterNextRoll(ctx.charId);
+		const action = actionScore(actionDieEffective, statVal, adds + nextRoll);
 		const total = action.score;
 
 		const hits1 = total > c1;
@@ -150,7 +153,7 @@
 		}
 		parts.push(
 			`<div class="roll-line">` +
-				`1d6 [${dieStr}]${statStr}${addsStr}` +
+				`1d6 [${dieStr}]${statStr}${addsStr}${nextRollTerm(nextRoll)}` +
 				` = ${actionScoreHtml(action)} vs 2d10 [${c1}] [${c2}]` +
 				`</div>`,
 		);
