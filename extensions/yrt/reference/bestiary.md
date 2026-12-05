@@ -756,7 +756,7 @@ Rotwells can be remediated. The Conclave has a specific protocol involving flush
 
 *The Tainted: dark, burned lines along the veins of a habitual user of tainted seeds, prematurely aged and trailed by the small dead things that accumulate in their wake.*
 
-**Rank:** 3, Formidable · **Nature:** Ironlander (Taint-saturated)
+**Rank:** 1, Troublesome · **Nature:** Ironlander (Taint-saturated)
 
 **Predominant taint** (chosen when it joins a fight):
 - **Amber**: Confusion
@@ -791,6 +791,8 @@ A user who casts with tainted seeds once or twice usually gets away with nothing
 A tainted person is still themselves, mostly. They remember who they are, they can hold a conversation, they pay their debts. But they have crossed a threshold, and they know it, and they cannot stop. A few Conclave hospices take them in. A crown sorts the taint out of the body a little at a time over months, and Azure repairs what it can. It stops the spread without reversing the damage, and it has roughly a one-in-three success rate.
 
 The predominant colour of the taint sets how a Tainted fights. Amber scrambles you: every miss against them puts a penalty on your next roll. Crimson burns, and the burns stick until they are doused. Gray hardens as the fight goes on. Verdant seizes with tendrils and bark-hard hands. Azure closes its wounds over with new growth. Luminous feels no pain and never retreats. Black eats flesh, and the harm climbs.
+
+Azure taint can pass through a wound. When you Endure Harm from a Tainted whose taint is Azure and roll a miss, the taint is in you. Begin the Scene: the objective is to reach a crown, at a Conclave hospice or at Ravenna, before the taint takes, and it is Dangerous. Mark a segment of the countdown for every three or four days that pass, and on every miss within the scene. When you Finish the Scene, on a hit the crown sorts it out in time, though the damage it has done remains. On a miss the taint has taken: mark corrupted. You are one of the Tainted.
 
 ## 21. Tomb Walker
 
