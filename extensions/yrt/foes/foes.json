@@ -634,7 +634,7 @@
       "name": "Rotwell",
       "images": ["rotwell.webp"],
       "captions": [
-        "A rotwell: a body of Black-saturated water with its tell-tale ring of dead vegetation, iridescent in bruise-purples and sickly greens rather than rainbow."
+        "A rotwell: a body of tainted water with its tell-tale ring of dead vegetation, iridescent in bruise-purples and sickly greens rather than rainbow."
       ],
       "rank": 3,
       "scale": { "heading": "Size", "tiers": ["Well", "Pond"] },
@@ -649,13 +649,13 @@
       "tactics": [
         "Passively dissolve organic matter that enters the water",
         "Accelerate decay in living tissue on contact: painful but not instantly lethal",
-        "Reach gradually outward over years as the Black saturation spreads through the water table"
+        "Reach gradually outward over years as the taint spreads through the water table"
       ],
-      "description": "A rotwell is what happens when a sustained Black-mana leak meets a body of water. The most common cause is an Unmade disposal shaft that has slowly failed over centuries, releasing its contents into the local groundwater. A less common cause is a Spero shipment that got dumped quickly during a Conclave patrol and hit the water intact, then ruptured on the bottom. The rarest cause is an illegal Black seed-crafter who buried a batch of failed work in a cistern and didn't come back for it.\n\nWhatever the source, the result is the same. Black mana leaches into the water, binds with the water's natural mineral content, and produces a body of water that actively degrades organic matter on contact. Dipping a hand into a rotwell feels cold and oily, and the skin comes out looking slightly paler, slightly thinner, and noticeably bruised. A full-body immersion is fatal over the course of hours. Drinking from a rotwell is lethal within a day.\n\nRotwells can be remediated. The Conclave has a specific protocol involving Azure flush-and-dilute cycles followed by Luminous containment warding. Most rotwells are simply quarantined. A rotwell grows. Not quickly, but inexorably. Over a decade, an untreated rotwell can expand its killing radius by several paces, and the underground plume travels much further. A rotwell the size of a well is Formidable. One that has spread to a pond is Extreme.",
+      "description": "A rotwell is what happens when a sustained leak of tainted manite meets a body of water. The most common cause is an Unmade disposal shaft that has slowly failed over centuries, releasing its contents into the local groundwater: Black, and taint of every colour. A less common cause is a Spero shipment that got dumped quickly during a Conclave patrol and hit the water intact, then ruptured on the bottom. The rarest cause is an illegal seed-crafter who buried a batch of failed work in a cistern and didn't come back for it.\n\nThe Black in the water dissolves organic matter on contact, and the sun on the surface keeps it charged. The tainted Azure in it thins and bruises the skin. Dipping a hand into a rotwell feels cold and oily, and the skin comes out looking slightly paler, slightly thinner, and noticeably bruised. A full-body immersion is fatal over the course of hours. Drinking from a rotwell is lethal within a day.\n\nRotwells can be remediated. The Conclave has a specific protocol involving flush-and-dilute cycles followed by Luminous containment warding. Most rotwells are simply quarantined. A rotwell grows, because the taint in it rewrites the manite in the groundwater around it. Not quickly, but inexorably. Over a decade, an untreated rotwell can expand its killing radius by several paces, and the underground plume travels much further. A rotwell the size of a well is Formidable. One that has spread to a pond is Extreme.",
       "source": "yrt",
       "extras": {
         "yrt": {
-          "natureNote": "Black-saturated water source"
+          "natureNote": "Tainted water source"
         }
       }
     },
@@ -664,28 +664,28 @@
       "name": "The Tainted",
       "images": ["the-tainted.webp"],
       "captions": [
-        "The Tainted: Black corruption veining the skin of a habitual user of Spero-tainted seeds, prematurely aged and trailed by the small dead things that accumulate in their wake."
+        "The Tainted: dark, burned lines along the veins of a habitual user of tainted seeds, prematurely aged and trailed by the small dead things that accumulate in their wake."
       ],
       "rank": 3,
       "nature": "Ironlander",
       "features": [
-        "Visible Black corruption tracing like veins through the skin, darkest near the hands and mouth",
+        "Dark, burned lines tracing the veins, darkest near the hands and mouth",
         "Premature aging: grey hair, sunken cheeks, paper-thin skin on someone who should be young",
         "A faint smell of ozone and rotten meat around the body",
-        "Small dead things (flies, mice, birds) tend to accumulate near where they have been"
+        "Small dead things (flies, mice, birds) tend to accumulate near where they have been\",\n        \"Patches of stony skin, a green cast, or bark at the knuckles, by what was in the seeds"
       ],
       "drives": ["Keep using; nothing else has ever felt like this", "Protect the supply"],
       "tactics": [
-        "Use Black-tainted seeds recklessly, accepting backlash as the cost of power",
-        "Lash out with Black-infused Crimson blasts when cornered",
-        "Call up reflexive animation of nearby dead matter (mice, birds, small carrion), as distraction",
-        "Die badly when defeated, and animate local dead matter more strongly as they go"
+        "Use tainted seeds recklessly, accepting backlash as the cost of power",
+        "Lash out with Crimson blasts when cornered",
+        "Misfire: a tainted seed goes off on the wrong trigger, or not at all",
+        "Die badly, in a last discharge of the Crimson in them"
       ],
-      "description": "The Spero refinement operation has been producing Black-tainted mana for over a year. The Brotherhood and Ecclesia refiners know this and have tried to compensate, but their crude process cannot fully strip out the Black from an unrefined manite batch. The tainted seeds enter Freeport's underworld at discount prices and are bought by people who cannot afford Conclave rates: illegal seed-crafters, hedge-mages, desperate amateurs, and a growing number of young Conclave apprentices who are quietly skimming from their allotments.\n\nA user who casts with tainted seeds once or twice usually gets away with nothing worse than a bad headache. Sustained use is different. Black mana binds preferentially to living tissue, accumulates in the nervous system, and does not metabolise out. Over months of regular use, the user becomes tainted: physically altered by cumulative Black saturation, cognitively altered by the slow erosion of impulse control that Black causes, and addicted in a way that no ordinary substance produces.\n\nA tainted person is still themselves, mostly. They remember who they are, they can hold a conversation, they pay their debts. But they have crossed a threshold, and they know it, and they cannot stop. A small number of Azure treatment programs exist at Conclave hospices, but they are expensive, long-duration, and have roughly a one-in-three success rate.",
+      "description": "Taint gets into seeds made from manite that never went past a crown at the trough: blight diggings, the stock of illegal seed-crafters, and Spero's barrels once they land. The seeds sell in Freeport's underworld at discount prices to people who cannot afford Conclave rates: hedge-mages, desperate amateurs, and a growing number of young Conclave apprentices who are quietly skimming from their allotments.\n\nA user who casts with tainted seeds once or twice usually gets away with nothing worse than a bad headache. Sustained use is different. Each seed leaves a little tainted manite behind in the body, and once there is enough of it, it starts rewriting the rest. A seed can carry taint of several colours, so the Tainted don't all go the same way. Crimson burns along the veins and darkens them. Gray stiffens the joints and turns patches of skin to stone, Verdant greens and barks it, and Azure brings growths and wasting. Every seed carries Amber for its trigger, so nearly all of them take in tainted Amber, and that brings psychotic episodes and an addiction no ordinary substance produces.\n\nA tainted person is still themselves, mostly. They remember who they are, they can hold a conversation, they pay their debts. But they have crossed a threshold, and they know it, and they cannot stop. A few Conclave hospices take them in. A crown sorts the taint out of the body a little at a time over months, and Azure repairs what it can. It stops the spread without reversing the damage, and it has roughly a one-in-three success rate.",
       "source": "yrt",
       "extras": {
         "yrt": {
-          "natureNote": "Black-saturated"
+          "natureNote": "Taint-saturated"
         }
       }
     },
