@@ -6,7 +6,7 @@
       "icon": "foe-dronis",
       "images": ["dronis.webp"],
       "captions": [
-        "A dronis: a corpse soaked for years in Azure-leaking water, kept soft and intact by the mana load and still capable of a crude reflexive grasp."
+        "A dronis: a drowned corpse, swollen and pale with grave wax, still capable of a crude reflexive grasp."
       ],
       "rank": 2,
       "nature": "Anomaly",
@@ -26,11 +26,11 @@
         "Pull the victim into the water and hold them under",
         "Release and sink when the victim stops struggling"
       ],
-      "description": "A dronis is a corpse that has spent years submerged in an Azure-leaking water source: an old well, a contaminated marsh, a flooded pre-Fall cellar. Azure mana is medical: it stitches wounds, repairs tissue, fights infection. In a corpse soaked in it long enough, those properties cumulate into a functional preservation that keeps the body soft, intact, and capable of crude reflexive movement.\n\nA dronis does not pursue. It does not seek vengeance, does not regret its drowning, does not want company. It cannot leave the water for more than a few minutes before its tissues start to dry and crack. What it does have is a working spinal-reflex response to thermal differential and pressure changes nearby: the reflex is \"grab, pull toward self, hold.\"\n\nDronis break down eventually. Five to ten years is typical. The longest-lived examples are in deep, still water in pre-Fall ruins where the Azure leak is ongoing.",
+      "description": "A dronis is someone who drowned in water carrying a leak of tainted Azure: an old well, a contaminated marsh, a flooded pre-Fall cellar. A drowning person breathes the water in, and for the last minute or two the heart is still beating, so the taint goes from the lungs into the blood and through the whole body at once. It outnumbers the sound Azure the person carried everywhere at the same moment, and in time there is no sound Azure left in the body to correct it.\n\nSound Azure needs a living body to feed on. Tainted Azure finds its fuel in the corpse's fat. A body lying in cold, still water turns its fat into grave wax, soft and pale and soapy, and the wax keeps it from rotting. The taint burns that store a little at a time. It fires the motor nerves on a reflex: warmth and pressure nearby set off grab, pull toward self, hold. It grows the nails long and curled, because growth is what tainted Azure does.\n\nA dronis does not pursue. It does not seek vengeance, does not regret its drowning, does not want company. It cannot leave the water for more than a few minutes before its tissues start to dry and crack.\n\nA dronis stops when the fat is gone. Five to ten years is typical, less for someone lean in life. The longest-lived lie in deep, still water in pre-Fall ruins, where the cold slows the burning.",
       "source": "yrt",
       "extras": {
         "yrt": {
-          "natureNote": "Azure-saturated drowned corpse",
+          "natureNote": "Drowned corpse, wholly tainted Azure",
           "rework": "Sodden (Ironsworn)"
         }
       }
@@ -117,18 +117,18 @@
         "Skin painfully cold to touch",
         "A faint sucking sensation in the air around it"
       ],
-      "drives": ["Maintain its own internal cold equilibrium"],
+      "drives": ["Thaw on the living"],
       "tactics": [
-        "Stand motionless until heat passes within reach",
+        "Stand motionless until something living passes within reach",
         "Grasp with both hands and hold on",
-        "Drain heat from the held victim until either the victim freezes or the grizblanca's tissues stabilise",
-        "Release and fall still when satisfied"
+        "Drain heat from the held victim until the victim freezes",
+        "Release and freeze still when the warmth is gone"
       ],
-      "description": "In the far-north Luminous-rich permafrost, a corpse left exposed long enough begins a strange equilibrium. Luminous mana stabilises the cell structure against decay. Azure mana, leaking from the body's own residual fluids, keeps the soft tissue intact. The combined effect produces a body that is preserved but also actively hungry: the lattice running through it requires a constant heat differential to maintain itself, and the simplest way to achieve that is to draw heat from anything warmer that comes close.\n\nA grizblanca does not pursue. It does not seek. It stands where it died (usually upright, often in the same posture it had at the moment of death) and waits. When something warm enters its grip-radius, it grasps. When the warm thing stops being warm, it lets go. This is why the same grizblanca can be encountered three times by three different travellers in the same year. It hasn't moved. They walked past it.",
+      "description": "A grizblanca is someone who died of cold on tainted ground in the far-north permafrost. People dying of cold burrow into whatever shelter they find, and they drink meltwater. Where the frozen ground holds old tainted Azure, they take it in through skin and gut as they die. It is a slower route than drowning, and most who freeze stay down. The ones who died deep in tainted ground rise. The Luminous in the permafrost locks the body against decay, and the cold does the rest.\n\nThe taint has fuel in the body's own fat, and it cannot reach it. Below a hard frost the chemistry that burns fat stops, and so does most of the Azure. A living body changes that. Its warmth thaws the tissue it touches, and only thawed fat will burn. So a grizblanca grips anything living that comes within reach and holds on while its arms and chest thaw, burning what the thaw gives it and drawing the heat out of whoever it holds.\n\nIts sense is Azure's, and Azure knows living tissue, not warmth. It ignores a sun-warmed stone. It does not pursue. It does not seek. It stands where it died (usually upright, often in the same posture it had at the moment of death) and waits. When something living enters its grip-radius, it grasps. When the warm thing stops being warm, it lets go. This is why the same grizblanca can be encountered three times by three different travellers in the same year. It hasn't moved. They walked past it.",
       "source": "yrt",
       "extras": {
         "yrt": {
-          "natureNote": "mana-saturated corpse",
+          "natureNote": "Frozen corpse, tainted Azure, held by Luminous",
           "rework": "Frostbound (Ironsworn)"
         }
       }
