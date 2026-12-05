@@ -33,7 +33,7 @@ The Verdani are the exception.\*\* Through training, lifestyle, and possibly som
 | Mechanism                     | Foes                                                                   |
 | ----------------------------- | ---------------------------------------------------------------------- |
 | Wild mana phenomena           | Mire Form, Wisp Walker, Drowning Eye, Locus, Witherwind, Carrion Mound |
-| Mana-saturated bodies         | Grizblanca, Bloater, Verdaramp                                         |
+| Mana-saturated bodies         | Grizblanca, Dronis, Verdaramp                                          |
 | Pre-Fall artefacts            | The Whispering Stones, Echo, War Pile                                  |
 | Deliberately built constructs | Puppet Bones, Mask Risen, Greatmask, Vow Walker                        |
 | Altered living people         | Carrier, Tomb Walker, The Tainted                                      |

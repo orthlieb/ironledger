@@ -1,12 +1,12 @@
 {
   "foes": [
     {
-      "id": "yrt/bloater",
-      "name": "Bloater",
-      "icon": "foe-bloater",
-      "images": ["bloater.webp"],
+      "id": "yrt/dronis",
+      "name": "Dronis",
+      "icon": "foe-dronis",
+      "images": ["dronis.webp"],
       "captions": [
-        "A bloater: a corpse soaked for years in Azure-leaking water, kept soft and intact by the mana load and still capable of a crude reflexive grasp."
+        "A dronis: a corpse soaked for years in Azure-leaking water, kept soft and intact by the mana load and still capable of a crude reflexive grasp."
       ],
       "rank": 2,
       "nature": "Anomaly",
@@ -26,7 +26,7 @@
         "Pull the victim into the water and hold them under",
         "Release and sink when the victim stops struggling"
       ],
-      "description": "A bloater is a corpse that has spent years submerged in an Azure-leaking water source: an old well, a contaminated marsh, a flooded pre-Fall cellar. Azure mana is medical: it stitches wounds, repairs tissue, fights infection. In a corpse soaked in it long enough, those properties cumulate into a functional preservation that keeps the body soft, intact, and capable of crude reflexive movement.\n\nA bloater does not pursue. It does not seek vengeance, does not regret its drowning, does not want company. It cannot leave the water for more than a few minutes before its tissues start to dry and crack. What it does have is a working spinal-reflex response to thermal differential and pressure changes nearby: the reflex is \"grab, pull toward self, hold.\"\n\nBloaters break down eventually. Five to ten years is typical. The longest-lived examples are in deep, still water in pre-Fall ruins where the Azure leak is ongoing.",
+      "description": "A dronis is a corpse that has spent years submerged in an Azure-leaking water source: an old well, a contaminated marsh, a flooded pre-Fall cellar. Azure mana is medical: it stitches wounds, repairs tissue, fights infection. In a corpse soaked in it long enough, those properties cumulate into a functional preservation that keeps the body soft, intact, and capable of crude reflexive movement.\n\nA dronis does not pursue. It does not seek vengeance, does not regret its drowning, does not want company. It cannot leave the water for more than a few minutes before its tissues start to dry and crack. What it does have is a working spinal-reflex response to thermal differential and pressure changes nearby: the reflex is \"grab, pull toward self, hold.\"\n\nDronis break down eventually. Five to ten years is typical. The longest-lived examples are in deep, still water in pre-Fall ruins where the Azure leak is ongoing.",
       "source": "yrt",
       "extras": {
         "yrt": {

@@ -5,7 +5,7 @@
 | Mechanism                     | Foes                                                                   |
 | ----------------------------- | ---------------------------------------------------------------------- |
 | Wild mana phenomena           | Mire Form, Wisp Walker, Drowning Eye, Locus, Witherwind, Carrion Mound |
-| Mana-saturated bodies         | Grizblanca, Bloater, Verdaramp, Ember Kite, Necrotic Sea Hare          |
+| Mana-saturated bodies         | Grizblanca, Dronis, Verdaramp, Ember Kite, Necrotic Sea Hare           |
 | Pre-Fall artefacts            | The Whispering Stones, Echo, War Pile                                  |
 | Deliberately built constructs | Puppet Bones, Mask Risen, Greatmask, Vow Walker                        |
 | Altered living people         | Carrier, Tomb Walker, The Tainted                                      |

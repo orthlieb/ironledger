@@ -38,7 +38,7 @@ The Verdani are the exception.\*\* Through training, lifestyle, and possibly som
 | Mechanism                     | Foes                                                                   |
 | ----------------------------- | ---------------------------------------------------------------------- |
 | Wild mana phenomena           | Mire Form, Wisp Walker, Drowning Eye, Locus, Witherwind, Carrion Mound |
-| Mana-saturated bodies         | Grizblanca, Bloater, Verdaramp                                         |
+| Mana-saturated bodies         | Grizblanca, Dronis, Verdaramp                                          |
 | Pre-Fall artefacts            | The Whispering Stones, Echo, War Pile                                  |
 | Deliberately built constructs | Puppet Bones, Mask Risen, Greatmask, Vow Walker                        |
 | Altered living people         | Carrier, Tomb Walker, The Tainted                                      |
@@ -108,11 +108,11 @@ Some foes scramble you. Every time you **Miss** against a confusing foe, your ne
 
 _Foes: The Tainted (Amber taint)._
 
-## 1. Bloater
+## 1. Dronis
 
-![A bloater: a corpse soaked for years in Azure-leaking water, kept soft and intact by the mana load and still capable of a crude reflexive grasp.](../foes/images/bloater.webp)
+![A dronis: a corpse soaked for years in Azure-leaking water, kept soft and intact by the mana load and still capable of a crude reflexive grasp.](../foes/images/dronis.webp)
 
-*A bloater: a corpse soaked for years in Azure-leaking water, kept soft and intact by the mana load and still capable of a crude reflexive grasp.*
+*A dronis: a corpse soaked for years in Azure-leaking water, kept soft and intact by the mana load and still capable of a crude reflexive grasp.*
 
 *Reworked from: Sodden (Ironsworn)*
 
@@ -134,11 +134,11 @@ _Foes: The Tainted (Amber taint)._
 - Pull the victim into the water and hold them under
 - Release and sink when the victim stops struggling
 
-A bloater is a corpse that has spent years submerged in an Azure-leaking water source: an old well, a contaminated marsh, a flooded pre-Fall cellar. Azure mana is medical: it stitches wounds, repairs tissue, fights infection. In a corpse soaked in it long enough, those properties cumulate into a functional preservation that keeps the body soft, intact, and capable of crude reflexive movement.
+A dronis is a corpse that has spent years submerged in an Azure-leaking water source: an old well, a contaminated marsh, a flooded pre-Fall cellar. Azure mana is medical: it stitches wounds, repairs tissue, fights infection. In a corpse soaked in it long enough, those properties cumulate into a functional preservation that keeps the body soft, intact, and capable of crude reflexive movement.
 
-A bloater does not pursue. It does not seek vengeance, does not regret its drowning, does not want company. It cannot leave the water for more than a few minutes before its tissues start to dry and crack. What it does have is a working spinal-reflex response to thermal differential and pressure changes nearby: the reflex is "grab, pull toward self, hold."
+A dronis does not pursue. It does not seek vengeance, does not regret its drowning, does not want company. It cannot leave the water for more than a few minutes before its tissues start to dry and crack. What it does have is a working spinal-reflex response to thermal differential and pressure changes nearby: the reflex is "grab, pull toward self, hold."
 
-Bloaters break down eventually. Five to ten years is typical. The longest-lived examples are in deep, still water in pre-Fall ruins where the Azure leak is ongoing.
+Dronis break down eventually. Five to ten years is typical. The longest-lived examples are in deep, still water in pre-Fall ruins where the Azure leak is ongoing.
 
 ## 2. Carrier
 
@@ -1033,7 +1033,7 @@ The voices in the storm are Amber imprints from those who died in the original m
 | Mechanism                     | Foes                                                                   |
 | ----------------------------- | ---------------------------------------------------------------------- |
 | Wild mana phenomena           | Mire Form, Wisp Walker, Drowning Eye, Locus, Witherwind, Carrion Mound |
-| Mana-saturated bodies         | Grizblanca, Bloater, Verdaramp, Ember Kite, Necrotic Sea Hare          |
+| Mana-saturated bodies         | Grizblanca, Dronis, Verdaramp, Ember Kite, Necrotic Sea Hare           |
 | Pre-Fall artefacts            | The Whispering Stones, Echo, War Pile                                  |
 | Deliberately built constructs | Puppet Bones, Mask Risen, Greatmask, Vow Walker                        |
 | Altered living people         | Carrier, Tomb Walker, The Tainted                                      |
