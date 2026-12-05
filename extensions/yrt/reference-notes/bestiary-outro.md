@@ -17,9 +17,8 @@
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Conclave**                     | Holds the Provost's War Pile in the deep vault. Catalogues Whispering Stones sites and dispatches Keepers against Verdaramps, Rotwells, and Carrion Mounds. Hunts Carriers, Tomb Walkers, and illegal Puppet Bones operators. Runs hospice programs for the Tainted. Uses Ember Kite sightings as contamination indicators. |
 | **Pura Ecclesia (Iron Wardens)** | Builds and operates Vow Walkers. Funds Tainted recovery programs through intermediaries.                                                                                                                                                                                                                                    |
-| **Brotherhood**                  | Hires Puppet Bones operators for deniable wet work. Hunted by Vow Walkers. Partnered with the Ecclesia in the Spero refinement operation, which is one source of the Tainted and the Rotwells, and (indirectly) the Carrion Mounds.                                                                                         |
+| **Brotherhood**                  | Hires Puppet Bones operators for deniable wet work. Hunted by Vow Walkers.                                                                                                                                                                                                                                                  |
 | **Verdani**                      | Build Mask Risen and (rarely) Greatmasks. Do not interact with Verdaramps but are not threatened by them. Harvest Ember Kite territory edges for Crimson-saturated fringe-wood used in mask-carving.                                                                                                                        |
-| **Spero smugglers**              | Move tainted mana into Freeport. Tainted cargo dumped at sea after a botched run can produce Drowning Eyes. Their poorly sorted product is one source of the Tainted, and abandoned caches contribute to Rotwell and Carrion Mound formation.                                                                               |
 
 ### Recurring themes worth pulling on in play
 
@@ -30,8 +29,6 @@
 - **The legacy problem.** Three pre-Fall remnants (Whispering Stones, Echo, War Pile) and one industrial-era contamination zone (Mire Form) imply a deep, shared history of mana misuse: first the blight that ended the Unmade's civilisation, then the resource wars that followed, then the long centuries of decay. Every region has its own version. The Conclave's catalogue of these sites is itself a McGuffin.
 
 - **The cost-of-power problem.** Two altered humans (Carrier, Tomb Walker) and the Husk (in the main analysis) show what happens when people exceed safe mana use. They are warnings made flesh.
-
-- **The Spero subplot.** The Brotherhood–Ecclesia smuggling operation at Spero, plagued by taint, shows up at the edges of several entries (Mire Form hook 3, Drowning Eye hook 3, Mask Risen hook 1) and is the direct cause of several others (The Tainted, Rotwell, Carrion Mound). It can be played as ongoing background colour or escalated into a campaign-spine arc, depending on appetite. The tainted foes in particular are a slow-burn consequence that becomes more visible every season the operation continues.
 
 ### Notes on duplicates and deletions
 

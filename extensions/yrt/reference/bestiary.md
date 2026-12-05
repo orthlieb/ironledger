@@ -23,7 +23,7 @@ Folk belief in Yrt does not match the truth. Common Ironlanders still call mire 
 
 The **Pura Ecclesia** is a religious order with a strong Luminous and Azure orientation: wards, healing, sanctuary. Theologically they oppose the use of dead matter and the animation of the inert, which makes their one notable construct (see Vow Walker) a doctrinal contradiction they have learned to live with.
 
-The **Brotherhood** is an assassin guild. They do not use mana. They are not at war with the Conclave. They are professionals, hired by whoever pays, and they operate by mundane means: blade, poison, infiltration, knowledge. Recently, elements of the Brotherhood have entered into a quiet partnership with the Pura Ecclesia to set up a second refinement site at **Spero** and smuggle the product into Freeport, undercutting the Conclave's monopoly. The operation suffers from inexperience: their refinement technique is crude, and a non-trivial fraction of their shipments arrives **tainted with Black mana**. Black-tainted mana is dangerous to the user, traceable by the Conclave, and increasingly common in low-cost seeds circulating in Freeport's underworld.
+The **Brotherhood** is an assassin guild. They do not use mana. They are not at war with the Conclave. They are professionals, hired by whoever pays, and they operate by mundane means: blade, poison, infiltration, knowledge.
 
 ### Verdani and the recharge question
 
@@ -748,7 +748,7 @@ In YRT the retoverm is dire: bigger and cleverer than its kin, and the size has 
 - Accelerate decay in living tissue on contact: painful but not instantly lethal
 - Reach gradually outward over years as the taint spreads through the water table
 
-A rotwell is what happens when a sustained leak of tainted manite meets a body of water. The most common cause is an Unmade disposal shaft that has slowly failed over centuries, releasing its contents into the local groundwater: Black, and taint of every colour. A less common cause is a Spero shipment that got dumped quickly during a Conclave patrol and hit the water intact, then ruptured on the bottom. The rarest cause is an illegal seed-crafter who buried a batch of failed work in a cistern and didn't come back for it.
+A rotwell is what happens when a sustained leak of tainted manite meets a body of water. The most common cause is an Unmade disposal shaft that has slowly failed over centuries, releasing its contents into the local groundwater: Black, and taint of every colour. The rarest cause is an illegal seed-crafter who buried a batch of failed work in a cistern and didn't come back for it.
 
 The Black in the water dissolves organic matter on contact, and the sun on the surface keeps it charged. The tainted Azure in it thins and bruises the skin. Dipping a hand into a rotwell feels cold and oily, and the skin comes out looking slightly paler, slightly thinner, and noticeably bruised. A full-body immersion is fatal over the course of hours. Drinking from a rotwell is lethal within a day.
 
@@ -790,7 +790,7 @@ Rotwells can be remediated. The Conclave has a specific protocol involving flush
 
 The Tainted are people taint has taken hold of. A crate of tainted manite splits open on the docks, and the hands unloading it breathe the dust and work on with it in their cuts. A raker's pick opens a bad vein in the blight, and the whole gang is standing in it. Most exposure comes to nothing: a person's own sound manite outnumbers a small dose and corrects it. A dose big enough, or one breathed in, wins, and then it spreads.
 
-A dose can carry taint of several colours, so the Tainted don't all go the same way. Crimson burns along the veins and darkens them. Gray stiffens the joints and turns patches of skin to stone, Verdant greens and barks it, and Azure brings growths and wasting. Amber brings psychotic episodes, and in an episode a Tainted person turns on whoever is near.
+A dose can carry taint of several colours, so the Tainted don't all go the same way. Crimson burns along the veins and darkens them. Gray stiffens the joints and turns patches of skin to stone, Verdant greens and barks it, and Azure brings growths and wasting. Amber brings psychotic episodes, and in an episode a Tainted person turns on whoever is near. Given time, every colour of taint reaches the mind. Amber gets there first.
 
 A tainted person is still themselves, mostly. They remember who they are, they can hold a conversation, they pay their debts. They know what is happening to them, and that it is happening to the others who were there. A whole dock crew can go the same way together, and the Tainted often come as a pack or a horde. A few Conclave hospices take them in. A Mendicant sorts the taint out of the body a little at a time over months, and Azure repairs what it can. It stops the spread without reversing the damage, and it has roughly a one-in-three success rate.
 
@@ -1049,9 +1049,8 @@ The voices in the storm are Amber imprints from those who died in the original m
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Conclave**                     | Holds the Provost's War Pile in the deep vault. Catalogues Whispering Stones sites and dispatches Keepers against Verdaramps, Rotwells, and Carrion Mounds. Hunts Carriers, Tomb Walkers, and illegal Puppet Bones operators. Runs hospice programs for the Tainted. Uses Ember Kite sightings as contamination indicators. |
 | **Pura Ecclesia (Iron Wardens)** | Builds and operates Vow Walkers. Funds Tainted recovery programs through intermediaries.                                                                                                                                                                                                                                    |
-| **Brotherhood**                  | Hires Puppet Bones operators for deniable wet work. Hunted by Vow Walkers. Partnered with the Ecclesia in the Spero refinement operation, which is one source of the Tainted and the Rotwells, and (indirectly) the Carrion Mounds.                                                                                         |
+| **Brotherhood**                  | Hires Puppet Bones operators for deniable wet work. Hunted by Vow Walkers.                                                                                                                                                                                                                                                  |
 | **Verdani**                      | Build Mask Risen and (rarely) Greatmasks. Do not interact with Verdaramps but are not threatened by them. Harvest Ember Kite territory edges for Crimson-saturated fringe-wood used in mask-carving.                                                                                                                        |
-| **Spero smugglers**              | Move tainted mana into Freeport. Tainted cargo dumped at sea after a botched run can produce Drowning Eyes. Their poorly sorted product is one source of the Tainted, and abandoned caches contribute to Rotwell and Carrion Mound formation.                                                                               |
 
 ### Recurring themes worth pulling on in play
 
@@ -1062,8 +1061,6 @@ The voices in the storm are Amber imprints from those who died in the original m
 - **The legacy problem.** Three pre-Fall remnants (Whispering Stones, Echo, War Pile) and one industrial-era contamination zone (Mire Form) imply a deep, shared history of mana misuse: first the blight that ended the Unmade's civilisation, then the resource wars that followed, then the long centuries of decay. Every region has its own version. The Conclave's catalogue of these sites is itself a McGuffin.
 
 - **The cost-of-power problem.** Two altered humans (Carrier, Tomb Walker) and the Husk (in the main analysis) show what happens when people exceed safe mana use. They are warnings made flesh.
-
-- **The Spero subplot.** The Brotherhood–Ecclesia smuggling operation at Spero, plagued by taint, shows up at the edges of several entries (Mire Form hook 3, Drowning Eye hook 3, Mask Risen hook 1) and is the direct cause of several others (The Tainted, Rotwell, Carrion Mound). It can be played as ongoing background colour or escalated into a campaign-spine arc, depending on appetite. The tainted foes in particular are a slow-burn consequence that becomes more visible every season the operation continues.
 
 ### Notes on duplicates and deletions
 
