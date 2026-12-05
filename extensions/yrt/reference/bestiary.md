@@ -234,7 +234,7 @@ A grizblanca is someone who died of cold on tainted ground in the far-north perm
 
 The taint has fuel in the body's own fat, and it cannot reach it. Below a hard frost the chemistry that burns fat stops, and so does most of the Azure. A living body changes that. Its warmth thaws the tissue it touches, and only thawed fat will burn. So a grizblanca grips anything living that comes within reach and holds on while its arms and chest thaw, burning what the thaw gives it and drawing the heat out of whoever it holds.
 
-Its sense is Azure's, and Azure knows living tissue, not warmth. It ignores a sun-warmed stone. It does not pursue. It does not seek. It stands where it died (usually upright, often in the same posture it had at the moment of death) and waits. When something living enters its grip-radius, it grasps. When the warm thing stops being warm, it lets go. This is why the same grizblanca can be encountered three times by three different travellers in the same year. It hasn't moved. They walked past it.
+Its sense is Azure's, and Azure knows living tissue, not warmth. It ignores a sun-warmed stone. It does not pursue. It does not seek. It stands where it died (usually upright, often in the same posture it had at the moment of death) and waits. When something living enters its grip-radius, it grasps. When the warm thing stops being warm, it lets go.
 
 ## 5. Drowning Eye
 
