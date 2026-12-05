@@ -23,7 +23,7 @@ Folk belief in Yrt does not match the truth. Common Ironlanders still call mire 
 
 The **Pura Ecclesia** is a religious order with a strong Luminous and Azure orientation: wards, healing, sanctuary. Theologically they oppose the use of dead matter and the animation of the inert, which makes their one notable construct (see Vow Walker) a doctrinal contradiction they have learned to live with.
 
-The **Brotherhood** is an assassin guild. They do not use mana. They are not at war with the Conclave. They are professionals, hired by whoever pays, and they operate by mundane means: blade, poison, infiltration, knowledge. Recently, elements of the Brotherhood have entered into a quiet partnership with the Pura Ecclesia to set up a second refinement site at **Spero** and smuggle the product into Freeport, undercutting the Conclave's monopoly. The operation suffers from inexperience: their refinement technique is crude, and a non-trivial fraction of their shipments arrives **tainted with Black mana**. Black-tainted mana is dangerous to the user, traceable by the Conclave, and increasingly common in low-cost seeds circulating in Freeport's underworld.
+The **Brotherhood** is an assassin guild. They do not use mana. They are not at war with the Conclave. They are professionals, hired by whoever pays, and they operate by mundane means: blade, poison, infiltration, knowledge.
 
 ### Verdani and the recharge question
 
@@ -38,7 +38,7 @@ The Verdani are the exception.\*\* Through training, lifestyle, and possibly som
 | Mechanism                     | Foes                                                                   |
 | ----------------------------- | ---------------------------------------------------------------------- |
 | Wild mana phenomena           | Mire Form, Wisp Walker, Drowning Eye, Locus, Witherwind, Carrion Mound |
-| Mana-saturated bodies         | Coldhusk, Bloater, Verdaramp                                           |
+| Mana-saturated bodies         | Grizblanca, Dronis, Verdaramp                                          |
 | Pre-Fall artefacts            | The Whispering Stones, Echo, War Pile                                  |
 | Deliberately built constructs | Puppet Bones, Mask Risen, Greatmask, Vow Walker                        |
 | Altered living people         | Carrier, Tomb Walker, The Tainted                                      |
@@ -108,15 +108,15 @@ Some foes scramble you. Every time you **Miss** against a confusing foe, your ne
 
 _Foes: The Tainted (Amber taint)._
 
-## 1. Bloater
+## 1. Dronis
 
-![A bloater: a corpse soaked for years in Azure-leaking water, kept soft and intact by the mana load and still capable of a crude reflexive grasp.](../foes/images/bloater.webp)
+![A dronis: a drowned corpse, swollen and pale with grave wax, still capable of a crude reflexive grasp.](../foes/images/dronis.webp)
 
-*A bloater: a corpse soaked for years in Azure-leaking water, kept soft and intact by the mana load and still capable of a crude reflexive grasp.*
+*A dronis: a drowned corpse, swollen and pale with grave wax, still capable of a crude reflexive grasp.*
 
 *Reworked from: Sodden (Ironsworn)*
 
-**Rank:** 2, Dangerous · **Nature:** Anomaly (Azure-saturated drowned corpse)
+**Rank:** 2, Dangerous · **Nature:** Anomaly (Drowned corpse, wholly tainted Azure)
 
 **Features:**
 - Pale, swollen flesh, milky eyes
@@ -134,11 +134,13 @@ _Foes: The Tainted (Amber taint)._
 - Pull the victim into the water and hold them under
 - Release and sink when the victim stops struggling
 
-A bloater is a corpse that has spent years submerged in an Azure-leaking water source: an old well, a contaminated marsh, a flooded pre-Fall cellar. Azure mana is medical: it stitches wounds, repairs tissue, fights infection. In a corpse soaked in it long enough, those properties cumulate into a functional preservation that keeps the body soft, intact, and capable of crude reflexive movement.
+A dronis is someone who drowned in water carrying a leak of tainted Azure: an old well, a contaminated marsh, a flooded pre-Fall cellar. A drowning person breathes the water in, and for the last minute or two the heart is still beating, so the taint goes from the lungs into the blood and through the whole body at once. It outnumbers the sound Azure the person carried everywhere at the same moment, and in time there is no sound Azure left in the body to correct it.
 
-A bloater does not pursue. It does not seek vengeance, does not regret its drowning, does not want company. It cannot leave the water for more than a few minutes before its tissues start to dry and crack. What it does have is a working spinal-reflex response to thermal differential and pressure changes nearby: the reflex is "grab, pull toward self, hold."
+Sound Azure needs a living body to feed on. Tainted Azure finds its fuel in the corpse's fat. A body lying in cold, still water turns its fat into grave wax, soft and pale and soapy, and the wax keeps it from rotting. The taint burns that store a little at a time. It fires the motor nerves on a reflex: warmth and pressure nearby set off grab, pull toward self, hold. It grows the nails long and curled, because growth is what tainted Azure does.
 
-Bloaters break down eventually. Five to ten years is typical. The longest-lived examples are in deep, still water in pre-Fall ruins where the Azure leak is ongoing.
+A dronis does not pursue. It does not seek vengeance, does not regret its drowning, does not want company. It cannot leave the water for more than a few minutes before its tissues start to dry and crack.
+
+A dronis stops when the fat is gone. Five to ten years is typical, less for someone lean in life. The longest-lived lie in deep, still water in pre-Fall ruins, where the cold slows the burning.
 
 ## 2. Carrier
 
@@ -203,15 +205,15 @@ Carrion-mounds form from leftover Black slurry: the same industrial-era disposal
 
 Over a season, a small slurry leak can produce a mound the size of a farm cart. Over a decade, one can become large enough to consume a small paddock and everything in it. The mound has no mind. It does not hunt. It does not retaliate when struck. Destroying a mound is possible but requires specific tools: Luminous warding disrupts the Black binding, or sustained intense heat burns off the organic content. A mound the size of a dog is Formidable, one the size of a cart Extreme, and one that has taken a paddock Epic.
 
-## 4. Coldhusk
+## 4. Grizblanca
 
-![A coldhusk stands motionless in the permafrost where it died, waiting to draw heat from anything warmer that wanders within its grip-radius.](../foes/images/coldhusk.webp)
+![A grizblanca stands motionless in the permafrost where it died, waiting to draw heat from anything warmer that wanders within its grip-radius.](../foes/images/grizblanca.webp)
 
-*A coldhusk stands motionless in the permafrost where it died, waiting to draw heat from anything warmer that wanders within its grip-radius.*
+*A grizblanca stands motionless in the permafrost where it died, waiting to draw heat from anything warmer that wanders within its grip-radius.*
 
 *Reworked from: Frostbound (Ironsworn)*
 
-**Rank:** 2, Dangerous · **Nature:** Anomaly (mana-saturated corpse)
+**Rank:** 2, Dangerous · **Nature:** Anomaly (Frozen corpse, tainted Azure, held by Luminous)
 
 **Features:**
 - Mummified, frost-rimed flesh
@@ -220,17 +222,19 @@ Over a season, a small slurry leak can produce a mound the size of a farm cart. 
 - A faint sucking sensation in the air around it
 
 **Drives:**
-- Maintain its own internal cold equilibrium
+- Thaw on the living
 
 **Tactics:**
-- Stand motionless until heat passes within reach
+- Stand motionless until something living passes within reach
 - Grasp with both hands and hold on
-- Drain heat from the held victim until either the victim freezes or the coldhusk's tissues stabilise
-- Release and fall still when satisfied
+- Drain heat from the held victim until the victim freezes
+- Release and freeze still when the warmth is gone
 
-In the far-north Luminous-rich permafrost, a corpse left exposed long enough begins a strange equilibrium. Luminous mana stabilises the cell structure against decay. Azure mana, leaking from the body's own residual fluids, keeps the soft tissue intact. The combined effect produces a body that is preserved but also actively hungry: the lattice running through it requires a constant heat differential to maintain itself, and the simplest way to achieve that is to draw heat from anything warmer that comes close.
+A grizblanca is someone who died of cold on tainted ground in the far-north permafrost. People dying of cold burrow into whatever shelter they find, and they drink meltwater. Where the frozen ground holds old tainted Azure, they take it in through skin and gut as they die. It is a slower route than drowning, and most who freeze stay down. The ones who died deep in tainted ground rise. The Luminous in the permafrost locks the body against decay, and the cold does the rest.
 
-A coldhusk does not pursue. It does not seek. It stands where it died (usually upright, often in the same posture it had at the moment of death) and waits. When something warm enters its grip-radius, it grasps. When the warm thing stops being warm, it lets go. This is why the same coldhusk can be encountered three times by three different travellers in the same year. It hasn't moved. They walked past it.
+The taint has fuel in the body's own fat, and it cannot reach it. Below a hard frost the chemistry that burns fat stops, and so does most of the Azure. A living body changes that. Its warmth thaws the tissue it touches, and only thawed fat will burn. So a grizblanca grips anything living that comes within reach and holds on while its arms and chest thaw, burning what the thaw gives it and drawing the heat out of whoever it holds.
+
+Its sense is Azure's, and Azure knows living tissue, not warmth. It ignores a sun-warmed stone. It does not pursue. It does not seek. It stands where it died (usually upright, often in the same posture it had at the moment of death) and waits. When something living enters its grip-radius, it grasps. When the warm thing stops being warm, it lets go.
 
 ## 5. Drowning Eye
 
@@ -744,7 +748,7 @@ In YRT the retoverm is dire: bigger and cleverer than its kin, and the size has 
 - Accelerate decay in living tissue on contact: painful but not instantly lethal
 - Reach gradually outward over years as the taint spreads through the water table
 
-A rotwell is what happens when a sustained leak of tainted manite meets a body of water. The most common cause is an Unmade disposal shaft that has slowly failed over centuries, releasing its contents into the local groundwater: Black, and taint of every colour. A less common cause is a Spero shipment that got dumped quickly during a Conclave patrol and hit the water intact, then ruptured on the bottom. The rarest cause is an illegal seed-crafter who buried a batch of failed work in a cistern and didn't come back for it.
+A rotwell is what happens when a sustained leak of tainted manite meets a body of water. The most common cause is an Unmade disposal shaft that has slowly failed over centuries, releasing its contents into the local groundwater: Black, and taint of every colour. The rarest cause is an illegal seed-crafter who buried a batch of failed work in a cistern and didn't come back for it.
 
 The Black in the water dissolves organic matter on contact, and the sun on the surface keeps it charged. The tainted Azure in it thins and bruises the skin. Dipping a hand into a rotwell feels cold and oily, and the skin comes out looking slightly paler, slightly thinner, and noticeably bruised. A full-body immersion is fatal over the course of hours. Drinking from a rotwell is lethal within a day.
 
@@ -752,9 +756,9 @@ Rotwells can be remediated. The Conclave has a specific protocol involving flush
 
 ## 20. The Tainted
 
-![The Tainted: dark, burned lines along the veins of a habitual user of tainted seeds, prematurely aged and trailed by the small dead things that accumulate in their wake.](../foes/images/the-tainted.webp)
+![The Tainted: a dock crew caught when a crate of tainted manite split open, each one going a different way, prematurely aged and trailed by the small dead things that accumulate in their wake.](../foes/images/the-tainted.webp)
 
-*The Tainted: dark, burned lines along the veins of a habitual user of tainted seeds, prematurely aged and trailed by the small dead things that accumulate in their wake.*
+*The Tainted: a dock crew caught when a crate of tainted manite split open, each one going a different way, prematurely aged and trailed by the small dead things that accumulate in their wake.*
 
 **Rank:** 1, Troublesome · **Nature:** Ironlander (Taint-saturated)
 
@@ -772,23 +776,23 @@ Rotwells can be remediated. The Conclave has a specific protocol involving flush
 - Premature aging: grey hair, sunken cheeks, paper-thin skin on someone who should be young
 - A faint smell of ozone and rotten meat around the body
 - Small dead things (flies, mice, birds) tend to accumulate near where they have been
-- Patches of stony skin, a green cast, or bark at the knuckles, by what was in the seeds
+- Patches of stony skin, a green cast, or bark at the knuckles, by the colour of the taint
 
 **Drives:**
-- Keep using; nothing else has ever felt like this
-- Protect the supply
+- Hide the change while they can
+- Keep together with the others it took
 
 **Tactics:**
-- Use tainted seeds recklessly, accepting backlash as the cost of power
-- Lash out with Crimson blasts when cornered
-- Misfire: a tainted seed goes off on the wrong trigger, or not at all
-- Die badly, in a last discharge of the Crimson in them
+- Come on together, a whole crew at once
+- Lash out when cornered, without warning
+- Seize and hold, heedless of their own hurt
+- Die badly: a Crimson-tainted body lets go in a last discharge
 
-Taint gets into seeds made from manite that never went past a crown at the trough: blight diggings, the stock of illegal seed-crafters, and Spero's barrels once they land. The seeds sell in Freeport's underworld at discount prices to people who cannot afford Conclave rates: hedge-mages, desperate amateurs, and a growing number of young Conclave apprentices who are quietly skimming from their allotments.
+The Tainted are people taint has taken hold of. A crate of tainted manite splits open on the docks, and the hands unloading it breathe the dust and work on with it in their cuts. A raker's pick opens a bad vein in the blight, and the whole gang is standing in it. Most exposure comes to nothing: a person's own sound manite outnumbers a small dose and corrects it. A dose big enough, or one breathed in, wins, and then it spreads.
 
-A user who casts with tainted seeds once or twice usually gets away with nothing worse than a bad headache. Sustained use is different. Each seed leaves a little tainted manite behind in the body, and once there is enough of it, it starts rewriting the rest. A seed can carry taint of several colours, so the Tainted don't all go the same way. Crimson burns along the veins and darkens them. Gray stiffens the joints and turns patches of skin to stone, Verdant greens and barks it, and Azure brings growths and wasting. Every seed carries Amber for its trigger, so nearly all of them take in tainted Amber, and that brings psychotic episodes and an addiction no ordinary substance produces.
+A dose can carry taint of several colours, so the Tainted don't all go the same way. Crimson burns along the veins and darkens them. Gray stiffens the joints and turns patches of skin to stone, Verdant greens and barks it, and Azure brings growths and wasting. Amber brings psychotic episodes, and in an episode a Tainted person turns on whoever is near. Given time, every colour of taint reaches the mind. Amber gets there first.
 
-A tainted person is still themselves, mostly. They remember who they are, they can hold a conversation, they pay their debts. But they have crossed a threshold, and they know it, and they cannot stop. A few Conclave hospices take them in. A Mendicant sorts the taint out of the body a little at a time over months, and Azure repairs what it can. It stops the spread without reversing the damage, and it has roughly a one-in-three success rate.
+A tainted person is still themselves, mostly. They remember who they are, they can hold a conversation, they pay their debts. They know what is happening to them, and that it is happening to the others who were there. A whole dock crew can go the same way together, and the Tainted often come as a pack or a horde. A few Conclave hospices take them in. A Mendicant sorts the taint out of the body a little at a time over months, and Azure repairs what it can. It stops the spread without reversing the damage, and it has roughly a one-in-three success rate.
 
 The predominant colour of the taint sets how a Tainted fights. Amber scrambles you: every miss against them puts a penalty on your next roll. Crimson burns, and the burns stick until they are doused. Gray hardens as the fight goes on. Verdant seizes with tendrils and bark-hard hands. Azure closes its wounds over with new growth. Luminous feels no pain and never retreats. Black eats flesh, and the harm climbs.
 
@@ -1020,7 +1024,7 @@ The "guidance" is the same effect. The cloud drifts toward warmth and motion. Th
 - Draw warmth from anything caught inside it
 - The calm centre is not safe: it is the point of strongest mana flux
 
-A witherwind is a Luminous-and-Azure wild mana storm sustained by the same thermal-differential mechanism as a coldhusk, scaled up to weather-system size. It forms over sites where a large mana release happened during winter (a frozen battlefield, a destroyed Conclave outpost, a buried stockpile that ruptured under permafrost), and it persists by drawing heat from its surroundings to maintain its internal temperature drop.
+A witherwind is a Luminous-and-Azure wild mana storm sustained by the same thermal-differential mechanism as a grizblanca, scaled up to weather-system size. It forms over sites where a large mana release happened during winter (a frozen battlefield, a destroyed Conclave outpost, a buried stockpile that ruptured under permafrost), and it persists by drawing heat from its surroundings to maintain its internal temperature drop.
 
 It moves toward warmth. A village fire, a body of warm-blooded animals, a passing caravan: all are stronger heat sources than the surrounding landscape, and the witherwind drifts toward them. This is what gives the impression of intelligent pursuit. There is no intelligence; there is a thermodynamic gradient.
 
@@ -1033,7 +1037,7 @@ The voices in the storm are Amber imprints from those who died in the original m
 | Mechanism                     | Foes                                                                   |
 | ----------------------------- | ---------------------------------------------------------------------- |
 | Wild mana phenomena           | Mire Form, Wisp Walker, Drowning Eye, Locus, Witherwind, Carrion Mound |
-| Mana-saturated bodies         | Coldhusk, Bloater, Verdaramp, Ember Kite, Necrotic Sea Hare            |
+| Mana-saturated bodies         | Grizblanca, Dronis, Verdaramp, Ember Kite, Necrotic Sea Hare           |
 | Pre-Fall artefacts            | The Whispering Stones, Echo, War Pile                                  |
 | Deliberately built constructs | Puppet Bones, Mask Risen, Greatmask, Vow Walker                        |
 | Altered living people         | Carrier, Tomb Walker, The Tainted                                      |
@@ -1044,10 +1048,9 @@ The voices in the storm are Amber imprints from those who died in the original m
 | Faction                          | Foes they make, host, or hunt                                                                                                                                                                                                                                                                                               |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Conclave**                     | Holds the Provost's War Pile in the deep vault. Catalogues Whispering Stones sites and dispatches Keepers against Verdaramps, Rotwells, and Carrion Mounds. Hunts Carriers, Tomb Walkers, and illegal Puppet Bones operators. Runs hospice programs for the Tainted. Uses Ember Kite sightings as contamination indicators. |
-| **Pura Ecclesia (Iron Wardens)** | Builds and operates Vow Walkers. Funds Tainted recovery programs through intermediaries as quiet penance for Spero's black-mana leaks.                                                                                                                                                                                      |
-| **Brotherhood**                  | Hires Puppet Bones operators for deniable wet work. Hunted by Vow Walkers. Partnered with the Ecclesia in the Spero refinement operation, which is the ultimate source of the Tainted, the Rotwells, and (indirectly) the Carrion Mounds.                                                                                   |
+| **Pura Ecclesia (Iron Wardens)** | Builds and operates Vow Walkers. Funds Tainted recovery programs through intermediaries.                                                                                                                                                                                                                                    |
+| **Brotherhood**                  | Hires Puppet Bones operators for deniable wet work. Hunted by Vow Walkers.                                                                                                                                                                                                                                                  |
 | **Verdani**                      | Build Mask Risen and (rarely) Greatmasks. Do not interact with Verdaramps but are not threatened by them. Harvest Ember Kite territory edges for Crimson-saturated fringe-wood used in mask-carving.                                                                                                                        |
-| **Spero smugglers**              | Move Black-tainted mana into Freeport. Their tainted seeds, when dumped at sea after a botched run, can produce Drowning Eyes. Their poorly refined product is the root cause of the Tainted, and abandoned caches contribute to Rotwell and Carrion Mound formation.                                                       |
 
 ### Recurring themes worth pulling on in play
 
@@ -1059,13 +1062,11 @@ The voices in the storm are Amber imprints from those who died in the original m
 
 - **The cost-of-power problem.** Two altered humans (Carrier, Tomb Walker) and the Husk (in the main analysis) show what happens when people exceed safe mana use. They are warnings made flesh.
 
-- **The Spero subplot.** The Brotherhood–Ecclesia smuggling operation at Spero, plagued by Black-mana taint, shows up at the edges of several entries (Mire Form hook 3, Drowning Eye hook 3, Mask Risen hook 1) and is the direct cause of several others (The Tainted, Rotwell, Carrion Mound). It can be played as ongoing background colour or escalated into a campaign-spine arc, depending on appetite. The Black-mana foes in particular are a slow-burn consequence that becomes more visible every season the operation continues.
-
 ### Notes on duplicates and deletions
 
 - **Verdaramp vs Sangodorn:** Both are Verdant-blight creatures that prey on the living. They are differentiable in play: Sangodorn is sessile and feeds on blood through hollow thorns; the Verdaramp is mobile and overgrows territory. But a GM should not deploy both in the same region without highlighting the difference. They occupy adjacent niches.
 - **Tomb Walker vs Vow Walker:** Both are armoured constructs / armoured persons that defend a charge. They are mechanically distinct (Tomb Walker is a living person in a rig; Vow Walker is an empty reliquary shell with a remote handler) and visually distinct (Tomb Walker is gaunt and human-shaped under armour; Vow Walker is upright, ceramic-masked, eerily steady). No conflict.
-- **The Tainted vs Husk:** Both are altered living Ironlanders who have misused mana. They form a progression: Tainted (physically and cognitively degrading, Black-focused, still mostly themselves), then Husk (end-stage, post-humanity). A party that meets both across a campaign sees a coherent cautionary arc. They do not overlap mechanically in a single encounter.
+- **The Tainted vs Husk:** Both are altered living Ironlanders, but only a Husk brought it on themselves by misusing mana. The Tainted were caught by exposure: degrading in body and mind, and still mostly themselves. A Husk is end-stage, past humanity. They do not overlap mechanically in a single encounter.
 - **Carrion Mound vs Locus:** Deliberately inverted. A Locus _accretes_ matter and grows by pulling its surroundings in; a Carrion Mound _dissolves_ matter and grows by pulling its surroundings in. Visually and mechanically distinct despite the shared "slow-moving wild mana body" concept. Good paired encounter for GMs who want to teach players that wild mana isn't one thing.
 - **Rotwell vs Whispering Stones:** Both are contaminated sites rather than creatures. They are so different in flavour (a bad water source vs a circle of broadcasting stones) that no overlap risk exists, but they're worth naming together as the bestiary's two site-foes. A GM wanting a third in this niche could easily design one around Crimson or Luminous leakage.
 

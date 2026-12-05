@@ -1,12 +1,12 @@
 {
   "foes": [
     {
-      "id": "yrt/bloater",
-      "name": "Bloater",
-      "icon": "foe-bloater",
-      "images": ["bloater.webp"],
+      "id": "yrt/dronis",
+      "name": "Dronis",
+      "icon": "foe-dronis",
+      "images": ["dronis.webp"],
       "captions": [
-        "A bloater: a corpse soaked for years in Azure-leaking water, kept soft and intact by the mana load and still capable of a crude reflexive grasp."
+        "A dronis: a drowned corpse, swollen and pale with grave wax, still capable of a crude reflexive grasp."
       ],
       "rank": 2,
       "nature": "Anomaly",
@@ -26,11 +26,11 @@
         "Pull the victim into the water and hold them under",
         "Release and sink when the victim stops struggling"
       ],
-      "description": "A bloater is a corpse that has spent years submerged in an Azure-leaking water source: an old well, a contaminated marsh, a flooded pre-Fall cellar. Azure mana is medical: it stitches wounds, repairs tissue, fights infection. In a corpse soaked in it long enough, those properties cumulate into a functional preservation that keeps the body soft, intact, and capable of crude reflexive movement.\n\nA bloater does not pursue. It does not seek vengeance, does not regret its drowning, does not want company. It cannot leave the water for more than a few minutes before its tissues start to dry and crack. What it does have is a working spinal-reflex response to thermal differential and pressure changes nearby: the reflex is \"grab, pull toward self, hold.\"\n\nBloaters break down eventually. Five to ten years is typical. The longest-lived examples are in deep, still water in pre-Fall ruins where the Azure leak is ongoing.",
+      "description": "A dronis is someone who drowned in water carrying a leak of tainted Azure: an old well, a contaminated marsh, a flooded pre-Fall cellar. A drowning person breathes the water in, and for the last minute or two the heart is still beating, so the taint goes from the lungs into the blood and through the whole body at once. It outnumbers the sound Azure the person carried everywhere at the same moment, and in time there is no sound Azure left in the body to correct it.\n\nSound Azure needs a living body to feed on. Tainted Azure finds its fuel in the corpse's fat. A body lying in cold, still water turns its fat into grave wax, soft and pale and soapy, and the wax keeps it from rotting. The taint burns that store a little at a time. It fires the motor nerves on a reflex: warmth and pressure nearby set off grab, pull toward self, hold. It grows the nails long and curled, because growth is what tainted Azure does.\n\nA dronis does not pursue. It does not seek vengeance, does not regret its drowning, does not want company. It cannot leave the water for more than a few minutes before its tissues start to dry and crack.\n\nA dronis stops when the fat is gone. Five to ten years is typical, less for someone lean in life. The longest-lived lie in deep, still water in pre-Fall ruins, where the cold slows the burning.",
       "source": "yrt",
       "extras": {
         "yrt": {
-          "natureNote": "Azure-saturated drowned corpse",
+          "natureNote": "Drowned corpse, wholly tainted Azure",
           "rework": "Sodden (Ironsworn)"
         }
       }
@@ -103,11 +103,11 @@
       }
     },
     {
-      "id": "yrt/coldhusk",
-      "name": "Coldhusk",
-      "images": ["coldhusk.webp"],
+      "id": "yrt/grizblanca",
+      "name": "Grizblanca",
+      "images": ["grizblanca.webp"],
       "captions": [
-        "A coldhusk stands motionless in the permafrost where it died, waiting to draw heat from anything warmer that wanders within its grip-radius."
+        "A grizblanca stands motionless in the permafrost where it died, waiting to draw heat from anything warmer that wanders within its grip-radius."
       ],
       "rank": 2,
       "nature": "Anomaly",
@@ -117,18 +117,18 @@
         "Skin painfully cold to touch",
         "A faint sucking sensation in the air around it"
       ],
-      "drives": ["Maintain its own internal cold equilibrium"],
+      "drives": ["Thaw on the living"],
       "tactics": [
-        "Stand motionless until heat passes within reach",
+        "Stand motionless until something living passes within reach",
         "Grasp with both hands and hold on",
-        "Drain heat from the held victim until either the victim freezes or the coldhusk's tissues stabilise",
-        "Release and fall still when satisfied"
+        "Drain heat from the held victim until the victim freezes",
+        "Release and freeze still when the warmth is gone"
       ],
-      "description": "In the far-north Luminous-rich permafrost, a corpse left exposed long enough begins a strange equilibrium. Luminous mana stabilises the cell structure against decay. Azure mana, leaking from the body's own residual fluids, keeps the soft tissue intact. The combined effect produces a body that is preserved but also actively hungry: the lattice running through it requires a constant heat differential to maintain itself, and the simplest way to achieve that is to draw heat from anything warmer that comes close.\n\nA coldhusk does not pursue. It does not seek. It stands where it died (usually upright, often in the same posture it had at the moment of death) and waits. When something warm enters its grip-radius, it grasps. When the warm thing stops being warm, it lets go. This is why the same coldhusk can be encountered three times by three different travellers in the same year. It hasn't moved. They walked past it.",
+      "description": "A grizblanca is someone who died of cold on tainted ground in the far-north permafrost. People dying of cold burrow into whatever shelter they find, and they drink meltwater. Where the frozen ground holds old tainted Azure, they take it in through skin and gut as they die. It is a slower route than drowning, and most who freeze stay down. The ones who died deep in tainted ground rise. The Luminous in the permafrost locks the body against decay, and the cold does the rest.\n\nThe taint has fuel in the body's own fat, and it cannot reach it. Below a hard frost the chemistry that burns fat stops, and so does most of the Azure. A living body changes that. Its warmth thaws the tissue it touches, and only thawed fat will burn. So a grizblanca grips anything living that comes within reach and holds on while its arms and chest thaw, burning what the thaw gives it and drawing the heat out of whoever it holds.\n\nIts sense is Azure's, and Azure knows living tissue, not warmth. It ignores a sun-warmed stone. It does not pursue. It does not seek. It stands where it died (usually upright, often in the same posture it had at the moment of death) and waits. When something living enters its grip-radius, it grasps. When the warm thing stops being warm, it lets go.",
       "source": "yrt",
       "extras": {
         "yrt": {
-          "natureNote": "mana-saturated corpse",
+          "natureNote": "Frozen corpse, tainted Azure, held by Luminous",
           "rework": "Frostbound (Ironsworn)"
         }
       }
@@ -651,7 +651,7 @@
         "Accelerate decay in living tissue on contact: painful but not instantly lethal",
         "Reach gradually outward over years as the taint spreads through the water table"
       ],
-      "description": "A rotwell is what happens when a sustained leak of tainted manite meets a body of water. The most common cause is an Unmade disposal shaft that has slowly failed over centuries, releasing its contents into the local groundwater: Black, and taint of every colour. A less common cause is a Spero shipment that got dumped quickly during a Conclave patrol and hit the water intact, then ruptured on the bottom. The rarest cause is an illegal seed-crafter who buried a batch of failed work in a cistern and didn't come back for it.\n\nThe Black in the water dissolves organic matter on contact, and the sun on the surface keeps it charged. The tainted Azure in it thins and bruises the skin. Dipping a hand into a rotwell feels cold and oily, and the skin comes out looking slightly paler, slightly thinner, and noticeably bruised. A full-body immersion is fatal over the course of hours. Drinking from a rotwell is lethal within a day.\n\nRotwells can be remediated. The Conclave has a specific protocol involving flush-and-dilute cycles followed by Luminous containment warding. Most rotwells are simply quarantined. A rotwell grows, because the taint in it rewrites the manite in the groundwater around it. Not quickly, but inexorably. Over a decade, an untreated rotwell can expand its killing radius by several paces, and the underground plume travels much further. A rotwell the size of a well is Formidable. One that has spread to a pond is Extreme.",
+      "description": "A rotwell is what happens when a sustained leak of tainted manite meets a body of water. The most common cause is an Unmade disposal shaft that has slowly failed over centuries, releasing its contents into the local groundwater: Black, and taint of every colour. The rarest cause is an illegal seed-crafter who buried a batch of failed work in a cistern and didn't come back for it.\n\nThe Black in the water dissolves organic matter on contact, and the sun on the surface keeps it charged. The tainted Azure in it thins and bruises the skin. Dipping a hand into a rotwell feels cold and oily, and the skin comes out looking slightly paler, slightly thinner, and noticeably bruised. A full-body immersion is fatal over the course of hours. Drinking from a rotwell is lethal within a day.\n\nRotwells can be remediated. The Conclave has a specific protocol involving flush-and-dilute cycles followed by Luminous containment warding. Most rotwells are simply quarantined. A rotwell grows, because the taint in it rewrites the manite in the groundwater around it. Not quickly, but inexorably. Over a decade, an untreated rotwell can expand its killing radius by several paces, and the underground plume travels much further. A rotwell the size of a well is Formidable. One that has spread to a pond is Extreme.",
       "source": "yrt",
       "extras": {
         "yrt": {
@@ -664,7 +664,7 @@
       "name": "The Tainted",
       "images": ["the-tainted.webp"],
       "captions": [
-        "The Tainted: dark, burned lines along the veins of a habitual user of tainted seeds, prematurely aged and trailed by the small dead things that accumulate in their wake."
+        "The Tainted: a dock crew caught when a crate of tainted manite split open, each one going a different way, prematurely aged and trailed by the small dead things that accumulate in their wake."
       ],
       "rank": 1,
       "nature": "Ironlander",
@@ -673,16 +673,16 @@
         "Premature aging: grey hair, sunken cheeks, paper-thin skin on someone who should be young",
         "A faint smell of ozone and rotten meat around the body",
         "Small dead things (flies, mice, birds) tend to accumulate near where they have been",
-        "Patches of stony skin, a green cast, or bark at the knuckles, by what was in the seeds"
+        "Patches of stony skin, a green cast, or bark at the knuckles, by the colour of the taint"
       ],
-      "drives": ["Keep using; nothing else has ever felt like this", "Protect the supply"],
+      "drives": ["Hide the change while they can", "Keep together with the others it took"],
       "tactics": [
-        "Use tainted seeds recklessly, accepting backlash as the cost of power",
-        "Lash out with Crimson blasts when cornered",
-        "Misfire: a tainted seed goes off on the wrong trigger, or not at all",
-        "Die badly, in a last discharge of the Crimson in them"
+        "Come on together, a whole crew at once",
+        "Lash out when cornered, without warning",
+        "Seize and hold, heedless of their own hurt",
+        "Die badly: a Crimson-tainted body lets go in a last discharge"
       ],
-      "description": "Taint gets into seeds made from manite that never went past a crown at the trough: blight diggings, the stock of illegal seed-crafters, and Spero's barrels once they land. The seeds sell in Freeport's underworld at discount prices to people who cannot afford Conclave rates: hedge-mages, desperate amateurs, and a growing number of young Conclave apprentices who are quietly skimming from their allotments.\n\nA user who casts with tainted seeds once or twice usually gets away with nothing worse than a bad headache. Sustained use is different. Each seed leaves a little tainted manite behind in the body, and once there is enough of it, it starts rewriting the rest. A seed can carry taint of several colours, so the Tainted don't all go the same way. Crimson burns along the veins and darkens them. Gray stiffens the joints and turns patches of skin to stone, Verdant greens and barks it, and Azure brings growths and wasting. Every seed carries Amber for its trigger, so nearly all of them take in tainted Amber, and that brings psychotic episodes and an addiction no ordinary substance produces.\n\nA tainted person is still themselves, mostly. They remember who they are, they can hold a conversation, they pay their debts. But they have crossed a threshold, and they know it, and they cannot stop. A few Conclave hospices take them in. A Mendicant sorts the taint out of the body a little at a time over months, and Azure repairs what it can. It stops the spread without reversing the damage, and it has roughly a one-in-three success rate.\n\nThe predominant colour of the taint sets how a Tainted fights. Amber scrambles you: every miss against them puts a penalty on your next roll. Crimson burns, and the burns stick until they are doused. Gray hardens as the fight goes on. Verdant seizes with tendrils and bark-hard hands. Azure closes its wounds over with new growth. Luminous feels no pain and never retreats. Black eats flesh, and the harm climbs.\n\nAzure taint can pass through a wound. When you Endure Harm from a Tainted whose taint is Azure and roll a miss, the taint is in you. Begin the Scene: the objective is to reach an Ecclesia church healer or a Conclave Mendicant before the taint takes, and it is Dangerous. Mark a segment of the countdown for every three or four days that pass, and on every miss within the scene. When you Finish the Scene, on a hit the healer sorts it out in time, though the damage it has done remains. On a miss the taint has taken: mark corrupted. You are one of the Tainted.",
+      "description": "The Tainted are people taint has taken hold of. A crate of tainted manite splits open on the docks, and the hands unloading it breathe the dust and work on with it in their cuts. A raker's pick opens a bad vein in the blight, and the whole gang is standing in it. Most exposure comes to nothing: a person's own sound manite outnumbers a small dose and corrects it. A dose big enough, or one breathed in, wins, and then it spreads.\n\nA dose can carry taint of several colours, so the Tainted don't all go the same way. Crimson burns along the veins and darkens them. Gray stiffens the joints and turns patches of skin to stone, Verdant greens and barks it, and Azure brings growths and wasting. Amber brings psychotic episodes, and in an episode a Tainted person turns on whoever is near. Given time, every colour of taint reaches the mind. Amber gets there first.\n\nA tainted person is still themselves, mostly. They remember who they are, they can hold a conversation, they pay their debts. They know what is happening to them, and that it is happening to the others who were there. A whole dock crew can go the same way together, and the Tainted often come as a pack or a horde. A few Conclave hospices take them in. A Mendicant sorts the taint out of the body a little at a time over months, and Azure repairs what it can. It stops the spread without reversing the damage, and it has roughly a one-in-three success rate.\n\nThe predominant colour of the taint sets how a Tainted fights. Amber scrambles you: every miss against them puts a penalty on your next roll. Crimson burns, and the burns stick until they are doused. Gray hardens as the fight goes on. Verdant seizes with tendrils and bark-hard hands. Azure closes its wounds over with new growth. Luminous feels no pain and never retreats. Black eats flesh, and the harm climbs.\n\nAzure taint can pass through a wound. When you Endure Harm from a Tainted whose taint is Azure and roll a miss, the taint is in you. Begin the Scene: the objective is to reach an Ecclesia church healer or a Conclave Mendicant before the taint takes, and it is Dangerous. Mark a segment of the countdown for every three or four days that pass, and on every miss within the scene. When you Finish the Scene, on a hit the healer sorts it out in time, though the damage it has done remains. On a miss the taint has taken: mark corrupted. You are one of the Tainted.",
       "source": "yrt",
       "variants": {
         "heading": "Predominant taint",
@@ -957,7 +957,7 @@
         "Draw warmth from anything caught inside it",
         "The calm centre is not safe: it is the point of strongest mana flux"
       ],
-      "description": "A witherwind is a Luminous-and-Azure wild mana storm sustained by the same thermal-differential mechanism as a coldhusk, scaled up to weather-system size. It forms over sites where a large mana release happened during winter (a frozen battlefield, a destroyed Conclave outpost, a buried stockpile that ruptured under permafrost), and it persists by drawing heat from its surroundings to maintain its internal temperature drop.\n\nIt moves toward warmth. A village fire, a body of warm-blooded animals, a passing caravan: all are stronger heat sources than the surrounding landscape, and the witherwind drifts toward them. This is what gives the impression of intelligent pursuit. There is no intelligence; there is a thermodynamic gradient.\n\nThe voices in the storm are Amber imprints from those who died in the original mana release, picked up and held suspended by the moving Luminous lattice. A witherwind cannot be fought. It can be outrun slowly, redirected by lighting a much larger heat source elsewhere, or starved by removing every warm thing from its drift path until the differential collapses. A squall a few fields across is Extreme. A storm over a whole valley is Epic.",
+      "description": "A witherwind is a Luminous-and-Azure wild mana storm sustained by the same thermal-differential mechanism as a grizblanca, scaled up to weather-system size. It forms over sites where a large mana release happened during winter (a frozen battlefield, a destroyed Conclave outpost, a buried stockpile that ruptured under permafrost), and it persists by drawing heat from its surroundings to maintain its internal temperature drop.\n\nIt moves toward warmth. A village fire, a body of warm-blooded animals, a passing caravan: all are stronger heat sources than the surrounding landscape, and the witherwind drifts toward them. This is what gives the impression of intelligent pursuit. There is no intelligence; there is a thermodynamic gradient.\n\nThe voices in the storm are Amber imprints from those who died in the original mana release, picked up and held suspended by the moving Luminous lattice. A witherwind cannot be fought. It can be outrun slowly, redirected by lighting a much larger heat source elsewhere, or starved by removing every warm thing from its drift path until the differential collapses. A squall a few fields across is Extreme. A storm over a whole valley is Epic.",
       "source": "yrt",
       "extras": {
         "yrt": {

@@ -18,7 +18,7 @@ Folk belief in Yrt does not match the truth. Common Ironlanders still call mire 
 
 The **Pura Ecclesia** is a religious order with a strong Luminous and Azure orientation: wards, healing, sanctuary. Theologically they oppose the use of dead matter and the animation of the inert, which makes their one notable construct (see Vow Walker) a doctrinal contradiction they have learned to live with.
 
-The **Brotherhood** is an assassin guild. They do not use mana. They are not at war with the Conclave. They are professionals, hired by whoever pays, and they operate by mundane means: blade, poison, infiltration, knowledge. Recently, elements of the Brotherhood have entered into a quiet partnership with the Pura Ecclesia to set up a second refinement site at **Spero** and smuggle the product into Freeport, undercutting the Conclave's monopoly. The operation suffers from inexperience: their refinement technique is crude, and a non-trivial fraction of their shipments arrives **tainted with Black mana**. Black-tainted mana is dangerous to the user, traceable by the Conclave, and increasingly common in low-cost seeds circulating in Freeport's underworld.
+The **Brotherhood** is an assassin guild. They do not use mana. They are not at war with the Conclave. They are professionals, hired by whoever pays, and they operate by mundane means: blade, poison, infiltration, knowledge.
 
 ### Verdani and the recharge question
 
@@ -33,7 +33,7 @@ The Verdani are the exception.\*\* Through training, lifestyle, and possibly som
 | Mechanism                     | Foes                                                                   |
 | ----------------------------- | ---------------------------------------------------------------------- |
 | Wild mana phenomena           | Mire Form, Wisp Walker, Drowning Eye, Locus, Witherwind, Carrion Mound |
-| Mana-saturated bodies         | Coldhusk, Bloater, Verdaramp                                           |
+| Mana-saturated bodies         | Grizblanca, Dronis, Verdaramp                                          |
 | Pre-Fall artefacts            | The Whispering Stones, Echo, War Pile                                  |
 | Deliberately built constructs | Puppet Bones, Mask Risen, Greatmask, Vow Walker                        |
 | Altered living people         | Carrier, Tomb Walker, The Tainted                                      |
