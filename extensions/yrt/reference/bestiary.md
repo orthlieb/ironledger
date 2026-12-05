@@ -38,7 +38,7 @@ The Verdani are the exception.\*\* Through training, lifestyle, and possibly som
 | Mechanism                     | Foes                                                                   |
 | ----------------------------- | ---------------------------------------------------------------------- |
 | Wild mana phenomena           | Mire Form, Wisp Walker, Drowning Eye, Locus, Witherwind, Carrion Mound |
-| Mana-saturated bodies         | Coldhusk, Bloater, Verdaramp                                           |
+| Mana-saturated bodies         | Grizblanca, Bloater, Verdaramp                                         |
 | Pre-Fall artefacts            | The Whispering Stones, Echo, War Pile                                  |
 | Deliberately built constructs | Puppet Bones, Mask Risen, Greatmask, Vow Walker                        |
 | Altered living people         | Carrier, Tomb Walker, The Tainted                                      |
@@ -203,11 +203,11 @@ Carrion-mounds form from leftover Black slurry: the same industrial-era disposal
 
 Over a season, a small slurry leak can produce a mound the size of a farm cart. Over a decade, one can become large enough to consume a small paddock and everything in it. The mound has no mind. It does not hunt. It does not retaliate when struck. Destroying a mound is possible but requires specific tools: Luminous warding disrupts the Black binding, or sustained intense heat burns off the organic content. A mound the size of a dog is Formidable, one the size of a cart Extreme, and one that has taken a paddock Epic.
 
-## 4. Coldhusk
+## 4. Grizblanca
 
-![A coldhusk stands motionless in the permafrost where it died, waiting to draw heat from anything warmer that wanders within its grip-radius.](../foes/images/coldhusk.webp)
+![A grizblanca stands motionless in the permafrost where it died, waiting to draw heat from anything warmer that wanders within its grip-radius.](../foes/images/grizblanca.webp)
 
-*A coldhusk stands motionless in the permafrost where it died, waiting to draw heat from anything warmer that wanders within its grip-radius.*
+*A grizblanca stands motionless in the permafrost where it died, waiting to draw heat from anything warmer that wanders within its grip-radius.*
 
 *Reworked from: Frostbound (Ironsworn)*
 
@@ -225,12 +225,12 @@ Over a season, a small slurry leak can produce a mound the size of a farm cart. 
 **Tactics:**
 - Stand motionless until heat passes within reach
 - Grasp with both hands and hold on
-- Drain heat from the held victim until either the victim freezes or the coldhusk's tissues stabilise
+- Drain heat from the held victim until either the victim freezes or the grizblanca's tissues stabilise
 - Release and fall still when satisfied
 
 In the far-north Luminous-rich permafrost, a corpse left exposed long enough begins a strange equilibrium. Luminous mana stabilises the cell structure against decay. Azure mana, leaking from the body's own residual fluids, keeps the soft tissue intact. The combined effect produces a body that is preserved but also actively hungry: the lattice running through it requires a constant heat differential to maintain itself, and the simplest way to achieve that is to draw heat from anything warmer that comes close.
 
-A coldhusk does not pursue. It does not seek. It stands where it died (usually upright, often in the same posture it had at the moment of death) and waits. When something warm enters its grip-radius, it grasps. When the warm thing stops being warm, it lets go. This is why the same coldhusk can be encountered three times by three different travellers in the same year. It hasn't moved. They walked past it.
+A grizblanca does not pursue. It does not seek. It stands where it died (usually upright, often in the same posture it had at the moment of death) and waits. When something warm enters its grip-radius, it grasps. When the warm thing stops being warm, it lets go. This is why the same grizblanca can be encountered three times by three different travellers in the same year. It hasn't moved. They walked past it.
 
 ## 5. Drowning Eye
 
@@ -1020,7 +1020,7 @@ The "guidance" is the same effect. The cloud drifts toward warmth and motion. Th
 - Draw warmth from anything caught inside it
 - The calm centre is not safe: it is the point of strongest mana flux
 
-A witherwind is a Luminous-and-Azure wild mana storm sustained by the same thermal-differential mechanism as a coldhusk, scaled up to weather-system size. It forms over sites where a large mana release happened during winter (a frozen battlefield, a destroyed Conclave outpost, a buried stockpile that ruptured under permafrost), and it persists by drawing heat from its surroundings to maintain its internal temperature drop.
+A witherwind is a Luminous-and-Azure wild mana storm sustained by the same thermal-differential mechanism as a grizblanca, scaled up to weather-system size. It forms over sites where a large mana release happened during winter (a frozen battlefield, a destroyed Conclave outpost, a buried stockpile that ruptured under permafrost), and it persists by drawing heat from its surroundings to maintain its internal temperature drop.
 
 It moves toward warmth. A village fire, a body of warm-blooded animals, a passing caravan: all are stronger heat sources than the surrounding landscape, and the witherwind drifts toward them. This is what gives the impression of intelligent pursuit. There is no intelligence; there is a thermodynamic gradient.
 
@@ -1033,7 +1033,7 @@ The voices in the storm are Amber imprints from those who died in the original m
 | Mechanism                     | Foes                                                                   |
 | ----------------------------- | ---------------------------------------------------------------------- |
 | Wild mana phenomena           | Mire Form, Wisp Walker, Drowning Eye, Locus, Witherwind, Carrion Mound |
-| Mana-saturated bodies         | Coldhusk, Bloater, Verdaramp, Ember Kite, Necrotic Sea Hare            |
+| Mana-saturated bodies         | Grizblanca, Bloater, Verdaramp, Ember Kite, Necrotic Sea Hare          |
 | Pre-Fall artefacts            | The Whispering Stones, Echo, War Pile                                  |
 | Deliberately built constructs | Puppet Bones, Mask Risen, Greatmask, Vow Walker                        |
 | Altered living people         | Carrier, Tomb Walker, The Tainted                                      |
