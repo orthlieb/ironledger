@@ -213,28 +213,29 @@ Over a season, a small slurry leak can produce a mound the size of a farm cart. 
 
 *Reworked from: Frostbound (Ironsworn)*
 
-**Rank:** 2, Dangerous · **Nature:** Anomaly (Frozen corpse, tainted Azure, held by Luminous)
+**Rank:** 2, Dangerous · **Nature:** Anomaly (Wild Luminous and Crimson lattice in a frozen corpse)
 
 **Features:**
 - Mummified, frost-rimed flesh
 - Eyes frozen open, blue-white with internal Luminous shimmer
 - Skin painfully cold to touch
 - A faint sucking sensation in the air around it
+- Fine white filaments in the frost at its feet, running down into the ground
 
 **Drives:**
-- Thaw on the living
+- Draw heat into itself
 
 **Tactics:**
-- Stand motionless until something living passes within reach
+- Stand motionless until something warm passes within reach
 - Grasp with both hands and hold on
 - Drain heat from the held victim until the victim freezes
 - Release and freeze still when the warmth is gone
 
-A grizblanca is someone who died of cold on tainted ground in the far-north permafrost. People dying of cold burrow into whatever shelter they find, and they drink meltwater. Where the frozen ground holds old tainted Azure, they take it in through skin and gut as they die. It is a slower route than drowning, and most who freeze stay down. The ones who died deep in tainted ground rise. The Luminous in the permafrost locks the body against decay, and the cold does the rest.
+In the far-north Luminous-rich permafrost, wild Luminous and Crimson sometimes take root in a frozen body: a traveller who died of cold, a hunter caught under a snowfall. The lattice grows through the corpse the way a witherwind grows through a winter storm, and the corpse is only the frame it hangs on. The Luminous in the frost keeps the body from rotting, and the cold does the rest.
 
-The taint has fuel in the body's own fat, and it cannot reach it. Below a hard frost the chemistry that burns fat stops, and so does most of the Azure. A living body changes that. Its warmth thaws the tissue it touches, and only thawed fat will burn. So a grizblanca grips anything living that comes within reach and holds on while its arms and chest thaw, burning what the thaw gives it and drawing the heat out of whoever it holds.
+For months of the year there is no sun to charge it, so the lattice runs on a difference in temperature instead: its frozen core against whatever touches its surface. A warm body held against a frozen one is the steepest difference it will ever find. So a grizblanca grips anything warm that comes within reach and holds on, drawing the heat out of whoever it holds and storing it in its Crimson, until the warm thing is as cold as it is.
 
-Its sense is Azure's, and Azure knows living tissue, not warmth. It ignores a sun-warmed stone. It does not pursue. It does not seek. It stands where it died (usually upright, often in the same posture it had at the moment of death) and waits. When something living enters its grip-radius, it grasps. When the warm thing stops being warm, it lets go.
+The lattice moves the arms itself, reshaping inside the dead limbs around muscle that no longer works. A grizblanca cannot walk: the lattice is rooted in the permafrost under it, so it stands where it died (usually upright, often in the same posture it had at the moment of death) and waits. It knows heat, not life, and it will grip a hot stone held out on a pole as readily as a hand.
 
 ## 5. Drowning Eye
 
@@ -567,7 +568,7 @@ The walker is the handler. They do not need to be physically present (the mask c
 
 **Features:**
 - Preserved corpse, leather-dark and waxen, half-risen from peat
-- Black mana sheen on the skin like wet oil
+- An oily black sheen on the skin, the residue of spent slurry
 - A central pod of compacted Verdant matter visible in the chest cavity
 - Mouth fixed open, but no sound: the "silent scream" is real
 
@@ -583,7 +584,7 @@ The walker is the handler. They do not need to be physically present (the mask c
 
 The flooded peatlands south of the Old Reach were a mana-disposal site in the late industrial era. The Unmade dumped exhausted Black slurry there for centuries, and the wet anaerobic ground preserved everything dropped into it: including the bodies of the workers who fell in.
 
-A mire form is what happens when a preserved body sits in saturated Black-and-Verdant ground long enough for a wild seed to germinate inside the chest cavity. Verdant binds the muscle fibres into something that can move; Black keeps the tissue from rotting under the strain. The whole assembly responds to heat the way a Venus flytrap responds to touch: reflexively, without thought.
+A mire form is what happens when a preserved body sits in Verdant-soaked ground long enough for a wild seed to germinate inside the chest cavity. The peat has already kept the body from rotting, and the plant puts it to use. Its roots run through the muscle, and it moves the limbs the way a flytrap closes, by shifting water through them, on a reflex set off by warmth.
 
 It is not the dead person. It is a plant-construct using a dead person as a pot. The pod has a finite lifespan. Roughly every season, the host body fails and the pod releases a cloud of spores that try to find a fresher anchor nearby. A traveller pulled into the mud is not being murdered for revenge; they are being fertilized. The "silent scream" is mechanical: the Verdant lattice keeps the jaw open because that's the spore vent.
 
