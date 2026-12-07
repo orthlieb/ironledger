@@ -42,7 +42,7 @@ describe('YRT starter zip', () => {
 	it('carries the advertised settlements and places', () => {
 		const d = body();
 		expect(d.communities).toHaveLength(15);
-		expect(d.places).toHaveLength(23);
+		expect(d.places).toHaveLength(24); // 23 + Camp Ricajo
 	});
 
 	// Smoke check for the most recent content bump — if this ever regresses
