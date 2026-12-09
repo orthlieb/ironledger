@@ -110,6 +110,10 @@ _Foes: The Tainted (Amber taint)._
 
 ## 1. Arenadorn
 
+![An arenadorn's bowl in a dry watercourse: the thorned maw open at the bottom, and mottled brown tendrils pulling a goat down the slope.](../foes/images/arenadorn.webp)
+
+*An arenadorn's bowl in a dry watercourse: the thorned maw open at the bottom, and mottled brown tendrils pulling a goat down the slope.*
+
 **Rank:** 1, Troublesome · **Nature:** Anomaly (Verdant-driven carnivorous plant of the dry country)
 
 **Size:** Bucket (Troublesome), Cart-wide (Dangerous), House-wide (Formidable)
@@ -133,7 +137,7 @@ _Foes: The Tainted (Amber taint)._
 
 > **Ensnaring** (YRT): every Pay the Price against it also costs −1 momentum.
 
-An arenadorn is a carnivorous plant of the dry country, kin to the sangodorn and built for sand. It keeps a bowl open in loose ground: the dry watercourses of the Seka Lands, the desert around Spero, and the mouths of the Polvokovrita Gap, where the wall seeps reach its roots. The bowl is all that shows. The body lies under it, the maw sits at the bottom, and the tendrils spread out a finger's depth under the sand, mottled brown like the ground over them.
+An arenadorn is a carnivorous plant of the dry country, kin to the sangodorn and built for sand. It lives in three places: the Seka Lands, the waste round Spero, and the mouths of the Polvokovrita Gap. In the Seka it keeps to the sand banked along the dry watercourses. At the mouths of the Gap its roots go down into the broken rock after the seep water, and it takes the trogs that come up at night. In all three it keeps a bowl open in loose ground. The bowl is all that shows. The body lies under it, the maw sits at the bottom, and the tendrils spread out a finger's depth under the sand, mottled brown like the ground over them.
 
 The tendrils feel the ground. A footstep on the slope of the bowl sets them moving, and they draw the sand out from under whatever stands there, so it slides toward the middle. Antlion larvae hunt the same way at the width of a thumb. What the tendrils reach, they wrap and drag down. The maw closes, and the thorns round it open the skin and draw out the water and the blood. The sangodorn's thorns carry a paralytic and these do not, so the prey stays awake and fights.
 
