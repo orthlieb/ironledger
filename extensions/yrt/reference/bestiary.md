@@ -110,6 +110,10 @@ _Foes: The Tainted (Amber taint)._
 
 ## 1. Arenadorn
 
+![An arenadorn's bowl in a dry watercourse: the thorned maw open at the bottom, and mottled brown tendrils pulling a goat down the slope.](../foes/images/arenadorn.webp)
+
+*An arenadorn's bowl in a dry watercourse: the thorned maw open at the bottom, and mottled brown tendrils pulling a goat down the slope.*
+
 **Rank:** 1, Troublesome · **Nature:** Anomaly (Verdant-driven carnivorous plant of the dry country)
 
 **Size:** Bucket (Troublesome), Cart-wide (Dangerous), House-wide (Formidable)
