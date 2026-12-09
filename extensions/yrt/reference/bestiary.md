@@ -108,7 +108,40 @@ Some foes scramble you. Every time you **Miss** against a confusing foe, your ne
 
 _Foes: The Tainted (Amber taint)._
 
-## 1. Dronis
+## 1. Arenadorn
+
+**Rank:** 1, Troublesome · **Nature:** Anomaly (Verdant-driven carnivorous plant of the dry country)
+
+**Size:** Bucket (Troublesome), Cart-wide (Dangerous), House-wide (Formidable)
+
+**Features:**
+- A shallow bowl in the sand, too regular for the wind to have made
+- Mottled brown tendrils a finger's depth under the surface
+- A maw at the bottom of the bowl, ringed with thorns
+- Sand that runs toward the middle under a footstep
+
+**Drives:**
+- Drink
+- Wait under the sand
+
+**Tactics:**
+- Lie still until something walks the slope
+- Draw the sand from under its prey
+- Snap shut on a foot and hold
+- Wrap with tendrils and drag toward the maw
+- Draw the water out of whatever it holds
+
+> **Ensnaring** (YRT): every Pay the Price against it also costs −1 momentum.
+
+An arenadorn is a carnivorous plant of the dry country, kin to the sangodorn and built for sand. It keeps a bowl open in loose ground: the dry watercourses of the Seka Lands, the desert around Spero, and the mouths of the Polvokovrita Gap, where the wall seeps reach its roots. The bowl is all that shows. The body lies under it, the maw sits at the bottom, and the tendrils spread out a finger's depth under the sand, mottled brown like the ground over them.
+
+The tendrils feel the ground. A footstep on the slope of the bowl sets them moving, and they draw the sand out from under whatever stands there, so it slides toward the middle. Antlion larvae hunt the same way at the width of a thumb. What the tendrils reach, they wrap and drag down. The maw closes, and the thorns round it open the skin and draw out the water and the blood. The sangodorn's thorns carry a paralytic and these do not, so the prey stays awake and fights.
+
+It grew up where Verdant runs loose, and Verdant drives its growth and its tendrils. The thorns do the rest: in country this dry, a plant drinks from what it catches. It grows as long as it is fed. The smallest is the width of a bucket and closes on a foot like a jaw trap. A bucket-sized arenadorn is Troublesome, a cart-wide one Dangerous, and a house-wide one Formidable.
+
+The maw drops what it has finished with down under the body, crushed: bone, hide, and whatever a man was carrying. An old arenadorn sits on years of it. When a Seka clan kills a big one, it digs out the pile.
+
+## 2. Dronis
 
 ![A dronis: a drowned corpse, swollen and pale with grave wax, still capable of a crude reflexive grasp.](../foes/images/dronis.webp)
 
@@ -142,7 +175,7 @@ A dronis does not pursue. It does not seek vengeance, does not regret its drowni
 
 A dronis stops when the fat is gone. Five to ten years is typical, less for someone lean in life. The longest-lived lie in deep, still water in pre-Fall ruins, where the cold slows the burning.
 
-## 2. Carrier
+## 3. Carrier
 
 ![A carrier: a living person bearing an Amber compulsion-seed surgically implanted at the base of the skull, keyed to a trigger they usually do not know they carry.](../foes/images/carrier.webp)
 
@@ -173,7 +206,7 @@ The implantation is illegal. The procedure is performed by a small number of bla
 
 The seed can be removed. The procedure is delicate, dangerous, and expensive. Conclave hospices in major cities will perform it for a substantial fee and without questions, on the understanding that the patient afterward becomes a Conclave informant for life.
 
-## 3. Carrion Mound
+## 4. Carrion Mound
 
 ![A carrion mound: Black slurry heaped with rotting organic matter, drifting slowly across the landscape and dissolving anything organic it touches into itself.](../foes/images/carrion-mound.webp)
 
@@ -205,7 +238,7 @@ Carrion-mounds form from leftover Black slurry: the same industrial-era disposal
 
 Over a season, a small slurry leak can produce a mound the size of a farm cart. Over a decade, one can become large enough to consume a small paddock and everything in it. The mound has no mind. It does not hunt. It does not retaliate when struck. Destroying a mound is possible but requires specific tools: Luminous warding disrupts the Black binding, or sustained intense heat burns off the organic content. A mound the size of a dog is Formidable, one the size of a cart Extreme, and one that has taken a paddock Epic.
 
-## 4. Grizblanca
+## 5. Grizblanca
 
 ![A grizblanca stands motionless in the permafrost where it died, waiting to draw heat from anything warmer that wanders within its grip-radius.](../foes/images/grizblanca.webp)
 
@@ -236,7 +269,7 @@ The taint has fuel in the body's own fat, and it cannot reach it. Below a hard f
 
 Its sense is Azure's, and Azure knows living tissue, not warmth. It ignores a sun-warmed stone. It does not pursue. It does not seek. It stands where it died (usually upright, often in the same posture it had at the moment of death) and waits. When something living enters its grip-radius, it grasps. When the warm thing stops being warm, it lets go.
 
-## 5. Drowning Eye
+## 6. Drowning Eye
 
 ![A drowning eye: a vortex sustained by ruptured Azure and Luminous seeds from a lost shipment, still burning through its stockpile at the bottom of the sea.](../foes/images/drowning-eye.webp)
 
@@ -269,7 +302,7 @@ A drowning eye is what sailors call one of these vortices. It looks like a local
 
 The voices in the water are real. Drowned sailors release a final burst of Amber-pattern activity that imprints on suspended particulates in the water. The vortex concentrates those particulates near its eye. A drowning eye exhausts itself; most last a year or two before the seeds are spent. A waning eye is Formidable. A young one, its seeds still full, is Extreme.
 
-## 6. Ekko
+## 7. Ekko
 
 **Rank:** 1, Troublesome · **Nature:** Animal (Amber- and Luminous-soaked fen frog)
 
@@ -300,7 +333,7 @@ The Amber carries the fear and grief of the dying along with their words, and th
 
 The frogs spawn where the body lies, and the tadpoles eat it. One ekko is Troublesome, a few are Dangerous, and a whole fen of them is Formidable.
 
-## 7. Ember Kite
+## 8. Ember Kite
 
 ![An Ember Kite: a Crimson-saturated raptor whose feathers retain heat like a living forge, banking on thermals above a blight zone it has claimed as territory.](../foes/images/ember-kite.webp)
 
@@ -333,7 +366,7 @@ Ember Kites are territorial and predictable in range. A bonded pair will hold a 
 
 Conclave surveyors treat Ember Kite sightings as a reliable early indicator of Crimson contamination. The birds do not cause the blight; they only live where it already exists.
 
-## 8. Fandi Skarab
+## 9. Fandi Skarab
 
 ![A fandi skarab bursts from a ploughed field, spraying boiling caustic.](../foes/images/fandi-skarab.webp)
 
@@ -368,7 +401,7 @@ The spray sticks. It soaks into cloth and goes on burning the skin under it unti
 
 In YRT the fandi skarab is a dire beetle. No beetle the size of a cat can breathe through its own body, and the Azure in it carries the air it would otherwise lack. So fandi skarabs live where there is loose Azure: around the blights and the runoff below them, and in the green valleys of the Malperm Mtns, where Azure comes up out of the rock. The nearer the source, the bigger they grow. A cat-sized skarab is Troublesome, a dog-sized one Dangerous and a pony-sized one Formidable.
 
-## 9. Fosi Skarab
+## 10. Fosi Skarab
 
 ![A fosi skarab bursts up under a wagon and throws its driver.](../foes/images/fosi-skarab.webp)
 
@@ -402,7 +435,7 @@ In YRT the fosi skarab is a dire beetle, like the fandi skarab, and lives in the
 
 The Altans of the Malperm work them. A skarab turns toward the heaviest footfall, and an Altan is heavy in the bone, so a drover walks ahead of it, stamping, and it follows him. They harness the big ones. Hitched to a household's sledge, a cart-sized skarab hauls wood and rock uphill.
 
-## 10. Greatmask
+## 11. Greatmask
 
 ![A greatmask: the size of an old tree, keyed to a territory rather than a target, walked not by one elder but by a line of keepers passed down through generations.](../foes/images/greatmask.webp)
 
@@ -434,7 +467,7 @@ The mask is enormous, hand-carved by a Verdani elder over the course of months, 
 
 Because the Greatmask is intended to outlive any individual walker, the mask is not held by one elder; it is held by a line (typically a family or a small council), who pass the responsibility down through generations. As long as someone in the line is alive and accepts the role, the Greatmask remains active. A Greatmask is essentially impossible to defeat in combat. The only practical responses are: do not provoke it, leave the territory, or find the line of keepers and persuade them to stand it down.
 
-## 11. Kapuch
+## 12. Kapuch
 
 ![A kapuch unpeels from the ceiling and drops on an unsuspecting miner.](../foes/images/kapuch.webp)
 
@@ -471,7 +504,7 @@ Peel it off from the edges, and fast. Cutting it does no good. A kapuch cut in t
 
 In YRT the kapuch is a dire flatworm. A hand-sized kapuch covers a face and is Troublesome. A cloak-wide one takes the head and shoulders and is Dangerous. A blanket-wide one takes a man to the waist and is Formidable. Delvers carry the lamp high and look at the roof before they look at the floor.
 
-## 12. Locus
+## 13. Locus
 
 ![A Verdant locus: wood, soil, and root mass walking with the gradient of local mana flux, drawn toward higher concentrations without intent.](../foes/images/locus-azure.webp)
 
@@ -521,7 +554,7 @@ A locus is not sentient, not agentic, not motivated. It is a self-sustaining man
 
 The folk belief that loci are vestigial gods is understandable. The truth is the inverse: nature is what's left over after the loci have shaped the regions around themselves over centuries. Loci are very, very hard to destroy. The standard Conclave method is to disperse them by removing the underlying mana saturation: drain the wetland, quench the firebed, clear the contaminated grove.
 
-## 13. Mask Risen
+## 14. Mask Risen
 
 ![A mask risen shambles forward: leaves, soil, and small bones accreted by Verdant flow around an elven recognition-mask, walked by an elder handler from a distance.](../foes/images/mask-risen.webp)
 
@@ -555,7 +588,7 @@ The Verdant flow does the rest. Local biomass accretes around the mask: leaves, 
 
 The walker is the handler. They do not need to be physically present (the mask carries the recognition pattern and the local Verdant flow carries the energy), but they must be alive, and they must be reasonably close. When the walker dies, the Mask Risen falls inert. A Mask Risen cannot be permanently killed by physical means. The only way to stop one for good is to find and destroy the mask, or to find and stop the walker.
 
-## 14. Mire Form
+## 15. Mire Form
 
 ![A mire form rises from the peat: a plant-construct using a preserved body as a pot, mouth fixed open as the spore vent.](../foes/images/mire-form.webp)
 
@@ -587,7 +620,7 @@ A mire form is what happens when a preserved body sits in saturated Black-and-Ve
 
 It is not the dead person. It is a plant-construct using a dead person as a pot. The pod has a finite lifespan. Roughly every season, the host body fails and the pod releases a cloud of spores that try to find a fresher anchor nearby. A traveller pulled into the mud is not being murdered for revenge; they are being fertilized. The "silent scream" is mechanical: the Verdant lattice keeps the jaw open because that's the spore vent.
 
-## 15. Murdo Bird
+## 16. Murdo Bird
 
 ![A murdo bird: a flightless hunting bird taller than a man, one foot on a fallen deer and its beak raised, on a dry plain of thorn scrub and wiry grass.](../foes/images/murdo-bird.webp)
 
@@ -616,7 +649,7 @@ A murdo bird runs its prey down. It outruns a man with ease. When it closes, it 
 
 In YRT the murdo bird is an ordinary animal. Near a blight they come larger. Seka and Buralian herders keep the herd tight and a spear to hand.
 
-## 16. Necrotic Sea Hare
+## 17. Necrotic Sea Hare
 
 ![A Necrotic Sea Hare, palm-sized, locked grey and rigid in the shingle it is lying in.](../foes/images/necrotic-sea-hare.webp)
 
@@ -659,7 +692,7 @@ Removal requires getting clear of the water and treating the attachment site dir
 
 It needs Black-fouled ground under it. Dropped onto clean bottom, a population strips what is there and dies back within a few seasons. Carried in with contaminated stone, it stays for good, because the stone is the habitat.
 
-## 17. Puppet Bones
+## 18. Puppet Bones
 
 ![A puppet bones: a stripped skeleton with Gray-reinforced joints and a Crimson-fed control bead at the skull, remote-piloted by an illegal Amber handler up to two hundred paces away.](../foes/images/puppet-bones.webp)
 
@@ -691,7 +724,7 @@ From up to about two hundred paces away, the handler sees what the puppet sees a
 
 The setup is a death-sentence offence under Conclave law. Two-thirds of known examples are made by the same three or four black-market artificers, who rent them out for grave-robbing, intimidation, or assassination jobs where the handler wants plausible deniability. The Brotherhood does not use puppet bones (they consider them tasteless), but they have been known to hire puppeteers for wet work that needs to be blamed on someone else.
 
-## 18. Retoverm
+## 19. Retoverm
 
 ![A retoverm family snares a hapless traveller.](../foes/images/retoverm.webp)
 
@@ -724,7 +757,7 @@ It hunts with glue. Two nozzles beside the mouth squirt jets that whip from side
 
 In YRT the retoverm is dire: bigger and cleverer than its kin, and the size has bred true. It breathes through tubes it can't close, so it grows no bigger than its own body can feed, and it dries out fast. It keeps to the damp, but it doesn't need a blight. Near a source of Azure, retoverms grow to the size of a dog. A pack of those is Formidable.
 
-## 19. Rotwell
+## 20. Rotwell
 
 ![A rotwell: a body of tainted water with its tell-tale ring of dead vegetation, iridescent in bruise-purples and sickly greens rather than rainbow.](../foes/images/rotwell.webp)
 
@@ -754,7 +787,7 @@ The Black in the water dissolves organic matter on contact, and the sun on the s
 
 Rotwells can be remediated. The Conclave has a specific protocol involving flush-and-dilute cycles followed by Luminous containment warding. Most rotwells are simply quarantined. A rotwell grows, because the taint in it rewrites the manite in the groundwater around it. Not quickly, but inexorably. Over a decade, an untreated rotwell can expand its killing radius by several paces, and the underground plume travels much further. A rotwell the size of a well is Formidable. One that has spread to a pond is Extreme.
 
-## 20. The Tainted
+## 21. The Tainted
 
 ![The Tainted: a dock crew caught when a crate of tainted manite split open, each one going a different way, prematurely aged and trailed by the small dead things that accumulate in their wake.](../foes/images/the-tainted.webp)
 
@@ -798,7 +831,7 @@ The predominant colour of the taint sets how a Tainted fights. Amber scrambles y
 
 Azure taint can pass through a wound. When you Endure Harm from a Tainted whose taint is Azure and roll a miss, the taint is in you. Begin the Scene: the objective is to reach an Ecclesia church healer or a Conclave Mendicant before the taint takes, and it is Dangerous. Mark a segment of the countdown for every three or four days that pass, and on every miss within the scene. When you Finish the Scene, on a hit the healer sorts it out in time, though the damage it has done remains. On a miss the taint has taken: mark corrupted. You are one of the Tainted.
 
-## 21. Tomb Walker
+## 22. Tomb Walker
 
 ![A tomb walker: a living person inside a Gray-and-Azure life-support rig, iron-masked and lens-eyed, honouring an oath at a cost no sane person would pay.](../foes/images/tomb-walker.webp)
 
@@ -832,7 +865,7 @@ The host is alive. They breathe (the rig assists), their heart beats (mechanical
 
 The Gray lattice does more than hold the body together. Under impact stress it automatically redirects from structural support to a compressed outer field: a hardened shell that takes the brunt of each blow before it reaches the host. Each time the tomb walker survives, the remaining lattice compresses and redistributes. When the reserve finally runs dry and the field collapses, the host is fully exposed.
 
-## 22. Verdaramp
+## 23. Verdaramp
 
 ![A verdaramp: a forest mammal overgrown with vine and root until the original animal became a chassis for the plant matter that now rides it.](../foes/images/verdaramp.webp)
 
@@ -865,7 +898,7 @@ Verdaramps are drawn to cultivated land. The reason is mechanical: cultivated la
 
 A verdaramp sheds as it moves. Lengths of vine and clods of root break off it, and each one roots where it falls and grows fast. At night a pack will ring a camp. The verdaramps stand at the edge of the firelight and root, and by morning the camp sits inside a hedge that was not there at dusk. The hedge is the pack's territory, and the pack defends what is inside it. Travellers who get out tell of paths that disappear and trees that move, in a forest they no longer recognise.
 
-## 23. Vow Walker
+## 24. Vow Walker
 
 ![A vow walker: a Luminous-shelled reliquary construct with Azure-jointed limbs and a Crimson vow-heart, bearing the ceramic death-mask of the oath-giver.](../foes/images/vow-walker.webp)
 
@@ -900,7 +933,7 @@ A vow walker is built to honour a final oath. When a senior Ecclesia figure face
 
 The Iron Wardens hold the operating Amber keys. Each vow walker has a designated handler from within the Wardens, and that handler is responsible for the construct's actions for the rest of their life. The Ecclesia's theological line is precise: they do not animate the dead; the construct is a reliquary, not a corpse. A vow walker can be destroyed. The shell is tough but not invulnerable; the Crimson core, once breached, ends the construct cleanly.
 
-## 24. War Pile
+## 25. War Pile
 
 ![A war pile: a pre-Fall AI bound in a Gray lattice, wearing whatever structural matter it has pulled together from an old battlefield.](../foes/images/war-pile.webp)
 
@@ -934,7 +967,7 @@ War-piles were built by the Unmade during the resource wars that followed the bl
 
 A war pile recharges by photosynthesis: the same Verdant–Crimson light-capture that Verdant Keepers use, scaled up across a large surface area. In darkness, a war pile sleeps. Drag a sleeping one into sunlight and it wakes up, takes stock, and tries to contact its command. Its command has been dead for centuries. It does not know this. What it does next depends on its standing orders. The pile builds itself, gathering structural mass the way a hermit crab gathers shells.
 
-## 25. The Whispering Stones
+## 26. The Whispering Stones
 
 ![The Whispering Stones, a broken pre-Fall communication relay, its Amber lattice still leaking inside the ring.](../foes/images/the-whispering-stones.webp)
 
@@ -966,7 +999,7 @@ Inside the perimeter, the leakage interferes with the ordinary working of the hu
 
 The "knowledge for memory" exchange in the old folk tales is real, but mechanical. The stones don't think. They trade: your stable, recent memory traces for fragments of someone else's stored experience. Long-term exposure causes permanent personality drift. The Conclave catalogues every known site and posts wardens. A site with only a few stones standing is Formidable. A full ring is Extreme.
 
-## 26. Wisp Walker
+## 27. Wisp Walker
 
 ![A wisp walker: a self-organising cloud of Amber and Luminous particles, shaped into humanoid form by the observer's own neural pattern.](../foes/images/wisp-walker.webp)
 
@@ -996,7 +1029,7 @@ The shape is not deliberate. The particles cohere along the line of strongest Am
 
 The "guidance" is the same effect. The cloud drifts toward warmth and motion. The observer interprets this as the wisp pointing somewhere and leading the way. They follow. The wisp continues drifting toward the next warm thing, which is usually deeper into the blight zone the wisp came from. Eventually the traveller is somewhere they should not be, and the wisp has dispersed because the local Amber concentration has equalised.
 
-## 27. Witherwind
+## 28. Witherwind
 
 ![A witherwind: a Luminous-and-Azure wild mana storm drifting along the thermal gradient toward warmth, its calm centre the point of strongest mana flux rather than shelter.](../foes/images/witherwind.webp)
 

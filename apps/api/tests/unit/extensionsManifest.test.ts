@@ -112,13 +112,14 @@ describe('extensions.manifest.json', () => {
     // lodestar to 24. (yrt dropped its Settlement Condition oracle, 13 → 12, then
     // added Character: Religion, 12 → 13.)
     expect(oracleData).toHaveLength(94);
-    // 30 base + 29 delve + 27 yrt + 0 lodestar = 86. Previously 82; yrt dropped
+    // 30 base + 29 delve + 28 yrt + 0 lodestar = 87. Previously 82; yrt dropped
     // Amber Schemer + Blighted Guilder from the bestiary (24 → 22), then base
     // went 29 → 30 with the Simulacrum (Awakening's, turned on its maker), then
     // yrt added the Murdo Bird, Fandi Skarab and Fosi Skarab, the SRD 5.2
     // axe beak, ankheg and bulette (22 → 25), then the Kapuch, its darkmantle
-    // (25 → 26), then the Retoverm, the velvet worm (26 → 27).
-    expect(foeData.flatMap((f) => f.foes)).toHaveLength(86);
+    // (25 → 26), then the Retoverm, the velvet worm (26 → 27), then the
+    // Arenadorn, the desert pit plant (27 → 28).
+    expect(foeData.flatMap((f) => f.foes)).toHaveLength(87);
     expect(foeOverrides).toHaveLength(1);
     // Lodestar hides base End the Fight via a move override ("hide + add"):
     // with Lodestar enabled the Ironsworn move is removed, not merely disabled.
