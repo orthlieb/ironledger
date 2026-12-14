@@ -1,0 +1,56 @@
+{
+  "id": "calamity",
+  "label": "Calamity Jane",
+  "default": false,
+  "description": "Rye wanted-poster titles over a saddle-leather chrome: walnut and tooled leather by lamplight in dark, sun-bleached sandstone at high noon in light, with frontier turquoise for the accent. Turquoise/rust/leather/bone dice with an enamelware speckle. Stagecoaches and six-guns.",
+  "preview": "🤠",
+  "font": {
+    "stack": "'Rye', 'Rockwell', Georgia, serif",
+    "googleFamily": "Rye",
+    "weight": 400,
+    "variant": "normal",
+    "transform": "none",
+    "scale": 0.92
+  },
+  "dice": {
+    "action": "#2a9d8f",
+    "challenge": "#8e3b1e",
+    "tens": "#2a1a10",
+    "ones": "#efe2c8",
+    "texture": "speckles"
+  },
+  "palette": {
+    "dark": {
+      "bg-page": "#140d08",
+      "bg-card": "#21170f",
+      "bg-inset": "#0e0905",
+      "bg-control": "#2a1d13",
+      "bg-hover": "#352518",
+      "border": "#4a3421",
+      "border-mid": "#7a5a3a",
+      "text": "#f0e2c6",
+      "text-muted": "#b89f7e",
+      "text-dimmer": "#8a735a",
+      "text-accent": "#45c4b6",
+      "focus-ring": "#45c4b6",
+      "accent-glow": "#45c4b622",
+      "accent-dim": "#45c4b612"
+    },
+    "light": {
+      "bg-page": "#f1e3c6",
+      "bg-card": "#e8d4ae",
+      "bg-inset": "#f7edd8",
+      "bg-control": "#eddcbb",
+      "bg-hover": "#dfc69b",
+      "border": "#c8a876",
+      "border-mid": "#9a7444",
+      "text": "#2a1a0e",
+      "text-muted": "#5c4329",
+      "text-dimmer": "#7d6043",
+      "text-accent": "#0f6660",
+      "focus-ring": "#0f6660",
+      "accent-glow": "#0f666022",
+      "accent-dim": "#0f666012"
+    }
+  }
+}
